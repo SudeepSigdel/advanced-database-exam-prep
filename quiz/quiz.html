@@ -5,33 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Advanced Database — MCQ Quiz</title>
 <style>
-  :root{--bg:#f6f7fb;--card:#fff;--ink:#1b1f2a;--mut:#667;--pri:#2d5bff;--ok:#12805c;--okbg:#e3f6ee;--bad:#b3261e;--badbg:#fdeceb;--bd:#dde1ea}
+  :root{--bg:#f4f6fb;--card:#fff;--ink:#192033;--mut:#667089;--bd:#e2e6f0;--pri:#4f46e5;--pri2:#7c3aed;--soft:#eef0ff;--sh:0 1px 2px rgba(20,30,70,.06),0 8px 24px rgba(20,30,70,.06)}
+  [data-theme=dark]{--bg:#0e1220;--card:#171c30;--ink:#e6e9f5;--mut:#9aa3bf;--bd:#262d47;--pri:#8b8cff;--pri2:#b18cff;--soft:#1e2442;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}
   *{box-sizing:border-box}
-  body{margin:0;font:16px/1.5 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-  .wrap{max-width:780px;margin:0 auto;padding:20px 16px 60px}
-  h1{font-size:1.5rem;margin:.2em 0}
-  .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px;margin:14px 0}
-  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-  select,button{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--bd);background:#fff;cursor:pointer}
-  button.pri{background:var(--pri);color:#fff;border-color:var(--pri)}
+  body{margin:0;font:16px/1.65 Inter,'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);transition:background .2s,color .2s}
+  .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 18px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+  .brand{font-weight:800;text-decoration:none;color:var(--ink);display:flex;gap:8px;align-items:center;margin-right:auto}
+  .brand i{font-style:normal;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:9px;padding:2px 7px}
+  .top a.nl,.top button{font:inherit;font-size:.88rem;color:var(--ink);background:var(--card);border:1px solid var(--bd);border-radius:9px;padding:6px 11px;text-decoration:none;cursor:pointer}
+  .top a.nl:hover,.top button:hover{border-color:var(--pri)}
+  .wrap{max-width:800px;margin:0 auto;padding:24px 16px 70px}
+  h1{font-size:2rem;line-height:1.2;margin:.1em 0 .2em;background:linear-gradient(90deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px 24px;margin:16px 0;box-shadow:var(--sh)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  select,button{font:inherit;padding:9px 14px;border-radius:11px;border:1px solid var(--bd);background:var(--card);color:var(--ink);cursor:pointer}
+  button.pri{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0;font-weight:600}
   button:disabled{opacity:.5;cursor:default}
-  .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 12px;border:1.5px solid var(--bd);border-radius:10px;background:#fff}
-  .opt:hover:not(:disabled){border-color:var(--pri)}
-  .opt.ok{background:var(--okbg);border-color:var(--ok)}
-  .opt.bad{background:var(--badbg);border-color:var(--bad)}
-  .exp{margin-top:10px;padding:10px 12px;border-left:4px solid var(--pri);background:#eef2ff;border-radius:6px}
-  .tag{display:inline-block;font-size:.75rem;background:#eef;color:#335;border-radius:99px;padding:2px 10px;margin-right:6px}
-  .bar{height:8px;background:#e3e6ef;border-radius:99px;overflow:hidden}
-  .bar>i{display:block;height:100%;background:var(--pri);width:0;transition:width .2s}
-  .score{font-size:2.2rem;font-weight:700}
+  .opt{display:block;width:100%;text-align:left;margin:9px 0;padding:12px 15px;border:1.5px solid var(--bd);border-radius:13px;background:var(--card);color:var(--ink);transition:border-color .12s,transform .12s}
+  .opt:hover:not(:disabled){border-color:var(--pri);transform:translateX(3px)}
+  .opt.ok{background:#e3f7ee;border-color:#16a36a;color:#0d5a3b}
+  .opt.bad{background:#fdeceb;border-color:#d64545;color:#8a1c1c}
+  .exp{margin-top:12px;padding:12px 15px;border-left:5px solid var(--pri);background:var(--soft);border-radius:0 12px 12px 0}
+  .tag{display:inline-block;font-size:.75rem;font-weight:700;background:var(--soft);color:var(--pri);border-radius:99px;padding:2px 11px;margin-right:6px}
+  .bar{height:10px;background:var(--bd);border-radius:99px;overflow:hidden}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--pri2));width:0;transition:width .25s}
+  .score{font-size:2.6rem;font-weight:800;background:linear-gradient(90deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;color:transparent}
   .muted{color:var(--mut);font-size:.9rem}
-  .rev li{margin:6px 0}
-  @media print{button,select{display:none}}
+  .rev li{margin:9px 0}
+  @media print{.top,button,select{display:none}}
 </style>
+<script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
+window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);document.getElementById('tbtn').textContent=n==='dark'?'☀️':'🌙'};
+addEventListener('DOMContentLoaded',function(){document.getElementById('tbtn').textContent=t==='dark'?'☀️':'🌙'})})();</script>
 </head>
 <body>
+<header class="top"><a class="brand" href="../index.html"><i>DB</i> Advanced Database</a><a class="nl" href="../index.html">🏠 Home</a><button id="tbtn" onclick="toggleTheme()" title="Toggle dark mode">🌙</button></header>
 <div class="wrap">
-  <a href="../index.html" style="text-decoration:none">← Home</a>
   <h1>Advanced Database — Practice Quiz</h1>
   <div class="muted">CSC475/461 · TU BSc CSIT · weighted toward ⭐⭐⭐ topics · works offline</div>
 
