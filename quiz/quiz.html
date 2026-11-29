@@ -4,48 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Advanced Database — MCQ Quiz</title>
-<style>
-  :root{--bg:#f4f6fb;--card:#fff;--ink:#192033;--mut:#667089;--bd:#e2e6f0;--pri:#4f46e5;--pri2:#7c3aed;--soft:#eef0ff;--sh:0 1px 2px rgba(20,30,70,.06),0 8px 24px rgba(20,30,70,.06)}
-  [data-theme=dark]{--bg:#0e1220;--card:#171c30;--ink:#e6e9f5;--mut:#9aa3bf;--bd:#262d47;--pri:#8b8cff;--pri2:#b18cff;--soft:#1e2442;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}
-  *{box-sizing:border-box}
-  body{margin:0;font:16px/1.65 Inter,'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);transition:background .2s,color .2s}
-  .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 18px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
-  .brand{font-weight:800;text-decoration:none;color:var(--ink);display:flex;gap:8px;align-items:center;margin-right:auto}
-  .brand i{font-style:normal;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:9px;padding:2px 7px}
-  .top a.nl,.top button{font:inherit;font-size:.88rem;color:var(--ink);background:var(--card);border:1px solid var(--bd);border-radius:9px;padding:6px 11px;text-decoration:none;cursor:pointer}
-  .top a.nl:hover,.top button:hover{border-color:var(--pri)}
-  .wrap{max-width:800px;margin:0 auto;padding:24px 16px 70px}
-  h1{font-size:2rem;line-height:1.2;margin:.1em 0 .2em;background:linear-gradient(90deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px 24px;margin:16px 0;box-shadow:var(--sh)}
-  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-  select,button{font:inherit;padding:9px 14px;border-radius:11px;border:1px solid var(--bd);background:var(--card);color:var(--ink);cursor:pointer}
-  button.pri{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0;font-weight:600}
-  button:disabled{opacity:.5;cursor:default}
-  .opt{display:block;width:100%;text-align:left;margin:9px 0;padding:12px 15px;border:1.5px solid var(--bd);border-radius:13px;background:var(--card);color:var(--ink);transition:border-color .12s,transform .12s}
-  .opt:hover:not(:disabled){border-color:var(--pri);transform:translateX(3px)}
-  .opt.ok{background:#e3f7ee;border-color:#16a36a;color:#0d5a3b}
-  .opt.bad{background:#fdeceb;border-color:#d64545;color:#8a1c1c}
-  .exp{margin-top:12px;padding:12px 15px;border-left:5px solid var(--pri);background:var(--soft);border-radius:0 12px 12px 0}
-  .tag{display:inline-block;font-size:.75rem;font-weight:700;background:var(--soft);color:var(--pri);border-radius:99px;padding:2px 11px;margin-right:6px}
-  .bar{height:10px;background:var(--bd);border-radius:99px;overflow:hidden}
-  .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--pri2));width:0;transition:width .25s}
-  .score{font-size:2.6rem;font-weight:800;background:linear-gradient(90deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .muted{color:var(--mut);font-size:.9rem}
-  .rev li{margin:9px 0}
-  @media print{.top,button,select{display:none}}
-</style>
-<script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
-window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);document.getElementById('tbtn').textContent=n==='dark'?'☀️':'🌙'};
-addEventListener('DOMContentLoaded',function(){document.getElementById('tbtn').textContent=t==='dark'?'☀️':'🌙'})})();</script>
+<link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
+window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
+function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
+addEventListener('DOMContentLoaded',lab)})();</script>
 </head>
 <body>
-<header class="top"><a class="brand" href="../index.html"><i>DB</i> Advanced Database</a><a class="nl" href="../index.html">🏠 Home</a><button id="tbtn" onclick="toggleTheme()" title="Toggle dark mode">🌙</button></header>
-<div class="wrap">
-  <h1>Advanced Database — Practice Quiz</h1>
-  <div class="muted">CSC475/461 · TU BSc CSIT · weighted toward ⭐⭐⭐ topics · works offline</div>
+<header class="top"><button class="ibtn menu" onclick="document.body.classList.toggle('nav-open')">Menu</button><a class="brand" href="../index.html">Advanced Database<small>CSC475 · Exam preparation</small></a><span class="sp"></span><button class="ibtn" id="tbtn" onclick="toggleTheme()">Dark mode</button></header><nav class="side"><a href="../index.html" class="">Overview</a><h4>Start here</h4><a href="../pages/00_analysis.html" class="">Analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><h4>Study notes</h4><a href="../pages/unit_01_eer_relational.html" class="">Unit 1 · EER and Relational Model</a><a href="../pages/unit_02_object_db.html" class="">Unit 2 · Object and Object-Relational DB</a><a href="../pages/unit_03_query_processing.html" class="">Unit 3 · Query Processing and Optimization</a><a href="../pages/unit_04_distributed_nosql_bigdata.html" class="">Unit 4 · Distributed DB, NoSQL, Big Data</a><a href="../pages/unit_05_advanced_models.html" class="">Unit 5 · Advanced Models</a><h4>Model answers</h4><a href="../pages/answers_unit_01_eer_relational.html" class="">Answers · Unit 1</a><a href="../pages/answers_unit_02_object_db.html" class="">Answers · Unit 2</a><a href="../pages/answers_unit_03_query_processing.html" class="">Answers · Unit 3</a><a href="../pages/answers_unit_04_distributed_nosql_bigdata.html" class="">Answers · Unit 4</a><a href="../pages/answers_unit_05_advanced_models.html" class="">Answers · Unit 5</a><h4>Revision</h4><a href="../pages/02_cheat_sheet.html" class="">Cheat sheet</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../pages/flashcards.html" class="">Flashcards</a><h4>Practice</h4><a href="../quiz/quiz.html" class="on">Multiple-choice quiz</a><a href="../STUDY_GUIDE.html">Complete guide (single page)</a><a href="../STUDY_GUIDE.pdf">Complete guide (PDF)</a></nav>
+<main><div class="qwrap">
+  <h1 style="font-size:2rem;letter-spacing:-.02em;margin:0 0 6px">Multiple-choice quiz</h1>
+  <div class="muted">101 questions, weighted toward the most frequently examined topics. Works offline.</div>
 
-  <div class="card" id="setup">
-    <div class="row">
+  <div class="panel" id="setup">
+    <div class="rowf">
       <label>Unit:
         <select id="unit">
           <option value="0">All units</option>
@@ -57,33 +28,33 @@ addEventListener('DOMContentLoaded',function(){document.getElementById('tbtn').t
         </select>
       </label>
       <label><input type="checkbox" id="shuf" checked> Shuffle</label>
-      <button class="pri" id="start">Start quiz</button>
+      <button class="btn primary" id="start">Start quiz</button>
     </div>
     <p class="muted" id="count"></p>
   </div>
 
   <div id="quiz" hidden>
     <div class="bar"><i id="prog"></i></div>
-    <div class="card">
+    <div class="panel">
       <div class="muted" id="meta"></div>
       <h3 id="q" style="margin:.4em 0 .6em"></h3>
       <div id="opts"></div>
       <div id="exp" class="exp" hidden></div>
-      <div class="row" style="margin-top:12px">
-        <button class="pri" id="next" disabled>Next</button>
+      <div class="rowf" style="margin-top:12px">
+        <button class="btn primary" id="next" disabled>Next</button>
         <span class="muted" id="live"></span>
       </div>
     </div>
   </div>
 
-  <div id="result" class="card" hidden>
+  <div id="result" class="panel" hidden>
     <div class="score" id="final"></div>
     <p id="verdict"></p>
     <h3>Review: questions you missed</h3>
     <ol class="rev" id="missed"></ol>
-    <button class="pri" id="again">Restart</button>
+    <button class="btn primary" id="again">Restart</button>
   </div>
-</div>
+</div></main>
 
 <script>
 // [unit, question, options[4], correctIndex, explanation]
