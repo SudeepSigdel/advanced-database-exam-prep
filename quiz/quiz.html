@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Database — MCQ Quiz</title>
+<style>
+  :root{--bg:#f6f7fb;--card:#fff;--ink:#1b1f2a;--mut:#667;--pri:#2d5bff;--ok:#12805c;--okbg:#e3f6ee;--bad:#b3261e;--badbg:#fdeceb;--bd:#dde1ea}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.5 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  .wrap{max-width:780px;margin:0 auto;padding:20px 16px 60px}
+  h1{font-size:1.5rem;margin:.2em 0}
+  .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px;margin:14px 0}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  select,button{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--bd);background:#fff;cursor:pointer}
+  button.pri{background:var(--pri);color:#fff;border-color:var(--pri)}
+  button:disabled{opacity:.5;cursor:default}
+  .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 12px;border:1.5px solid var(--bd);border-radius:10px;background:#fff}
+  .opt:hover:not(:disabled){border-color:var(--pri)}
+  .opt.ok{background:var(--okbg);border-color:var(--ok)}
+  .opt.bad{background:var(--badbg);border-color:var(--bad)}
+  .exp{margin-top:10px;padding:10px 12px;border-left:4px solid var(--pri);background:#eef2ff;border-radius:6px}
+  .tag{display:inline-block;font-size:.75rem;background:#eef;color:#335;border-radius:99px;padding:2px 10px;margin-right:6px}
+  .bar{height:8px;background:#e3e6ef;border-radius:99px;overflow:hidden}
+  .bar>i{display:block;height:100%;background:var(--pri);width:0;transition:width .2s}
+  .score{font-size:2.2rem;font-weight:700}
+  .muted{color:var(--mut);font-size:.9rem}
+  .rev li{margin:6px 0}
+  @media print{button,select{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="../index.html" style="text-decoration:none">← Home</a>
+  <h1>Advanced Database — Practice Quiz</h1>
+  <div class="muted">CSC475/461 · TU BSc CSIT · weighted toward ⭐⭐⭐ topics · works offline</div>
+
+  <div class="card" id="setup">
+    <div class="row">
+      <label>Unit:
+        <select id="unit">
+          <option value="0">All units</option>
+          <option value="1">Unit 1 – EER, Relational, Files</option>
+          <option value="2">Unit 2 – Object / Object-Relational</option>
+          <option value="3">Unit 3 – Query Processing &amp; Optimization</option>
+          <option value="4">Unit 4 – Distributed, NoSQL, Big Data</option>
+          <option value="5">Unit 5 – Advanced Models</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="shuf" checked> Shuffle</label>
+      <button class="pri" id="start">Start quiz</button>
+    </div>
+    <p class="muted" id="count"></p>
+  </div>
+
+  <div id="quiz" hidden>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="card">
+      <div class="muted" id="meta"></div>
+      <h3 id="q" style="margin:.4em 0 .6em"></h3>
+      <div id="opts"></div>
+      <div id="exp" class="exp" hidden></div>
+      <div class="row" style="margin-top:12px">
+        <button class="pri" id="next" disabled>Next</button>
+        <span class="muted" id="live"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="result" class="card" hidden>
+    <div class="score" id="final"></div>
+    <p id="verdict"></p>
+    <h3>Review: questions you missed</h3>
+    <ol class="rev" id="missed"></ol>
+    <button class="pri" id="again">Restart</button>
+  </div>
+</div>
+
+<script>
+// [unit, question, options[4], correctIndex, explanation]
+const Q = [
+// ---------- UNIT 1 ----------
+[1,"In an EER diagram, a DOUBLE line between superclass and the specialization circle means:",["Disjoint","Overlapping","Total participation (completeness)","Union type"],2,"Double line = total specialization: every superclass entity must belong to at least one subclass."],
+[1,"The letter 'd' inside the specialization circle indicates:",["Derived","Disjoint","Dependent","Domain"],1,"d = disjoint: an entity can belong to at most one subclass. 'o' = overlapping."],
+[1,"Specialization is a ______ process whereas generalization is a ______ process.",["bottom-up / top-down","top-down / bottom-up","top-down / top-down","bottom-up / bottom-up"],1,"Specialization splits a superclass (top-down); generalization merges classes into a superclass (bottom-up)."],
+[1,"A subclass that is a subset of the UNION of several superclasses of different entity types is called:",["Shared subclass","Weak entity","Category (union type)","Lattice"],2,"Union types/categories: e.g., OWNER ⊂ PERSON ∪ COMPANY ∪ BANK; a member belongs to only one superclass."],
+[1,"Aggregation in the EER model is used to:",["Combine attributes","Treat a relationship (with its entities) as a higher-level entity","Create a subclass","Remove redundancy"],1,"Aggregation models 'part-of'; a relationship set is abstracted into an entity so it can join another relationship."],
+[1,"Which EER→relational mapping option works for ANY specialization (disjoint/overlap, total/partial)?",["8A (superclass + subclass relations)","8B (subclass relations only)","8C (single relation, one type attribute)","8D is invalid"],0,"Option 8A: one relation for superclass and one for each subclass with the same primary key (also FK)."],
+[1,"Which mapping option is suitable for OVERLAPPING subclasses in a single table?",["8A only","8B","8C (single type attribute)","8D (multiple Boolean type attributes)"],3,"8D uses one Boolean flag per subclass, so an entity can belong to several."],
+[1,"Mapping a 1:N relationship to relational model: the foreign key goes on the:",["1 side","N side","new relation","both sides"],1,"The FK is placed in the relation on the N side referencing the PK of the 1 side."],
+[1,"An M:N relationship is mapped to:",["An FK in either entity","A new relation containing FKs of both entities","Merging the two entities","A multivalued attribute"],1,"Create a separate relationship relation; PK is the combination of both FKs."],
+[1,"The primary key of a weak entity's relation is:",["Its partial key alone","Owner's PK + partial key","Any candidate key","None"],1,"Weak entity PK = PK of identifying owner + its partial key (discriminator)."],
+[1,"Hash function h(K) = K mod 7. The bucket for K = 23 is:",["1","2","3","4"],1,"23 = 3×7 + 2 → bucket 2."],
+[1,"When two keys hash to the same bucket, it is called a:",["Overflow","Collision","Split","Cluster"],1,"Collision; resolved by open addressing, chaining or multiple hashing."],
+[1,"Hashing gives fast access for which type of search?",["Range queries","Sorted traversal","Equality search on hash key","Pattern matching"],2,"Hashing computes the address directly — about 1 access for equality; not good for ranges."],
+[1,"Which is a DYNAMIC hashing technique?",["Static modulo hashing","Extendible hashing","Linear probing","Binary search"],1,"Extendible and linear hashing allow the file to grow/shrink without full reorganisation."],
+[1,"A primary index is built on:",["A non-ordering non-key field","The ordering key field of an ordered file","Any attribute","A hash field"],1,"Primary index: sparse index on the ordering key field; one entry per block."],
+[1,"In a multilevel index, each level above the first is typically:",["Dense","Sparse index on the level below","A hash table","A heap file"],1,"A multilevel index builds a sparse index over the index below it until a single block remains."],
+[1,"Search cost with a multilevel index having t levels is about:",["t","t + 1 block accesses","log2 t","2t"],1,"t index blocks plus 1 data block."],
+[1,"B+-tree differs from B-tree because B+-tree:",["Stores data pointers only in leaf nodes (leaves linked)","Is unbalanced","Cannot do range queries","Has no internal nodes"],0,"B+-tree keeps data pointers in leaves; leaves are linked, giving efficient range scans and higher fan-out."],
+[1,"The way records are physically placed in the file (heap, sorted, hashed) is called:",["Secondary file organization","Primary file organization","Normalization","Indexing"],1,"Primary file organization decides placement on disk; indexes are secondary access structures."],
+[1,"Blocking factor bfr is:",["⌈B/R⌉","⌊B/R⌋","B×R","R/B"],1,"bfr = floor(block size / record size) = records per block."],
+[1,"In a multiple inheritance (lattice), a subclass with several superclasses is called a:",["Category","Weak entity","Shared subclass","Aggregate"],2,"A shared subclass (e.g., ENGINEERING_MANAGER) belongs to ALL its superclasses."],
+// ---------- UNIT 2 ----------
+[2,"In an object database, the OID is:",["Based on the primary key","User-assigned and changeable","System-generated, unique and immutable","Same as attribute value"],2,"OID identity is independent of values and never changes during the object's lifetime."],
+[2,"Which of the following is NOT a type constructor?",["Set","Bag","Array","Index"],3,"Type constructors: atom, struct (tuple), set, bag, list, array."],
+[2,"A collection that is unordered and allows duplicates is a:",["Set","Bag","List","Struct"],1,"Bag (multiset) allows duplicates and has no order."],
+[2,"ODMG stands for:",["Object Database Management Group","Object Data Management Group","Open Data Model Group","Object Definition and Modelling Group"],1,"Object Data Management Group."],
+[2,"Which is NOT part of the ODMG standard?",["Object model","ODL","OQL","SQL-92 DDL"],3,"ODMG = object model, ODL, OQL and language bindings (C++, Java, Smalltalk)."],
+[2,"In ODL, the 'extent' of a class is:",["Its maximum size","The set of all current instances of the class","The key of the class","Its superclass"],1,"Extent ≈ a table: the collection of all objects of that class."],
+[2,"In ODL, 'relationship ... inverse ...' is used to:",["Create a copy","Declare a two-way link maintained by the system","Define a key","Define a method"],1,"Relationships are bidirectional; the inverse is kept consistent automatically."],
+[2,"OQL is similar to which language in syntax?",["Prolog","SQL (select-from-where)","Java","COBOL"],1,"OQL uses select-from-where, with path expressions for navigation."],
+[2,"In OQL, e.works_for.dname is an example of:",["Join","Path expression","Aggregation","Cursor"],1,"Path expressions navigate relationships by dot notation."],
+[2,"An object becomes persistent 'by reachability' when:",["It is deleted","It is referenced (directly/indirectly) from a persistent named object","It has a method","It is a literal"],1,"Anything reachable from a named persistent root becomes persistent."],
+[2,"Persistence by NAMING means:",["Objects get OIDs","An object is given a unique persistent name (entry point)","Objects are copied","Objects are encrypted"],1,"Named objects (e.g., extents) are entry points into the database."],
+[2,"In ODMG, a literal differs from an object because a literal:",["Has an OID and is mutable","Has no OID and is immutable","Has methods only","Cannot be atomic"],1,"Literals have values but no identity (no OID)."],
+[2,"SQL:1999 keyword used for type inheritance is:",["EXTENDS","INHERITS","UNDER","DERIVE"],2,"CREATE TYPE B UNDER A ... creates subtype B."],
+[2,"A REF type in SQL/ORDB is:",["A reference (pointer) to a row/object","A real number","A role","A reserved word"],0,"REF holds an object identifier pointing to a row of a typed table."],
+[2,"Which pair is correct?",["OODB – SQL:2003","ORDB – ODMG OQL","OODB – ObjectStore","ORDB – db4o"],2,"ObjectStore/db4o/Versant are OODBs; Oracle/PostgreSQL/DB2 are ORDBs."],
+[2,"Object-relational DB is best described as:",["Pure object model","Relational model extended with object features","Hierarchical model","Network model"],1,"ORDBMS keeps tables/SQL and adds UDTs, REF, collections, inheritance."],
+[2,"Encapsulation means:",["Copying objects","Bundling data and operations and hiding internal details","Inheriting methods","Overloading"],1,"Access is through the object's interface/methods."],
+[2,"Same operation name giving different behaviour for different object types is:",["Persistence","Polymorphism","Encapsulation","Aggregation"],1,"Polymorphism / operator overloading with late binding."],
+[2,"In the ODMG model, an INTERFACE:",["Can be instantiated directly","Defines abstract behaviour only","Has extents","Has OIDs"],1,"Interfaces are non-instantiable; classes are instantiable."],
+// ---------- UNIT 3 ----------
+[3,"Which is the CORRECT order of query processing steps?",["Execute → Optimize → Parse","Parse/validate → Translate to algebra → Optimize → Code generation → Execute","Optimize → Parse → Execute","Translate → Execute → Parse"],1,"Scanner/parser/validator → relational algebra (query tree) → optimizer → code generator → runtime processor."],
+[3,"Heuristic optimization PRIMARILY applies:",["Actual cost formulas","Rules of thumb (transformation rules) without cost numbers","Random plan selection","Index creation"],1,"Heuristics use rules like 'push selections down'; no cost estimation."],
+[3,"The most important heuristic rule is to:",["Do joins first","Perform SELECT and PROJECT early, JOIN late","Do Cartesian product first","Sort all relations"],1,"Reduce tuples and attributes early to shrink intermediate results."],
+[3,"In a query tree, leaf nodes represent:",["Operators","Input relations","Results","Indexes"],1,"Leaves = base relations; internal nodes = relational algebra operations."],
+[3,"σ(c1 AND c2)(R) ≡ σc1(σc2(R)) is called:",["Commutativity of select","Cascade of select","Pushdown","Associativity"],1,"Cascade of σ (break up conjunctive selections)."],
+[3,"Replacing σ(R × S) by R ⋈ S (when condition links R & S) is heuristic step:",["Break up select","Combine Cartesian product and selection into a join","Push project","Pipelining"],1,"A join is much cheaper than a Cartesian product followed by selection."],
+[3,"Cost-based optimization uses:",["Only syntax rules","Statistics in the system catalog to estimate plan cost","Random guesses","User hints only"],1,"Statistics such as r, b, bfr, d, x, selectivity feed cost formulas."],
+[3,"The dominant component of query cost is usually:",["CPU time","Disk (secondary storage) access cost","Network colour","Memory colour"],1,"Block accesses to disk dominate (except in distributed DBs where communication also matters)."],
+[3,"Cost of linear search for a non-key attribute on a file of b blocks:",["log2 b","b","x + 1","1"],1,"Full scan must read all b blocks."],
+[3,"Binary search cost on a sorted file of b blocks:",["b","⌈log2 b⌉","x+1","b/2"],1,"Binary search ≈ ceil(log2 b) block accesses."],
+[3,"In nested-loop join, which relation should generally be the OUTER relation?",["The larger","The smaller","Either (no effect)","The one without index"],1,"Smaller outer loop minimizes b_outer + ⌈b_outer/(nB−2)⌉×b_inner (with ample buffers)."],
+[3,"A left-deep tree is preferred because:",["Easier to draw","Allows pipelining with base tables as right operand","Uses more memory","Avoids joins"],1,"Left-deep trees pipeline well and reduce the search space."],
+[3,"Pipelining means:",["Writing intermediate results to disk","Passing result tuples directly to the next operation without temporary files","Compressing data","Sorting"],1,"Avoids materializing intermediate results."],
+[3,"Which statement is TRUE?",["Query processing is a step of query optimization","Query optimization is a step of query processing","They are identical","Optimization happens after execution"],1,"The optimizer is a component inside the broader query-processing pipeline."],
+[3,"SQL queries are first converted into relational algebra mainly because:",["SQL cannot be parsed","Algebra provides an executable, optimizable form with equivalence rules","Algebra is faster to type","It is mandated by hardware"],1,"Algebra is procedural and has transformation rules that enable optimization."],
+[3,"A query block in SQL is:",["A transaction","A SELECT-FROM-WHERE (with GROUP BY/HAVING) unit","An index","A trigger"],1,"Nested queries are split into multiple query blocks optimized separately."],
+[3,"Selectivity of a condition is:",["Number of attributes","Fraction of records satisfying the condition","Number of indexes","Size of block"],1,"sl ∈ [0,1]; selection cardinality s = sl × r."],
+[3,"Which join algorithm requires both inputs sorted on the join attribute?",["Nested-loop","Sort-merge join","Hash join","Single-loop join"],1,"Sort-merge scans both sorted inputs once (≈ b_R + b_S)."],
+// ---------- UNIT 4 ----------
+[4,"A distributed database system that hides distribution from users provides:",["Normalization","Transparency","Compression","Encryption"],1,"Transparency hides the details of data distribution."],
+[4,"Which is NOT a type of transparency in a DDB?",["Location","Replication","Fragmentation","Normalization"],3,"Types: location/naming, replication, fragmentation, concurrency, failure, migration, performance."],
+[4,"Horizontal fragmentation is defined using which relational operation?",["Projection","Selection","Join","Division"],1,"Horizontal = subset of tuples → σ; reconstruct by UNION."],
+[4,"Vertical fragments must include the ______ so the relation can be rebuilt.",["Foreign key of another table","Primary key (or tuple-id)","Largest attribute","Index"],1,"PK common to all vertical fragments enables reconstruction by join."],
+[4,"Vertical fragmentation is reconstructed by:",["UNION","JOIN","Difference","Intersection"],1,"Natural/outer JOIN on the key."],
+[4,"Which of these is NOT a requirement of correct fragmentation?",["Completeness","Reconstruction","Disjointness","Normalization to 3NF"],3,"Correctness rules: completeness, reconstruction, disjointness."],
+[4,"Full replication means:",["Each fragment at one site","Entire database copied at every site","Only indexes copied","No copies"],1,"Highest availability, costliest updates."],
+[4,"The architecture where every node has its own CPU, memory and disk is:",["Shared-memory","Shared-disk","Shared-nothing","Client-server"],2,"Shared-nothing: nodes communicate only over the network; most scalable."],
+[4,"In a federated database architecture the schema levels in order are:",["Local, component, export, federated, external","External, local, export, component","Federated, local, external, component","Component, local, external, export"],0,"Local → Component → Export → Federated → External."],
+[4,"A multidatabase system differs from a federated system by having:",["A global schema","No global schema (full local autonomy)","Homogeneous DBMS","Fragmentation"],1,"Multidatabase = no global schema; federated = limited global (federated) schema."],
+[4,"CAP stands for:",["Consistency, Availability, Partition tolerance","Concurrency, Atomicity, Persistence","Cost, Access, Performance","Consistency, Atomicity, Protection"],0,"Brewer's theorem: choose at most two of C, A, P."],
+[4,"MongoDB is generally classified as:",["CA","CP","AP","None"],1,"MongoDB favours consistency and partition tolerance (CP) in default configuration."],
+[4,"Cassandra is typically classified as:",["CP","AP","CA","None"],1,"Cassandra prioritises availability + partition tolerance with eventual consistency."],
+[4,"A traditional single-node RDBMS (MySQL) is typically categorized as:",["CA","CP","AP","PA"],0,"Single node — no partitions, so C and A are provided."],
+[4,"BASE stands for:",["Basically Available, Soft state, Eventual consistency","Basic Atomic Safe Execution","Buffered Access Storage Engine","Basically Atomic, Stable, Eventual"],0,"BASE is the NoSQL counterpart to ACID."],
+[4,"Which is a Document-based NoSQL DB?",["Redis","MongoDB","Neo4j","HBase"],1,"MongoDB/CouchDB store JSON/BSON documents."],
+[4,"Neo4j is a ______ database.",["Key-value","Graph","Column","Document"],1,"Nodes + edges, queried with Cypher."],
+[4,"Cassandra and HBase are examples of ______ stores.",["Graph","Column-family (wide-column)","Key-value only","Document"],1,"Column-family stores."],
+[4,"NoSQL typically scales by:",["Bigger server (vertical)","Adding commodity nodes (horizontal, sharding)","Removing data","Using joins"],1,"Horizontal scaling via sharding/replication."],
+[4,"The 3 V's of Big Data are:",["Volume, Velocity, Variety","Value, Version, Variance","Volume, Validity, Vector","Velocity, Vision, Value"],0,"Plus Veracity and Value in extended models."],
+[4,"In MapReduce, the 'shuffle and sort' phase:",["Runs before map","Groups intermediate values by key between map and reduce","Writes the final output","Is optional user code"],1,"Framework groups all values with the same key and sends them to the same reducer."],
+[4,"In word-count MapReduce, the map function emits:",["(word, total_count)","(word, 1)","(line, word)","(file, size)"],1,"Reducer then sums the 1s per word."],
+[4,"HDFS default block size and replication factor (Hadoop 2.x) are:",["64 MB, 2","128 MB, 3","1 GB, 1","16 MB, 5"],1,"128 MB blocks, replicated 3 times by default."],
+[4,"The HDFS master node storing metadata is the:",["DataNode","NameNode","TaskNode","JobNode"],1,"NameNode holds namespace/block map; DataNodes store blocks."],
+[4,"Replication improves ______ but makes ______ costlier.",["updates / reads","availability and read speed / updates","storage / queries","security / backups"],1,"Trade-off: more copies = higher availability but more update overhead."],
+// ---------- UNIT 5 ----------
+[5,"The ECA model in active databases stands for:",["Event–Condition–Action","Entity–Constraint–Attribute","Execute–Check–Apply","Encode–Compile–Answer"],0,"A rule fires on an Event, checks a Condition, executes an Action."],
+[5,"A trigger is fired:",["Manually by the DBA only","Automatically when a specified event occurs","Only at startup","Only on SELECT"],1,"Triggers react to INSERT/UPDATE/DELETE (and other events)."],
+[5,"In a trigger, NEW and OLD refer to:",["Tables","New and previous row values","Users","Indexes"],1,"NEW = after-change values; OLD = before-change values."],
+[5,"FOR EACH ROW in a trigger specifies:",["Statement-level trigger","Row-level trigger","Deferred trigger","Disabled trigger"],1,"Row-level triggers fire once for every affected row."],
+[5,"Which is NOT a typical use of triggers?",["Auditing","Enforcing business rules","Maintaining derived data","Compiling SQL to machine code"],3,"Compiling is not a trigger function."],
+[5,"Valid time in a temporal database is the time when a fact is:",["Stored in the database","True in the real world","Deleted","Indexed"],1,"Valid time = real-world truth; transaction time = DB recording time."],
+[5,"Bitemporal database supports:",["Only valid time","Only transaction time","Both valid and transaction time","Neither"],2,"Bitemporal relations carry Vst, Vet, Tst, Tet."],
+[5,"Which index is most commonly used for spatial data?",["Hash index","R-tree","Bitmap only","Inverted index"],1,"R-tree groups objects into nested minimum bounding rectangles."],
+[5,"Which is a spatial (topological) operator?",["SUM","Intersects / Contains / Within","LIKE","GROUP BY"],1,"Topological relations: intersects, contains, within, touches, disjoint."],
+[5,"Spatial data types include:",["Point, line, polygon","Only integers","Only strings","BLOB only"],0,"Geometry types: point, line/polyline, polygon, raster."],
+[5,"Content-based retrieval is characteristic of:",["Relational DB","Multimedia DB","Deductive DB","Active DB"],1,"Queries by colour, texture, shape, audio features, etc."],
+[5,"In a deductive database, the clause 'ancestor(X,Y) :- parent(X,Y).' is a:",["Fact","Rule","Query","Constraint"],1,"Head :- body is a rule; ':-' means IF."],
+[5,"Deductive databases are based on:",["SQL only","Logic programming (Prolog/Datalog)","Hash tables","XML"],1,"Facts + rules + inference engine; Datalog is the database subset."],
+[5,"Facts stored in a deductive database form the:",["Intensional database","Extensional database","Rule base","Query base"],1,"EDB = stored facts; IDB = rules."],
+[5,"Precision in IR is:",["relevant retrieved / total retrieved","relevant retrieved / total relevant","retrieved / total docs","relevant / total docs"],0,"Recall = relevant retrieved / total relevant."],
+[5,"System retrieves 80 docs; 60 relevant; 100 relevant exist. Recall is:",["0.60","0.75","0.80","0.45"],0,"Recall = 60/100 = 0.60 (precision = 60/80 = 0.75)."],
+[5,"An inverted index maps:",["Document → terms","Term → list of documents containing it","Page → rank","User → query"],1,"Core data structure of IR/web search."],
+[5,"PageRank is used in:",["Hashing","Web search ranking via link analysis","Query optimization","Transactions"],1,"A page is important if many important pages link to it."]
+];
+
+// ---------- engine ----------
+const $ = id => document.getElementById(id);
+let pool = [], idx = 0, score = 0, missed = [], answered = false;
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function updateCount(){
+  const u = +$("unit").value;
+  const n = Q.filter(q => u===0 || q[0]===u).length;
+  $("count").textContent = n + " questions available";
+}
+$("unit").addEventListener("change", updateCount); updateCount();
+
+$("start").onclick = () => {
+  const u = +$("unit").value;
+  pool = Q.filter(q => u===0 || q[0]===u).map(q => q.slice());
+  // shuffle options too, keep track of correct
+  pool = pool.map(q => {
+    const correct = q[2][q[3]];
+    const opts = $("shuf").checked ? shuffle(q[2].slice()) : q[2].slice();
+    return [q[0], q[1], opts, opts.indexOf(correct), q[4]];
+  });
+  if ($("shuf").checked) shuffle(pool);
+  idx = 0; score = 0; missed = [];
+  $("setup").hidden = true; $("result").hidden = true; $("quiz").hidden = false;
+  show();
+};
+
+function show(){
+  answered = false;
+  const q = pool[idx];
+  $("meta").innerHTML = '<span class="tag">Unit '+q[0]+'</span>Question '+(idx+1)+' of '+pool.length;
+  $("q").textContent = q[1];
+  $("prog").style.width = (idx/pool.length*100)+"%";
+  $("exp").hidden = true; $("next").disabled = true;
+  $("next").textContent = idx === pool.length-1 ? "Finish" : "Next";
+  $("live").textContent = "Score: "+score+" / "+idx;
+  const box = $("opts"); box.innerHTML = "";
+  q[2].forEach((t,i) => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.textContent = String.fromCharCode(65+i)+".  "+t;
+    b.onclick = () => choose(i);
+    box.appendChild(b);
+  });
+}
+function choose(i){
+  if (answered) return; answered = true;
+  const q = pool[idx], btns = $("opts").children;
+  [...btns].forEach((b,k) => { b.disabled = true; if (k===q[3]) b.classList.add("ok"); });
+  if (i === q[3]) score++; else { btns[i].classList.add("bad"); missed.push(q); }
+  $("exp").hidden = false;
+  $("exp").innerHTML = (i===q[3] ? "✅ <b>Correct.</b> " : "❌ <b>Wrong.</b> Correct answer: <b>"+String.fromCharCode(65+q[3])+"</b>. ") + q[4];
+  $("next").disabled = false;
+  $("live").textContent = "Score: "+score+" / "+(idx+1);
+}
+$("next").onclick = () => { idx++; idx < pool.length ? show() : finish(); };
+
+function finish(){
+  $("quiz").hidden = true; $("result").hidden = false;
+  const pct = Math.round(score/pool.length*100);
+  $("final").textContent = score+" / "+pool.length+"  ("+pct+"%)";
+  $("verdict").textContent = pct>=80 ? "Excellent — exam ready for this set." : pct>=60 ? "Good — review the missed items below." : "Revise the notes for this unit, then retry.";
+  const ol = $("missed"); ol.innerHTML = "";
+  if (!missed.length) ol.innerHTML = "<li>None — perfect!</li>";
+  missed.forEach(q => {
+    const li = document.createElement("li");
+    li.innerHTML = "<b>[Unit "+q[0]+"]</b> "+q[1].replace(/</g,"&lt;")+"<br><span class='muted'>Answer: "+q[2][q[3]].replace(/</g,"&lt;")+" — "+q[4].replace(/</g,"&lt;")+"</span>";
+    ol.appendChild(li);
+  });
+}
+$("again").onclick = () => { $("result").hidden = true; $("setup").hidden = false; updateCount(); };
+</script>
+</body>
+</html>

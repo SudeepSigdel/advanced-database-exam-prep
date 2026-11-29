@@ -1,0 +1,272 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cheat sheet — Advanced Database</title><style>
+:root{--ink:#1b1f2a;--mut:#667;--pri:#2d5bff;--bd:#dde1ea}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 'Segoe UI',system-ui,Roboto,sans-serif;color:var(--ink);background:#f6f7fb}
+header.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--bd);padding:8px 16px;display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;font-size:.88rem}
+header.top a{color:#223;text-decoration:none;padding:3px 8px;border-radius:6px}
+header.top a:hover,header.top a.on{background:#eef2ff;color:var(--pri)}
+header.top b{margin-right:6px}
+main{max-width:1000px;margin:0 auto;padding:22px 16px 70px}
+article{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:22px 30px}
+h1{font-size:1.9rem;border-bottom:3px solid var(--pri);padding-bottom:6px;margin-top:0}
+h2{font-size:1.4rem;margin-top:1.8em;border-bottom:1px solid var(--bd);padding-bottom:3px}
+h3{font-size:1.15rem;margin-top:1.4em;color:#1d3fcf}
+table{border-collapse:collapse;margin:12px 0;width:100%;font-size:.93rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--bd);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:#eef2ff} tr:nth-child(even) td{background:#fafbff}
+code{font-family:Consolas,Menlo,monospace;background:#f1f3f9;padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:#f1f3f9;border:1px solid var(--bd);border-radius:8px;padding:10px 12px;overflow:auto}
+pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center;border:1px dashed #cbd3e6}
+blockquote{margin:12px 0;padding:8px 14px;border-left:5px solid #f0a020;background:#fff8e8;border-radius:6px}
+details{margin:8px 0;padding:6px 12px;border:1px solid var(--bd);border-radius:8px;background:#fcfcff}
+summary{cursor:pointer;font-weight:600}
+.hero{background:linear-gradient(135deg,#2d5bff,#6a3df0);color:#fff;border-radius:14px;padding:28px 30px;margin-bottom:22px}
+.hero h1{border:0;color:#fff;margin:0 0 4px;font-size:2rem}
+.hero p{margin:4px 0;opacity:.92}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{display:block;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--pri);box-shadow:0 2px 10px rgba(45,91,255,.15)}
+.card b{display:block;color:var(--pri)} .card span{font-size:.88rem;color:var(--mut)}
+.card.big{background:#eef2ff;border-color:#b8c6ff}
+.gh{margin:26px 0 2px;font-size:1.2rem} .gs{color:var(--mut);margin:0 0 10px;font-size:.92rem}
+.pager{display:flex;justify-content:space-between;margin-top:18px;gap:10px}
+.pager a{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:8px 14px;text-decoration:none;color:var(--pri)}
+@media print{header.top,.pager{display:none}article{border:0;padding:0}}
+</style></head><body>
+<header class="top"><b>📚 Advanced DB</b><a href="../index.html" class="">Home</a><a href="00_analysis.html" class="">Analysis</a><a href="03_study_plan.html" class="">Study plan</a><a href="01_how_to_score_more.html" class="">How to score more</a><a href="unit_01_eer_relational.html" class="">Unit 1</a><a href="unit_02_object_db.html" class="">Unit 2</a><a href="unit_03_query_processing.html" class="">Unit 3</a><a href="unit_04_distributed_nosql_bigdata.html" class="">Unit 4</a><a href="unit_05_advanced_models.html" class="">Unit 5</a><a href="answers_unit_01_eer_relational.html" class="">Answers · Unit 1</a><a href="answers_unit_02_object_db.html" class="">Answers · Unit 2</a><a href="answers_unit_03_query_processing.html" class="">Answers · Unit 3</a><a href="answers_unit_04_distributed_nosql_bigdata.html" class="">Answers · Unit 4</a><a href="answers_unit_05_advanced_models.html" class="">Answers · Unit 5</a><a href="02_cheat_sheet.html" class="on">Cheat sheet</a><a href="short_questions.html" class="">Short questions</a><a href="flashcards.html" class="">Flashcards</a><a href="../quiz/quiz.html">MCQ Quiz</a></header><main><article><h1 id="02--cheat-sheet-final-hour-revision-all-starstarstar-topics">02
+— Cheat Sheet (final-hour revision, all ⭐⭐⭐ topics)</h1>
+<h2 id="unit-3--query-processing--optimization">UNIT 3 — Query
+Processing &amp; Optimization</h2>
+<p><strong>Steps of query processing:</strong> Query →
+<strong>Scanner/Parser/Validator</strong> → <strong>Relational algebra /
+query tree</strong> → <strong>Optimizer</strong> (heuristic +
+cost-based) → <strong>Execution plan</strong> → <strong>Code
+generator</strong> → <strong>Runtime DB processor</strong> → Result.</p>
+<p><strong>Why convert SQL → relational algebra?</strong> SQL is
+declarative (says <em>what</em>), algebra is procedural (says
+<em>how</em>); algebra has <strong>equivalence rules</strong> that let
+the optimizer rewrite a query into a cheaper one; gives the
+<strong>query tree</strong> structure; basis for cost estimation.</p>
+<p><strong>Heuristic optimization</strong> = apply <strong>rules of
+thumb</strong> (no cost numbers) to transform the query tree into a
+cheaper equivalent. Main idea: <em>shrink data early</em> — do
+<strong>SELECT &amp; PROJECT first, JOIN last</strong>.</p>
+<p><strong>The 6 heuristic steps (learn in order):</strong></p>
+<ol type="1">
+<li><strong>Break up</strong> conjunctive SELECT: σ(c1 AND c2) →
+σc1(σc2(R))</li>
+<li><strong>Push SELECT down</strong> the tree as far as possible</li>
+<li><strong>Rearrange leaves</strong>: most restrictive SELECT /
+smallest relation first; avoid Cartesian product</li>
+<li><strong>Combine</strong> Cartesian product + SELECT →
+<strong>JOIN</strong></li>
+<li><strong>Push PROJECT down</strong> (keep only needed
+attributes)</li>
+<li><strong>Identify subtrees for pipelining</strong></li>
+</ol>
+<p><strong>Cost-based optimization</strong> = estimate cost of each plan
+using catalog statistics (r, b, bfr, d, x, selectivity) and choose the
+<strong>cheapest</strong>. Cost = disk I/O (dominant) + CPU + memory +
+communication.</p>
+<p><strong>QP vs QO:</strong> QP = whole process of turning a query into
+results; QO = one step inside QP that chooses the best plan.</p>
+<hr />
+<h2 id="unit-4--distributed-db">UNIT 4 — Distributed DB</h2>
+<p><strong>DDB</strong> = collection of logically related databases
+spread over a <strong>computer network</strong>, managed by a DDBMS that
+makes distribution <strong>transparent</strong>.
+<strong>Advantages:</strong> local autonomy ·
+<strong>availability</strong> · <strong>reliability</strong> · faster
+local access (performance) · <strong>scalability/easy expansion</strong>
+· data sharing. <strong>Disadvantages:</strong> complex, costly,
+security, concurrency/recovery harder.</p>
+<p><strong>Transparency types:</strong>
+<strong>Distribution/Network</strong> (location, naming) ·
+<strong>Replication</strong> · <strong>Fragmentation</strong> ·
+<strong>Concurrency</strong> · <strong>Failure</strong> ·
+<strong>Migration</strong> · <strong>Performance</strong> ·
+<strong>Design/Execution</strong>.</p>
+<p><strong>Fragmentation:</strong> <strong>Horizontal</strong> (σ — rows
+by condition) · <strong>Vertical</strong> (π — columns + PK) ·
+<strong>Mixed/Hybrid</strong>. Rules: <strong>completeness,
+reconstruction (union / join), disjointness</strong>.
+<strong>Replication:</strong> none / <strong>full</strong> /
+<strong>partial</strong>. <strong>Allocation:</strong> where to put
+fragments/replicas (centralized, partitioned, partially/fully
+replicated).</p>
+<p><strong>Architectures:</strong> Parallel (shared-memory / shared-disk
+/ <strong>shared-nothing</strong>) · <strong>Client-server</strong>
+(2-tier, 3-tier) · <strong>Peer-to-peer</strong> · <strong>Federated /
+multidatabase</strong> (local, component, export, federated, external
+schema).</p>
+<p><strong>Types of DDBS:</strong> Homogeneous vs Heterogeneous;
+Federated (some autonomy) vs Multidatabase (full autonomy).</p>
+<hr />
+<h2 id="nosql-cap-big-data">NoSQL, CAP, Big Data</h2>
+<p><strong>NoSQL characteristics:</strong> <strong>Scalability
+(horizontal, sharding)</strong> · <strong>Availability, replication
+&amp; eventual consistency</strong> ·
+<strong>Schema-less/flexible</strong> · <strong>Less powerful query
+language</strong> (no joins/SQL) · <strong>Versioning</strong> ·
+<strong>BASE</strong> instead of ACID.</p>
+<p><strong>CAP theorem:</strong> In a distributed system you can have
+<strong>only 2 of 3</strong>: <strong>C</strong>onsistency,
+<strong>A</strong>vailability, <strong>P</strong>artition tolerance.
+Since partitions are unavoidable → choose <strong>CP</strong> (MongoDB,
+HBase) or <strong>AP</strong> (Cassandra, DynamoDB); CA = single-node
+RDBMS.</p>
+<p><strong>BASE:</strong> <strong>B</strong>asically
+<strong>A</strong>vailable, <strong>S</strong>oft state,
+<strong>E</strong>ventual consistency.</p>
+<p><strong>4 NoSQL types:</strong> <strong>Document</strong> (MongoDB,
+CouchDB – JSON) · <strong>Key-value</strong> (Redis, DynamoDB) ·
+<strong>Column-family</strong> (Cassandra, HBase) ·
+<strong>Graph</strong> (Neo4j – nodes, edges).</p>
+<p><strong>Big Data 3 V's:</strong> <strong>Volume, Velocity,
+Variety</strong> (+ Veracity, Value). <strong>MapReduce:</strong>
+<code>map(k1,v1)→list(k2,v2)</code> → <strong>shuffle &amp;
+sort</strong> → <code>reduce(k2,list(v2))→list(v3)</code>. Word count:
+map emits (word,1); reduce sums. <strong>Hadoop:</strong>
+<strong>HDFS</strong> (NameNode + DataNodes, block 128 MB, replication
+3) + <strong>YARN</strong> + <strong>MapReduce</strong>.</p>
+<hr />
+<h2 id="unit-5--advanced-models">UNIT 5 — Advanced Models</h2>
+<p><strong>Active DB:</strong> DB + <strong>ECA rules</strong>
+(<strong>E</strong>vent–<strong>C</strong>ondition–<strong>A</strong>ction).
+<strong>Trigger</strong> = rule fired automatically on
+INSERT/UPDATE/DELETE.</p>
+<pre class="sql"><code>CREATE TRIGGER salary_check
+AFTER UPDATE OF salary ON employee
+FOR EACH ROW
+WHEN (NEW.salary &gt; 100000)
+BEGIN INSERT INTO audit VALUES (:OLD.ssn, :OLD.salary, :NEW.salary, SYSDATE); END;</code></pre>
+<p><strong>Uses:</strong> enforce integrity/business rules ·
+auditing/logging · derived-data maintenance · notifications · security ·
+replication.</p>
+<p><strong>Spatial DB:</strong> stores &amp; queries <strong>geometric
+data</strong> (point, line, polygon) with <strong>spatial
+operators</strong> (intersects, contains, distance, nearest-neighbour)
+and <strong>spatial indexes</strong> (<strong>R-tree</strong>, quadtree,
+grid). Regular DB = alphanumeric data, B-tree/hash indexes, no geometry
+operators. <strong>Analysis types:</strong> measurements · spatial
+analysis/statistics · flow analysis · location analysis · terrain
+analysis · search.</p>
+<p><strong>Deductive DB:</strong> <strong>facts</strong> (stored) +
+<strong>rules</strong> (inference) → derive new facts
+(Prolog/<strong>Datalog</strong>).
+<code>ancestor(X,Y) :- parent(X,Y).  ancestor(X,Y) :- parent(X,Z), ancestor(Z,Y).</code></p>
+<p><strong>Temporal DB:</strong> <strong>valid time</strong> (real
+world), <strong>transaction time</strong> (DB),
+<strong>bitemporal</strong> (both). <strong>Multimedia DB:</strong>
+image, audio, video, text; <strong>content-based retrieval</strong>;
+BLOBs; similarity search; QoS/synchronization. <strong>IR:</strong>
+unstructured docs; <strong>precision = relevant∩retrieved /
+retrieved</strong>, <strong>recall = relevant∩retrieved /
+relevant</strong>; inverted index, TF-IDF.</p>
+<hr />
+<h2 id="unit-1--eer--files">UNIT 1 — EER &amp; Files</h2>
+<p><strong>Specialization</strong> = top-down (split superclass into
+subclasses). <strong>Generalization</strong> = bottom-up (merge classes
+into superclass). Subclass <strong>inherits</strong> attributes &amp;
+relationships.</p>
+<p><strong>Constraints (2 pairs):</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Disjointness</th>
+<th>Completeness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Values</td>
+<td><strong>disjoint (d)</strong> / <strong>overlapping
+(o)</strong></td>
+<td><strong>total (double line)</strong> / <strong>partial (single
+line)</strong></td>
+</tr>
+<tr>
+<td>Meaning</td>
+<td>entity belongs to <strong>at most one</strong> / <strong>may belong
+to many</strong> subclasses</td>
+<td>every superclass entity <strong>must</strong> / <strong>need
+not</strong> be in some subclass</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Aggregation</strong> = treat a <strong>relationship (with its
+entities) as a higher-level entity</strong> to relate it to another
+entity ("part-of"). Eg. (EMPLOYEE–PROJECT works_on) <em>monitored
+by</em> MANAGER. <strong>Union type (category)</strong> = subclass whose
+members come from <strong>union of different superclasses</strong>
+(OWNER ⊂ PERSON ∪ COMPANY).</p>
+<p><strong>EER → Relational (options):</strong> 8A (superclass +
+subclass tables, PK shared — <strong>works for all</strong>) · 8B
+(subclass tables only — total + disjoint) · 8C (single table + type
+attribute — disjoint) · 8D (single table + boolean flags — overlapping).
+<strong>ER → Relational steps:</strong> 1 strong entity · 2 weak entity
+(PK = owner PK + partial key) · 3 1:1 (FK) · 4 1:N (FK on N side) · 5
+M:N (new table) · 6 multivalued attribute (new table) · 7 n-ary (new
+table).</p>
+<p><strong>Hashing:</strong> <code>h(K) = K mod M</code> → direct bucket
+→ <strong>~1 disk access</strong>. Collisions: <strong>open addressing,
+chaining, multiple hashing</strong>. Dynamic: <strong>extendible, linear
+hashing</strong>. <strong>Indexing:</strong> primary (ordered key),
+clustering (ordered non-key), secondary (non-ordered); <strong>dense vs
+sparse</strong>; <strong>multilevel</strong> (index on index →
+B-tree/B+-tree). <strong>Primary file organization</strong> = how
+records are physically placed in the file: <strong>heap, sorted
+(sequential), hashed</strong>.</p>
+<hr />
+<h2 id="unit-2--object-db">UNIT 2 — Object DB</h2>
+<p><strong>Object DB concepts:</strong> <strong>OID</strong>,
+<strong>complex objects via type constructors</strong> (atom, struct,
+set, list, array, bag), <strong>encapsulation</strong>,
+<strong>inheritance</strong>, <strong>polymorphism /
+overloading</strong>, <strong>persistence</strong>,
+<strong>methods</strong>. <strong>ODMG:</strong> standard (Object model,
+<strong>ODL</strong>, <strong>OQL</strong>, C++/Java/Smalltalk
+bindings). Object = (OID, state, behaviour). Literals: atomic,
+collection (set, bag, list, array, dictionary), structured.
+<strong>Persistence:</strong> <strong>by naming</strong> (give named
+entry point) or <strong>by reachability</strong> (reachable from a named
+persistent object).</p>
+<pre><code>class Employee (extent all_emps key ssn) {
+  attribute string name;  attribute string ssn;
+  relationship Department works_for inverse Department::has_emps;
+  float annual_salary(); }</code></pre>
+<pre><code>SELECT e.name FROM e IN all_emps WHERE e.works_for.dname = &quot;Research&quot;;   -- OQL</code></pre>
+<p><strong>OODB vs ORDB:</strong> OODB = new object model from scratch,
+OQL/ODL, tight language integration (db4o, ObjectStore). ORDB =
+<strong>relational + object extensions</strong> (UDTs, ARRAY/MULTISET,
+REF, inheritance UNDER), SQL-based (Oracle, PostgreSQL).</p>
+<hr />
+<h2 id="diagrams-you-must-be-able-to-draw">Diagrams you MUST be able to
+draw</h2>
+<ol type="1">
+<li><strong>Query tree</strong> — before and after heuristic
+optimization (σ pushed down, ⋈ at top, π at top).</li>
+<li><strong>Query processing flow</strong> (see above).</li>
+<li><strong>Horizontal vs vertical fragmentation</strong> (table split
+by rows vs columns).</li>
+<li><strong>Client-server / peer-to-peer / federated</strong>
+architectures.</li>
+<li><strong>CAP triangle</strong> with CP/AP/CA labels.</li>
+<li><strong>EER</strong>: superclass → ○ (d/o) → subclasses; double line
+for total.</li>
+<li><strong>Aggregation</strong> diagram (box around relationship).</li>
+<li><strong>MapReduce</strong> data flow (Input → Map → Shuffle → Reduce
+→ Output).</li>
+<li><strong>HDFS</strong> (NameNode ↔︎ DataNodes).</li>
+<li><strong>Multilevel index</strong>.</li>
+</ol>
+</article><div class="pager"><a href="answers_unit_05_advanced_models.html">← Answers · Unit 5</a><a href="short_questions.html">Short questions →</a></div></main>
+<script src="../assets/mermaid.min.js"></script><script>
+mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral'});
+(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
+for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;
+try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
+document.body.setAttribute('data-done','1')})();</script></body></html>

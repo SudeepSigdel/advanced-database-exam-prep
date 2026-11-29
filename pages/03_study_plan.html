@@ -1,0 +1,217 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study plan — Advanced Database</title><style>
+:root{--ink:#1b1f2a;--mut:#667;--pri:#2d5bff;--bd:#dde1ea}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 'Segoe UI',system-ui,Roboto,sans-serif;color:var(--ink);background:#f6f7fb}
+header.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--bd);padding:8px 16px;display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;font-size:.88rem}
+header.top a{color:#223;text-decoration:none;padding:3px 8px;border-radius:6px}
+header.top a:hover,header.top a.on{background:#eef2ff;color:var(--pri)}
+header.top b{margin-right:6px}
+main{max-width:1000px;margin:0 auto;padding:22px 16px 70px}
+article{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:22px 30px}
+h1{font-size:1.9rem;border-bottom:3px solid var(--pri);padding-bottom:6px;margin-top:0}
+h2{font-size:1.4rem;margin-top:1.8em;border-bottom:1px solid var(--bd);padding-bottom:3px}
+h3{font-size:1.15rem;margin-top:1.4em;color:#1d3fcf}
+table{border-collapse:collapse;margin:12px 0;width:100%;font-size:.93rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--bd);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:#eef2ff} tr:nth-child(even) td{background:#fafbff}
+code{font-family:Consolas,Menlo,monospace;background:#f1f3f9;padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:#f1f3f9;border:1px solid var(--bd);border-radius:8px;padding:10px 12px;overflow:auto}
+pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center;border:1px dashed #cbd3e6}
+blockquote{margin:12px 0;padding:8px 14px;border-left:5px solid #f0a020;background:#fff8e8;border-radius:6px}
+details{margin:8px 0;padding:6px 12px;border:1px solid var(--bd);border-radius:8px;background:#fcfcff}
+summary{cursor:pointer;font-weight:600}
+.hero{background:linear-gradient(135deg,#2d5bff,#6a3df0);color:#fff;border-radius:14px;padding:28px 30px;margin-bottom:22px}
+.hero h1{border:0;color:#fff;margin:0 0 4px;font-size:2rem}
+.hero p{margin:4px 0;opacity:.92}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{display:block;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--pri);box-shadow:0 2px 10px rgba(45,91,255,.15)}
+.card b{display:block;color:var(--pri)} .card span{font-size:.88rem;color:var(--mut)}
+.card.big{background:#eef2ff;border-color:#b8c6ff}
+.gh{margin:26px 0 2px;font-size:1.2rem} .gs{color:var(--mut);margin:0 0 10px;font-size:.92rem}
+.pager{display:flex;justify-content:space-between;margin-top:18px;gap:10px}
+.pager a{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:8px 14px;text-decoration:none;color:var(--pri)}
+@media print{header.top,.pager{display:none}article{border:0;padding:0}}
+</style></head><body>
+<header class="top"><b>📚 Advanced DB</b><a href="../index.html" class="">Home</a><a href="00_analysis.html" class="">Analysis</a><a href="03_study_plan.html" class="on">Study plan</a><a href="01_how_to_score_more.html" class="">How to score more</a><a href="unit_01_eer_relational.html" class="">Unit 1</a><a href="unit_02_object_db.html" class="">Unit 2</a><a href="unit_03_query_processing.html" class="">Unit 3</a><a href="unit_04_distributed_nosql_bigdata.html" class="">Unit 4</a><a href="unit_05_advanced_models.html" class="">Unit 5</a><a href="answers_unit_01_eer_relational.html" class="">Answers · Unit 1</a><a href="answers_unit_02_object_db.html" class="">Answers · Unit 2</a><a href="answers_unit_03_query_processing.html" class="">Answers · Unit 3</a><a href="answers_unit_04_distributed_nosql_bigdata.html" class="">Answers · Unit 4</a><a href="answers_unit_05_advanced_models.html" class="">Answers · Unit 5</a><a href="02_cheat_sheet.html" class="">Cheat sheet</a><a href="short_questions.html" class="">Short questions</a><a href="flashcards.html" class="">Flashcards</a><a href="../quiz/quiz.html">MCQ Quiz</a></header><main><article><h1 id="03--study-plan-tonight--tomorrow-morning">03 — Study Plan:
+Tonight + Tomorrow Morning</h1>
+<p><em>Assumption: you can study about <strong>9 hours of focused
+work</strong> tonight, sleep 6–7 h, then ~2 h in the morning. If you
+have less time, <strong>do the ⭐⭐⭐ blocks (marked 🔥) and skip the
+rest.</strong> Start the clock at whatever time you begin
+(T+0).</em></p>
+<h2 id="tonight">Tonight</h2>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Duration</th>
+<th>What</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>T+0:00</strong></td>
+<td>20 min</td>
+<td>Read <code>00_analysis.md</code> (priority table + predicted Qs) and
+<code>01_how_to_score_more.md</code></td>
+<td>analysis, scoring</td>
+</tr>
+<tr>
+<td><strong>T+0:20</strong></td>
+<td>🔥 <strong>90 min</strong></td>
+<td><strong>Unit 3</strong> — query processing steps, heuristics, query
+trees, cost-based. <strong>Practise drawing the before/after query tree
+twice from memory.</strong> Then read answers A3.1–A3.8</td>
+<td><code>notes/unit_03…</code>,
+<code>answers/answers_unit_03…</code></td>
+</tr>
+<tr>
+<td>T+1:50</td>
+<td>10 min</td>
+<td><strong>Break</strong> (water, walk)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>T+2:00</strong></td>
+<td>🔥 <strong>100 min</strong></td>
+<td><strong>Unit 4A — Distributed DB</strong>: definition, advantages,
+transparency table, fragmentation (H/V), replication/allocation,
+architectures. Redraw 3 diagrams (fragmentation, client-server,
+federated). Answers A4.1–A4.5</td>
+<td><code>notes/unit_04…</code> §4.1–4.6</td>
+</tr>
+<tr>
+<td>T+3:40</td>
+<td>15 min</td>
+<td><strong>Break + snack</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>T+3:55</strong></td>
+<td>🔥 <strong>70 min</strong></td>
+<td><strong>Unit 4B — NoSQL, CAP, Big Data, MapReduce, Hadoop</strong>.
+Redraw CAP triangle + MapReduce flow. Answers A4.6–A4.12</td>
+<td><code>notes/unit_04…</code> §4.7–4.12</td>
+</tr>
+<tr>
+<td>T+5:05</td>
+<td>🔥 <strong>60 min</strong></td>
+<td><strong>Unit 5</strong> — triggers (write one example from memory),
+spatial vs regular, deductive (Datalog example), temporal, multimedia,
+IR. Answers A5.1–A5.8</td>
+<td><code>notes/unit_05…</code></td>
+</tr>
+<tr>
+<td>T+6:05</td>
+<td>10 min</td>
+<td><strong>Break</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>T+6:15</strong></td>
+<td>🔥 <strong>75 min</strong></td>
+<td><strong>Unit 1</strong> — EER constraints (d/o, total/partial), spec
+vs gen, aggregation, mapping 8A–8D, <strong>library EER design</strong>,
+hashing example, indexing/multilevel numeric</td>
+<td><code>notes/unit_01…</code></td>
+</tr>
+<tr>
+<td>T+7:30</td>
+<td>🔥 <strong>60 min</strong></td>
+<td><strong>Unit 2</strong> — object DB concepts, type constructors,
+ODMG, <strong>write an ODL</strong>, OQL, OODB vs ORDB, persistence</td>
+<td><code>notes/unit_02…</code></td>
+</tr>
+<tr>
+<td>T+8:30</td>
+<td>30 min</td>
+<td><strong>Quiz</strong>: open <code>quiz/quiz.html</code> — take all
+units; review wrong answers</td>
+<td>quiz</td>
+</tr>
+<tr>
+<td>T+9:00</td>
+<td>—</td>
+<td><strong>Sleep</strong> (don't stay up — memory consolidates)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="tomorrow-morning-before-the-exam">Tomorrow morning (before the
+exam)</h2>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Duration</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wake-up</td>
+<td>10 min</td>
+<td>Light breakfast, water</td>
+</tr>
+<tr>
+<td><strong>+0:10</strong></td>
+<td>30 min</td>
+<td><strong><code>02_cheat_sheet.md</code></strong> — read once fully,
+then cover and <strong>redraw the 6 key diagrams</strong> (query tree,
+fragmentation, CAP, architecture, EER constraints, MapReduce)</td>
+</tr>
+<tr>
+<td>+0:40</td>
+<td>25 min</td>
+<td><code>quiz/flashcards.md</code> +
+<code>quiz/short_questions.md</code> (hit the ones you can't
+answer)</td>
+</tr>
+<tr>
+<td>+1:05</td>
+<td>20 min</td>
+<td>Re-read <strong>predicted-question answers</strong> (A3.8–A3.10,
+A4.10–A4.12, A5.7, A1.9, A2.6) — the "never asked" topics</td>
+</tr>
+<tr>
+<td>+1:25</td>
+<td>15 min</td>
+<td>Final skim of 5 comparison tables: QP vs QO · horizontal vs vertical
+· disjoint vs overlap · specialization vs generalization · OODB vs
+ORDB</td>
+</tr>
+<tr>
+<td><strong>Leave</strong></td>
+<td></td>
+<td>Pen, spare pen, pencil, ruler, eraser, admit card</td>
+</tr>
+</tbody>
+</table>
+<h2 id="if-you-only-have-4-hours">If you only have 4 hours</h2>
+<ol type="1">
+<li>Analysis priority table (10 min)</li>
+<li>Unit 3 (60) → Unit 4 (80) → Unit 5 triggers + spatial + deductive
+(40) → Unit 1 EER + mapping (30) → Unit 2 ODMG (20)</li>
+<li>Cheat sheet (20), quiz (10).</li>
+</ol>
+<h2 id="revision-rules">Revision rules</h2>
+<ul>
+<li><strong>Active recall:</strong> close the file, write the answer
+from memory, then compare.</li>
+<li><strong>Draw, don't just read.</strong> Diagrams = marks.</li>
+<li><strong>Two example sets only:</strong> EMPLOYEE/DEPARTMENT/PROJECT
+(U3, U4, U5), PERSON/STUDENT/TEACHER (U1, U2).</li>
+<li>Stop new learning <strong>30 min</strong> before sleeping; use quiz
+for light recall.</li>
+</ul>
+</article><div class="pager"><a href="00_analysis.html">← Analysis</a><a href="01_how_to_score_more.html">How to score more →</a></div></main>
+<script src="../assets/mermaid.min.js"></script><script>
+mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral'});
+(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
+for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;
+try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
+document.body.setAttribute('data-done','1')})();</script></body></html>

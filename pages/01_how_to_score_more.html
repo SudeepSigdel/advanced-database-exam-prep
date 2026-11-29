@@ -1,0 +1,250 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to score more — Advanced Database</title><style>
+:root{--ink:#1b1f2a;--mut:#667;--pri:#2d5bff;--bd:#dde1ea}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 'Segoe UI',system-ui,Roboto,sans-serif;color:var(--ink);background:#f6f7fb}
+header.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--bd);padding:8px 16px;display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;font-size:.88rem}
+header.top a{color:#223;text-decoration:none;padding:3px 8px;border-radius:6px}
+header.top a:hover,header.top a.on{background:#eef2ff;color:var(--pri)}
+header.top b{margin-right:6px}
+main{max-width:1000px;margin:0 auto;padding:22px 16px 70px}
+article{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:22px 30px}
+h1{font-size:1.9rem;border-bottom:3px solid var(--pri);padding-bottom:6px;margin-top:0}
+h2{font-size:1.4rem;margin-top:1.8em;border-bottom:1px solid var(--bd);padding-bottom:3px}
+h3{font-size:1.15rem;margin-top:1.4em;color:#1d3fcf}
+table{border-collapse:collapse;margin:12px 0;width:100%;font-size:.93rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--bd);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:#eef2ff} tr:nth-child(even) td{background:#fafbff}
+code{font-family:Consolas,Menlo,monospace;background:#f1f3f9;padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:#f1f3f9;border:1px solid var(--bd);border-radius:8px;padding:10px 12px;overflow:auto}
+pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center;border:1px dashed #cbd3e6}
+blockquote{margin:12px 0;padding:8px 14px;border-left:5px solid #f0a020;background:#fff8e8;border-radius:6px}
+details{margin:8px 0;padding:6px 12px;border:1px solid var(--bd);border-radius:8px;background:#fcfcff}
+summary{cursor:pointer;font-weight:600}
+.hero{background:linear-gradient(135deg,#2d5bff,#6a3df0);color:#fff;border-radius:14px;padding:28px 30px;margin-bottom:22px}
+.hero h1{border:0;color:#fff;margin:0 0 4px;font-size:2rem}
+.hero p{margin:4px 0;opacity:.92}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{display:block;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--pri);box-shadow:0 2px 10px rgba(45,91,255,.15)}
+.card b{display:block;color:var(--pri)} .card span{font-size:.88rem;color:var(--mut)}
+.card.big{background:#eef2ff;border-color:#b8c6ff}
+.gh{margin:26px 0 2px;font-size:1.2rem} .gs{color:var(--mut);margin:0 0 10px;font-size:.92rem}
+.pager{display:flex;justify-content:space-between;margin-top:18px;gap:10px}
+.pager a{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:8px 14px;text-decoration:none;color:var(--pri)}
+@media print{header.top,.pager{display:none}article{border:0;padding:0}}
+</style></head><body>
+<header class="top"><b>📚 Advanced DB</b><a href="../index.html" class="">Home</a><a href="00_analysis.html" class="">Analysis</a><a href="03_study_plan.html" class="">Study plan</a><a href="01_how_to_score_more.html" class="on">How to score more</a><a href="unit_01_eer_relational.html" class="">Unit 1</a><a href="unit_02_object_db.html" class="">Unit 2</a><a href="unit_03_query_processing.html" class="">Unit 3</a><a href="unit_04_distributed_nosql_bigdata.html" class="">Unit 4</a><a href="unit_05_advanced_models.html" class="">Unit 5</a><a href="answers_unit_01_eer_relational.html" class="">Answers · Unit 1</a><a href="answers_unit_02_object_db.html" class="">Answers · Unit 2</a><a href="answers_unit_03_query_processing.html" class="">Answers · Unit 3</a><a href="answers_unit_04_distributed_nosql_bigdata.html" class="">Answers · Unit 4</a><a href="answers_unit_05_advanced_models.html" class="">Answers · Unit 5</a><a href="02_cheat_sheet.html" class="">Cheat sheet</a><a href="short_questions.html" class="">Short questions</a><a href="flashcards.html" class="">Flashcards</a><a href="../quiz/quiz.html">MCQ Quiz</a></header><main><article><h1 id="01--how-to-score-more-answer-writing-strategy">01 — How to Score
+More (Answer-Writing Strategy)</h1>
+<h2 id="1-know-the-paper">1. Know the paper</h2>
+<ul>
+<li><strong>Section A:</strong> 3 questions → do <strong>2</strong> →
+<strong>10 marks each</strong> (~25 min each).</li>
+<li><strong>Section B:</strong> 9 questions → do <strong>8</strong> →
+<strong>5 marks each</strong> (~9–10 min each).</li>
+<li>Total 60 marks, 3 hours (180 min). Pass = 24.</li>
+</ul>
+<h2 id="2-time-plan-180-min">2. Time plan (180 min)</h2>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Time</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read paper, choose questions</td>
+<td><strong>5 min</strong></td>
+<td>Mark which 2 of Section A and which 8 of Section B you'll do</td>
+</tr>
+<tr>
+<td><strong>Section B first</strong> (8 × 9 min)</td>
+<td><strong>72 min</strong></td>
+<td>Easy marks; quick wins build confidence</td>
+</tr>
+<tr>
+<td><strong>Section A</strong> (2 × 28 min)</td>
+<td><strong>56 min</strong></td>
+<td>Spend the time on diagrams + examples</td>
+</tr>
+<tr>
+<td>Spare / finishing incomplete</td>
+<td><strong>30 min</strong></td>
+<td>Add diagrams, examples, tables</td>
+</tr>
+<tr>
+<td>Final review</td>
+<td><strong>10 min</strong></td>
+<td>Question numbers, parts answered, neat headings</td>
+</tr>
+<tr>
+<td>Buffer</td>
+<td>7 min</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💡 If you feel strong in Section A, do it first while fresh — but
+<strong>never leave Section B parts unanswered</strong>: each question
+has 2–3 parts and each part earns marks.</p>
+</blockquote>
+<p><strong>Choosing questions (using past patterns):</strong></p>
+<ul>
+<li>Section A: pick <strong>query optimization</strong>,
+<strong>distributed DB</strong> and the <strong>third</strong> you know
+best (EER / object DB / spatial+trigger).</li>
+<li>Section B: pick the "definition + example" ones: CAP, NoSQL,
+triggers, fragmentation, aggregation, ODMG, hashing, big data.</li>
+<li>Skip: questions where you can't write <strong>at least 5 relevant
+points</strong>.</li>
+</ul>
+<h2 id="3-structure-by-question-type">3. Structure by question type</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Define / What is X?</strong></td>
+<td>1-line definition → 3–5 key points → example/diagram</td>
+</tr>
+<tr>
+<td><strong>Explain X</strong></td>
+<td>Intro (1–2 lines) → body in <strong>numbered points</strong> (bold
+keywords) → diagram → example → conclusion line</td>
+</tr>
+<tr>
+<td><strong>Differentiate / Compare / Distinguish</strong></td>
+<td><strong>Table</strong> with ≥ 6 rows (basis, A, B) + 1 example
+each</td>
+</tr>
+<tr>
+<td><strong>Discuss</strong></td>
+<td>Same as explain + advantages/disadvantages</td>
+</tr>
+<tr>
+<td><strong>Short note</strong></td>
+<td>Definition → features/types → diagram → use/applications</td>
+</tr>
+<tr>
+<td><strong>Algorithm / numerical</strong></td>
+<td>Given → formula → substitute → steps → <strong>boxed answer</strong>
+with unit</td>
+</tr>
+<tr>
+<td><strong>Design (EER) + convert</strong></td>
+<td>Assumptions → diagram → tables with PK/FK → note mapping rule
+used</td>
+</tr>
+<tr>
+<td><strong>With example / diagram</strong></td>
+<td>Always <strong>both</strong>, even if only one is asked</td>
+</tr>
+<tr>
+<td><strong>List</strong></td>
+<td>Numbered list, one line each, bold the term</td>
+</tr>
+<tr>
+<td><strong>Write query/trigger/ODL</strong></td>
+<td>Proper syntax, labelled parts (Event/Condition/Action), 1 line of
+explanation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-what-makes-an-answer-impressive">4. What makes an answer
+impressive</h2>
+<ol type="1">
+<li><strong>Headings</strong> for each part (e.g.
+<code>(a) Define fragmentation</code>,
+<code>(b) Horizontal fragmentation</code>) — match the question's
+parts.</li>
+<li><strong>A diagram even when not asked</strong> (query tree, CAP
+triangle, fragmentation, architecture). Label every box; use a
+pencil/ruler.</li>
+<li><strong>A real-world example</strong> (EMPLOYEE/DEPARTMENT, library,
+bank, Facebook, Google Maps).</li>
+<li><strong>Comparison table</strong> whenever two things are
+mentioned.</li>
+<li><strong>Correct terminology</strong> — e.g., <em>σ, π, ⋈, OID,
+extent, ECA, BASE, shard, NameNode</em>.</li>
+<li><strong>Underline keywords</strong> (examiner scans for them).</li>
+<li><strong>Neat conclusion</strong> — one line.</li>
+<li>Write <strong>in your own words</strong> (paper instruction) — don't
+copy-paste memorized paragraphs.</li>
+<li>Leave <strong>1 line gap</strong> between parts; number your answers
+properly (Q.no matches).</li>
+</ol>
+<h2 id="5-recover-partial-marks-when-you-only-half-know">5. Recover
+partial marks when you only half-know</h2>
+<ul>
+<li>Write the <strong>definition</strong> — usually 1–2 marks even if
+the rest is unknown.</li>
+<li>Draw <strong>any relevant diagram</strong> (even simple).</li>
+<li>Give an <strong>example</strong> (examiners reward
+understanding).</li>
+<li>List <strong>related keywords</strong> you do remember.</li>
+<li>For multi-part questions, <strong>answer all parts</strong>; a
+partial answer on each beats a perfect single part.</li>
+<li>For numerical: write the <strong>formula + substitution</strong>;
+method marks are awarded even if arithmetic is wrong.</li>
+<li>Never leave blank: write the <strong>general concept</strong> and
+tie it to the question.</li>
+</ul>
+<h2 id="6-subject-specific-tips-from-the-4-papers-20792082">6.
+Subject-specific tips from the 4 papers (2079–2082)</h2>
+<ol type="1">
+<li><strong>Unit 3 (query optimization) appears every year.</strong>
+Practice drawing the <em>initial</em> vs <em>optimized</em>
+<strong>query tree</strong> — it earns a big chunk of the 10 marks.</li>
+<li><strong>Distributed DB:</strong> always mention
+<strong>transparency</strong>, <strong>fragmentation (H/V)</strong>,
+<strong>replication</strong>, <strong>architecture</strong> — one of
+them is asked every year. Learn the types of transparency as a
+table.</li>
+<li><strong>Triggers:</strong> write <strong>one complete CREATE TRIGGER
+example</strong> and label <strong>Event / Condition / Action</strong>.
+Appears every year.</li>
+<li><strong>CAP theorem:</strong> draw the <strong>triangle</strong>,
+give <strong>CP/AP/CA examples</strong>.</li>
+<li><strong>EER:</strong> know <strong>d/o and total/partial</strong>
+symbols; the library-type design question demands a <strong>full
+diagram</strong> + <strong>relational tables</strong> — practise one
+design end-to-end.</li>
+<li><strong>ODMG:</strong> know the <strong>four parts</strong> (object
+model, ODL, OQL, language bindings) and write a <strong>small
+ODL</strong>
+(<code>class … extent … key … relationship … inverse</code>).</li>
+<li>Questions often have <strong>"What is X? Y?" two parts</strong> —
+give each part its own heading.</li>
+<li>The <strong>Q12 short-notes</strong> question mixes topics from
+<strong>Units 4–5</strong>; keep 3–4 lines + diagram for each: Big data,
+MapReduce, Hadoop, CAP, multimedia, IR, deductive, temporal,
+spatial.</li>
+<li>Use <strong>the same running example</strong>
+(EMPLOYEE–DEPARTMENT–PROJECT) in all answers — saves thinking time.</li>
+<li>Compare tables are asked implicitly in "difference" parts (QP vs QO,
+horizontal vs vertical, OODB vs ORDB, disjoint vs overlap, spec vs gen)
+— memorize these five tables.</li>
+</ol>
+<h2 id="7-last-10-minutes">7. Last 10 minutes</h2>
+<ul>
+<li>Check every sub-part is answered.</li>
+<li>Add a missing diagram in white space.</li>
+<li>Underline keywords.</li>
+<li>Make sure question numbers are correct and cancelled attempts are
+crossed out.</li>
+</ul>
+</article><div class="pager"><a href="03_study_plan.html">← Study plan</a><a href="unit_01_eer_relational.html">Unit 1 · EER &amp; Relational Model →</a></div></main>
+<script src="../assets/mermaid.min.js"></script><script>
+mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral'});
+(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
+for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;
+try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
+document.body.setAttribute('data-done','1')})();</script></body></html>

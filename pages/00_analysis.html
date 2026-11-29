@@ -1,0 +1,1019 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analysis — Advanced Database</title><style>
+:root{--ink:#1b1f2a;--mut:#667;--pri:#2d5bff;--bd:#dde1ea}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 'Segoe UI',system-ui,Roboto,sans-serif;color:var(--ink);background:#f6f7fb}
+header.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--bd);padding:8px 16px;display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;font-size:.88rem}
+header.top a{color:#223;text-decoration:none;padding:3px 8px;border-radius:6px}
+header.top a:hover,header.top a.on{background:#eef2ff;color:var(--pri)}
+header.top b{margin-right:6px}
+main{max-width:1000px;margin:0 auto;padding:22px 16px 70px}
+article{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:22px 30px}
+h1{font-size:1.9rem;border-bottom:3px solid var(--pri);padding-bottom:6px;margin-top:0}
+h2{font-size:1.4rem;margin-top:1.8em;border-bottom:1px solid var(--bd);padding-bottom:3px}
+h3{font-size:1.15rem;margin-top:1.4em;color:#1d3fcf}
+table{border-collapse:collapse;margin:12px 0;width:100%;font-size:.93rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--bd);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:#eef2ff} tr:nth-child(even) td{background:#fafbff}
+code{font-family:Consolas,Menlo,monospace;background:#f1f3f9;padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:#f1f3f9;border:1px solid var(--bd);border-radius:8px;padding:10px 12px;overflow:auto}
+pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center;border:1px dashed #cbd3e6}
+blockquote{margin:12px 0;padding:8px 14px;border-left:5px solid #f0a020;background:#fff8e8;border-radius:6px}
+details{margin:8px 0;padding:6px 12px;border:1px solid var(--bd);border-radius:8px;background:#fcfcff}
+summary{cursor:pointer;font-weight:600}
+.hero{background:linear-gradient(135deg,#2d5bff,#6a3df0);color:#fff;border-radius:14px;padding:28px 30px;margin-bottom:22px}
+.hero h1{border:0;color:#fff;margin:0 0 4px;font-size:2rem}
+.hero p{margin:4px 0;opacity:.92}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{display:block;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--pri);box-shadow:0 2px 10px rgba(45,91,255,.15)}
+.card b{display:block;color:var(--pri)} .card span{font-size:.88rem;color:var(--mut)}
+.card.big{background:#eef2ff;border-color:#b8c6ff}
+.gh{margin:26px 0 2px;font-size:1.2rem} .gs{color:var(--mut);margin:0 0 10px;font-size:.92rem}
+.pager{display:flex;justify-content:space-between;margin-top:18px;gap:10px}
+.pager a{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:8px 14px;text-decoration:none;color:var(--pri)}
+@media print{header.top,.pager{display:none}article{border:0;padding:0}}
+</style></head><body>
+<header class="top"><b>📚 Advanced DB</b><a href="../index.html" class="">Home</a><a href="00_analysis.html" class="on">Analysis</a><a href="03_study_plan.html" class="">Study plan</a><a href="01_how_to_score_more.html" class="">How to score more</a><a href="unit_01_eer_relational.html" class="">Unit 1</a><a href="unit_02_object_db.html" class="">Unit 2</a><a href="unit_03_query_processing.html" class="">Unit 3</a><a href="unit_04_distributed_nosql_bigdata.html" class="">Unit 4</a><a href="unit_05_advanced_models.html" class="">Unit 5</a><a href="answers_unit_01_eer_relational.html" class="">Answers · Unit 1</a><a href="answers_unit_02_object_db.html" class="">Answers · Unit 2</a><a href="answers_unit_03_query_processing.html" class="">Answers · Unit 3</a><a href="answers_unit_04_distributed_nosql_bigdata.html" class="">Answers · Unit 4</a><a href="answers_unit_05_advanced_models.html" class="">Answers · Unit 5</a><a href="02_cheat_sheet.html" class="">Cheat sheet</a><a href="short_questions.html" class="">Short questions</a><a href="flashcards.html" class="">Flashcards</a><a href="../quiz/quiz.html">MCQ Quiz</a></header><main><article><h1 id="00--analysis-syllabus-exam-pattern-frequency--predictions">00 —
+Analysis: Syllabus, Exam Pattern, Frequency &amp; Predictions</h1>
+<blockquote>
+<p><strong>Source files read (all of them):</strong>
+<code>syllabus.txt</code> (CSC475 syllabus) and
+<code>question banks.txt</code> (4 TU papers: <strong>2082, 2081, 2080,
+2079</strong>). Nothing was unreadable. <em>Note:</em> the syllabus says
+course no. <strong>CSC475</strong>, the papers print
+<strong>CSC461</strong>. Same subject — Advanced Database, Semester
+VIII.</p>
+</blockquote>
+<hr />
+<h2
+id="1-syllabus-breakdown-full-marks-60-theory--20--20-labinternal-3-credit-hrs-45-hrs">1.
+Syllabus breakdown (Full marks 60 theory + 20 + 20 lab/internal; 3
+credit hrs; 45 hrs)</h2>
+<table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>Title</th>
+<th>Hours</th>
+<th>Sub-topics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>Enhanced Entity Relationship Model and Relational Model</td>
+<td><strong>8</strong></td>
+<td>ER model revised · Subclasses, superclasses &amp; inheritance ·
+Specialization &amp; generalization · Constraints &amp; characteristics
+of specialization/generalization · Union types · Aggregation ·
+Relational model revised · Converting ER &amp; EER → Relational · SQL
+and advanced features · File structures, <strong>hashing</strong>,
+<strong>indexing</strong></td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>Object and Object Relational Databases</td>
+<td><strong>10</strong></td>
+<td>Object database concepts · Object DB extensions to SQL · ODMG object
+model &amp; <strong>ODL</strong> · Object DB conceptual design ·
+<strong>OQL</strong> · Language binding in ODMG</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>Query Processing and Optimization</td>
+<td><strong>7</strong></td>
+<td>Concept of query processing · Query trees &amp; heuristics for
+optimization · Choice of query execution plans · Cost-based
+optimization</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>Distributed Databases, NoSQL Systems, and Big Data</td>
+<td><strong>12</strong></td>
+<td>DDB concepts &amp; advantages · Fragmentation, replication,
+allocation · Types of DDBS · DDB architectures · Intro to NoSQL ·
+<strong>CAP theorem</strong> · Document, key-value, column, graph
+systems · Big Data · <strong>MapReduce</strong> ·
+<strong>Hadoop</strong></td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>Advanced Database Models, Systems and Applications</td>
+<td><strong>8</strong></td>
+<td>Active DB &amp; <strong>triggers</strong> · Temporal DB · Spatial DB
+· Multimedia DB · Deductive DB · Intro to Information Retrieval &amp;
+Web Search</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Weightage by hours:</strong> U4 (12) &gt; U2 (10) &gt; U1 (8)
+= U5 (8) &gt; U3 (7). <strong>Weightage in actual papers (see
+§3):</strong> U3 and U4 dominate the long questions; U1/U2/U5 fill the
+short ones.</p>
+<hr />
+<h2 id="2-exam-pattern-inferred-from-the-4-papers">2. Exam pattern
+(inferred from the 4 papers)</h2>
+<p><strong>Format = standard TU BSc CSIT (Semester VIII): long-answer
+Section A + short-answer Section B.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total theory marks</td>
+<td><strong>60</strong> (pass 24) — plus 20 internal + 20 lab</td>
+</tr>
+<tr>
+<td>Time</td>
+<td><strong>3 hours</strong></td>
+</tr>
+<tr>
+<td><strong>Section A / Group A</strong> (long answer)</td>
+<td>3 questions (Q1–Q3), <strong>attempt any TWO</strong> → 2 ×
+<strong>10</strong> = <strong>20</strong> marks</td>
+</tr>
+<tr>
+<td><strong>Section B / Group B</strong> (short answer)</td>
+<td>9 questions (Q4–Q12), <strong>attempt any EIGHT</strong> → 8 ×
+<strong>5</strong> = <strong>40</strong> marks</td>
+</tr>
+<tr>
+<td>Style</td>
+<td>Each question usually has <strong>2–3 linked parts</strong> ("State
+CAP. What is cost-based optimization?") — answer <strong>all
+parts</strong></td>
+</tr>
+<tr>
+<td>Q12</td>
+<td>Usually "Write short notes on a) … b) …" (2 mini-topics)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>The marks per question are not printed in the text file (they were in
+the margin); 10 / 5 is inferred because 2×10 + 8×5 = 60, which matches
+the standard TU scheme. <strong>Interpretation stated, as
+required.</strong></p>
+</blockquote>
+<blockquote>
+<p>💡 <strong>Free choice:</strong> In Section B you can skip 1
+question, in Section A you skip 1. Know <strong>at least 3 of the
+4</strong> Section A families and <strong>9+ short topics</strong>.</p>
+</blockquote>
+<hr />
+<h2 id="3-question-frequency-table-every-past-question--topic">3.
+Question frequency table (every past question → topic)</h2>
+<p>Legend: <strong>A</strong> = Section A (10 marks), <strong>B</strong>
+= Section B (5 marks). ✔ = appeared.</p>
+<h3 id="unit-1--eer-relational-files">Unit 1 — EER, Relational,
+Files</h3>
+<table>
+<thead>
+<tr>
+<th>Topic / Question (grouped)</th>
+<th>2082</th>
+<th>2081</th>
+<th>2080</th>
+<th>2079</th>
+<th>Marks</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Constraints on specialization/generalization (disjoint/overlap,
+total/partial) — "Discuss two main constraints" / "Distinguish
+disjointness vs overlap" / "Explain different constraints"</td>
+<td>Q7, Q9 (B)</td>
+<td>Q4 (B)</td>
+<td>–</td>
+<td>–</td>
+<td>5</td>
+<td><strong>3 Qs / 2 yrs</strong></td>
+</tr>
+<tr>
+<td>EER features; Compare specialization with generalization</td>
+<td>–</td>
+<td>–</td>
+<td>Q1 (A)</td>
+<td>–</td>
+<td>10</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Supertype/subtype with example</td>
+<td>Q8 (B)</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Aggregation with example</td>
+<td>–</td>
+<td>–</td>
+<td>Q5 (B)</td>
+<td>Q5 (B)</td>
+<td>5</td>
+<td><strong>2</strong></td>
+</tr>
+<tr>
+<td>Map EER → relations with example</td>
+<td>Q11 (B)</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Design EER (library system) + convert to relational</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>Q1 (A)</td>
+<td>10</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Hashing</strong> — why/how improves efficiency; primary file
+organization</td>
+<td>–</td>
+<td>Q5 (B)</td>
+<td>Q4 (B)</td>
+<td>–</td>
+<td>5</td>
+<td><strong>2</strong></td>
+</tr>
+<tr>
+<td><strong>Indexing</strong> — importance; multilevel index</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>Q4 (B)</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Union types, SQL advanced features</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td><strong>0 (syllabus gap)</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="unit-2--object--object-relational-db">Unit 2 — Object &amp;
+Object-Relational DB</h3>
+<table>
+<thead>
+<tr>
+<th>Topic / Question</th>
+<th>2082</th>
+<th>2081</th>
+<th>2080</th>
+<th>2079</th>
+<th>Marks</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Object DB concepts; <strong>type constructors</strong></td>
+<td>–</td>
+<td>Q1 (A)</td>
+<td>–</td>
+<td>Q2 (A: "concepts &amp; features of OODB" + OR model)</td>
+<td>10</td>
+<td><strong>2</strong></td>
+</tr>
+<tr>
+<td>OODB vs ORDB; object features in SQL</td>
+<td>–</td>
+<td>–</td>
+<td>Q2 (A)</td>
+<td>(Q2 partly)</td>
+<td>10</td>
+<td>1–2</td>
+</tr>
+<tr>
+<td><strong>ODMG object model</strong> (+ODL / + OQL)</td>
+<td>–</td>
+<td>Q6 (B)</td>
+<td>Q6 (B)</td>
+<td>Q6 (B)</td>
+<td>5</td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td>Graphical notation for ODL schemas</td>
+<td>Q10 (B)</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Object persistence — naming &amp; reachability</td>
+<td>Q12 (B)</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>OQL</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>Q6 (part)</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Language binding, Object DB conceptual design</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td><strong>0 (gap)</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="unit-3--query-processing--optimization-asked-every-year">Unit 3
+— Query Processing &amp; Optimization (<strong>asked EVERY
+year</strong>)</h3>
+<table>
+<thead>
+<tr>
+<th>Topic / Question</th>
+<th>2082</th>
+<th>2081</th>
+<th>2080</th>
+<th>2079</th>
+<th>Marks</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Heuristic optimization</strong> + main heuristics + example
+(SQL→relational algebra)</td>
+<td>Q1 (A)</td>
+<td>Q2 (A)</td>
+<td>Q8 (B)</td>
+<td>–</td>
+<td>10/5</td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td>Why query optimization needed</td>
+<td>–</td>
+<td>Q2 (A)</td>
+<td>Q8 (B)</td>
+<td>Q8 (B)</td>
+<td>5/10</td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td>Choices of query execution plans</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>Q8 (B)</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Query trees</strong> — uses</td>
+<td>–</td>
+<td>Q7 (B)</td>
+<td>–</td>
+<td>–</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Cost-based optimization</strong></td>
+<td>Q5 (B)</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Steps in query processing</td>
+<td>–</td>
+<td>–</td>
+<td>Q7 (B)</td>
+<td>Q7 (B: QP vs QO)</td>
+<td>5</td>
+<td><strong>2</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="unit-4--distributed-nosql-big-data-the-heaviest-unit">Unit 4 —
+Distributed, NoSQL, Big Data (<strong>the heaviest unit</strong>)</h3>
+<table>
+<thead>
+<tr>
+<th>Topic / Question</th>
+<th>2082</th>
+<th>2081</th>
+<th>2080</th>
+<th>2079</th>
+<th>Marks</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DDB architectures</strong></td>
+<td>Q2 (A)</td>
+<td>Q3 (A)</td>
+<td>–</td>
+<td>–</td>
+<td>10</td>
+<td><strong>2</strong></td>
+</tr>
+<tr>
+<td><strong>Types of transparency</strong></td>
+<td>Q2 (A)</td>
+<td>–</td>
+<td>Q3 (A)</td>
+<td>–</td>
+<td>10</td>
+<td><strong>2</strong></td>
+</tr>
+<tr>
+<td>Define DDB, benefits over centralized,
+availability/reliability/scalability; why DDB important</td>
+<td>–</td>
+<td>–</td>
+<td>Q3 (A)</td>
+<td>Q3 (A)</td>
+<td>10</td>
+<td><strong>2</strong></td>
+</tr>
+<tr>
+<td><strong>Fragmentation</strong> (what, why, horizontal vs
+vertical)</td>
+<td>–</td>
+<td>Q3 (A)</td>
+<td>Q9 (B)</td>
+<td>Q9 (B)</td>
+<td>5/10</td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td>Replication &amp; allocation</td>
+<td>Q4 (B)</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>CAP theorem</strong></td>
+<td>Q5 (B)</td>
+<td>Q8 (B)</td>
+<td>–</td>
+<td>Q12a (B)</td>
+<td>5</td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td><strong>NoSQL — features/characteristics/why essential</strong></td>
+<td>Q6 (B)</td>
+<td>–</td>
+<td>Q10 (B)</td>
+<td>Q10 (B)</td>
+<td>5</td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td><strong>Big Data</strong> (3 V's)</td>
+<td>–</td>
+<td>Q9 (B)</td>
+<td>Q12a (B)</td>
+<td>–</td>
+<td>5</td>
+<td><strong>2</strong></td>
+</tr>
+<tr>
+<td><strong>MapReduce</strong></td>
+<td>–</td>
+<td>Q12a (B)</td>
+<td>–</td>
+<td>–</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>NoSQL types (document / key-value / column / graph), Hadoop</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td><strong>0 (gap — likely!)</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="unit-5--advanced-models">Unit 5 — Advanced Models</h3>
+<table>
+<thead>
+<tr>
+<th>Topic / Question</th>
+<th>2082</th>
+<th>2081</th>
+<th>2080</th>
+<th>2079</th>
+<th>Marks</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Triggers / active DB</strong> (what, uses, example)</td>
+<td>Q3 (A part)</td>
+<td>Q10 (B)</td>
+<td>Q11 (B)</td>
+<td>Q11 (B)</td>
+<td>5/10</td>
+<td><strong>4 — every year</strong></td>
+</tr>
+<tr>
+<td><strong>Spatial DB</strong> (vs regular; why; analysis types)</td>
+<td>Q3 (A part)</td>
+<td>Q11 (B)</td>
+<td>–</td>
+<td>Q11 (B)</td>
+<td>5/10</td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td>Deductive DB</td>
+<td>Q3 (A part)</td>
+<td>–</td>
+<td>–</td>
+<td>Q12b (B)</td>
+<td>5</td>
+<td><strong>2</strong></td>
+</tr>
+<tr>
+<td>Multimedia DB</td>
+<td>–</td>
+<td>Q12b (B)</td>
+<td>–</td>
+<td>–</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Information retrieval</td>
+<td>–</td>
+<td>–</td>
+<td>Q12b (B)</td>
+<td>–</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Temporal DB</strong></td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td><strong>0 (gap — likely!)</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-priority-ranking">4. Priority ranking</h2>
+<h3 id="starstarstar-must-know-every-year-or--3-appearances">⭐⭐⭐
+MUST-KNOW (every year or ≥ 3 appearances)</h3>
+<ol type="1">
+<li><strong>Heuristic query optimization</strong> + query trees + why QO
+is needed + SQL→relational algebra (U3) — <em>4/4 years</em></li>
+<li><strong>Distributed DB</strong>: architectures, transparency,
+fragmentation (horizontal/vertical), replication &amp; allocation,
+benefits (U4) — <em>4/4 years</em></li>
+<li><strong>NoSQL characteristics + CAP theorem</strong> (U4) — <em>4/4
+years</em></li>
+<li><strong>Triggers &amp; active database</strong> with example (U5) —
+<em>4/4 years</em></li>
+<li><strong>EER constraints</strong> (disjoint/overlap, total/partial),
+specialization vs generalization, super/sub type, aggregation,
+<strong>EER→relational mapping</strong> (U1) — <em>4/4 years</em></li>
+<li><strong>ODMG object model, ODL, OQL, object-DB concepts/type
+constructors, OODB vs ORDB</strong> (U2) — <em>4/4 years</em></li>
+<li><strong>Spatial database</strong> (U5) — <em>3/4 years</em></li>
+<li><strong>Hashing / indexing</strong> (U1) — <em>3/4 years</em></li>
+<li><strong>Query processing steps / QP vs QO</strong> (U3) — <em>3/4
+years</em></li>
+</ol>
+<h3 id="starstar-important">⭐⭐ IMPORTANT</h3>
+<ul>
+<li>Big Data (3 V's) &amp; <strong>MapReduce</strong> &amp; Hadoop (U4)
+— <em>2–3/4</em>, plus "gap" topics that the syllabus explicitly
+lists</li>
+<li><strong>NoSQL categories</strong> (document, key-value, column,
+graph) — never asked, but named in syllabus → high chance</li>
+<li>Deductive DB (U5) — <em>2/4</em></li>
+<li>Cost-based optimization (U3) — <em>1/4, core concept</em></li>
+<li>Multimedia DB, Information Retrieval (U5) — <em>1/4 each</em></li>
+<li>Object persistence (naming/reachability), graphical ODL (U2) —
+<em>1/4 each (latest paper)</em></li>
+<li><strong>Temporal DB</strong> (U5) — <em>never asked →
+overdue</em></li>
+<li>Multilevel indexing / B+-tree (U1)</li>
+</ul>
+<h3 id="star-good-to-know-rare">⭐ GOOD TO KNOW (rare)</h3>
+<ul>
+<li>Union types (categories), SQL advanced features, language binding in
+ODMG, object DB conceptual design, types of DDBS
+(homogeneous/heterogeneous), Web search details.</li>
+</ul>
+<hr />
+<h2 id="5-predicted-questions-for-this-year-with-reasoning">5. Predicted
+questions for this year (with reasoning)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Predicted question</th>
+<th>Marks</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Explain heuristic query optimization with an example; list
+the heuristic rules</strong></td>
+<td>10</td>
+<td>Asked in 3 of 4 years; U3 appears every year</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Explain distributed database architectures / types of
+transparency</strong></td>
+<td>10</td>
+<td>Alternates A-slot: arch (2082, 2081), transparency (2082, 2080)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Define fragmentation; explain horizontal, vertical (&amp;
+mixed) fragmentation with example; replication &amp;
+allocation</strong></td>
+<td>5–10</td>
+<td>3 of 4 years; replication/allocation only once</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>What is CAP theorem? Explain with diagram</strong></td>
+<td>5</td>
+<td>3 of 4 years</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Explain characteristics of NoSQL; explain types of NoSQL
+(document, key-value, column, graph)</strong></td>
+<td>5/10</td>
+<td>3 of 4 years for characteristics; <strong>types never asked
+yet</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>What are triggers? Write a trigger example; uses of
+triggers</strong></td>
+<td>5</td>
+<td><strong>Every</strong> year</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>EER→relational mapping with example / constraints of
+specialization-generalization / aggregation</strong></td>
+<td>5–10</td>
+<td>Core of U1; mapping asked 2082, 2079</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Explain ODMG object model; ODL with example; OQL with
+example</strong></td>
+<td>5</td>
+<td>3 of 4 years</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Compare OODB with ORDB; object features in SQL</strong></td>
+<td>10</td>
+<td>Asked 2080 + partly 2079; absent in 2082</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Spatial database: why needed, types of data/queries,
+analysis types</strong></td>
+<td>5</td>
+<td>3 of 4 years</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Temporal database concepts (valid time, transaction time,
+bitemporal)</strong></td>
+<td>5</td>
+<td><strong>Never asked</strong> – gap; syllabus names it</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Short notes: MapReduce / Hadoop / Big Data</strong></td>
+<td>5</td>
+<td>Big Data 2 yrs; MapReduce 1 yr; Hadoop 0 (but in course
+objectives)</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Hashing — static/extendible; indexing — multilevel
+index/B+-tree</strong></td>
+<td>5</td>
+<td>3 of 4 years</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Cost-based query optimization; query processing steps; QP vs
+QO</strong></td>
+<td>5</td>
+<td>Cost-based asked once only (2082); steps 2 yrs</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Deductive DB (facts, rules, Datalog) / Multimedia DB /
+Information retrieval</strong></td>
+<td>5</td>
+<td>Rotating short-note options in Q12</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>Union types / SQL advanced features</strong></td>
+<td>5</td>
+<td>Syllabus topics never asked</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>🔥 <strong>Q12 pattern:</strong> the "short notes" question rotates
+over <em>Big data, Information retrieval, MapReduce, Multimedia DB, CAP
+theorem, Deductive DB</em>. <strong>Not yet used:</strong> Temporal DB,
+Hadoop, Spatial DB (as short note), Active DB, Object persistence, NoSQL
+types, Hashing, Aggregation.</p>
+</blockquote>
+<hr />
+<h2 id="6-study-depth-decision-how-this-analysis-shapes-the-pack">6.
+Study depth decision (how this analysis shapes the pack)</h2>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>What</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>U3 + U4 (distributed, NoSQL/CAP)</td>
+<td>highest weight in Section A</td>
+</tr>
+<tr>
+<td>2</td>
+<td>U5 triggers, spatial, deductive + gap topics (temporal)</td>
+<td>repeated short Qs</td>
+</tr>
+<tr>
+<td>3</td>
+<td>U1 EER constraints, mapping, aggregation, hashing</td>
+<td>4/4 years</td>
+</tr>
+<tr>
+<td>4</td>
+<td>U2 ODMG / ODL / OQL / OODB vs ORDB</td>
+<td>4/4 years</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Everything else (Big Data, multimedia, IR, language binding,
+SQL)</td>
+<td>completeness</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2
+id="7-syllabus-coverage-check-every-sub-topic--where-it-is-covered">7.
+Syllabus coverage check (every sub-topic → where it is covered)</h2>
+<table>
+<thead>
+<tr>
+<th>Syllabus sub-topic</th>
+<th>Notes section</th>
+<th>Gap?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ER model revised</td>
+<td>U1 §1.1</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Subclasses, superclasses, inheritance</td>
+<td>U1 §1.3</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Specialization &amp; generalization</td>
+<td>U1 §1.4</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Constraints &amp; characteristics</td>
+<td>U1 §1.5</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Union types</td>
+<td>U1 §1.6</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Aggregation</td>
+<td>U1 §1.7</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Relational model revised</td>
+<td>U1 §1.8</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Converting ER &amp; EER → relational</td>
+<td>U1 §1.9 (+ library example)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>SQL and advanced features</td>
+<td>U1 §1.10</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>File structures, hashing, indexing</td>
+<td>U1 §1.11–1.13</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Object database concepts</td>
+<td>U2 §2.1–2.3</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Object DB extensions to SQL</td>
+<td>U2 §2.4–2.5</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>ODMG object model &amp; ODL</td>
+<td>U2 §2.6</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Object DB conceptual design</td>
+<td>U2 §2.9</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>OQL</td>
+<td>U2 §2.7</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Language binding in ODMG</td>
+<td>U2 §2.8</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Concept of query processing</td>
+<td>U3 §3.1</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Query trees &amp; heuristics</td>
+<td>U3 §3.3</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Choice of query execution plans</td>
+<td>U3 §3.4</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Cost-based optimization</td>
+<td>U3 §3.5</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>DDB concepts &amp; advantages</td>
+<td>U4 §4.1</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Fragmentation, replication, allocation</td>
+<td>U4 §4.4–4.5</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Types of DDBS</td>
+<td>U4 §4.2</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>DDB architectures</td>
+<td>U4 §4.6</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Intro to NoSQL, CAP</td>
+<td>U4 §4.7–4.8</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Document / key-value / column / graph</td>
+<td>U4 §4.9</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Big Data, MapReduce, Hadoop</td>
+<td>U4 §4.10–4.12</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Active DB &amp; triggers</td>
+<td>U5 §5.1</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Temporal DB</td>
+<td>U5 §5.2</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Spatial DB</td>
+<td>U5 §5.3</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Multimedia DB</td>
+<td>U5 §5.4</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Deductive DB</td>
+<td>U5 §5.5</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Information retrieval &amp; web search</td>
+<td>U5 §5.6</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p><strong>No gaps found.</strong> <em>Interpretation notes:</em> (1)
+the 10/5 mark split is inferred; (2) the "graphical notation for ODL
+schemas" answer follows the Elmasri &amp; Navathe style (boxes,
+single/double arrows, inheritance triangle) — adapt to whatever your
+class notes drew; (3) CAP classifications of products (e.g., MongoDB =
+CP, Cassandra = AP) are the common textbook labels and vary by
+configuration.</p>
+</article><div class="pager"><span></span><a href="03_study_plan.html">Study plan →</a></div></main>
+<script src="../assets/mermaid.min.js"></script><script>
+mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral'});
+(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
+for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;
+try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
+document.body.setAttribute('data-done','1')})();</script></body></html>

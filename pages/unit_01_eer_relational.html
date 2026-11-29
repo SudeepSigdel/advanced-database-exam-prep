@@ -1,0 +1,1019 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 1 · EER &amp; Relational Model — Advanced Database</title><style>
+:root{--ink:#1b1f2a;--mut:#667;--pri:#2d5bff;--bd:#dde1ea}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 'Segoe UI',system-ui,Roboto,sans-serif;color:var(--ink);background:#f6f7fb}
+header.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--bd);padding:8px 16px;display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;font-size:.88rem}
+header.top a{color:#223;text-decoration:none;padding:3px 8px;border-radius:6px}
+header.top a:hover,header.top a.on{background:#eef2ff;color:var(--pri)}
+header.top b{margin-right:6px}
+main{max-width:1000px;margin:0 auto;padding:22px 16px 70px}
+article{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:22px 30px}
+h1{font-size:1.9rem;border-bottom:3px solid var(--pri);padding-bottom:6px;margin-top:0}
+h2{font-size:1.4rem;margin-top:1.8em;border-bottom:1px solid var(--bd);padding-bottom:3px}
+h3{font-size:1.15rem;margin-top:1.4em;color:#1d3fcf}
+table{border-collapse:collapse;margin:12px 0;width:100%;font-size:.93rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--bd);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:#eef2ff} tr:nth-child(even) td{background:#fafbff}
+code{font-family:Consolas,Menlo,monospace;background:#f1f3f9;padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:#f1f3f9;border:1px solid var(--bd);border-radius:8px;padding:10px 12px;overflow:auto}
+pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center;border:1px dashed #cbd3e6}
+blockquote{margin:12px 0;padding:8px 14px;border-left:5px solid #f0a020;background:#fff8e8;border-radius:6px}
+details{margin:8px 0;padding:6px 12px;border:1px solid var(--bd);border-radius:8px;background:#fcfcff}
+summary{cursor:pointer;font-weight:600}
+.hero{background:linear-gradient(135deg,#2d5bff,#6a3df0);color:#fff;border-radius:14px;padding:28px 30px;margin-bottom:22px}
+.hero h1{border:0;color:#fff;margin:0 0 4px;font-size:2rem}
+.hero p{margin:4px 0;opacity:.92}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{display:block;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--pri);box-shadow:0 2px 10px rgba(45,91,255,.15)}
+.card b{display:block;color:var(--pri)} .card span{font-size:.88rem;color:var(--mut)}
+.card.big{background:#eef2ff;border-color:#b8c6ff}
+.gh{margin:26px 0 2px;font-size:1.2rem} .gs{color:var(--mut);margin:0 0 10px;font-size:.92rem}
+.pager{display:flex;justify-content:space-between;margin-top:18px;gap:10px}
+.pager a{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:8px 14px;text-decoration:none;color:var(--pri)}
+@media print{header.top,.pager{display:none}article{border:0;padding:0}}
+</style></head><body>
+<header class="top"><b>📚 Advanced DB</b><a href="../index.html" class="">Home</a><a href="00_analysis.html" class="">Analysis</a><a href="03_study_plan.html" class="">Study plan</a><a href="01_how_to_score_more.html" class="">How to score more</a><a href="unit_01_eer_relational.html" class="on">Unit 1</a><a href="unit_02_object_db.html" class="">Unit 2</a><a href="unit_03_query_processing.html" class="">Unit 3</a><a href="unit_04_distributed_nosql_bigdata.html" class="">Unit 4</a><a href="unit_05_advanced_models.html" class="">Unit 5</a><a href="answers_unit_01_eer_relational.html" class="">Answers · Unit 1</a><a href="answers_unit_02_object_db.html" class="">Answers · Unit 2</a><a href="answers_unit_03_query_processing.html" class="">Answers · Unit 3</a><a href="answers_unit_04_distributed_nosql_bigdata.html" class="">Answers · Unit 4</a><a href="answers_unit_05_advanced_models.html" class="">Answers · Unit 5</a><a href="02_cheat_sheet.html" class="">Cheat sheet</a><a href="short_questions.html" class="">Short questions</a><a href="flashcards.html" class="">Flashcards</a><a href="../quiz/quiz.html">MCQ Quiz</a></header><main><article><h1
+id="unit-1--enhanced-er-model-and-relational-model-8-hrs-starstarstar">Unit
+1 — Enhanced ER Model and Relational Model (8 hrs) ⭐⭐⭐</h1>
+<blockquote>
+<p>🔥 EER constraints/aggregation asked in <strong>every</strong> paper.
+Hashing 2/4, Indexing 1/4, Mapping 2/4.</p>
+</blockquote>
+<hr />
+<h2 id="11-er-model-revised-star">1.1 ER Model Revised ⭐</h2>
+<p><strong>Simple idea:</strong> ER model = a picture of data:
+<strong>entities</strong> (things), <strong>attributes</strong>
+(properties), <strong>relationships</strong> (links).</p>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Meaning</th>
+<th>Symbol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Entity</strong></td>
+<td>Real-world object (Student)</td>
+<td>Rectangle</td>
+</tr>
+<tr>
+<td><strong>Weak entity</strong></td>
+<td>No key of its own; depends on owner</td>
+<td>Double rectangle</td>
+</tr>
+<tr>
+<td><strong>Attribute</strong></td>
+<td>Property (name)</td>
+<td>Oval</td>
+</tr>
+<tr>
+<td><strong>Key attribute</strong></td>
+<td>Unique identifier</td>
+<td>Underlined oval</td>
+</tr>
+<tr>
+<td><strong>Multivalued attribute</strong></td>
+<td>Many values (phones)</td>
+<td>Double oval</td>
+</tr>
+<tr>
+<td><strong>Derived attribute</strong></td>
+<td>Computed (age from DOB)</td>
+<td>Dashed oval</td>
+</tr>
+<tr>
+<td><strong>Composite attribute</strong></td>
+<td>Made of parts (name = first+last)</td>
+<td>Oval with sub-ovals</td>
+</tr>
+<tr>
+<td><strong>Relationship</strong></td>
+<td>Association among entities</td>
+<td>Diamond</td>
+</tr>
+<tr>
+<td><strong>Cardinality</strong></td>
+<td>1:1, 1:N, M:N</td>
+<td>1 / N labels</td>
+</tr>
+<tr>
+<td><strong>Participation</strong></td>
+<td><strong>Total</strong> (double line) / <strong>Partial</strong>
+(single)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The basic ER model <strong>cannot</strong> express "is-a"
+relationships, categories or relationships between relationships → hence
+<strong>EER</strong>.</p>
+<hr />
+<h2 id="12-enhanced-er-eer-model--features-starstarstar">1.2 Enhanced ER
+(EER) Model — Features ⭐⭐⭐</h2>
+<p><strong>Asked in:</strong> 2080 (Q1), 2079 (Q1)</p>
+<p><strong>Definition:</strong> <strong>EER model</strong> = ER model
+<strong>plus</strong> semantic-modelling concepts:
+<strong>subclass/superclass, inheritance, specialization/generalization,
+constraints, union types (categories) and aggregation</strong>.</p>
+<p><strong>Features of EER:</strong> (1) Subclasses &amp; superclasses
+(2) Attribute &amp; relationship <strong>inheritance</strong> (3)
+<strong>Specialization</strong> (4) <strong>Generalization</strong> (5)
+<strong>Constraints</strong> on them (disjoint/overlap, total/partial)
+(6) <strong>Union types / categories</strong> (7)
+<strong>Aggregation</strong> (8) Hierarchies and
+<strong>lattices</strong>, multiple inheritance.</p>
+<hr />
+<h2
+id="13-subclasses-superclasses-and-inheritance-super-type--sub-type-starstarstar">1.3
+Subclasses, Superclasses and Inheritance (Super type / Sub type)
+⭐⭐⭐</h2>
+<p><strong>Asked in:</strong> 2082 (Q8)</p>
+<p><strong>Simple idea:</strong> An EMPLOYEE can be a SECRETARY,
+ENGINEER or TECHNICIAN. Each of these <strong>is still an
+employee</strong> (has name, ssn) but has <strong>extra</strong> things
+(typing speed, engineering degree).</p>
+<ul>
+<li><strong>Superclass (super type):</strong> the
+<strong>general</strong> entity type (EMPLOYEE).</li>
+<li><strong>Subclass (sub type):</strong> a <strong>more specific,
+meaningful subgrouping</strong> of the superclass (SECRETARY,
+ENGINEER).</li>
+<li>Every subclass entity <strong>is a</strong> (IS-A) member of the
+superclass: <em>same real-world entity</em> in a distinct role.</li>
+<li><strong>Type inheritance:</strong> subclass <strong>inherits all
+attributes and relationships</strong> of its superclass, and may have
+<strong>its own (local/specific) attributes</strong> and
+relationships.</li>
+</ul>
+<pre class="mermaid">flowchart TD
+    E[&quot;EMPLOYEE&lt;br/&gt;Ssn, Name, Birth_date, Address&quot;] --&gt; D((&quot;d&quot;))
+    D --&gt; S[&quot;SECRETARY&lt;br/&gt;Typing_speed&quot;]
+    D --&gt; T[&quot;TECHNICIAN&lt;br/&gt;Tgrade&quot;]
+    D --&gt; G[&quot;ENGINEER&lt;br/&gt;Eng_type&quot;]</pre>
+<p><strong>Draw it like:</strong> rectangle EMPLOYEE → line to a circle
+with <strong>d</strong> (or <strong>o</strong>) → lines to subclasses
+with a <strong>⊂ (U-shaped)</strong> symbol facing the superclass;
+<strong>double line</strong> from superclass to circle if
+<strong>total</strong>.</p>
+<p><strong>Example:</strong> <code>STUDENT</code> ISA
+<code>PERSON</code>: PERSON(Id, Name, DOB); STUDENT(Major, GPA). Student
+inherits Id, Name, DOB.</p>
+<p><strong>Hierarchy vs lattice:</strong> hierarchy = each subclass has
+<strong>one</strong> superclass (<strong>single inheritance</strong>);
+lattice = a subclass can have <strong>several</strong> superclasses
+(<strong>multiple inheritance</strong>) — e.g., ENGINEERING_MANAGER ⊂
+ENGINEER, MANAGER, SALARIED_EMPLOYEE (<strong>shared
+subclass</strong>).</p>
+<hr />
+<h2 id="14-specialization-and-generalization-starstarstar">1.4
+Specialization and Generalization ⭐⭐⭐</h2>
+<p><strong>Asked in:</strong> 2080 (Q1)</p>
+<ul>
+<li><strong>Specialization (top-down):</strong> defining a <strong>set
+of subclasses</strong> of an entity type, based on distinguishing
+characteristics. EMPLOYEE → {SECRETARY, TECHNICIAN, ENGINEER} by <em>job
+type</em>.</li>
+<li><strong>Generalization (bottom-up):</strong>
+<strong>abstracting</strong> common features of several entity types
+into a <strong>superclass</strong>. CAR and TRUCK → VEHICLE (common:
+Vehicle_id, Price, License_no).</li>
+</ul>
+<pre class="mermaid">flowchart LR
+    subgraph Specialization[&quot;SPECIALIZATION (top-down)&quot;]
+    A1[&quot;Superclass&quot;] --&gt; A2[&quot;Sub 1&quot;]
+    A1 --&gt; A3[&quot;Sub 2&quot;]
+    end
+    subgraph Generalization[&quot;GENERALIZATION (bottom-up)&quot;]
+    B2[&quot;Class 1&quot;] --&gt; B1[&quot;Superclass&quot;]
+    B3[&quot;Class 2&quot;] --&gt; B1
+    end</pre>
+<h3 id="compare-specialization-with-generalization">Compare
+specialization with generalization</h3>
+<table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Specialization</th>
+<th>Generalization</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direction</td>
+<td><strong>Top-down</strong></td>
+<td><strong>Bottom-up</strong></td>
+</tr>
+<tr>
+<td>Starts with</td>
+<td>One entity set (superclass)</td>
+<td>Several entity sets</td>
+</tr>
+<tr>
+<td>Process</td>
+<td><strong>Splits</strong> into sub-groups by differences</td>
+<td><strong>Merges</strong> by common features</td>
+</tr>
+<tr>
+<td>Emphasis</td>
+<td><strong>Differences</strong> between entities</td>
+<td><strong>Similarities</strong></td>
+</tr>
+<tr>
+<td>Result</td>
+<td>New subclasses with <strong>extra attributes</strong></td>
+<td>New <strong>superclass</strong> with shared attributes</td>
+</tr>
+<tr>
+<td>Attributes</td>
+<td>Adds specific (local) attributes</td>
+<td>Pulls common attributes up</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>EMPLOYEE → SECRETARY, ENGINEER</td>
+<td>CAR, TRUCK → VEHICLE</td>
+</tr>
+<tr>
+<td>Concept</td>
+<td>Refinement</td>
+<td>Abstraction</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💡 Both give the <strong>same final structure</strong> (ISA
+hierarchy); they differ only in <em>design direction</em>.</p>
+</blockquote>
+<hr />
+<h2
+id="15-constraints-and-characteristics-of-specialization--generalization-starstarstar">1.5
+Constraints and Characteristics of Specialization &amp; Generalization
+⭐⭐⭐</h2>
+<p><strong>Asked in:</strong> 2082 (Q7, Q9), 2081 (Q4)</p>
+<h3
+id="a-constraints-on-membership-how-entities-are-assigned-to-subclasses">A.
+Constraints on <strong>membership</strong> (how entities are assigned to
+subclasses)</h3>
+<ul>
+<li><strong>Predicate-defined (condition-defined):</strong> subclass
+members decided by a <strong>condition on an attribute</strong> of the
+superclass, e.g., <code>Job_type = 'Secretary'</code>.</li>
+<li><strong>Attribute-defined:</strong> all subclasses defined by the
+<strong>same attribute</strong> (<strong>defining attribute</strong>) —
+<code>Job_type</code>.</li>
+<li><strong>User-defined:</strong> <strong>user</strong> manually
+assigns entities to a subclass (no condition).</li>
+</ul>
+<h3 id="b-the-two-main-constraints-always-answer-these">B. The
+<strong>two main constraints</strong> (always answer these)</h3>
+<p><strong>1. Disjointness (disjoint / overlap) constraint</strong> —
+can an entity belong to more than one subclass?</p>
+<ul>
+<li><strong>Disjoint (d):</strong> an entity can be a member of
+<strong>at most ONE</strong> subclass. e.g., EMPLOYEE is <em>either</em>
+SECRETARY <em>or</em> ENGINEER.</li>
+<li><strong>Overlapping (o):</strong> an entity <strong>may be a member
+of more than one</strong> subclass. e.g., a PART can be both
+MANUFACTURED and PURCHASED; a person can be STUDENT and EMPLOYEE.</li>
+</ul>
+<p><strong>2. Completeness (totalness) constraint</strong> — must every
+superclass entity be in a subclass?</p>
+<ul>
+<li><strong>Total (double line):</strong> <strong>every</strong> entity
+in the superclass <strong>must</strong> be a member of <strong>at least
+one</strong> subclass. e.g., every VEHICLE is a CAR or TRUCK.</li>
+<li><strong>Partial (single line):</strong> an entity <strong>need
+not</strong> belong to any subclass. e.g., some EMPLOYEEs are neither
+SECRETARY, ENGINEER nor TECHNICIAN.</li>
+</ul>
+<p><strong>Four combinations:</strong> disjoint-total, disjoint-partial,
+overlap-total, overlap-partial.</p>
+<pre class="mermaid">flowchart TD
+    subgraph one[&quot;Disjoint + Partial&quot;]
+    P1[&quot;EMPLOYEE&quot;] --- D1((&quot;d&quot;)) --&gt; S1[&quot;SECRETARY&quot;]
+    D1 --&gt; E1[&quot;ENGINEER&quot;]
+    end
+    subgraph two[&quot;Overlapping + Total&quot;]
+    P2[&quot;PART&quot;] === O2((&quot;o&quot;)) --&gt; M2[&quot;MANUFACTURED&quot;]
+    O2 --&gt; U2[&quot;PURCHASED&quot;]
+    end</pre>
+<p><em>(Double line = total. In your exam, draw <code>=</code> double
+line between superclass and circle.)</em></p>
+<h3 id="disjointness-vs-overlap-asked-2082-q9">Disjointness vs overlap
+(asked 2082 Q9)</h3>
+<table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Disjoint</th>
+<th>Overlap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Symbol</td>
+<td><strong>d</strong> in circle</td>
+<td><strong>o</strong> in circle</td>
+</tr>
+<tr>
+<td>Meaning</td>
+<td>Entity in <strong>at most one</strong> subclass</td>
+<td>Entity may be in <strong>several</strong> subclasses</td>
+</tr>
+<tr>
+<td>Subclass sets</td>
+<td><strong>Mutually exclusive</strong></td>
+<td><strong>Intersect</strong></td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Employee: Secretary / Engineer</td>
+<td>Person: Student &amp; Employee</td>
+</tr>
+<tr>
+<td>Representation</td>
+<td>Subclass sets don't intersect</td>
+<td>Venn diagram circles intersect</td>
+</tr>
+</tbody>
+</table>
+<h3 id="total-vs-partial">Total vs partial</h3>
+<table>
+<thead>
+<tr>
+<th>Total</th>
+<th>Partial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every superclass entity is in ≥1 subclass</td>
+<td>Some entities are in none</td>
+</tr>
+<tr>
+<td><strong>Double line</strong></td>
+<td><strong>Single line</strong></td>
+</tr>
+</tbody>
+</table>
+<h3
+id="characteristics-rules-of-specializationgeneralization-hierarchies">Characteristics
+(rules) of specialization/generalization hierarchies</h3>
+<ul>
+<li>A subclass <strong>inherits</strong> all superclass attributes &amp;
+relationships (and transitively through levels).</li>
+<li>A subclass may have <strong>local</strong>
+attributes/relationships.</li>
+<li>A subclass can <strong>participate in relationships</strong> not
+shared by superclass.</li>
+<li><strong>Hierarchy</strong> (single inheritance) vs
+<strong>lattice</strong> (multiple inheritance).</li>
+<li>A subclass entity <strong>must also exist in superclass</strong>
+(same entity, different role).</li>
+<li>Can have <strong>multiple specializations</strong> of the same
+superclass (by job type AND by pay method).</li>
+</ul>
+<hr />
+<h2 id="16-union-types-categories-star">1.6 Union Types (Categories)
+⭐</h2>
+<p><strong>Simple idea:</strong> Sometimes a subclass must pick its
+members from <strong>different, unrelated</strong> superclasses. e.g.,
+an <strong>OWNER</strong> of a vehicle can be a PERSON, a BANK, or a
+COMPANY.</p>
+<p><strong>Definition:</strong> A <strong>union type (category)</strong>
+is a <strong>subclass of the UNION of two or more superclasses</strong>
+of <strong>different entity types</strong>; each member belongs to
+<strong>exactly one</strong> of the superclasses (not all) → inherits
+<strong>selectively</strong>.</p>
+<pre class="mermaid">flowchart TD
+    PE[&quot;PERSON&quot;] --&gt; U((&quot;U&quot;))
+    BA[&quot;BANK&quot;] --&gt; U
+    CO[&quot;COMPANY&quot;] --&gt; U
+    U --&gt; OW[&quot;OWNER&quot;]
+    OW --- REG[&quot;REGISTERED_VEHICLE&quot;]</pre>
+<p><strong>Difference from shared subclass:</strong> shared subclass
+(multiple inheritance) member belongs to <strong>ALL</strong>
+superclasses (<strong>intersection</strong>); category member belongs to
+<strong>ONE of</strong> them (<strong>union</strong>).</p>
+<table>
+<thead>
+<tr>
+<th>Shared subclass</th>
+<th>Union type (category)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ENGINEERING_MANAGER ⊂ ENGINEER ∩ MANAGER</td>
+<td>OWNER ⊂ PERSON ∪ COMPANY ∪ BANK</td>
+</tr>
+<tr>
+<td>Must be in <strong>all</strong> superclasses</td>
+<td>In <strong>one</strong> superclass</td>
+</tr>
+<tr>
+<td>Superclasses same type</td>
+<td>Superclasses of <strong>different types</strong></td>
+</tr>
+<tr>
+<td><strong>Total/partial</strong> both</td>
+<td>Total or partial</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="17-aggregation-starstarstar">1.7 Aggregation ⭐⭐⭐</h2>
+<p><strong>Asked in:</strong> 2080 (Q5), 2079 (Q5)</p>
+<p><strong>Problem:</strong> ER model can't relate a
+<strong>relationship</strong> to another entity directly.</p>
+<p><strong>Definition:</strong> <strong>Aggregation</strong> is an
+abstraction where a <strong>relationship set (together with its
+participating entities) is treated as a single higher-level
+entity</strong>, so it can take part in <strong>another
+relationship</strong>. It represents a <strong>"has-a /
+part-of"</strong> relationship.</p>
+<p><strong>Example:</strong> EMPLOYEE <em>works_on</em> PROJECT. A
+<strong>MANAGER</strong> <em>monitors</em> each (employee, project)
+assignment — i.e., monitors the whole works_on relationship.</p>
+<pre class="mermaid">flowchart LR
+    subgraph AGG[&quot;Aggregation: WORKS_ON&quot;]
+    EMP[&quot;EMPLOYEE&quot;] --- W{&quot;works_on&quot;} --- PRJ[&quot;PROJECT&quot;]
+    end
+    AGG --- MON{&quot;monitors&quot;} --- MGR[&quot;MANAGER&quot;]</pre>
+<p><strong>Draw:</strong> put a <strong>dotted/solid box around</strong>
+(EMPLOYEE – works_on – PROJECT); connect the <em>monitors</em> diamond
+to that box; other end MANAGER.</p>
+<p><strong>Mapping to tables</strong></p>
+<ul>
+<li><code>EMPLOYEE(Emp_id, ...)</code>,
+<code>PROJECT(Proj_id, ...)</code>,
+<code>MANAGER(Mgr_id, ...)</code></li>
+<li><code>WORKS_ON(Emp_id, Proj_id)</code> — PK(Emp_id, Proj_id)</li>
+<li><code>MONITORS(Emp_id, Proj_id, Mgr_id)</code> — PK(Emp_id, Proj_id,
+Mgr_id); FK(Emp_id, Proj_id) → WORKS_ON; FK(Mgr_id) → MANAGER</li>
+</ul>
+<p><strong>Other examples:</strong> CUSTOMER <em>buys</em> PRODUCT
+(sale) and SALESPERSON <em>approves</em> each sale; Doctor
+<em>treats</em> Patient, <em>Lab</em> tests each treatment.</p>
+<table>
+<thead>
+<tr>
+<th>Aggregation</th>
+<th>Specialization/Generalization</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>has-a / part-of</strong></td>
+<td><strong>is-a</strong></td>
+</tr>
+<tr>
+<td>Combines related entities+relationship</td>
+<td>Classifies entities</td>
+</tr>
+<tr>
+<td>No inheritance</td>
+<td>Inheritance</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ <strong>COMMON MISTAKE:</strong> Confusing aggregation with
+generalization; or drawing a ternary relationship instead. Use ternary
+only when all three entities participate jointly in one
+relationship.</p>
+</blockquote>
+<hr />
+<h2 id="18-relational-model-revised-star">1.8 Relational Model Revised
+⭐</h2>
+<ul>
+<li><strong>Relation</strong> = table; <strong>tuple</strong> = row;
+<strong>attribute</strong> = column; <strong>domain</strong> = allowed
+values; <strong>degree</strong> = #attributes;
+<strong>cardinality</strong> = #tuples.</li>
+<li><strong>Keys:</strong> <strong>superkey</strong> (unique set),
+<strong>candidate key</strong> (minimal superkey), <strong>primary
+key</strong> (chosen CK, NOT NULL), <strong>alternate key</strong>,
+<strong>foreign key</strong> (references PK of another relation).</li>
+<li><strong>Integrity constraints:</strong> <strong>domain</strong>,
+<strong>key</strong>, <strong>entity integrity</strong> (PK not null),
+<strong>referential integrity</strong> (FK matches existing PK or null),
+<strong>semantic/business rules</strong>.</li>
+<li><strong>Relational algebra:</strong> σ select, π project, ∪, ∩, −,
+×, ⋈ join, ÷ division, ρ rename.</li>
+</ul>
+<hr />
+<h2
+id="19-converting-er-and-eer-model-to-relational-model-starstarstar">1.9
+Converting ER and EER Model to Relational Model ⭐⭐⭐</h2>
+<p><strong>Asked in:</strong> 2082 (Q11), 2079 (Q1)</p>
+<h3 id="part-1--er--relational-7-steps">Part 1 — ER → Relational (7
+steps)</h3>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>ER construct</th>
+<th>Relational mapping</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Strong entity</strong></td>
+<td>Relation with all simple attributes (composite → its simple parts);
+choose <strong>PK</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Weak entity</strong></td>
+<td>Relation with own attributes + <strong>FK = PK of owner</strong>; PK
+= <strong>owner PK + partial key</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>1:1 relationship</strong></td>
+<td>Add <strong>FK</strong> in one side (prefer total participation
+side) <em>(or merge / cross-reference)</em></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>1:N relationship</strong></td>
+<td>Add <strong>FK on the N side</strong> (referencing the 1 side) +
+relationship attributes</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>M:N relationship</strong></td>
+<td><strong>New relation</strong> with FKs of both; PK = combination; +
+relationship attrs</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Multivalued attribute</strong></td>
+<td><strong>New relation</strong> (attribute + FK to owner); PK = (FK,
+attribute)</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>n-ary relationship (n&gt;2)</strong></td>
+<td><strong>New relation</strong> with FKs for all participants</td>
+</tr>
+</tbody>
+</table>
+<h3 id="part-2--eer--relational-specialization--generalization">Part 2 —
+EER → Relational (specialization / generalization)</h3>
+<p>Superclass <strong>C</strong> with attributes {k, a1…an} (k = PK);
+subclasses S1…Sm.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Method</th>
+<th>Best for</th>
+<th>Drawback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>8A — Multiple relations: superclass &amp;
+subclasses</strong></td>
+<td>Relation <strong>L</strong> for C (k, a1…an); relation
+<strong>Li</strong> for each Si with {k} ∪ attrs(Si); <strong>PK(Li) = k
+(also FK → L)</strong></td>
+<td><strong>Any</strong> specialization: disjoint/overlap,
+total/partial</td>
+<td>Joins needed to get full info</td>
+</tr>
+<tr>
+<td><strong>8B — Multiple relations: subclass relations
+only</strong></td>
+<td>Relation <strong>Li</strong> for each Si with <strong>all</strong>
+attributes of C + attrs(Si); PK = k</td>
+<td><strong>Total + disjoint</strong> (every entity in a subclass; else
+would lose entities)</td>
+<td>Overlap ⇒ duplication; no superclass relation</td>
+</tr>
+<tr>
+<td><strong>8C — Single relation with one type attribute</strong></td>
+<td>One relation with {k, a1…an} ∪ attrs of all subclasses ∪
+<strong>type attribute t</strong></td>
+<td><strong>Disjoint</strong> only</td>
+<td>Many <strong>NULLs</strong></td>
+</tr>
+<tr>
+<td><strong>8D — Single relation with multiple type
+attributes</strong></td>
+<td>Single relation + <strong>Boolean flag per subclass</strong></td>
+<td><strong>Overlapping</strong> (also works for disjoint)</td>
+<td>Many NULLs</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Union type (category) → option 9:</strong> create a relation
+for the category (e.g., OWNER) with a <strong>surrogate key</strong>
+(Owner_id) and map to each superclass with the surrogate key as FK in
+each (since superclasses have different keys).</p>
+<h3 id="worked-example-eer--tables">Worked example (EER → tables)</h3>
+<p>EER: <strong>PERSON</strong>(Pid, Name, DOB) specialized into
+<strong>STUDENT</strong>(Major) and <strong>TEACHER</strong>(Salary);
+constraint: <strong>overlapping, partial</strong>.</p>
+<p>Option <strong>8A</strong> (works for any):</p>
+<pre><code>PERSON(Pid PK, Name, DOB)
+STUDENT(Pid PK/FK → PERSON, Major)
+TEACHER(Pid PK/FK → PERSON, Salary)</code></pre>
+<p>Option <strong>8D</strong> (overlapping):</p>
+<pre><code>PERSON(Pid PK, Name, DOB, IsStudent, Major, IsTeacher, Salary)</code></pre>
+<p>Option 8B is <strong>not</strong> suitable here: partial ⇒ persons
+who are neither would be lost; overlap ⇒ duplicates.</p>
+<h3 id="worked-example--library-management-eer-asked-2079-q1">Worked
+example — Library Management EER (asked 2079 Q1)</h3>
+<p><strong>Design (assumptions):</strong></p>
+<ul>
+<li><strong>MEMBER</strong>(Member_id, Name, Address, Phone) —
+specialized into <strong>STUDENT</strong>(Roll_no, Program) and
+<strong>FACULTY</strong>(Dept, Designation): <strong>disjoint</strong>,
+<strong>partial</strong>.</li>
+<li><strong>ITEM</strong>(Item_id, Title, Publisher, Year) —
+generalization of <strong>BOOK</strong>(ISBN, Edition),
+<strong>JOURNAL</strong>(Volume, Issue), <strong>DVD</strong>(Duration):
+<strong>overlapping</strong> (a <em>kit</em> item may be both book +
+DVD), <strong>total</strong> (every item is at least one type).</li>
+<li><strong>BORROWS</strong>: MEMBER M:N ITEM (Issue_date, Due_date,
+Return_date). A <strong>LOAN</strong> has <strong>total
+participation</strong> from ITEM? Choose: ITEM total participation in
+ITEM_SPECIALIZATION.</li>
+<li><strong>AUTHOR</strong>–<strong>BOOK</strong> M:N <em>writes</em>;
+<strong>PUBLISHER</strong> 1:N ITEM; <strong>LIBRARIAN</strong> 1:N
+<em>issues</em> to BORROWS.</li>
+</ul>
+<pre class="mermaid">flowchart TD
+    M[&quot;MEMBER&lt;br/&gt;Member_id, Name, Address, Phone&quot;] --- D((&quot;d&quot;)) 
+    D --&gt; ST[&quot;STUDENT&lt;br/&gt;Roll_no, Program&quot;]
+    D --&gt; FA[&quot;FACULTY&lt;br/&gt;Dept, Designation&quot;]
+    I[&quot;ITEM&lt;br/&gt;Item_id, Title, Publisher, Year&quot;] === O((&quot;o&quot;))
+    O --&gt; B[&quot;BOOK&lt;br/&gt;ISBN, Edition&quot;]
+    O --&gt; J[&quot;JOURNAL&lt;br/&gt;Volume, Issue&quot;]
+    O --&gt; DV[&quot;DVD&lt;br/&gt;Duration&quot;]
+    M --- BR{&quot;BORROWS&lt;br/&gt;Issue_date, Due_date, Return_date&quot;} --- I
+    B --- WR{&quot;WRITES&quot;} --- AU[&quot;AUTHOR&lt;br/&gt;Author_id, Name&quot;]</pre>
+<p><strong>Relational conversion:</strong></p>
+<pre><code>MEMBER(Member_id PK, Name, Address, Phone)                       -- 8A
+STUDENT(Member_id PK/FK→MEMBER, Roll_no, Program)
+FACULTY(Member_id PK/FK→MEMBER, Dept, Designation)
+
+ITEM(Item_id PK, Title, Publisher_id FK, Year)                    -- 8A (overlapping+total)
+BOOK(Item_id PK/FK→ITEM, ISBN, Edition)
+JOURNAL(Item_id PK/FK→ITEM, Volume, Issue)
+DVD(Item_id PK/FK→ITEM, Duration)
+
+AUTHOR(Author_id PK, Name)
+WRITES(Item_id FK→BOOK, Author_id FK→AUTHOR)  PK(Item_id, Author_id)
+BORROWS(Member_id FK, Item_id FK, Issue_date, Due_date, Return_date) PK(Member_id, Item_id, Issue_date)</code></pre>
+<blockquote>
+<p>Total participation of ITEM in specialization: enforce by requiring
+every ITEM to have a row in at least one of BOOK/JOURNAL/DVD (via
+application logic/trigger).</p>
+</blockquote>
+<hr />
+<h2 id="110-sql-and-advanced-features-star">1.10 SQL and Advanced
+Features ⭐</h2>
+<p><strong>Quick recap with examples:</strong></p>
+<pre class="sql"><code>-- DDL
+CREATE TABLE employee(ssn CHAR(9) PRIMARY KEY, name VARCHAR(30) NOT NULL,
+                      salary DECIMAL(9,2) CHECK (salary &gt; 0),
+                      dno INT REFERENCES department(dno));
+-- Joins, nested query, aggregation
+SELECT d.dname, COUNT(*), AVG(e.salary)
+FROM employee e JOIN department d ON e.dno = d.dno
+GROUP BY d.dname HAVING COUNT(*) &gt; 5 ORDER BY 3 DESC;
+
+SELECT name FROM employee WHERE salary &gt; (SELECT AVG(salary) FROM employee);</code></pre>
+<p><strong>Advanced features:</strong></p>
+<ul>
+<li><strong>Views:</strong>
+<code>CREATE VIEW dept_avg AS SELECT dno, AVG(salary) a FROM employee GROUP BY dno;</code>
+(virtual table; security/simplicity)</li>
+<li><strong>Assertions / CHECK constraints</strong></li>
+<li><strong>Triggers</strong> (Unit 5), <strong>stored procedures &amp;
+functions</strong>, <strong>cursors</strong></li>
+<li><strong>Embedded SQL / dynamic SQL / JDBC / ODBC</strong></li>
+<li><strong>Outer joins</strong> (LEFT/RIGHT/FULL), <strong>set
+operations</strong> (UNION, INTERSECT, EXCEPT), <strong>recursive
+queries</strong> (<code>WITH RECURSIVE</code>), <strong>window
+functions</strong> (<code>RANK() OVER</code>)</li>
+<li><strong>Transactions</strong> (COMMIT/ROLLBACK),
+<strong>authorization</strong> (GRANT/REVOKE)</li>
+<li><strong>Object-relational features</strong> (Unit 2): UDTs, arrays,
+REF.</li>
+</ul>
+<hr />
+<h2 id="111-file-structures--primary-file-organization-starstar">1.11
+File Structures — Primary File Organization ⭐⭐</h2>
+<p><strong>Asked in:</strong> 2080 (Q4)</p>
+<p><strong>Concept:</strong> Data is stored on disk in <strong>files of
+records</strong>, which are stored in fixed-size <strong>blocks
+(pages)</strong>. <strong>Primary file organization</strong> determines
+<strong>how the file records are physically placed on disk</strong> —
+and hence how they can be accessed.</p>
+<table>
+<thead>
+<tr>
+<th>Organization</th>
+<th>How records are placed</th>
+<th>Search</th>
+<th>Insert</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Heap (unordered)</strong></td>
+<td>Appended at end</td>
+<td>Linear: <strong>b/2</strong> avg</td>
+<td><strong>Fast</strong></td>
+<td>Bulk loading, small files</td>
+</tr>
+<tr>
+<td><strong>Sorted (sequential / ordered)</strong></td>
+<td>Ordered on <strong>ordering field</strong></td>
+<td>Binary: <strong>⌈log₂ b⌉</strong></td>
+<td>Slow (reorder)</td>
+<td>Range queries, sorted output</td>
+</tr>
+<tr>
+<td><strong>Hashed</strong></td>
+<td>Address computed by <strong>hash function</strong> on <strong>hash
+field</strong></td>
+<td><strong>~1 access</strong> (equality)</td>
+<td>Fast</td>
+<td>Equality search</td>
+</tr>
+<tr>
+<td><strong>Clustered / B-tree (index-organized)</strong></td>
+<td>By tree structure</td>
+<td><strong>log</strong></td>
+<td>Moderate</td>
+<td>Range + equality</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Secondary file organization</strong> = auxiliary access
+structure (<strong>indexes</strong>) on top of the primary organization.
+<strong>Blocking factor</strong> <strong>bfr = ⌊B / R⌋</strong> records
+per block (B block size, R record size); <strong>blocks b = ⌈r /
+bfr⌉</strong>.</p>
+<hr />
+<h2 id="112-hashing-starstarstar">1.12 Hashing ⭐⭐⭐</h2>
+<p><strong>Asked in:</strong> 2081 (Q5), 2080 (Q4)</p>
+<p><strong>Simple idea:</strong> Instead of searching,
+<strong>calculate</strong> where the record is. A <strong>hash
+function</strong> converts the key (e.g., roll number) directly into a
+<strong>bucket (disk block) address</strong>.</p>
+<p><strong>Definition:</strong> <strong>Hashing</strong> is a technique
+to provide <strong>very fast access</strong> to records on the basis of
+a <strong>search (hash) key</strong> by computing the record's address
+with a <strong>hash function h(K)</strong>.</p>
+<pre class="mermaid">flowchart LR
+    K[&quot;Hash key K&lt;br/&gt;(e.g., 23)&quot;] --&gt; H[&quot;Hash function&lt;br/&gt;h(K) = K mod M&quot;] --&gt; B[&quot;Bucket / block address&quot;] --&gt; R[(&quot;Record(s) on disk&quot;)]</pre>
+<p><strong>Static hashing:</strong> fixed number of buckets
+<strong>M</strong>; bucket = a block (or cluster of blocks) holding
+several records. <strong>Common hash function:</strong> <strong>h(K) = K
+mod M</strong> (M often prime).</p>
+<h3 id="collision--resolution">Collision &amp; resolution</h3>
+<p><strong>Collision:</strong> two keys hash to the <strong>same bucket
+address</strong>.</p>
+<ol type="1">
+<li><strong>Open addressing (linear probing):</strong> place in next
+free slot.</li>
+<li><strong>Chaining:</strong> each bucket has a <strong>linked
+list/overflow chain</strong>.</li>
+<li><strong>Multiple hashing:</strong> apply a <strong>second hash
+function</strong>.</li>
+</ol>
+<p><strong>Worked example (chaining), M = 7, h(K) = K mod 7, insert 23,
+14, 31, 42, 9, 17:</strong></p>
+<table>
+<thead>
+<tr>
+<th>K</th>
+<th>K mod 7</th>
+<th>Bucket</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>23</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>14</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>31</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>42</td>
+<td>0</td>
+<td>0 (collision with 14 → chain)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>2</td>
+<td>2 (collision with 23 → chain)</td>
+</tr>
+<tr>
+<td>17</td>
+<td>3</td>
+<td>3 (collision with 31 → chain)</td>
+</tr>
+</tbody>
+</table>
+<p>Final: B0: 14 → 42 | B1: – | B2: 23 → 9 | B3: 31 → 17 | B4–B6: –.</p>
+<p><strong>Linear probing</strong> result (same keys): 23→2, 14→0, 31→3,
+42→0 taken → try 1 → <strong>slot 1</strong>, 9→2 taken →3 taken →4 →
+<strong>slot 4</strong>, 17→3 taken →4 taken →5 → <strong>slot
+5</strong>. Table: [14, 42, 23, 31, 9, 17, –].</p>
+<h3 id="dynamic-hashing-file-growsshrinks">Dynamic hashing (file
+grows/shrinks)</h3>
+<ul>
+<li><strong>Extendible hashing:</strong> a <strong>directory</strong> of
+2^d pointers indexed by first <strong>d bits</strong> of hash value
+(global depth); each bucket has a <strong>local depth</strong>; on
+overflow bucket <strong>splits</strong> and directory may
+<strong>double</strong>. No overflow chains; 2 disk accesses.</li>
+<li><strong>Linear hashing:</strong> grows one bucket at a time in
+round-robin (<strong>split pointer</strong>), no directory.</li>
+</ul>
+<h3 id="how-hashing-improves-database-efficiency-asked-2081">How hashing
+improves database efficiency (asked 2081)</h3>
+<ul>
+<li><strong>Direct computation of address</strong> →
+<strong>O(1)</strong> ≈ <strong>1 disk access</strong> for equality
+search (vs. log n for index / n for heap).</li>
+<li><strong>No index structure</strong> to traverse/maintain → less
+storage &amp; I/O.</li>
+<li><strong>Fast insertion and deletion</strong>.</li>
+<li>Supports <strong>dynamic file growth</strong>
+(extendible/linear).</li>
+<li>Used in <strong>hash join</strong>, <strong>hash indexes</strong>,
+partitioning in <strong>distributed/NoSQL</strong> (sharding)
+systems.</li>
+<li>❌ Not good for <strong>range queries</strong> or ordered
+access.</li>
+</ul>
+<blockquote>
+<p>🔥 <strong>IMPORTANT:</strong> Write both <strong>why
+important</strong> (speed O(1), direct access) AND
+<strong>limitation</strong> (collisions, range queries).</p>
+</blockquote>
+<hr />
+<h2 id="113-indexing-starstarstar">1.13 Indexing ⭐⭐⭐</h2>
+<p><strong>Asked in:</strong> 2079 (Q4)</p>
+<p><strong>Simple idea:</strong> An <strong>index</strong> is like the
+<strong>index at the back of a book</strong> — find the page without
+reading the entire book.</p>
+<p><strong>Definition:</strong> An <strong>index</strong> is an
+<strong>auxiliary file/structure</strong> with <strong>(search-key
+value, pointer)</strong> entries that speeds up
+<strong>retrieval</strong> of records on the <strong>indexing
+field</strong>, without scanning the whole data file.</p>
+<p><strong>Why important:</strong> faster <strong>search</strong> (log n
+vs n); speeds up <strong>range queries/sorting/joins</strong>;
+<strong>reduces disk I/O</strong>; supports <strong>ordered
+access</strong>. Cost: extra <strong>storage</strong>, <strong>slower
+insert/update/delete</strong> (index must be maintained).</p>
+<h3 id="types">Types</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Indexing field</th>
+<th>Entries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Primary index</strong></td>
+<td><strong>Ordering key</strong> field of ordered file</td>
+<td><strong>Sparse</strong> — one entry per <strong>block</strong>
+(anchor record)</td>
+</tr>
+<tr>
+<td><strong>Clustering index</strong></td>
+<td>Ordering <strong>non-key</strong> field</td>
+<td>One entry per <strong>distinct value</strong></td>
+</tr>
+<tr>
+<td><strong>Secondary index</strong></td>
+<td><strong>Non-ordering</strong> field (key or non-key)</td>
+<td><strong>Dense</strong> — one entry per record (or value)</td>
+</tr>
+<tr>
+<td><strong>Dense</strong> vs <strong>Sparse</strong></td>
+<td>Dense: entry for <strong>every</strong> record; Sparse: entries for
+<strong>some</strong> (per block)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="multilevel-index-asked-2079">Multilevel index (asked 2079)</h3>
+<p><strong>Problem:</strong> a single-level index can itself be large
+(many blocks) → binary search over it still costs log₂ b₁.
+<strong>Idea:</strong> treat the first-level index as an <strong>ordered
+file</strong> and <strong>build another (sparse) index on it</strong>;
+repeat until the top level fits in <strong>one block</strong>. Search
+cost = <strong>number of levels t + 1</strong> block accesses.</p>
+<pre class="mermaid">flowchart TD
+    T[&quot;Top (2nd) level index&lt;br/&gt;1 block&quot;] --&gt; F1[&quot;First-level index block 1&quot;]
+    T --&gt; F2[&quot;First-level index block 2&quot;]
+    T --&gt; F3[&quot;First-level index block 3&quot;]
+    F1 --&gt; D1[(&quot;Data block&quot;)]
+    F1 --&gt; D2[(&quot;Data block&quot;)]
+    F2 --&gt; D3[(&quot;Data block&quot;)]
+    F3 --&gt; D4[(&quot;Data block&quot;)]</pre>
+<p><strong>fan-out (fo)</strong> = entries per index block (= bfri).
+Number of levels <strong>t = ⌈log_fo (b₁)⌉ + ...</strong></p>
+<p><strong>Worked numeric example.</strong> r = 30,000 records, block
+size B = 1024 B, record size R = 100 B, index entry = 15 B (key 9 +
+pointer 6), primary index.</p>
+<ol type="1">
+<li>bfr = ⌊1024/100⌋ = <strong>10</strong> → data blocks b = ⌈30,000/10⌉
+= <strong>3000</strong></li>
+<li>bfri = ⌊1024/15⌋ = <strong>68</strong> (fan-out)</li>
+<li>1st-level (sparse: 1 entry/block): entries = 3000 → blocks =
+⌈3000/68⌉ = <strong>45</strong></li>
+<li>2nd level: entries = 45 → blocks = ⌈45/68⌉ = <strong>1</strong> →
+stop. <strong>t = 2 levels</strong></li>
+</ol>
+<ul>
+<li><strong>Without index (binary search on data):</strong> ⌈log₂ 3000⌉
+= <strong>12</strong> block accesses</li>
+<li><strong>Single-level index (binary search on index):</strong> ⌈log₂
+45⌉ + 1 = 6 + 1 = <strong>7</strong></li>
+<li><strong>Multilevel index:</strong> t + 1 = 2 + 1 =
+<strong>3</strong> accesses ✔</li>
+</ul>
+<p><strong>B-tree &amp; B⁺-tree (practical multilevel indexes):</strong>
+balanced, self-adjusting trees (nodes ≥ half full);
+<strong>B⁺-tree</strong>: data pointers <strong>only in leaves</strong>;
+leaves <strong>linked</strong> (fast range scan); internal nodes hold
+only keys → higher fan-out → shallower tree. Most DBMS indexes are
+B⁺-trees.</p>
+<table>
+<thead>
+<tr>
+<th>B-tree</th>
+<th>B⁺-tree</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keys + data pointers in all nodes</td>
+<td>Data pointers <strong>only in leaves</strong></td>
+</tr>
+<tr>
+<td>No leaf linking</td>
+<td><strong>Leaves linked</strong> (range queries)</td>
+</tr>
+<tr>
+<td>Lower fan-out</td>
+<td>Higher fan-out</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="common-mistakes--memory-aids-unit-1">Common mistakes &amp;
+memory aids (Unit 1)</h2>
+<ul>
+<li>⚠️ Writing "disjoint = total". They are <strong>different</strong>
+axes: d/o is <em>overlap</em>, total/partial is
+<em>completeness</em>.</li>
+<li>⚠️ Using 8B for overlapping/partial specializations.</li>
+<li>⚠️ Forgetting FK = PK in subclass tables in 8A.</li>
+<li>💡 <strong>"d/o = Duplication; total/partial = Totality."</strong>
+<em>Disjoint/Overlap</em> asks <strong>how many</strong> subclasses;
+<em>Total/Partial</em> asks <strong>whether at least one</strong>.</li>
+<li>💡 <strong>Spec = Split (top-down); Gen = Gather
+(bottom-up).</strong></li>
+<li>💡 <strong>Mapping memory:</strong> <em>8A All cases; 8B Both
+total&amp;disjoint; 8C single table, one type attribute; 8D single
+table, Digital flags (overlap).</em></li>
+</ul>
+</article><div class="pager"><a href="01_how_to_score_more.html">← How to score more</a><a href="unit_02_object_db.html">Unit 2 · Object &amp; Object-Relational DB →</a></div></main>
+<script src="../assets/mermaid.min.js"></script><script>
+mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral'});
+(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
+for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;
+try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
+document.body.setAttribute('data-done','1')})();</script></body></html>

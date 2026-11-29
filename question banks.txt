@@ -1,0 +1,286 @@
+
+
+Tribhuvan University
+
+Institute of Science and Technology
+
+2082
+
+Bachelor Level / eight-semester / Science
+
+Computer Science and Information Technology( CSC461 )
+
+Advanced Database
+
+Full Marks: 60 + 20 + 20
+
+Pass Marks: 24 + 8 + 8
+
+Time: 3 Hours
+
+Candidates are required to give their answers in their own words as far as practicable.
+
+The figures in the margin indicate full marks.
+
+Section A
+
+Attempt any TWO questions.
+1
+
+Discuss the reasons for converting SQL queries into relational algebra. What is meant by the term heuristic optimization? Discuss the main heuristics that are applied during query optimization with an example.
+2
+
+List the types of transparency in distributed database. Explain the distributed database architecture.
+3
+
+How do spatial databases differ from regular databases? What are deductive databases? How do you apply trigger in active database? Illustrate with an example.
+
+Section B
+
+Attempt any EIGHT questions
+4
+
+Discuss the replication and allocation techniques for distributed database design.
+5
+
+State CAP theorem. What is meant by cost based query optimization?
+6
+
+Explain the features of NOSQL system.
+7
+
+Discuss the two main types of constraints on specializations and generalizations.
+8
+
+Discuss about super type and sub type with an example.
+9
+
+Distinguish between dis-jointness and overlap constraints.
+10
+
+Describe about the different graphical notations for representing ODL schemas.
+11
+
+How do you map EER to relation? Illustrate with an example.
+12
+
+How do you specify object persistence via naming and reachability?
+
+
+
+
+
+
+Tribhuvan University
+
+Institute of Science and Technology
+
+2081
+
+Bachelor Level / eight-semester / Science
+
+Computer Science and Information Technology( CSC461 )
+
+Advanced Database
+
+Full Marks: 60 + 20 + 20
+
+Pass Marks: 24 + 8 + 8
+
+Time: 3 Hours
+
+Candidates are required to give their answers in their own words as far as practicable.
+
+The figures in the margin indicate full marks.
+
+Group A
+
+Attempt any TWO questions.
+1
+
+Explain different object database concepts in brief. What are type constructors?
+2
+
+Why do we need query optimization in databases? Explain heuristic query optimization with examples.
+3
+
+Explain different distributed database architectures. What is data fragmentation?
+
+Group B
+
+Attempt any EIGHT questions.
+4
+
+Explain different constraints of specialization and generalization.
+5
+
+What is hashing? How does hashing improve database efficiency?
+6
+
+Explain ODMG object model.
+7
+
+What are the uses of query trees in query processing? Explain.
+8
+
+What is the CAP theorem? Explain.
+9
+
+What is Big Data? What are its 3 V’s?
+10
+
+What are triggers? What are the uses of triggers?
+11
+
+Why do we need spatial databases? What are common types of analysis for spatial data?
+12
+
+Write short notes on:
+a) Map Reduce
+b) Multimedia database
+
+
+
+
+
+Tribhuvan University
+
+Institute of Science and Technology
+
+2080
+
+Bachelor Level / eight-semester / Science
+
+Computer Science and Information Technology( CSC461 )
+
+Advanced Database
+
+Full Marks: 60 + 20 + 20
+
+Pass Marks: 24 + 8 + 8
+
+Time: 3 Hours
+
+Candidates are required to give their answers in their own words as far as practicable.
+
+The figures in the margin indicate full marks.
+
+SECTION A
+
+Attempt any TWO question.
+1
+
+Explain different features of enhanced ER(EER) model. Compare specialization with generalization.
+2
+
+Compare object oriented database with object relational database. What are different object database features that have been included in SQL ?
+3
+
+Why distributed database is important? What is transparency? Explain different types of transparencies in distributed databases.
+
+SECTION B
+
+Attempt any EIGHT question.
+4
+
+Why hashing is important to store data in databases? What is primary file organization?
+5
+
+Explain aggregation with suitable example.
+6
+
+What is ODMG object model? What is object definition language?
+7
+
+Explain different steps in query processing
+8
+
+Why query optimization is essential in databases? What is heuristic optimization?
+9
+
+Define fragmentation. Explain horizontal fragmentation with an example.
+10
+
+What are the characteristics of NOSQL Systems?
+11
+
+What is the concept of active database? What are triggers?
+12
+
+Write short notes on: a) Big data b) Information retrieval
+
+
+
+
+
+Tribhuvan University
+
+Institute of Science and Technology
+
+2079
+
+Bachelor Level / eight-semester / Science
+
+Computer Science and Information Technology( CSC461 )
+
+Advanced Database
+
+Full Marks: 60 + 20 + 20
+
+Pass Marks: 24 + 8 + 8
+
+Time: 3 Hours
+
+Candidates are required to give their answers in their own words as far as practicable.
+
+The figures in the margin indicate full marks.
+
+SECTION A
+
+Attempt any TWO questions.
+1
+
+Design and EER model for library management system having generalization and specialization hierarchies. The EER model should have disjoint and overlapping constraints with at least one of the entities having total participation. Use your own assumption for other concepts. Now convert the EER diagram into its equivalent relational model.
+2
+
+What are different concepts and features of object oriented databases? What is object
+relational model?
+3
+
+Define distributed database. What are the benefits of using distributed databases over
+centralized database? Explain availability, reliability, and scalability features of distributed
+databases.
+
+SECTION B
+
+Attempt any EIGHT question.
+4
+
+Why indexing is important to store data in database?What’s multilevel index?
+5
+
+What is aggregation? Explain with example.
+6
+
+Define ODMG Object model? What is Object Query Language(OQL)?
+7
+
+What is query processing? Differentiate query processing with query optimization.
+8
+
+Why query optimization is necessary? Illustrate on the choices of query execution
+plans.
+9
+
+Why fragmentation is carried out? Difference between horizontal and vertical
+fragmentation.
+10
+
+Why NOSQL system is essential? What are the different characteristics of this
+system?
+11
+
+What is spatial database? Explain the concept of trigger with an example.
+12
+
+Write short notes on a. CAP Theorem b. Deductive database

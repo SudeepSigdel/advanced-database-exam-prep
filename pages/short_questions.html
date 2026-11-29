@@ -1,0 +1,433 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Short questions — Advanced Database</title><style>
+:root{--ink:#1b1f2a;--mut:#667;--pri:#2d5bff;--bd:#dde1ea}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 'Segoe UI',system-ui,Roboto,sans-serif;color:var(--ink);background:#f6f7fb}
+header.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--bd);padding:8px 16px;display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;font-size:.88rem}
+header.top a{color:#223;text-decoration:none;padding:3px 8px;border-radius:6px}
+header.top a:hover,header.top a.on{background:#eef2ff;color:var(--pri)}
+header.top b{margin-right:6px}
+main{max-width:1000px;margin:0 auto;padding:22px 16px 70px}
+article{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:22px 30px}
+h1{font-size:1.9rem;border-bottom:3px solid var(--pri);padding-bottom:6px;margin-top:0}
+h2{font-size:1.4rem;margin-top:1.8em;border-bottom:1px solid var(--bd);padding-bottom:3px}
+h3{font-size:1.15rem;margin-top:1.4em;color:#1d3fcf}
+table{border-collapse:collapse;margin:12px 0;width:100%;font-size:.93rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--bd);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:#eef2ff} tr:nth-child(even) td{background:#fafbff}
+code{font-family:Consolas,Menlo,monospace;background:#f1f3f9;padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:#f1f3f9;border:1px solid var(--bd);border-radius:8px;padding:10px 12px;overflow:auto}
+pre code{background:none;padding:0}
+pre.mermaid{background:#fff;text-align:center;border:1px dashed #cbd3e6}
+blockquote{margin:12px 0;padding:8px 14px;border-left:5px solid #f0a020;background:#fff8e8;border-radius:6px}
+details{margin:8px 0;padding:6px 12px;border:1px solid var(--bd);border-radius:8px;background:#fcfcff}
+summary{cursor:pointer;font-weight:600}
+.hero{background:linear-gradient(135deg,#2d5bff,#6a3df0);color:#fff;border-radius:14px;padding:28px 30px;margin-bottom:22px}
+.hero h1{border:0;color:#fff;margin:0 0 4px;font-size:2rem}
+.hero p{margin:4px 0;opacity:.92}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{display:block;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--pri);box-shadow:0 2px 10px rgba(45,91,255,.15)}
+.card b{display:block;color:var(--pri)} .card span{font-size:.88rem;color:var(--mut)}
+.card.big{background:#eef2ff;border-color:#b8c6ff}
+.gh{margin:26px 0 2px;font-size:1.2rem} .gs{color:var(--mut);margin:0 0 10px;font-size:.92rem}
+.pager{display:flex;justify-content:space-between;margin-top:18px;gap:10px}
+.pager a{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:8px 14px;text-decoration:none;color:var(--pri)}
+@media print{header.top,.pager{display:none}article{border:0;padding:0}}
+</style></head><body>
+<header class="top"><b>📚 Advanced DB</b><a href="../index.html" class="">Home</a><a href="00_analysis.html" class="">Analysis</a><a href="03_study_plan.html" class="">Study plan</a><a href="01_how_to_score_more.html" class="">How to score more</a><a href="unit_01_eer_relational.html" class="">Unit 1</a><a href="unit_02_object_db.html" class="">Unit 2</a><a href="unit_03_query_processing.html" class="">Unit 3</a><a href="unit_04_distributed_nosql_bigdata.html" class="">Unit 4</a><a href="unit_05_advanced_models.html" class="">Unit 5</a><a href="answers_unit_01_eer_relational.html" class="">Answers · Unit 1</a><a href="answers_unit_02_object_db.html" class="">Answers · Unit 2</a><a href="answers_unit_03_query_processing.html" class="">Answers · Unit 3</a><a href="answers_unit_04_distributed_nosql_bigdata.html" class="">Answers · Unit 4</a><a href="answers_unit_05_advanced_models.html" class="">Answers · Unit 5</a><a href="02_cheat_sheet.html" class="">Cheat sheet</a><a href="short_questions.html" class="on">Short questions</a><a href="flashcards.html" class="">Flashcards</a><a href="../quiz/quiz.html">MCQ Quiz</a></header><main><article><h1 id="rapid-fire-short-questions-click-to-reveal">Rapid-Fire Short
+Questions (click to reveal)</h1>
+<p>Try to answer aloud or in writing <strong>before</strong>
+opening.</p>
+<h2 id="unit-1--eer-relational-files">Unit 1 — EER, Relational,
+Files</h2>
+<details><summary>1. Define specialization and generalization in one line each.</summary>
+
+<p><strong>Specialization</strong> = top-down: split a superclass into
+subclasses by distinguishing features. <strong>Generalization</strong> =
+bottom-up: merge classes with common features into a superclass.</p>
+</details>
+
+<details><summary>2. Name the two main constraints on specialization/generalization.</summary>
+
+<p><strong>Disjointness (disjoint d / overlapping o)</strong> and
+<strong>Completeness (total — double line / partial — single
+line)</strong>.</p>
+</details>
+
+<details><summary>3. What is a union type (category)? Give an example.</summary>
+
+<p>Subclass whose members come from the <strong>union of different
+superclasses</strong>; OWNER ⊂ PERSON ∪ COMPANY ∪ BANK (a member is in
+only one superclass).</p>
+</details>
+
+<details><summary>4. What is aggregation?</summary>
+
+<p>Treating a <strong>relationship + its entities as a single
+higher-level entity</strong> so it can participate in another
+relationship ("part-of").</p>
+</details>
+
+<details><summary>5. Which EER→relational option for overlapping, partial specialization?</summary>
+
+<p><strong>8A</strong> (superclass + subclass tables) or
+<strong>8D</strong> (single table with Boolean flags). Not 8B.</p>
+</details>
+
+<details><summary>6. Where does the FK go in a 1:N relationship?</summary>
+
+<p>On the <strong>N side</strong>.</p>
+</details>
+
+<details><summary>7. How do you map a multivalued attribute?</summary>
+
+<p>A <strong>new relation</strong> (attribute + FK to owner); PK = (FK,
+attribute).</p>
+</details>
+
+<details><summary>8. What is hashing and its main limitation?</summary>
+
+<p>Computing a record's address with h(K) (e.g., K mod M) → ~1 access
+for equality search. <strong>Limitation:</strong> collisions; unsuitable
+for range queries.</p>
+</details>
+
+<details><summary>9. Name 3 collision resolution techniques.</summary>
+
+<p><strong>Open addressing (linear probing), chaining, multiple
+hashing.</strong></p>
+</details>
+
+<details><summary>10. Dense vs sparse index?</summary>
+
+<p>Dense: entry for <strong>every record</strong>; sparse: entry for
+<strong>only some (one per block)</strong>. Primary index is sparse.</p>
+</details>
+
+<details><summary>11. What is a multilevel index and its search cost?</summary>
+
+<p>Index built on the first-level index (repeat until 1 block). Cost =
+<strong>t + 1</strong> block accesses (t = levels).</p>
+</details>
+
+<details><summary>12. B-tree vs B+-tree?</summary>
+
+<p>B+-tree stores data pointers <strong>only in leaves</strong>, leaves
+are <strong>linked</strong> (range queries), higher fan-out.</p>
+</details>
+
+<details><summary>13. Primary file organization — name the types.</summary>
+
+<p><strong>Heap, sorted (sequential), hashed</strong> (also
+clustered).</p>
+</details>
+
+<details><summary>14. Compute: r = 30,000, B = 1024, R = 100. bfr and blocks?</summary>
+
+<p>bfr = ⌊1024/100⌋ = <strong>10</strong>; b = 30,000/10 =
+<strong>3000</strong>.</p>
+</details>
+
+<h2 id="unit-2--object-db">Unit 2 — Object DB</h2>
+<details><summary>15. What is an OID?</summary>
+
+<p>System-generated <strong>unique, immutable</strong> object
+identifier, independent of attribute values.</p>
+</details>
+
+<details><summary>16. List the type constructors.</summary>
+
+<p><strong>Atom, struct (tuple), set, bag, list, array.</strong></p>
+</details>
+
+<details><summary>17. Set vs bag vs list?</summary>
+
+<p>Set: unordered, no duplicates; Bag: unordered, duplicates; List:
+ordered, duplicates.</p>
+</details>
+
+<details><summary>18. What does ODMG consist of?</summary>
+
+<p><strong>Object model, ODL, OQL, language bindings (C++, Java,
+Smalltalk).</strong></p>
+</details>
+
+<details><summary>19. Object vs literal in ODMG?</summary>
+
+<p>Object has <strong>OID</strong>, mutable; literal has <strong>no
+OID</strong>, immutable.</p>
+</details>
+
+<details><summary>20. What is the extent of a class?</summary>
+
+<p>The <strong>set of all current instances</strong> of that class.</p>
+</details>
+
+<details><summary>21. What are the two ways of making an object persistent in ODMG?</summary>
+
+<p><strong>Naming</strong> (give a unique persistent name = entry point)
+and <strong>reachability</strong> (reachable from a persistent
+object).</p>
+</details>
+
+<details><summary>22. Write an OQL query: names of employees in "Research".</summary>
+
+<p><code>SELECT e.name FROM e IN all_employees WHERE e.works_for.dname = "Research";</code></p>
+</details>
+
+<details><summary>23. Name 4 object features added to SQL (SQL:1999).</summary>
+
+<p><strong>UDTs, REF types, collection types (ARRAY/MULTISET),
+inheritance (UNDER), methods, LOBs.</strong></p>
+</details>
+
+<details><summary>24. OODB vs ORDB in one line?</summary>
+
+<p>OODB = pure object model (OQL/ODL, OIDs); ORDB = relational model
+extended with objects (SQL).</p>
+</details>
+
+<h2 id="unit-3--query-processing">Unit 3 — Query Processing</h2>
+<details><summary>25. List query processing steps.</summary>
+
+<p>Scan/parse/validate → translate to relational algebra (query tree) →
+optimize → code generation → runtime execution.</p>
+</details>
+
+<details><summary>26. Why convert SQL to relational algebra?</summary>
+
+<p>Algebra is procedural, has equivalence rules, maps to algorithms,
+gives a tree for optimization &amp; cost estimation.</p>
+</details>
+
+<details><summary>27. What is heuristic optimization?</summary>
+
+<p>Rule-based transformation of the query tree to a cheaper equivalent
+<strong>without cost estimates</strong>: select/project early, join
+late.</p>
+</details>
+
+<details><summary>28. List the 6 heuristic steps.</summary>
+
+<p>1 Break up selects · 2 Push selects down · 3 Rearrange leaves (most
+restrictive first) · 4 × + σ → ⋈ · 5 Push projects down · 6 Identify
+pipelining subtrees.</p>
+</details>
+
+<details><summary>29. What is a query tree?</summary>
+
+<p>Tree with <strong>relations as leaves</strong> and <strong>algebra
+operations as internal nodes</strong>; root gives the result; executed
+bottom-up.</p>
+</details>
+
+<details><summary>30. Define cost-based optimization & its cost components.</summary>
+
+<p>Choose cheapest plan using catalog statistics. Components:
+<strong>disk access, storage, computation, memory,
+communication</strong>.</p>
+</details>
+
+<details><summary>31. Compute nested-loop join cost: b_R=2000, b_S=10, nB=3 (S outer).</summary>
+
+<p>10 + ⌈10/1⌉×2000 = <strong>20,010</strong> (R outer = 22,000).</p>
+</details>
+
+<details><summary>32. Difference between query processing and query optimization?</summary>
+
+<p>Processing = whole pipeline; optimization = one step choosing the
+cheapest plan.</p>
+</details>
+
+<details><summary>33. Pipelining vs materialization?</summary>
+
+<p>Pipelining passes tuples directly to next operator; materialization
+stores intermediate results on disk.</p>
+</details>
+
+<h2 id="unit-4--distributed-nosql-big-data">Unit 4 — Distributed, NoSQL,
+Big Data</h2>
+<details><summary>34. Define a distributed database.</summary>
+
+<p>Collection of <strong>logically related databases spread over a
+computer network</strong>, managed by a DDBMS giving transparency.</p>
+</details>
+
+<details><summary>35. List advantages of DDB.</summary>
+
+<p>Local autonomy, availability, reliability, performance,
+scalability/expansion, data sharing.</p>
+</details>
+
+<details><summary>36. List types of transparency.</summary>
+
+<p>Distribution (location+naming), replication, fragmentation,
+concurrency, failure, migration, performance, design/execution.</p>
+</details>
+
+<details><summary>37. Horizontal vs vertical fragmentation?</summary>
+
+<p>Horizontal = rows by σ, rebuilt by UNION; vertical = columns by π
+(with PK), rebuilt by JOIN.</p>
+</details>
+
+<details><summary>38. Rules for correct fragmentation?</summary>
+
+<p><strong>Completeness, reconstruction, disjointness.</strong></p>
+</details>
+
+<details><summary>39. Types of replication?</summary>
+
+<p><strong>No replication, full replication, partial
+replication.</strong></p>
+</details>
+
+<details><summary>40. Name DDB architectures.</summary>
+
+<p>Parallel (shared-memory/disk/nothing),
+<strong>client–server</strong>, <strong>peer-to-peer</strong>,
+<strong>federated/multidatabase</strong>.</p>
+</details>
+
+<details><summary>41. Homogeneous vs heterogeneous DDBS?</summary>
+
+<p>Same DBMS at all sites vs different DBMSs/data models.</p>
+</details>
+
+<details><summary>42. State the CAP theorem.</summary>
+
+<p>A distributed system can guarantee <strong>at most two</strong> of
+<strong>Consistency, Availability, Partition tolerance</strong>.</p>
+</details>
+
+<details><summary>43. CP vs AP examples?</summary>
+
+<p>CP: MongoDB, HBase, Redis. AP: Cassandra, DynamoDB, CouchDB. CA:
+single-node RDBMS.</p>
+</details>
+
+<details><summary>44. Characteristics of NoSQL?</summary>
+
+<p>Horizontal scalability (sharding), availability/replication/eventual
+consistency, schema-less, limited query language, versioning, BASE.</p>
+</details>
+
+<details><summary>45. Four NoSQL categories with examples?</summary>
+
+<p>Document (MongoDB), key-value (Redis/DynamoDB), column
+(Cassandra/HBase), graph (Neo4j).</p>
+</details>
+
+<details><summary>46. ACID vs BASE?</summary>
+
+<p>ACID = Atomicity, Consistency, Isolation, Durability (strong); BASE =
+Basically Available, Soft state, Eventual consistency.</p>
+</details>
+
+<details><summary>47. What are the 3 V's of Big Data?</summary>
+
+<p><strong>Volume, Velocity, Variety.</strong></p>
+</details>
+
+<details><summary>48. What are map and reduce functions?</summary>
+
+<p>map(k1,v1) → list(k2,v2); reduce(k2, list(v2)) → list(v3). Framework
+does shuffle &amp; sort in between.</p>
+</details>
+
+<details><summary>49. Word count result for "a b a c b a"?</summary>
+
+<p><strong>a 3, b 2, c 1.</strong></p>
+</details>
+
+<details><summary>50. Components of Hadoop?</summary>
+
+<p><strong>HDFS, YARN, MapReduce, Hadoop Common</strong>; ecosystem:
+Hive, Pig, HBase, Sqoop, Spark.</p>
+</details>
+
+<details><summary>51. NameNode vs DataNode?</summary>
+
+<p>NameNode = master, stores metadata; DataNodes = store blocks (128 MB,
+replicated ×3).</p>
+</details>
+
+<h2 id="unit-5--advanced-models">Unit 5 — Advanced Models</h2>
+<details><summary>52. Define active database and ECA.</summary>
+
+<p>DBMS with rules that fire automatically on events: <strong>Event →
+Condition → Action</strong>.</p>
+</details>
+
+<details><summary>53. What is a trigger? Give uses.</summary>
+
+<p>Stored rule fired automatically by an event. Uses: integrity/business
+rules, auditing, derived data, notifications, security, replication.</p>
+</details>
+
+<details><summary>54. Write the skeleton of CREATE TRIGGER.</summary>
+
+<p><code>CREATE TRIGGER t {BEFORE|AFTER} {INSERT|UPDATE|DELETE} ON tbl FOR EACH ROW WHEN (cond) BEGIN ... END;</code></p>
+</details>
+
+<details><summary>55. Valid time vs transaction time?</summary>
+
+<p>Valid = when true in the real world (user-supplied); transaction =
+when stored in DB (system-supplied). Both = bitemporal.</p>
+</details>
+
+<details><summary>56. How do spatial DBs differ from regular DBs?</summary>
+
+<p>Geometric types, spatial operators (topological/directional/metric),
+spatial indexes (R-tree), map output, GIS applications.</p>
+</details>
+
+<details><summary>57. Types of spatial analysis?</summary>
+
+<p>Measurements, spatial analysis/statistics, flow analysis, location
+analysis, terrain analysis, search.</p>
+</details>
+
+<details><summary>58. What is an R-tree?</summary>
+
+<p>Spatial index grouping nearby objects into nested <strong>minimum
+bounding rectangles (MBRs)</strong>.</p>
+</details>
+
+<details><summary>59. Define multimedia DB.</summary>
+
+<p>Stores text, images, audio, video, graphics; supports content-based
+retrieval, similarity search, synchronization.</p>
+</details>
+
+<details><summary>60. Facts vs rules in a deductive DB?</summary>
+
+<p>Facts = stored data (EDB); rules = inference definitions (IDB), e.g.,
+<code>ancestor(X,Y) :- parent(X,Z), ancestor(Z,Y).</code></p>
+</details>
+
+<details><summary>61. Define precision and recall.</summary>
+
+<p>Precision = relevant retrieved / retrieved; Recall = relevant
+retrieved / all relevant.</p>
+</details>
+
+<details><summary>62. What is an inverted index?</summary>
+
+<p>Maps each <strong>term → list of documents</strong> containing
+it.</p>
+</details>
+
+<details><summary>63. What is PageRank?</summary>
+
+<p>Link-analysis ranking: a page is important if important pages link to
+it.</p>
+</details>
+</article><div class="pager"><a href="02_cheat_sheet.html">← Cheat sheet</a><a href="flashcards.html">Flashcards →</a></div></main>
+<script src="../assets/mermaid.min.js"></script><script>
+mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral'});
+(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
+for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;
+try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
+document.body.setAttribute('data-done','1')})();</script></body></html>
