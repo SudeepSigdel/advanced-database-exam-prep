@@ -276,6 +276,20 @@ article h3{color:var(--ink)}
 /* diagrams are drawn light; in the dark theme they are flipped to sit on the page */
 [data-theme=dark] .fig{background:#fbf7ee;border-color:#46433d;filter:invert(.9) hue-rotate(180deg) sepia(.15)}
 
+.side a.two{display:block}
+.side a small{display:block;font-size:.72rem;font-weight:400;color:var(--faint)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line-strong);margin-bottom:18px}
+.tabs a{padding:8px 4px;color:var(--muted);font-weight:700;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a small{display:block;font-weight:400;font-size:.74rem;color:var(--faint)}
+.tabs a.on{color:var(--ink);border-bottom-color:var(--accent)}
+.tabs a:hover{text-decoration:none;color:var(--ink)}
+.callout.plain{border-left:0;padding-left:0;font-size:1.08rem}
+details.map{border:0;margin:18px 0}
+details.map summary{padding:8px 0;font-size:1.05rem}
+details.map>*:not(summary){padding:0}
+details.map[open] summary{background:none;border:0}
+@media print{.tabs,details.map{display:none}}
+
 @media(max-width:900px){
   .menu{display:inline-block}
   .side{transform:translateX(-100%);transition:transform .2s;z-index:40}

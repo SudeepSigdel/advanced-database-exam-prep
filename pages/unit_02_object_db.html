@@ -7,19 +7,25 @@ d.style.setProperty('--fs',(localStorage.getItem('adb:fs')||17)+'px');})();</scr
 <div class="search"><input id="q" type="search" placeholder="Search notes  ( / )" autocomplete="off" aria-label="Search"><div id="qr" hidden></div></div>
 <button class="ibtn" data-act="smaller" title="Smaller text">A−</button><button class="ibtn" data-act="bigger" title="Bigger text">A+</button>
 <button class="ibtn" data-act="theme" title="Light or dark">◐</button></header>
-<nav class="side"><a href="../index.html" class="">Home</a><h4>Learn</h4><a href="../pages/unit_01_eer_relational.html" class=""><i class="dot u1">1</i>EER &amp; Relational Model</a><a href="../pages/unit_02_object_db.html" class="on"><i class="dot u2">2</i>Object &amp; Object-Relational</a><a href="../pages/unit_03_query_processing.html" class=""><i class="dot u3">3</i>Query Processing</a><a href="../pages/unit_04_distributed_nosql_bigdata.html" class=""><i class="dot u4">4</i>Distributed, NoSQL, Big Data</a><a href="../pages/unit_05_advanced_models.html" class=""><i class="dot u5">5</i>Advanced Models</a><h4>Important questions</h4><a href="../pages/answers_unit_01_eer_relational.html" class=""><i class="dot u1">1</i>EER &amp; Relational Model</a><a href="../pages/answers_unit_02_object_db.html" class=""><i class="dot u2">2</i>Object &amp; Object-Relational</a><a href="../pages/answers_unit_03_query_processing.html" class=""><i class="dot u3">3</i>Query Processing</a><a href="../pages/answers_unit_04_distributed_nosql_bigdata.html" class=""><i class="dot u4">4</i>Distributed, NoSQL, Big Data</a><a href="../pages/answers_unit_05_advanced_models.html" class=""><i class="dot u5">5</i>Advanced Models</a><h4>Revise &amp; test</h4><a href="../pages/02_cheat_sheet.html" class="">Last-day revision sheet</a><a href="../pages/flashcards.html" class="">Flashcards</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../quiz/quiz.html" class="">MCQ quiz</a><a href="../pages/my_notes.html" class="">My highlights &amp; notes</a><h4>Exam</h4><a href="../pages/00_analysis.html" class="">Paper analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><a href="../STUDY_GUIDE.html" class="">Everything on one page</a></nav>
-<main class="has-toc"><div class="doc"><article><div class="hero"><span class="kicker">Unit 2 · 10 hours · asked in 4/4 papers</span><h1>Object and Object Relational Databases</h1>
+<nav class="side"><a href="../index.html" class="">Home</a><h4>Units (notes and questions)</h4><a href="../pages/unit_01_eer_relational.html" class=""><i class="dot">1</i>EER &amp; Relational Model</a><a href="../pages/unit_02_object_db.html" class="on"><i class="dot">2</i>Object &amp; Object-Relational</a><a href="../pages/unit_03_query_processing.html" class=""><i class="dot">3</i>Query Processing</a><a href="../pages/unit_04_distributed_nosql_bigdata.html" class=""><i class="dot">4</i>Distributed, NoSQL, Big Data</a><a href="../pages/unit_05_advanced_models.html" class=""><i class="dot">5</i>Advanced Models</a><h4>After studying</h4><a href="../pages/02_cheat_sheet.html" class="two ">Revision sheet<small>Everything on one page</small></a><a href="../pages/flashcards.html" class="two ">Flashcards<small>Remember the terms</small></a><a href="../pages/short_questions.html" class="two ">Short questions<small>One-line answers</small></a><a href="../quiz/quiz.html" class="two ">Quiz<small>Multiple choice, scored</small></a><a href="../pages/my_notes.html" class="two ">My highlights<small>What you marked</small></a><h4>About the exam</h4><a href="../pages/00_analysis.html" class="">Paper analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><a href="../STUDY_GUIDE.html" class="">Printable full guide</a></nav>
+<main class="has-toc"><div class="doc"><article><nav class="tabs"><a href="unit_02_object_db.html" class="on">1. Notes<small>Understand it</small></a><a href="answers_unit_02_object_db.html" class="">2. Questions and answers<small>Practise it</small></a></nav><div class="hero"><span class="kicker">Unit 2 · 10 hours · asked in 4/4 papers</span><h1>Object and Object Relational Databases</h1>
 <p>Focus on: ODMG model, object concepts, type constructors, OODB vs ORDB.</p>
 <div class="modes"><div class="seg" role="group" aria-label="Reading mode">
 <button data-mode="learn">Learn</button><button data-mode="revise">Revise</button><button data-mode="recall">Recall test</button></div>
 <label class="chk"><input type="checkbox" id="onlymust"> Must-know only</label>
-<a class="btn" href="answers_unit_02_object_db.html">Important questions →</a></div>
+</div>
 <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div></div>
 <p class="help"><b>Learn</b> shows everything. <b>Revise</b> keeps the one-line summaries, tables, diagrams and memory hooks. <b>Recall test</b> hides key terms until you click them. Select any text to highlight it or attach a note.</p><p><strong>Unit map:</strong> why objects → object concepts →
 persistence → objects inside SQL → the ODMG standard (model, ODL, OQL,
 bindings) → design.</p>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["Object concepts"] --&gt; B["SQL with objects (ORDB)"]&#10;  A --&gt; C["ODMG standard (OODB)"]&#10;  C --&gt; M["Object model"]&#10;  C --&gt; D["ODL"]&#10;  C --&gt; Q["OQL"]&#10;  C --&gt; L["Language bindings"]</pre></figure>
-<section class="topic must" id="object-database-concepts" data-sec="object-database-concepts"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080, 2079</span></div><h2>Object database concepts</h2><div class="callout key"><span class="cl">In one line</span>
+<details class="map" open><summary>What is in this unit</summary><div class="tw"><table><thead><tr><th>Topic</th><th>What it is about</th><th>Priority</th></tr></thead><tbody><tr><td><a href="#object-database-concepts">Object database concepts</a></td><td>Store things the way a Java or C++ program sees them: objects with data and actions, not flat rows.</td><td>Must know</td></tr><tr><td><a href="#type-constructors">Type constructors</a></td><td>Building blocks for making big data shapes out of small values: records, sets, lists.</td><td>Must know</td></tr><tr><td><a href="#persistence-naming-and-reachability">Persistence: naming and reachability</a></td><td>How an object survives after the program ends: give it a name, or link it to something that has one.</td><td>Important</td></tr><tr><td><a href="#object-features-in-sql-object-relational">Object features in SQL (object-relational)</a></td><td>Keep SQL and tables, and let columns and rows behave a bit like objects.</td><td>Must know</td></tr><tr><td><a href="#oodb-vs-ordb">OODB vs ORDB</a></td><td>A new object-only database against an old table database that learned object tricks.</td><td>Must know</td></tr><tr><td><a href="#odmg-object-model">ODMG object model</a></td><td>The agreed rulebook for what an object database contains, so products behave alike.</td><td>Must know</td></tr><tr><td><a href="#object-definition-language-odl">Object Definition Language (ODL)</a></td><td>How you write down the classes: the object version of CREATE TABLE.</td><td>Must know</td></tr><tr><td><a href="#graphical-notation-for-odl-schemas">Graphical notation for ODL schemas</a></td><td>How you draw those classes and the links between them.</td><td>Important</td></tr><tr><td><a href="#object-query-language-oql">Object Query Language (OQL)</a></td><td>How you ask questions: SQL-like, but you follow links with dots instead of joining.</td><td>Must know</td></tr><tr><td><a href="#language-binding-in-odmg">Language binding in ODMG</a></td><td>The bridge that lets C++, Java or Smalltalk code use the database directly.</td><td>Basics</td></tr><tr><td><a href="#object-database-conceptual-design">Object database conceptual design</a></td><td>Planning an object database: decide the classes, their links and what they can do.</td><td>Basics</td></tr></tbody></table></div></details><section class="topic must" id="object-database-concepts" data-sec="object-database-concepts"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080, 2079</span></div><h2>Object database concepts</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Store things the way a Java or C++ program sees them: objects with
+data and actions, not flat rows.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>An object database stores <mark>objects = state (data) + behaviour
 (methods)</mark>, each with a permanent <strong>identity
@@ -144,7 +150,13 @@ binding</strong></td>
 <p><strong>"I-E-I-P-P"</strong>: Identity, Encapsulation, Inheritance,
 Polymorphism, Persistence are the five words an examiner looks for.</p>
 </div>
-</section><section class="topic must" id="type-constructors" data-sec="type-constructors"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081</span></div><h2>Type constructors</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="type-constructors" data-sec="type-constructors"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081</span></div><h2>Type constructors</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Building blocks for making big data shapes out of small values:
+records, sets, lists.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Type constructors are <mark>operators that build complex types from
 simpler ones</mark>, and they can be <strong>nested</strong> to any
@@ -226,7 +238,13 @@ depth.</p>
 <p><strong>A-S-S-B-L-A</strong>: Atom, Struct, Set, Bag, List,
 Array.</p>
 </div>
-</section><section class="topic imp" id="persistence-naming-and-reachability" data-sec="persistence-naming-and-reachability"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2082</span></div><h2>Persistence: naming and reachability</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic imp" id="persistence-naming-and-reachability" data-sec="persistence-naming-and-reachability"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2082</span></div><h2>Persistence: naming and reachability</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>How an object survives after the program ends: give it a name, or
+link it to something that has one.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>A <strong>transient</strong> object dies with the program; a
 <strong>persistent</strong> one is stored. An object becomes persistent
@@ -270,7 +288,13 @@ d-&gt;has_emps.add(e1);                   // e1 persistent by reachability</code
 <p>Naming = a <strong>nameplate</strong> on the door. Reachability =
 <strong>friends of a member get in</strong>.</p>
 </div>
-</section><section class="topic must" id="object-features-in-sql-object-relational" data-sec="object-features-in-sql-object-relational"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>Object features in SQL (object-relational)</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="object-features-in-sql-object-relational" data-sec="object-features-in-sql-object-relational"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>Object features in SQL (object-relational)</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Keep SQL and tables, and let columns and rows behave a bit like
+objects.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Instead of replacing SQL, <mark>SQL:1999 and later add object
 features to relational tables</mark> → <strong>ORDBMS</strong>.</p>
@@ -342,7 +366,13 @@ CREATE TABLE student OF StudentType UNDER person;
 
 SELECT p.name, p.address.city FROM person p WHERE p.address.city = &#39;Pokhara&#39;;</code></pre>
 <figure class="fig"><pre class="mermaid">classDiagram&#10;  class PersonType {&#10;    name&#10;    address&#10;  }&#10;  class StudentType {&#10;    major&#10;    marks&#10;  }&#10;  PersonType &lt;|-- StudentType : UNDER</pre></figure>
-</section><section class="topic must" id="oodb-vs-ordb" data-sec="oodb-vs-ordb"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080</span></div><h2>OODB vs ORDB</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="oodb-vs-ordb" data-sec="oodb-vs-ordb"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080</span></div><h2>OODB vs ORDB</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>A new object-only database against an old table database that learned
+object tricks.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p><strong>OODB</strong> starts from objects (a new model).
 <strong>ORDB</strong> starts from tables and adds objects (an
@@ -415,7 +445,13 @@ extension).</p>
 <p>OODB = <strong>revolution</strong>. ORDB =
 <strong>evolution</strong>.</p>
 </div>
-</section><section class="topic must" id="odmg-object-model" data-sec="odmg-object-model"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080, 2079</span></div><h2>ODMG object model</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="odmg-object-model" data-sec="odmg-object-model"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080, 2079</span></div><h2>ODMG object model</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The agreed rulebook for what an object database contains, so products
+behave alike.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>ODMG (Object Data Management Group) is the <mark>standard for object
 databases: object model + ODL + OQL + language bindings</mark>.</p>
@@ -519,7 +555,13 @@ transactions</td>
 </tbody>
 </table></div>
 <figure class="fig"><pre class="mermaid">flowchart BT&#10;  C["class Employee"] --&gt;|": behaviour only"| I["interface Object"]&#10;  M["class Manager"] --&gt;|"extends: state and behaviour"| C</pre></figure>
-</section><section class="topic must" id="object-definition-language-odl" data-sec="object-definition-language-odl"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080</span></div><h2>Object Definition Language (ODL)</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="object-definition-language-odl" data-sec="object-definition-language-odl"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080</span></div><h2>Object Definition Language (ODL)</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>How you write down the classes: the object version of CREATE
+TABLE.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>ODL is a <mark>language-independent way to define an object
 schema</mark>: classes, attributes, relationships and operations. It is
@@ -583,7 +625,12 @@ class Manager extends Employee ( extent all_managers )
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic imp" id="graphical-notation-for-odl-schemas" data-sec="graphical-notation-for-odl-schemas"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2082</span></div><h2>Graphical notation for ODL schemas</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic imp" id="graphical-notation-for-odl-schemas" data-sec="graphical-notation-for-odl-schemas"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2082</span></div><h2>Graphical notation for ODL schemas</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>How you draw those classes and the links between them.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Draw <strong>classes as boxes</strong>, <strong>relationships as
 lines</strong> with arrowheads for cardinality, and a <strong>different
@@ -638,13 +685,19 @@ arrow for inheritance</strong>.</p>
 </table></div>
 <figure class="fig"><pre class="mermaid">classDiagram&#10;  class Person {&#10;    &lt;&lt;interface&gt;&gt;&#10;    age()&#10;  }&#10;  class Employee {&#10;    ssn&#10;    name&#10;    give_raise()&#10;  }&#10;  class Department {&#10;    dname&#10;  }&#10;  class Manager {&#10;    bonus&#10;  }&#10;  Person &lt;|.. Employee&#10;  Employee &lt;|-- Manager : extends&#10;  Employee "N" -- "1" Department : works_for / has_emps</pre></figure>
 
-<div class="callout exam"><span class="cl">Write this in the exam</span>
+<div class="callout exam"><span class="cl">Exam tip</span>
 
 <p>Line styles differ between textbooks and slides. Draw the figure,
 then <mark>add a small legend</mark> saying what each symbol means. The
 legend is what protects your marks.</p>
 </div>
-</section><section class="topic must" id="object-query-language-oql" data-sec="object-query-language-oql"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2079</span></div><h2>Object Query Language (OQL)</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="object-query-language-oql" data-sec="object-query-language-oql"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2079</span></div><h2>Object Query Language (OQL)</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>How you ask questions: SQL-like, but you follow links with dots
+instead of joining.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>OQL is SQL-like <strong>select-from-where</strong> over objects. It
 <mark>follows relationships with dot paths instead of joins</mark>.</p>
@@ -730,7 +783,13 @@ COUNT(research_staff);</code></pre>
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic basic" id="language-binding-in-odmg" data-sec="language-binding-in-odmg"><div class="tags"><span class="pri p1">Basics</span></div><h2>Language binding in ODMG</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic basic" id="language-binding-in-odmg" data-sec="language-binding-in-odmg"><div class="tags"><span class="pri p1">Basics</span></div><h2>Language binding in ODMG</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The bridge that lets C++, Java or Smalltalk code use the database
+directly.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>A binding lets a <mark>C++, Java or Smalltalk program use database
 objects directly</mark>, without a mismatch between program types and
@@ -783,7 +842,13 @@ stored types.</p>
 <p>Java binding uses ordinary Java classes with persistence by
 reachability, plus <code>Database.open</code>, <code>bind</code>,
 <code>lookup</code>.</p>
-</section><section class="topic basic" id="object-database-conceptual-design" data-sec="object-database-conceptual-design"><div class="tags"><span class="pri p1">Basics</span></div><h2>Object database conceptual design</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic basic" id="object-database-conceptual-design" data-sec="object-database-conceptual-design"><div class="tags"><span class="pri p1">Basics</span></div><h2>Object database conceptual design</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Planning an object database: decide the classes, their links and what
+they can do.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Like EER design, but <strong>operations (behaviour) are part of the
 schema</strong>, and relationships are references with inverses rather
@@ -869,5 +934,66 @@ than foreign keys.</p>
 </tbody>
 </table></div>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["1 Identify classes"] --&gt; B["2 Attributes"] --&gt; C["3 Relationships + inverses"] --&gt; D["4 Inheritance"] --&gt; E["5 Operations"] --&gt; F["6 Extents and keys"]</pre></figure>
+</section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The pairs in this unit that are easiest to swap by mistake. Cover the
+middle columns and test yourself.</p>
+</div>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Don't mix up</th>
+<th>First one is</th>
+<th>Second one is</th>
+<th>Quick test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OODB</strong> / <strong>ORDB</strong></td>
+<td>Objects only, OQL</td>
+<td>Tables plus object features, SQL</td>
+<td>Is it still tables?</td>
+</tr>
+<tr>
+<td><strong>Object</strong> / <strong>Literal</strong></td>
+<td>Has an OID, can change</td>
+<td>Just a value, never changes</td>
+<td>Does it have an identity?</td>
+</tr>
+<tr>
+<td><strong>Interface</strong> / <strong>Class</strong></td>
+<td>Behaviour only</td>
+<td>Data and behaviour</td>
+<td>Can you create one?</td>
+</tr>
+<tr>
+<td><strong>ODL</strong> / <strong>OQL</strong> /
+<strong>OML</strong></td>
+<td>ODL <strong>defines</strong> the schema</td>
+<td>OQL <strong>asks</strong>; OML <strong>changes</strong> objects</td>
+<td>Define, ask or change?</td>
+</tr>
+<tr>
+<td><strong>Set</strong> / <strong>Bag</strong></td>
+<td>No duplicates</td>
+<td>Duplicates allowed</td>
+<td>Can 5 appear twice?</td>
+</tr>
+<tr>
+<td><strong>List</strong> / <strong>Array</strong></td>
+<td>Ordered, grows freely</td>
+<td>Ordered, reached by position number</td>
+<td>Do you use an index [i]?</td>
+</tr>
+<tr>
+<td><strong>Naming</strong> / <strong>Reachability</strong></td>
+<td>You give it a name</td>
+<td>A named object points to it</td>
+<td>Did you name it yourself?</td>
+</tr>
+</tbody>
+</table></div>
 </section><div class="pager"><a href="unit_01_eer_relational.html"><small>Previous</small>Unit 1 · EER &amp; Relational Model</a><a class="r" href="answers_unit_02_object_db.html"><small>Next</small>Unit 2 important questions</a></div></article><aside class="toc" id="toc"></aside></div></main>
 <script src="../assets/search.js"></script><script src="../assets/mermaid.min.js"></script><script src="../assets/app.js"></script></body></html>

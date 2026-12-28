@@ -7,19 +7,25 @@ d.style.setProperty('--fs',(localStorage.getItem('adb:fs')||17)+'px');})();</scr
 <div class="search"><input id="q" type="search" placeholder="Search notes  ( / )" autocomplete="off" aria-label="Search"><div id="qr" hidden></div></div>
 <button class="ibtn" data-act="smaller" title="Smaller text">A−</button><button class="ibtn" data-act="bigger" title="Bigger text">A+</button>
 <button class="ibtn" data-act="theme" title="Light or dark">◐</button></header>
-<nav class="side"><a href="../index.html" class="">Home</a><h4>Learn</h4><a href="../pages/unit_01_eer_relational.html" class="on"><i class="dot u1">1</i>EER &amp; Relational Model</a><a href="../pages/unit_02_object_db.html" class=""><i class="dot u2">2</i>Object &amp; Object-Relational</a><a href="../pages/unit_03_query_processing.html" class=""><i class="dot u3">3</i>Query Processing</a><a href="../pages/unit_04_distributed_nosql_bigdata.html" class=""><i class="dot u4">4</i>Distributed, NoSQL, Big Data</a><a href="../pages/unit_05_advanced_models.html" class=""><i class="dot u5">5</i>Advanced Models</a><h4>Important questions</h4><a href="../pages/answers_unit_01_eer_relational.html" class=""><i class="dot u1">1</i>EER &amp; Relational Model</a><a href="../pages/answers_unit_02_object_db.html" class=""><i class="dot u2">2</i>Object &amp; Object-Relational</a><a href="../pages/answers_unit_03_query_processing.html" class=""><i class="dot u3">3</i>Query Processing</a><a href="../pages/answers_unit_04_distributed_nosql_bigdata.html" class=""><i class="dot u4">4</i>Distributed, NoSQL, Big Data</a><a href="../pages/answers_unit_05_advanced_models.html" class=""><i class="dot u5">5</i>Advanced Models</a><h4>Revise &amp; test</h4><a href="../pages/02_cheat_sheet.html" class="">Last-day revision sheet</a><a href="../pages/flashcards.html" class="">Flashcards</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../quiz/quiz.html" class="">MCQ quiz</a><a href="../pages/my_notes.html" class="">My highlights &amp; notes</a><h4>Exam</h4><a href="../pages/00_analysis.html" class="">Paper analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><a href="../STUDY_GUIDE.html" class="">Everything on one page</a></nav>
-<main class="has-toc"><div class="doc"><article><div class="hero"><span class="kicker">Unit 1 · 8 hours · asked in 4/4 papers</span><h1>Enhanced Entity Relationship Model and Relational Model</h1>
+<nav class="side"><a href="../index.html" class="">Home</a><h4>Units (notes and questions)</h4><a href="../pages/unit_01_eer_relational.html" class="on"><i class="dot">1</i>EER &amp; Relational Model</a><a href="../pages/unit_02_object_db.html" class=""><i class="dot">2</i>Object &amp; Object-Relational</a><a href="../pages/unit_03_query_processing.html" class=""><i class="dot">3</i>Query Processing</a><a href="../pages/unit_04_distributed_nosql_bigdata.html" class=""><i class="dot">4</i>Distributed, NoSQL, Big Data</a><a href="../pages/unit_05_advanced_models.html" class=""><i class="dot">5</i>Advanced Models</a><h4>After studying</h4><a href="../pages/02_cheat_sheet.html" class="two ">Revision sheet<small>Everything on one page</small></a><a href="../pages/flashcards.html" class="two ">Flashcards<small>Remember the terms</small></a><a href="../pages/short_questions.html" class="two ">Short questions<small>One-line answers</small></a><a href="../quiz/quiz.html" class="two ">Quiz<small>Multiple choice, scored</small></a><a href="../pages/my_notes.html" class="two ">My highlights<small>What you marked</small></a><h4>About the exam</h4><a href="../pages/00_analysis.html" class="">Paper analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><a href="../STUDY_GUIDE.html" class="">Printable full guide</a></nav>
+<main class="has-toc"><div class="doc"><article><nav class="tabs"><a href="unit_01_eer_relational.html" class="on">1. Notes<small>Understand it</small></a><a href="answers_unit_01_eer_relational.html" class="">2. Questions and answers<small>Practise it</small></a></nav><div class="hero"><span class="kicker">Unit 1 · 8 hours · asked in 4/4 papers</span><h1>Enhanced Entity Relationship Model and Relational Model</h1>
 <p>Focus on: EER constraints, aggregation, EER mapping, hashing, indexing.</p>
 <div class="modes"><div class="seg" role="group" aria-label="Reading mode">
 <button data-mode="learn">Learn</button><button data-mode="revise">Revise</button><button data-mode="recall">Recall test</button></div>
 <label class="chk"><input type="checkbox" id="onlymust"> Must-know only</label>
-<a class="btn" href="answers_unit_01_eer_relational.html">Important questions →</a></div>
+</div>
 <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div></div>
 <p class="help"><b>Learn</b> shows everything. <b>Revise</b> keeps the one-line summaries, tables, diagrams and memory hooks. <b>Recall test</b> hides key terms until you click them. Select any text to highlight it or attach a note.</p><p><strong>Unit map:</strong> ER (the base) → EER (adds <em>is-a</em>,
 categories, aggregation) → map it to tables → SQL → how tables are
 stored on disk (files, hashing, indexing).</p>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["ER model"] --&gt; B["EER model"] --&gt; C["Relational tables"] --&gt; D["SQL"] --&gt; E["Files, hashing, indexes"]</pre></figure>
-<section class="topic basic" id="er-model-revised" data-sec="er-model-revised"><div class="tags"><span class="pri p1">Basics</span></div><h2>ER model revised</h2><div class="callout key"><span class="cl">In one line</span>
+<details class="map" open><summary>What is in this unit</summary><div class="tw"><table><thead><tr><th>Topic</th><th>What it is about</th><th>Priority</th></tr></thead><tbody><tr><td><a href="#er-model-revised">ER model revised</a></td><td>Before building a database, draw it: which things exist, what we know about them, and how they connect.</td><td>Basics</td></tr><tr><td><a href="#eer-model-and-its-features">EER model and its features</a></td><td>ER could not say “a secretary is a kind of employee”. EER adds that, and a few related tools.</td><td>Must know</td></tr><tr><td><a href="#superclass-subclass-and-inheritance">Superclass, subclass and inheritance</a></td><td>A general group and a special group inside it. The special one gets everything the general one has, plus extras.</td><td>Must know</td></tr><tr><td><a href="#specialization-vs-generalization">Specialization vs generalization</a></td><td>The same family tree built two ways: split one big group, or join small groups into a big one.</td><td>Must know</td></tr><tr><td><a href="#constraints-on-specialization-and-generalization">Constraints on specialization and generalization</a></td><td>Two yes/no questions: can someone be in two subgroups at once, and must everyone be in one?</td><td>Must know</td></tr><tr><td><a href="#union-types-categories">Union types (categories)</a></td><td>One role that can be filled by very different things: an owner may be a person, a bank or a company.</td><td>Basics</td></tr><tr><td><a href="#aggregation">Aggregation</a></td><td>Wrap a relationship in a box and treat the box as a single thing, so something else can relate to it.</td><td>Must know</td></tr><tr><td><a href="#relational-model-revised">Relational model revised</a></td><td>Everything is a table. Keys say which row is which and how tables point to each other.</td><td>Basics</td></tr><tr><td><a href="#mapping-er-and-eer-to-relations">Mapping ER and EER to relations</a></td><td>The recipe for turning a diagram into actual tables.</td><td>Must know</td></tr><tr><td><a href="#sql-and-advanced-features">SQL and advanced features</a></td><td>The language used to create tables and ask them questions, plus extras that let the database do more work.</td><td>Basics</td></tr><tr><td><a href="#file-structures-primary-file-organization">File structures: primary file organization</a></td><td>How rows are arranged on disk, like books piled anyhow, sorted on a shelf, or in numbered lockers.</td><td>Important</td></tr><tr><td><a href="#hashing">Hashing</a></td><td>Work out where a record is from its key with a sum, instead of looking for it.</td><td>Must know</td></tr><tr><td><a href="#indexing">Indexing</a></td><td>A short sorted list that says where each record is, like the index of a book.</td><td>Must know</td></tr><tr><td><a href="#multilevel-index-b-tree-and-b-tree">Multilevel index, B-tree and B+ tree</a></td><td>When the index gets big, make an index for the index.</td><td>Important</td></tr></tbody></table></div></details><section class="topic basic" id="er-model-revised" data-sec="er-model-revised"><div class="tags"><span class="pri p1">Basics</span></div><h2>ER model revised</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Before building a database, draw it: which things exist, what we know
+about them, and how they connect.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>An ER model is a picture of data: <strong>entities</strong> (things),
 <strong>attributes</strong> (their properties) and
@@ -96,7 +102,13 @@ owner</td>
 or a relationship connected to another relationship. That is why
 <strong>EER</strong> exists.</p>
 </div>
-</section><section class="topic must" id="eer-model-and-its-features" data-sec="eer-model-and-its-features"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>EER model and its features</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="eer-model-and-its-features" data-sec="eer-model-and-its-features"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>EER model and its features</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>ER could not say “a secretary is a kind of employee”. EER adds that,
+and a few related tools.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p><mark>EER = ER + subclasses/superclasses, inheritance,
 specialization/generalization with constraints, union types and
@@ -162,7 +174,13 @@ aggregation.</mark></p>
 Hari Uses Apps" → Subclass, Inheritance, Specialization, Generalization,
 Constraints, Hierarchy, Union, Aggregation.</p>
 </div>
-</section><section class="topic must" id="superclass-subclass-and-inheritance" data-sec="superclass-subclass-and-inheritance"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082</span></div><h2>Superclass, subclass and inheritance</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="superclass-subclass-and-inheritance" data-sec="superclass-subclass-and-inheritance"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082</span></div><h2>Superclass, subclass and inheritance</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>A general group and a special group inside it. The special one gets
+everything the general one has, plus extras.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>A <strong>subclass</strong> is a meaningful sub-group of a
 <strong>superclass</strong>. Every subclass member <mark>IS-A</mark>
@@ -218,14 +236,20 @@ GPA (local).</p>
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic must" id="specialization-vs-generalization" data-sec="specialization-vs-generalization"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080</span></div><h2>Specialization vs generalization</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="specialization-vs-generalization" data-sec="specialization-vs-generalization"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080</span></div><h2>Specialization vs generalization</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The same family tree built two ways: split one big group, or join
+small groups into a big one.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p><mark>Specialization splits (top-down); generalization gathers
 (bottom-up).</mark> The final diagram can be identical; only the design
 direction differs.</p>
 </div>
 
-<figure class="fig"><pre class="mermaid">flowchart TB&#10;  subgraph S["Specialization: start general, split"]&#10;    direction TB&#10;    E["EMPLOYEE"] --&gt; SE["SECRETARY"]&#10;    E --&gt; EN["ENGINEER"]&#10;  end&#10;  subgraph G["Generalization: start specific, merge"]&#10;    direction BT&#10;    CAR["CAR"] --&gt; V["VEHICLE"]&#10;    TR["TRUCK"] --&gt; V&#10;  end</pre></figure>
+<figure class="fig"><pre class="mermaid">flowchart TB&#10;  subgraph G["Generalization: start specific, merge"]&#10;    direction BT&#10;    CAR["CAR"] --&gt; V["VEHICLE"]&#10;    TR["TRUCK"] --&gt; V&#10;  end&#10;  subgraph S["Specialization: start general, split"]&#10;    direction TB&#10;    E["EMPLOYEE"] --&gt; SE["SECRETARY"]&#10;    E --&gt; EN["ENGINEER"]&#10;  end</pre></figure>
 
 <div class="tw"><table>
 <thead>
@@ -268,7 +292,13 @@ direction differs.</p>
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic must" id="constraints-on-specialization-and-generalization" data-sec="constraints-on-specialization-and-generalization"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081</span></div><h2>Constraints on specialization and generalization</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="constraints-on-specialization-and-generalization" data-sec="constraints-on-specialization-and-generalization"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081</span></div><h2>Constraints on specialization and generalization</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Two yes/no questions: can someone be in two subgroups at once, and
+must everyone be in one?</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Two main constraints: <mark>Disjointness</mark> (can one entity be in
 <strong>several</strong> subclasses?) and <mark>Completeness</mark>
@@ -381,7 +411,13 @@ predicate-defined subclass.</li>
 <strong>independent</strong>: d/o is about <strong>overlap</strong>;
 total/partial is about <strong>completeness</strong>.</p>
 </div>
-</section><section class="topic basic" id="union-types-categories" data-sec="union-types-categories"><div class="tags"><span class="pri p1">Basics</span></div><h2>Union types (categories)</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic basic" id="union-types-categories" data-sec="union-types-categories"><div class="tags"><span class="pri p1">Basics</span></div><h2>Union types (categories)</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>One role that can be filled by very different things: an owner may be
+a person, a bank or a company.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>A <strong>category</strong> is a subclass of the <mark>UNION of
 superclasses of different entity types</mark>. Each member comes from
@@ -430,7 +466,13 @@ company. An owner inherits the attributes of only the one it actually is
 </table></div>
 <p>A category can be <strong>total</strong> (holds every entity of the
 union) or <strong>partial</strong>.</p>
-</section><section class="topic must" id="aggregation" data-sec="aggregation"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>Aggregation</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="aggregation" data-sec="aggregation"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>Aggregation</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Wrap a relationship in a box and treat the box as a single thing, so
+something else can relate to it.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p><mark>Aggregation treats a relationship, with its participating
 entities, as one higher-level entity</mark> so it can take part in
@@ -498,7 +540,13 @@ the project.</p>
 join <strong>in one fact</strong>; aggregation means one relationship
 happens first and another relates <strong>to it</strong>.</p>
 </div>
-</section><section class="topic basic" id="relational-model-revised" data-sec="relational-model-revised"><div class="tags"><span class="pri p1">Basics</span></div><h2>Relational model revised</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic basic" id="relational-model-revised" data-sec="relational-model-revised"><div class="tags"><span class="pri p1">Basics</span></div><h2>Relational model revised</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Everything is a table. Keys say which row is which and how tables
+point to each other.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Data is stored in <strong>relations (tables)</strong>; rows are
 <strong>tuples</strong>, columns are <strong>attributes</strong>.</p>
@@ -596,7 +644,12 @@ happens first and another relates <strong>to it</strong>.</p>
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic must" id="mapping-er-and-eer-to-relations" data-sec="mapping-er-and-eer-to-relations"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2079</span></div><h2>Mapping ER and EER to relations</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="mapping-er-and-eer-to-relations" data-sec="mapping-er-and-eer-to-relations"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2079</span></div><h2>Mapping ER and EER to relations</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The recipe for turning a diagram into actual tables.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>ER part: <strong>7 steps</strong>. EER part: <mark>options 8A, 8B,
 8C, 8D</mark> for specialization and <strong>step 9</strong> for union
@@ -715,7 +768,13 @@ lost.</li>
 <p><strong>A = All cases. B = only if Both total (and disjoint). C = one
 tyPe Column. D = many Digital flags.</strong></p>
 </div>
-</section><section class="topic basic" id="sql-and-advanced-features" data-sec="sql-and-advanced-features"><div class="tags"><span class="pri p1">Basics</span></div><h2>SQL and advanced features</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic basic" id="sql-and-advanced-features" data-sec="sql-and-advanced-features"><div class="tags"><span class="pri p1">Basics</span></div><h2>SQL and advanced features</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The language used to create tables and ask them questions, plus
+extras that let the database do more work.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>SQL has DDL (define), DML (query and change), DCL (grant) and TCL
 (commit), plus advanced features such as views, triggers and
@@ -788,7 +847,13 @@ GROUP BY d.dname HAVING COUNT(*) &gt; 5;</code></pre>
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic imp" id="file-structures-primary-file-organization" data-sec="file-structures-primary-file-organization"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2080</span></div><h2>File structures: primary file organization</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic imp" id="file-structures-primary-file-organization" data-sec="file-structures-primary-file-organization"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2080</span></div><h2>File structures: primary file organization</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>How rows are arranged on disk, like books piled anyhow, sorted on a
+shelf, or in numbered lockers.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p><mark>Primary file organization decides how records are physically
 placed in disk blocks</mark>, and so how they can be found.</p>
@@ -845,7 +910,13 @@ without moving the records.</p>
 records. Blocking factor <strong>bfr = ⌊B/R⌋ = 10</strong>; blocks
 <strong>b = ⌈r/bfr⌉ = 3000</strong>.</p>
 </div>
-</section><section class="topic must" id="hashing" data-sec="hashing"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080</span></div><h2>Hashing</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="hashing" data-sec="hashing"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080</span></div><h2>Hashing</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Work out where a record is from its key with a sum, instead of
+looking for it.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p><mark>Hashing computes the block address directly from the
 key</mark>, so an equality search needs about <strong>one disk
@@ -982,7 +1053,13 @@ efficiency</h3>
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic must" id="indexing" data-sec="indexing"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2079</span></div><h2>Indexing</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="indexing" data-sec="indexing"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2079</span></div><h2>Indexing</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>A short sorted list that says where each record is, like the index of
+a book.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>An index is a small ordered file of <mark>(key value, pointer)</mark>
 entries, like the index at the back of a book.</p>
@@ -1030,7 +1107,12 @@ update, delete.</p>
 one per block). A file can have only one primary or clustering index,
 but many secondary ones.</p>
 </div>
-</section><section class="topic imp" id="multilevel-index-b-tree-and-b-tree" data-sec="multilevel-index-b-tree-and-b-tree"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2079</span></div><h2>Multilevel index, B-tree and B+ tree</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic imp" id="multilevel-index-b-tree-and-b-tree" data-sec="multilevel-index-b-tree-and-b-tree"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2079</span></div><h2>Multilevel index, B-tree and B+ tree</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>When the index gets big, make an index for the index.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>A multilevel index is <mark>an index on the index</mark>, repeated
 until the top level fits in <strong>one block</strong>. Search cost =
@@ -1093,6 +1175,73 @@ until the top level fits in <strong>one block</strong>. Search cost =
 <tr>
 <td>Lower fan-out, deeper</td>
 <td>Higher fan-out, shallower</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The pairs in this unit that are easiest to swap by mistake. Cover the
+middle columns and test yourself.</p>
+</div>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Don't mix up</th>
+<th>First one is</th>
+<th>Second one is</th>
+<th>Quick test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Specialization</strong> /
+<strong>Generalization</strong></td>
+<td>Split one into many</td>
+<td>Merge many into one</td>
+<td>Did you start with the big group?</td>
+</tr>
+<tr>
+<td><strong>Disjoint</strong> / <strong>Overlapping</strong></td>
+<td>At most one subgroup</td>
+<td>Several allowed</td>
+<td>Can Ram be both?</td>
+</tr>
+<tr>
+<td><strong>Total</strong> / <strong>Partial</strong></td>
+<td>Everyone is in a subgroup</td>
+<td>Some are in none</td>
+<td>Can Ram be in neither?</td>
+</tr>
+<tr>
+<td><strong>Shared subclass</strong> / <strong>Union type</strong></td>
+<td>Member of <strong>all</strong> parents</td>
+<td>Member of <strong>one</strong> parent</td>
+<td>AND or OR?</td>
+</tr>
+<tr>
+<td><strong>Aggregation</strong> / <strong>Specialization</strong></td>
+<td>has-a: boxes a relationship</td>
+<td>is-a: kinds of an entity</td>
+<td>Say “is a”. Does it make sense?</td>
+</tr>
+<tr>
+<td><strong>Primary</strong> / <strong>Secondary index</strong></td>
+<td>On the field the file is sorted by</td>
+<td>On any other field</td>
+<td>Is the file sorted on it?</td>
+</tr>
+<tr>
+<td><strong>Dense</strong> / <strong>Sparse index</strong></td>
+<td>Entry per record</td>
+<td>Entry per block</td>
+<td>Count the entries</td>
+</tr>
+<tr>
+<td><strong>B-tree</strong> / <strong>B+ tree</strong></td>
+<td>Data pointers everywhere</td>
+<td>Data pointers in linked leaves</td>
+<td>Are leaves chained?</td>
 </tr>
 </tbody>
 </table></div>

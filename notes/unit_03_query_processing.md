@@ -7,6 +7,8 @@ flowchart LR
 
 ## Query processing and its steps | must | 2080, 2079
 
+> [!PLAIN] What happens between pressing Enter on a query and seeing the rows.
+
 > [!KEY]
 > Query processing is ==all the work from an SQL statement to its result==: scan, parse, validate, translate, optimize, generate code, execute.
 
@@ -43,6 +45,8 @@ flowchart TD
 
 ## SQL to relational algebra | must | 2082
 
+> [!PLAIN] Turn the wish (SQL) into a list of steps the computer can rearrange and run.
+
 > [!KEY]
 > SQL says **what** you want; algebra says ==how, step by step==, and can be rewritten using equivalence rules.
 
@@ -70,6 +74,8 @@ A query is split into **query blocks**, one per SELECT-FROM-WHERE (with GROUP BY
 
 ## Why optimize a query | must | 2081, 2080, 2079
 
+> [!PLAIN] Two routes give the same answer, but one can be a thousand times slower.
+
 > [!KEY]
 > Many plans give the **same answer** with ==very different cost==; the DBMS, not the user, should pick the cheap one.
 
@@ -87,6 +93,8 @@ A query is split into **query blocks**, one per SELECT-FROM-WHERE (with GROUP BY
 | Select first, then join | EMPLOYEE ⋈ σ(DEPARTMENT) | 1 department joined with 10,000 employees |
 
 ## Query trees and query graphs | must | 2081
+
+> [!PLAIN] A drawing of the steps: tables at the bottom, the answer at the top.
 
 > [!KEY]
 > A query tree shows an algebra expression: ==leaves are tables, inner nodes are operations, the root is the result==. It runs **bottom-up**.
@@ -120,6 +128,8 @@ flowchart LR
 ```
 
 ## Heuristic optimization | must | 2082, 2081, 2080
+
+> [!PLAIN] Rules of thumb: throw away unneeded rows and columns first, combine tables last.
 
 > [!KEY]
 > Transform the query tree with general rules, without computing costs: ==do SELECT and PROJECT early, JOIN late==.
@@ -192,6 +202,8 @@ flowchart BT
 
 ## Transformation rules | imp
 
+> [!PLAIN] The moves you are allowed to make on the tree without changing the answer.
+
 > [!KEY]
 > These are the legal rewrites; each keeps the result the same.
 
@@ -209,6 +221,8 @@ flowchart BT
 | Product to join | σ c (R × S) ≡ R ⋈c S |
 
 ## Choice of query execution plans | imp | 2079
+
+> [!PLAIN] Picking the actual method: use an index or not, which join, in what order.
 
 > [!KEY]
 > An execution plan is the tree **plus** ==an algorithm and access path for every operation==.
@@ -240,6 +254,8 @@ flowchart TD
 | Good for pipelining and index joins | More options, more search effort |
 
 ## Cost-based optimization | must | 2082
+
+> [!PLAIN] Estimate the price of each plan from statistics, then take the cheapest.
 
 > [!KEY]
 > Estimate the cost of several plans from ==catalog statistics== and choose the **cheapest**.
@@ -305,3 +321,16 @@ flowchart LR
 
 > [!REMEMBER]
 > Heuristic = "always wash vegetables before cutting". Cost-based = "check the traffic numbers before choosing a road". Real DBMSs use **both**.
+
+## Which is which | must
+
+> [!PLAIN] The pairs in this unit that are easiest to swap by mistake. Cover the middle columns and test yourself.
+
+| Don't mix up | First one is | Second one is | Quick test |
+|---|---|---|---|
+| **Query processing** / **optimization** | The whole journey | One step: pick the plan | All steps or one? |
+| **Heuristic** / **Cost-based** | Rules of thumb | Numbers from statistics | Is anything calculated? |
+| **Query tree** / **Query graph** | Shows the order of steps | Shows only what connects to what | Is there an order? |
+| **σ select** / **π project** | Keeps some **rows** | Keeps some **columns** | Rows or columns? |
+| **Materialized** / **Pipelined** | Saves results to disk first | Passes rows straight on | Is there a temporary file? |
+| **Left-deep** / **Bushy** | Right side is always a table | Both sides may be joins | Look at the right child |

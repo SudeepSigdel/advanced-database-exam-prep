@@ -11,6 +11,8 @@
 
 ## Active databases and triggers | must | 2082, 2081, 2080, 2079
 
+> [!PLAIN] The database notices something happened and does something by itself.
+
 > [!KEY]
 > An active database ==runs rules automatically when events happen==. A rule follows **Event → Condition → Action (ECA)**.
 
@@ -74,6 +76,8 @@ FOR EACH ROW
 
 ## Temporal databases | imp
 
+> [!PLAIN] Keeps the old values too, with the dates when each was true.
+
 > [!KEY]
 > A temporal database stores ==history: when a fact was true, and when the database knew it==.
 
@@ -115,6 +119,8 @@ flowchart LR
 **Uses:** HR, banking, medical and insurance records, audit. **Standards:** TSQL2, SQL:2011 temporal tables.
 
 ## Spatial databases | must | 2082, 2081, 2079
+
+> [!PLAIN] A database that understands maps: where things are and how near they are.
 
 > [!KEY]
 > A spatial database ==stores and queries objects in space== (points, lines, polygons) with spatial operators and indexes.
@@ -176,6 +182,8 @@ flowchart TD
 
 ## Multimedia databases | imp | 2081
 
+> [!PLAIN] A database for pictures, sound and video that can search by what is inside them.
+
 > [!KEY]
 > A multimedia database manages ==text, images, audio, video and graphics==, and can search them **by content**.
 
@@ -205,6 +213,8 @@ flowchart LR
 **Uses:** medical imaging, digital libraries, video on demand, surveillance, e-commerce.
 
 ## Deductive databases | must | 2082, 2079
+
+> [!PLAIN] You give facts and rules, and it works out answers nobody typed in.
 
 > [!KEY]
 > Facts **+** rules **+** an inference engine → ==new facts that were never stored==.
@@ -257,6 +267,8 @@ flowchart LR
 
 ## Information retrieval | imp | 2080
 
+> [!PLAIN] Finding the best documents for some search words.
+
 > [!KEY]
 > IR finds ==relevant documents in unstructured text== for a keyword query and **ranks** them.
 
@@ -300,6 +312,8 @@ flowchart LR
 
 ## Web search | basic
 
+> [!PLAIN] Collect web pages, list which words are where, then put the best pages first.
+
 > [!KEY]
 > Crawl → index → rank. ==Links between pages== are used to judge importance.
 
@@ -323,3 +337,16 @@ flowchart LR
 | Usage | Click and server logs |
 
 **Challenges:** scale, spam, freshness, duplicate pages.
+
+## Which is which | must
+
+> [!PLAIN] The pairs in this unit that are easiest to swap by mistake. Cover the middle columns and test yourself.
+
+| Don't mix up | First one is | Second one is | Quick test |
+|---|---|---|---|
+| **Valid** / **Transaction time** | True in real life | Recorded in the database | World or computer? |
+| **BEFORE** / **AFTER** trigger | Can check or change the new row | Reacts once the change is done | Block it or follow it? |
+| **Row** / **Statement** trigger | Runs once per row | Runs once per command | Is FOR EACH ROW written? |
+| **Facts** / **Rules** | Stored data | Logic that derives data | Is there a `:-`? |
+| **Precision** / **Recall** | Of what I got, how much is right | Of all that is right, how much I got | Divide by retrieved or by relevant? |
+| **Spatial** / **Temporal** | Where | When | Map or calendar? |

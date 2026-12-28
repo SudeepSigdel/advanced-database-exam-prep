@@ -7,18 +7,24 @@ d.style.setProperty('--fs',(localStorage.getItem('adb:fs')||17)+'px');})();</scr
 <div class="search"><input id="q" type="search" placeholder="Search notes  ( / )" autocomplete="off" aria-label="Search"><div id="qr" hidden></div></div>
 <button class="ibtn" data-act="smaller" title="Smaller text">A−</button><button class="ibtn" data-act="bigger" title="Bigger text">A+</button>
 <button class="ibtn" data-act="theme" title="Light or dark">◐</button></header>
-<nav class="side"><a href="../index.html" class="">Home</a><h4>Learn</h4><a href="../pages/unit_01_eer_relational.html" class=""><i class="dot u1">1</i>EER &amp; Relational Model</a><a href="../pages/unit_02_object_db.html" class=""><i class="dot u2">2</i>Object &amp; Object-Relational</a><a href="../pages/unit_03_query_processing.html" class="on"><i class="dot u3">3</i>Query Processing</a><a href="../pages/unit_04_distributed_nosql_bigdata.html" class=""><i class="dot u4">4</i>Distributed, NoSQL, Big Data</a><a href="../pages/unit_05_advanced_models.html" class=""><i class="dot u5">5</i>Advanced Models</a><h4>Important questions</h4><a href="../pages/answers_unit_01_eer_relational.html" class=""><i class="dot u1">1</i>EER &amp; Relational Model</a><a href="../pages/answers_unit_02_object_db.html" class=""><i class="dot u2">2</i>Object &amp; Object-Relational</a><a href="../pages/answers_unit_03_query_processing.html" class=""><i class="dot u3">3</i>Query Processing</a><a href="../pages/answers_unit_04_distributed_nosql_bigdata.html" class=""><i class="dot u4">4</i>Distributed, NoSQL, Big Data</a><a href="../pages/answers_unit_05_advanced_models.html" class=""><i class="dot u5">5</i>Advanced Models</a><h4>Revise &amp; test</h4><a href="../pages/02_cheat_sheet.html" class="">Last-day revision sheet</a><a href="../pages/flashcards.html" class="">Flashcards</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../quiz/quiz.html" class="">MCQ quiz</a><a href="../pages/my_notes.html" class="">My highlights &amp; notes</a><h4>Exam</h4><a href="../pages/00_analysis.html" class="">Paper analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><a href="../STUDY_GUIDE.html" class="">Everything on one page</a></nav>
-<main class="has-toc"><div class="doc"><article><div class="hero"><span class="kicker">Unit 3 · 7 hours · asked in 4/4 papers</span><h1>Query Processing and Optimization</h1>
+<nav class="side"><a href="../index.html" class="">Home</a><h4>Units (notes and questions)</h4><a href="../pages/unit_01_eer_relational.html" class=""><i class="dot">1</i>EER &amp; Relational Model</a><a href="../pages/unit_02_object_db.html" class=""><i class="dot">2</i>Object &amp; Object-Relational</a><a href="../pages/unit_03_query_processing.html" class="on"><i class="dot">3</i>Query Processing</a><a href="../pages/unit_04_distributed_nosql_bigdata.html" class=""><i class="dot">4</i>Distributed, NoSQL, Big Data</a><a href="../pages/unit_05_advanced_models.html" class=""><i class="dot">5</i>Advanced Models</a><h4>After studying</h4><a href="../pages/02_cheat_sheet.html" class="two ">Revision sheet<small>Everything on one page</small></a><a href="../pages/flashcards.html" class="two ">Flashcards<small>Remember the terms</small></a><a href="../pages/short_questions.html" class="two ">Short questions<small>One-line answers</small></a><a href="../quiz/quiz.html" class="two ">Quiz<small>Multiple choice, scored</small></a><a href="../pages/my_notes.html" class="two ">My highlights<small>What you marked</small></a><h4>About the exam</h4><a href="../pages/00_analysis.html" class="">Paper analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><a href="../STUDY_GUIDE.html" class="">Printable full guide</a></nav>
+<main class="has-toc"><div class="doc"><article><nav class="tabs"><a href="unit_03_query_processing.html" class="on">1. Notes<small>Understand it</small></a><a href="answers_unit_03_query_processing.html" class="">2. Questions and answers<small>Practise it</small></a></nav><div class="hero"><span class="kicker">Unit 3 · 7 hours · asked in 4/4 papers</span><h1>Query Processing and Optimization</h1>
 <p>Focus on: Heuristic optimization, query trees, cost-based optimization.</p>
 <div class="modes"><div class="seg" role="group" aria-label="Reading mode">
 <button data-mode="learn">Learn</button><button data-mode="revise">Revise</button><button data-mode="recall">Recall test</button></div>
 <label class="chk"><input type="checkbox" id="onlymust"> Must-know only</label>
-<a class="btn" href="answers_unit_03_query_processing.html">Important questions →</a></div>
+</div>
 <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div></div>
 <p class="help"><b>Learn</b> shows everything. <b>Revise</b> keeps the one-line summaries, tables, diagrams and memory hooks. <b>Recall test</b> hides key terms until you click them. Select any text to highlight it or attach a note.</p><p><strong>Unit map:</strong> SQL comes in → parsed → turned into
 relational algebra → optimized (rules, then costs) → executed.</p>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["SQL"] --&gt; B["Parse"] --&gt; C["Query tree"] --&gt; D["Optimize"] --&gt; E["Plan"] --&gt; F["Run"]</pre></figure>
-<section class="topic must" id="query-processing-and-its-steps" data-sec="query-processing-and-its-steps"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>Query processing and its steps</h2><div class="callout key"><span class="cl">In one line</span>
+<details class="map" open><summary>What is in this unit</summary><div class="tw"><table><thead><tr><th>Topic</th><th>What it is about</th><th>Priority</th></tr></thead><tbody><tr><td><a href="#query-processing-and-its-steps">Query processing and its steps</a></td><td>What happens between pressing Enter on a query and seeing the rows.</td><td>Must know</td></tr><tr><td><a href="#sql-to-relational-algebra">SQL to relational algebra</a></td><td>Turn the wish (SQL) into a list of steps the computer can rearrange and run.</td><td>Must know</td></tr><tr><td><a href="#why-optimize-a-query">Why optimize a query</a></td><td>Two routes give the same answer, but one can be a thousand times slower.</td><td>Must know</td></tr><tr><td><a href="#query-trees-and-query-graphs">Query trees and query graphs</a></td><td>A drawing of the steps: tables at the bottom, the answer at the top.</td><td>Must know</td></tr><tr><td><a href="#heuristic-optimization">Heuristic optimization</a></td><td>Rules of thumb: throw away unneeded rows and columns first, combine tables last.</td><td>Must know</td></tr><tr><td><a href="#transformation-rules">Transformation rules</a></td><td>The moves you are allowed to make on the tree without changing the answer.</td><td>Important</td></tr><tr><td><a href="#choice-of-query-execution-plans">Choice of query execution plans</a></td><td>Picking the actual method: use an index or not, which join, in what order.</td><td>Important</td></tr><tr><td><a href="#cost-based-optimization">Cost-based optimization</a></td><td>Estimate the price of each plan from statistics, then take the cheapest.</td><td>Must know</td></tr></tbody></table></div></details><section class="topic must" id="query-processing-and-its-steps" data-sec="query-processing-and-its-steps"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>Query processing and its steps</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>What happens between pressing Enter on a query and seeing the
+rows.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Query processing is <mark>all the work from an SQL statement to its
 result</mark>: scan, parse, validate, translate, optimize, generate
@@ -96,7 +102,13 @@ code, execute.</p>
 <p><strong>S-P-V-T-O-C-R</strong>: Scan, Parse, Validate, Translate,
 Optimize, Code, Run.</p>
 </div>
-</section><section class="topic must" id="sql-to-relational-algebra" data-sec="sql-to-relational-algebra"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082</span></div><h2>SQL to relational algebra</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="sql-to-relational-algebra" data-sec="sql-to-relational-algebra"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082</span></div><h2>SQL to relational algebra</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Turn the wish (SQL) into a list of steps the computer can rearrange
+and run.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>SQL says <strong>what</strong> you want; algebra says <mark>how, step
 by step</mark>, and can be rewritten using equivalence rules.</p>
@@ -171,7 +183,13 @@ constant <strong>c</strong></li>
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic must" id="why-optimize-a-query" data-sec="why-optimize-a-query"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080, 2079</span></div><h2>Why optimize a query</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="why-optimize-a-query" data-sec="why-optimize-a-query"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080, 2079</span></div><h2>Why optimize a query</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Two routes give the same answer, but one can be a thousand times
+slower.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Many plans give the <strong>same answer</strong> with <mark>very
 different cost</mark>; the DBMS, not the user, should pick the cheap
@@ -211,7 +229,13 @@ one.</p>
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic must" id="query-trees-and-query-graphs" data-sec="query-trees-and-query-graphs"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081</span></div><h2>Query trees and query graphs</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="query-trees-and-query-graphs" data-sec="query-trees-and-query-graphs"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081</span></div><h2>Query trees and query graphs</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>A drawing of the steps: tables at the bottom, the answer at the
+top.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>A query tree shows an algebra expression: <mark>leaves are tables,
 inner nodes are operations, the root is the result</mark>. It runs
@@ -270,7 +294,13 @@ inner nodes are operations, the root is the result</mark>. It runs
 </tbody>
 </table></div>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  E(("E")) ---|"E.Dno = D.Dnumber"| D(("D"))&#10;  D ---|"Dname ="| C(("Research"))</pre></figure>
-</section><section class="topic must" id="heuristic-optimization" data-sec="heuristic-optimization"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081, 2080</span></div><h2>Heuristic optimization</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="heuristic-optimization" data-sec="heuristic-optimization"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081, 2080</span></div><h2>Heuristic optimization</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Rules of thumb: throw away unneeded rows and columns first, combine
+tables last.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Transform the query tree with general rules, without computing costs:
 <mark>do SELECT and PROJECT early, JOIN late</mark>.</p>
@@ -339,7 +369,7 @@ selection on top.</p>
 first because only one project matches.</p>
 <figure class="fig"><pre class="mermaid">flowchart BT&#10;  P[("PROJECT")] --&gt; S1["σ Pname='Aquarius'"] --&gt; P1["π Pnumber"] --&gt; J1["⋈ Pnumber=Pno"]&#10;  W[("WORKS_ON")] --&gt; P2["π Essn, Pno"] --&gt; J1&#10;  J1 --&gt; P3["π Essn"] --&gt; J2["⋈ Essn=Ssn"]&#10;  E[("EMPLOYEE")] --&gt; S2["σ Bdate&gt;'1957-12-31'"] --&gt; P4["π Ssn, Lname"] --&gt; J2&#10;  J2 --&gt; R["π Lname"]</pre></figure>
 
-<div class="callout exam"><span class="cl">Write this in the exam</span>
+<div class="callout exam"><span class="cl">Exam tip</span>
 
 <p>For 10 marks: definition, the <strong>six steps</strong>,
 <strong>before and after</strong> trees, one sentence on why the final
@@ -351,7 +381,13 @@ tree is cheaper.</p>
 <p>Saying heuristic optimization uses cost estimates. It uses
 <strong>rules only</strong>.</p>
 </div>
-</section><section class="topic imp" id="transformation-rules" data-sec="transformation-rules"><div class="tags"><span class="pri p2">Important</span></div><h2>Transformation rules</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic imp" id="transformation-rules" data-sec="transformation-rules"><div class="tags"><span class="pri p2">Important</span></div><h2>Transformation rules</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The moves you are allowed to make on the tree without changing the
+answer.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>These are the legal rewrites; each keeps the result the same.</p>
 </div>
@@ -407,7 +443,13 @@ tree is cheaper.</p>
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic imp" id="choice-of-query-execution-plans" data-sec="choice-of-query-execution-plans"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2079</span></div><h2>Choice of query execution plans</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic imp" id="choice-of-query-execution-plans" data-sec="choice-of-query-execution-plans"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2079</span></div><h2>Choice of query execution plans</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Picking the actual method: use an index or not, which join, in what
+order.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>An execution plan is the tree <strong>plus</strong> <mark>an
 algorithm and access path for every operation</mark>.</p>
@@ -482,7 +524,13 @@ algorithm and access path for every operation</mark>.</p>
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic must" id="cost-based-optimization" data-sec="cost-based-optimization"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082</span></div><h2>Cost-based optimization</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="cost-based-optimization" data-sec="cost-based-optimization"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082</span></div><h2>Cost-based optimization</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Estimate the price of each plan from statistics, then take the
+cheapest.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Estimate the cost of several plans from <mark>catalog
 statistics</mark> and choose the <strong>cheapest</strong>.</p>
@@ -656,5 +704,60 @@ outer loop.</p>
 "check the traffic numbers before choosing a road". Real DBMSs use
 <strong>both</strong>.</p>
 </div>
+</section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The pairs in this unit that are easiest to swap by mistake. Cover the
+middle columns and test yourself.</p>
+</div>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Don't mix up</th>
+<th>First one is</th>
+<th>Second one is</th>
+<th>Quick test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Query processing</strong> /
+<strong>optimization</strong></td>
+<td>The whole journey</td>
+<td>One step: pick the plan</td>
+<td>All steps or one?</td>
+</tr>
+<tr>
+<td><strong>Heuristic</strong> / <strong>Cost-based</strong></td>
+<td>Rules of thumb</td>
+<td>Numbers from statistics</td>
+<td>Is anything calculated?</td>
+</tr>
+<tr>
+<td><strong>Query tree</strong> / <strong>Query graph</strong></td>
+<td>Shows the order of steps</td>
+<td>Shows only what connects to what</td>
+<td>Is there an order?</td>
+</tr>
+<tr>
+<td><strong>σ select</strong> / <strong>π project</strong></td>
+<td>Keeps some <strong>rows</strong></td>
+<td>Keeps some <strong>columns</strong></td>
+<td>Rows or columns?</td>
+</tr>
+<tr>
+<td><strong>Materialized</strong> / <strong>Pipelined</strong></td>
+<td>Saves results to disk first</td>
+<td>Passes rows straight on</td>
+<td>Is there a temporary file?</td>
+</tr>
+<tr>
+<td><strong>Left-deep</strong> / <strong>Bushy</strong></td>
+<td>Right side is always a table</td>
+<td>Both sides may be joins</td>
+<td>Look at the right child</td>
+</tr>
+</tbody>
+</table></div>
 </section><div class="pager"><a href="unit_02_object_db.html"><small>Previous</small>Unit 2 · Object &amp; Object-Relational</a><a class="r" href="answers_unit_03_query_processing.html"><small>Next</small>Unit 3 important questions</a></div></article><aside class="toc" id="toc"></aside></div></main>
 <script src="../assets/search.js"></script><script src="../assets/mermaid.min.js"></script><script src="../assets/app.js"></script></body></html>

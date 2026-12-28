@@ -93,7 +93,7 @@ def eer_svg(src):
     return "".join(out) + "</svg>"
 
 # ---------------- markdown -> html ----------------
-CALL = {"KEY": "In one line", "EXAMPLE": "Example", "EXAM": "Write this in the exam", "TRAP": "Common mistake", "REMEMBER": "Remember"}
+CALL = {"PLAIN": "In plain words", "KEY": "Exam definition", "EXAMPLE": "Example", "EXAM": "Exam tip", "TRAP": "Common mistake", "REMEMBER": "Remember"}
 
 def preprocess(src):
     lines, out, i, fence = src.splitlines(), [], 0, False
@@ -151,17 +151,25 @@ d.style.setProperty('--fs',(localStorage.getItem('adb:fs')||17)+'px');})();</scr
 def sidebar(pre, cur):
     def a(href, label, key, extra=""):
         return f'<a href="{pre}{href}" class="{"on" if key == cur else ""}">{extra}{html.escape(label)}</a>'
-    s = a("index.html", "Home", "home") + "<h4>Learn</h4>"
-    s += "".join(a(f"pages/{f}.html", t, f, f'<i class="dot u{n}">{n}</i>') for n, f, t, *_ in UNITS)
-    s += "<h4>Important questions</h4>"
-    s += "".join(a(f"pages/answers_{f}.html", t, "answers_" + f, f'<i class="dot u{n}">{n}</i>') for n, f, t, *_ in UNITS)
-    s += "<h4>Revise &amp; test</h4>" + a("pages/02_cheat_sheet.html", "Last-day revision sheet", "02_cheat_sheet")
-    s += a("pages/flashcards.html", "Flashcards", "flashcards") + a("pages/short_questions.html", "Short questions", "short_questions")
-    s += a("quiz/quiz.html", "MCQ quiz", "quiz") + a("pages/my_notes.html", "My highlights & notes", "my_notes")
-    s += "<h4>Exam</h4>" + a("pages/00_analysis.html", "Paper analysis", "00_analysis")
+    def tool(href, label, hint, key):
+        return f'<a href="{pre}{href}" class="two {"on" if key == cur else ""}">{html.escape(label)}<small>{html.escape(hint)}</small></a>'
+    s = a("index.html", "Home", "home") + "<h4>Units (notes and questions)</h4>"
+    for n, f, t, *_ in UNITS:
+        on = cur in (f, "answers_" + f)
+        s += f'<a href="{pre}pages/{f}.html" class="{"on" if on else ""}"><i class="dot">{n}</i>{html.escape(t)}</a>'
+    s += "<h4>After studying</h4>" + tool("pages/02_cheat_sheet.html", "Revision sheet", "Everything on one page", "02_cheat_sheet")
+    s += tool("pages/flashcards.html", "Flashcards", "Remember the terms", "flashcards")
+    s += tool("pages/short_questions.html", "Short questions", "One-line answers", "short_questions")
+    s += tool("quiz/quiz.html", "Quiz", "Multiple choice, scored", "quiz")
+    s += tool("pages/my_notes.html", "My highlights", "What you marked", "my_notes")
+    s += "<h4>About the exam</h4>" + a("pages/00_analysis.html", "Paper analysis", "00_analysis")
     s += a("pages/03_study_plan.html", "Study plan", "03_study_plan") + a("pages/01_how_to_score_more.html", "How to score more", "01_how_to_score_more")
-    s += a("STUDY_GUIDE.html", "Everything on one page", "guide")
+    s += a("STUDY_GUIDE.html", "Printable full guide", "guide")
     return s
+
+def tabs(f, cur):
+    return '<nav class="tabs">' + "".join(f'<a href="{h}" class="{"on" if k == cur else ""}">{t}<small>{d}</small></a>' for k, h, t, d in (
+        ("notes", f"{f}.html", "1. Notes", "Understand it"), ("qa", f"answers_{f}.html", "2. Questions and answers", "Practise it"))) + "</nav>"
 
 def shell(pre, cur, title, inner, unit=0, scripts="", toc=False):
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -194,11 +202,14 @@ print_parts = []
 # ---------------- unit note pages ----------------
 for n, f, short, full, hrs, papers, focus in UNITS:
     intro, secs = split_h2((ROOT / "notes" / f"{f}.md").read_text(encoding="utf-8"))
-    body, counts = [], {"must": 0, "imp": 0, "basic": 0}
+    body, rows, counts = [], [], {"must": 0, "imp": 0, "basic": 0}
     for head, src in secs:
         bits = [b.strip() for b in head.split("|")]
         title, pri, years = bits[0], (bits[1] if len(bits) > 1 else ""), (bits[2] if len(bits) > 2 else "")
         sid, h = slugify(title), md(src)
+        plain = re.search(r"> \[!PLAIN\] (.+)", src)
+        if title != "Which is which":
+            rows.append(f'<tr><td><a href="#{sid}">{inline(title)}</a></td><td>{inline(plain.group(1)) if plain else ""}</td><td>{PRI.get(pri, ("", ""))[1]}</td></tr>')
         tags = ""
         if pri in PRI:
             counts[pri] += 1
@@ -211,14 +222,16 @@ for n, f, short, full, hrs, papers, focus in UNITS:
 <div class="modes"><div class="seg" role="group" aria-label="Reading mode">
 <button data-mode="learn">Learn</button><button data-mode="revise">Revise</button><button data-mode="recall">Recall test</button></div>
 <label class="chk"><input type="checkbox" id="onlymust"> Must-know only</label>
-<a class="btn" href="answers_{f}.html">Important questions →</a></div>
+</div>
 <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div></div>
 <p class="help"><b>Learn</b> shows everything. <b>Revise</b> keeps the one-line summaries, tables, diagrams and memory hooks. <b>Recall test</b> hides key terms until you click them. Select any text to highlight it or attach a note.</p>"""
+    topicmap = (f'<details class="map" open><summary>What is in this unit</summary><div class="tw"><table><thead><tr><th>Topic</th><th>What it is about</th><th>Priority</th></tr></thead>'
+                f'<tbody>{"".join(rows)}</tbody></table></div></details>')
     i = n - 1
     nav = pager((f"{UNITS[i-1][1]}.html", "Unit %d · %s" % (n-1, UNITS[i-1][2])) if i else None,
                 (f"answers_{f}.html", f"Unit {n} important questions"))
     (ROOT / "pages" / f"{f}.html").write_text(
-        shell("../", f, f"Unit {n} {short} · Advanced Database", hero + md(intro) + "".join(body) + nav, n, MERMAID, True), encoding="utf-8")
+        shell("../", f, f"Unit {n} {short} · Advanced Database", tabs(f, "notes") + hero + md(intro) + topicmap + "".join(body) + nav, n, MERMAID, True), encoding="utf-8")
     print_parts.append((f"Unit {n}: {short}", hero.split('<div class="modes">')[0] + "</div>" + md(intro) + "".join(body)))
 
 # ---------------- important-question pages ----------------
@@ -249,12 +262,12 @@ for n, f, short, full, *_ in UNITS:
 <p>Answer each one aloud or on paper first, then open it and check your keywords.</p>
 <div class="modes"><button class="btn primary" data-act="openall">Open all answers</button><button class="btn" data-act="closeall">Close all</button>
 <label class="chk"><input type="checkbox" id="onlypast"> Past-paper questions only</label>
-<a class="btn" href="{f}.html">← Unit notes</a></div>
+</div>
 <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div></div>"""
     nav = pager((f"{f}.html", f"Unit {n} notes"),
                 (f"{UNITS[n][1]}.html", "Unit %d · %s" % (n+1, UNITS[n][2])) if n < 5 else ("02_cheat_sheet.html", "Last-day revision sheet"))
     (ROOT / "pages" / f"answers_{f}.html").write_text(
-        shell("../", "answers_" + f, f"Unit {n} questions · Advanced Database", hero + md(intro) + "".join(cards) + nav, n, MERMAID, False), encoding="utf-8")
+        shell("../", "answers_" + f, f"Unit {n} questions · Advanced Database", tabs(f, "qa") + hero + md(intro) + "".join(cards) + nav, n, MERMAID, False), encoding="utf-8")
     print_parts.append((f"Unit {n} questions", f"<h1>Unit {n}: important questions</h1>" + "".join(cards)))
 
 missing = [f"{y} Q{q}" for y in ("2079", "2080", "2081", "2082") for q in range(1, 13) if (y, q) not in asked]
@@ -295,7 +308,7 @@ for n, f, short, full, hrs, papers, focus in UNITS:
     nt = len(split_h2((ROOT / "notes" / f"{f}.md").read_text(encoding="utf-8"))[1])
     ucards += f"""<div class="ucard u{n}" data-unit="{f}" data-total="{nt}"><span class="kicker">Unit {n} · {hrs} h</span><h3>{html.escape(short)}</h3><p>{html.escape(focus)}</p>
 <div class="bar"><i></i></div><small class="pt">0 of {nt} topics done</small>
-<div class="ua"><a class="btn primary" href="pages/{f}.html">Learn</a><a class="btn" href="pages/answers_{f}.html">{nq} questions</a></div></div>"""
+<div class="ua"><a class="btn primary" href="pages/{f}.html">Notes</a><a class="btn" href="pages/answers_{f}.html">{nq} questions</a></div></div>"""
 home = f"""<div class="hero home"><span class="kicker">CSC475 · 60 theory marks · 3 hours</span><h1>Advanced Database</h1>
 <p>Read each unit once, test yourself with the important questions, then come back only for what you flagged.</p></div>
 <ol class="steps"><li><b>Learn</b><span>Read a unit. Highlight what is new to you. Press “Done” on each topic.</span></li>

@@ -7,13 +7,13 @@ d.style.setProperty('--fs',(localStorage.getItem('adb:fs')||17)+'px');})();</scr
 <div class="search"><input id="q" type="search" placeholder="Search notes  ( / )" autocomplete="off" aria-label="Search"><div id="qr" hidden></div></div>
 <button class="ibtn" data-act="smaller" title="Smaller text">A−</button><button class="ibtn" data-act="bigger" title="Bigger text">A+</button>
 <button class="ibtn" data-act="theme" title="Light or dark">◐</button></header>
-<nav class="side"><a href="../index.html" class="">Home</a><h4>Learn</h4><a href="../pages/unit_01_eer_relational.html" class=""><i class="dot u1">1</i>EER &amp; Relational Model</a><a href="../pages/unit_02_object_db.html" class=""><i class="dot u2">2</i>Object &amp; Object-Relational</a><a href="../pages/unit_03_query_processing.html" class=""><i class="dot u3">3</i>Query Processing</a><a href="../pages/unit_04_distributed_nosql_bigdata.html" class=""><i class="dot u4">4</i>Distributed, NoSQL, Big Data</a><a href="../pages/unit_05_advanced_models.html" class="on"><i class="dot u5">5</i>Advanced Models</a><h4>Important questions</h4><a href="../pages/answers_unit_01_eer_relational.html" class=""><i class="dot u1">1</i>EER &amp; Relational Model</a><a href="../pages/answers_unit_02_object_db.html" class=""><i class="dot u2">2</i>Object &amp; Object-Relational</a><a href="../pages/answers_unit_03_query_processing.html" class=""><i class="dot u3">3</i>Query Processing</a><a href="../pages/answers_unit_04_distributed_nosql_bigdata.html" class=""><i class="dot u4">4</i>Distributed, NoSQL, Big Data</a><a href="../pages/answers_unit_05_advanced_models.html" class=""><i class="dot u5">5</i>Advanced Models</a><h4>Revise &amp; test</h4><a href="../pages/02_cheat_sheet.html" class="">Last-day revision sheet</a><a href="../pages/flashcards.html" class="">Flashcards</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../quiz/quiz.html" class="">MCQ quiz</a><a href="../pages/my_notes.html" class="">My highlights &amp; notes</a><h4>Exam</h4><a href="../pages/00_analysis.html" class="">Paper analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><a href="../STUDY_GUIDE.html" class="">Everything on one page</a></nav>
-<main class="has-toc"><div class="doc"><article><div class="hero"><span class="kicker">Unit 5 · 8 hours · asked in 4/4 papers</span><h1>Advanced Database Models, Systems, and Applications</h1>
+<nav class="side"><a href="../index.html" class="">Home</a><h4>Units (notes and questions)</h4><a href="../pages/unit_01_eer_relational.html" class=""><i class="dot">1</i>EER &amp; Relational Model</a><a href="../pages/unit_02_object_db.html" class=""><i class="dot">2</i>Object &amp; Object-Relational</a><a href="../pages/unit_03_query_processing.html" class=""><i class="dot">3</i>Query Processing</a><a href="../pages/unit_04_distributed_nosql_bigdata.html" class=""><i class="dot">4</i>Distributed, NoSQL, Big Data</a><a href="../pages/unit_05_advanced_models.html" class="on"><i class="dot">5</i>Advanced Models</a><h4>After studying</h4><a href="../pages/02_cheat_sheet.html" class="two ">Revision sheet<small>Everything on one page</small></a><a href="../pages/flashcards.html" class="two ">Flashcards<small>Remember the terms</small></a><a href="../pages/short_questions.html" class="two ">Short questions<small>One-line answers</small></a><a href="../quiz/quiz.html" class="two ">Quiz<small>Multiple choice, scored</small></a><a href="../pages/my_notes.html" class="two ">My highlights<small>What you marked</small></a><h4>About the exam</h4><a href="../pages/00_analysis.html" class="">Paper analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><a href="../STUDY_GUIDE.html" class="">Printable full guide</a></nav>
+<main class="has-toc"><div class="doc"><article><nav class="tabs"><a href="unit_05_advanced_models.html" class="on">1. Notes<small>Understand it</small></a><a href="answers_unit_05_advanced_models.html" class="">2. Questions and answers<small>Practise it</small></a></nav><div class="hero"><span class="kicker">Unit 5 · 8 hours · asked in 4/4 papers</span><h1>Advanced Database Models, Systems, and Applications</h1>
 <p>Focus on: Triggers, spatial, deductive, temporal, information retrieval.</p>
 <div class="modes"><div class="seg" role="group" aria-label="Reading mode">
 <button data-mode="learn">Learn</button><button data-mode="revise">Revise</button><button data-mode="recall">Recall test</button></div>
 <label class="chk"><input type="checkbox" id="onlymust"> Must-know only</label>
-<a class="btn" href="answers_unit_05_advanced_models.html">Important questions →</a></div>
+</div>
 <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div></div>
 <p class="help"><b>Learn</b> shows everything. <b>Revise</b> keeps the one-line summaries, tables, diagrams and memory hooks. <b>Recall test</b> hides key terms until you click them. Select any text to highlight it or attach a note.</p><p><strong>Unit map:</strong> six special kinds of database, each adding
 one new ability.</p>
@@ -58,7 +58,13 @@ one new ability.</p>
 </tr>
 </tbody>
 </table></div>
-<section class="topic must" id="active-databases-and-triggers" data-sec="active-databases-and-triggers"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081, 2080, 2079</span></div><h2>Active databases and triggers</h2><div class="callout key"><span class="cl">In one line</span>
+<details class="map" open><summary>What is in this unit</summary><div class="tw"><table><thead><tr><th>Topic</th><th>What it is about</th><th>Priority</th></tr></thead><tbody><tr><td><a href="#active-databases-and-triggers">Active databases and triggers</a></td><td>The database notices something happened and does something by itself.</td><td>Must know</td></tr><tr><td><a href="#temporal-databases">Temporal databases</a></td><td>Keeps the old values too, with the dates when each was true.</td><td>Important</td></tr><tr><td><a href="#spatial-databases">Spatial databases</a></td><td>A database that understands maps: where things are and how near they are.</td><td>Must know</td></tr><tr><td><a href="#multimedia-databases">Multimedia databases</a></td><td>A database for pictures, sound and video that can search by what is inside them.</td><td>Important</td></tr><tr><td><a href="#deductive-databases">Deductive databases</a></td><td>You give facts and rules, and it works out answers nobody typed in.</td><td>Must know</td></tr><tr><td><a href="#information-retrieval">Information retrieval</a></td><td>Finding the best documents for some search words.</td><td>Important</td></tr><tr><td><a href="#web-search">Web search</a></td><td>Collect web pages, list which words are where, then put the best pages first.</td><td>Basics</td></tr></tbody></table></div></details><section class="topic must" id="active-databases-and-triggers" data-sec="active-databases-and-triggers"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081, 2080, 2079</span></div><h2>Active databases and triggers</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The database notices something happened and does something by
+itself.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>An active database <mark>runs rules automatically when events
 happen</mark>. A rule follows <strong>Event → Condition → Action
@@ -192,7 +198,12 @@ transaction)</td>
 <p>Forgetting <code>NEW</code> and <code>OLD</code>, or using
 <code>OLD</code> in an INSERT trigger.</p>
 </div>
-</section><section class="topic imp" id="temporal-databases" data-sec="temporal-databases"><div class="tags"><span class="pri p2">Important</span></div><h2>Temporal databases</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic imp" id="temporal-databases" data-sec="temporal-databases"><div class="tags"><span class="pri p2">Important</span></div><h2>Temporal databases</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Keeps the old values too, with the dates when each was true.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>A temporal database stores <mark>history: when a fact was true, and
 when the database knew it</mark>.</p>
@@ -320,7 +331,13 @@ added.</p>
 </table></div>
 <p><strong>Uses:</strong> HR, banking, medical and insurance records,
 audit. <strong>Standards:</strong> TSQL2, SQL:2011 temporal tables.</p>
-</section><section class="topic must" id="spatial-databases" data-sec="spatial-databases"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081, 2079</span></div><h2>Spatial databases</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="spatial-databases" data-sec="spatial-databases"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081, 2079</span></div><h2>Spatial databases</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>A database that understands maps: where things are and how near they
+are.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>A spatial database <mark>stores and queries objects in space</mark>
 (points, lines, polygons) with spatial operators and indexes.</p>
@@ -449,7 +466,13 @@ WHERE d.name = &#39;Kaski&#39; AND ST_Within(h.location, d.boundary);</code></pr
 (MBRs)</strong>, arranged in a tree. A search skips every rectangle that
 does not touch the query area.</p>
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  R["Root"] --&gt; A["MBR A: north"]&#10;  R --&gt; B["MBR B: south"]&#10;  A --&gt; a1["obj 1"]&#10;  A --&gt; a2["obj 2"]&#10;  B --&gt; b1["obj 3"]&#10;  B --&gt; b2["obj 4"]</pre></figure>
-</section><section class="topic imp" id="multimedia-databases" data-sec="multimedia-databases"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2081</span></div><h2>Multimedia databases</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic imp" id="multimedia-databases" data-sec="multimedia-databases"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2081</span></div><h2>Multimedia databases</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>A database for pictures, sound and video that can search by what is
+inside them.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>A multimedia database manages <mark>text, images, audio, video and
 graphics</mark>, and can search them <strong>by content</strong>.</p>
@@ -513,7 +536,13 @@ graphics</mark>, and can search them <strong>by content</strong>.</p>
 (tags, date) or by <strong>content</strong> (content-based retrieval).
 <strong>Uses:</strong> medical imaging, digital libraries, video on
 demand, surveillance, e-commerce.</p>
-</section><section class="topic must" id="deductive-databases" data-sec="deductive-databases"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2079</span></div><h2>Deductive databases</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="deductive-databases" data-sec="deductive-databases"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2079</span></div><h2>Deductive databases</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>You give facts and rules, and it works out answers nobody typed
+in.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Facts <strong>+</strong> rules <strong>+</strong> an inference engine
 → <mark>new facts that were never stored</mark>.</p>
@@ -599,7 +628,12 @@ ancestor(X, Y) :- parent(X, Z), ancestor(Z, Y).      % recursive rule
 </table></div>
 <p><strong>Uses:</strong> expert systems, bill of materials, access
 control, family trees.</p>
-</section><section class="topic imp" id="information-retrieval" data-sec="information-retrieval"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2080</span></div><h2>Information retrieval</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic imp" id="information-retrieval" data-sec="information-retrieval"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2080</span></div><h2>Information retrieval</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Finding the best documents for some search words.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>IR finds <mark>relevant documents in unstructured text</mark> for a
 keyword query and <strong>ranks</strong> them.</p>
@@ -709,7 +743,13 @@ document and rare overall scores high.</p>
 relevant. P = 60/80 = <strong>0.75</strong>, R = 60/100 =
 <strong>0.60</strong>, F = <strong>0.67</strong>.</p>
 </div>
-</section><section class="topic basic" id="web-search" data-sec="web-search"><div class="tags"><span class="pri p1">Basics</span></div><h2>Web search</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic basic" id="web-search" data-sec="web-search"><div class="tags"><span class="pri p1">Basics</span></div><h2>Web search</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Collect web pages, list which words are where, then put the best
+pages first.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Crawl → index → rank. <mark>Links between pages</mark> are used to
 judge importance.</p>
@@ -764,5 +804,59 @@ judge importance.</p>
 </table></div>
 <p><strong>Challenges:</strong> scale, spam, freshness, duplicate
 pages.</p>
+</section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The pairs in this unit that are easiest to swap by mistake. Cover the
+middle columns and test yourself.</p>
+</div>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Don't mix up</th>
+<th>First one is</th>
+<th>Second one is</th>
+<th>Quick test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Valid</strong> / <strong>Transaction time</strong></td>
+<td>True in real life</td>
+<td>Recorded in the database</td>
+<td>World or computer?</td>
+</tr>
+<tr>
+<td><strong>BEFORE</strong> / <strong>AFTER</strong> trigger</td>
+<td>Can check or change the new row</td>
+<td>Reacts once the change is done</td>
+<td>Block it or follow it?</td>
+</tr>
+<tr>
+<td><strong>Row</strong> / <strong>Statement</strong> trigger</td>
+<td>Runs once per row</td>
+<td>Runs once per command</td>
+<td>Is FOR EACH ROW written?</td>
+</tr>
+<tr>
+<td><strong>Facts</strong> / <strong>Rules</strong></td>
+<td>Stored data</td>
+<td>Logic that derives data</td>
+<td>Is there a <code>:-</code>?</td>
+</tr>
+<tr>
+<td><strong>Precision</strong> / <strong>Recall</strong></td>
+<td>Of what I got, how much is right</td>
+<td>Of all that is right, how much I got</td>
+<td>Divide by retrieved or by relevant?</td>
+</tr>
+<tr>
+<td><strong>Spatial</strong> / <strong>Temporal</strong></td>
+<td>Where</td>
+<td>When</td>
+<td>Map or calendar?</td>
+</tr>
+</tbody>
+</table></div>
 </section><div class="pager"><a href="unit_04_distributed_nosql_bigdata.html"><small>Previous</small>Unit 4 · Distributed, NoSQL, Big Data</a><a class="r" href="answers_unit_05_advanced_models.html"><small>Next</small>Unit 5 important questions</a></div></article><aside class="toc" id="toc"></aside></div></main>
 <script src="../assets/search.js"></script><script src="../assets/mermaid.min.js"></script><script src="../assets/app.js"></script></body></html>

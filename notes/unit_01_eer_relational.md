@@ -7,6 +7,8 @@ flowchart LR
 
 ## ER model revised | basic
 
+> [!PLAIN] Before building a database, draw it: which things exist, what we know about them, and how they connect.
+
 > [!KEY]
 > An ER model is a picture of data: **entities** (things), **attributes** (their properties) and **relationships** (links between things).
 
@@ -39,6 +41,8 @@ text 530 125 entity
 > Plain ER **cannot** show "is-a" hierarchies, categories, or a relationship connected to another relationship. That is why **EER** exists.
 
 ## EER model and its features | must | 2080, 2079
+
+> [!PLAIN] ER could not say “a secretary is a kind of employee”. EER adds that, and a few related tools.
 
 > [!KEY]
 > ==EER = ER + subclasses/superclasses, inheritance, specialization/generalization with constraints, union types and aggregation.==
@@ -73,6 +77,8 @@ mindmap
 
 ## Superclass, subclass and inheritance | must | 2082
 
+> [!PLAIN] A general group and a special group inside it. The special one gets everything the general one has, plus extras.
+
 > [!KEY]
 > A **subclass** is a meaningful sub-group of a **superclass**. Every subclass member ==IS-A== member of the superclass and **inherits** all its attributes and relationships.
 
@@ -106,20 +112,22 @@ sub d G
 
 ## Specialization vs generalization | must | 2080
 
+> [!PLAIN] The same family tree built two ways: split one big group, or join small groups into a big one.
+
 > [!KEY]
 > ==Specialization splits (top-down); generalization gathers (bottom-up).== The final diagram can be identical; only the design direction differs.
 
 ```mermaid
 flowchart TB
-  subgraph S["Specialization: start general, split"]
-    direction TB
-    E["EMPLOYEE"] --> SE["SECRETARY"]
-    E --> EN["ENGINEER"]
-  end
   subgraph G["Generalization: start specific, merge"]
     direction BT
     CAR["CAR"] --> V["VEHICLE"]
     TR["TRUCK"] --> V
+  end
+  subgraph S["Specialization: start general, split"]
+    direction TB
+    E["EMPLOYEE"] --> SE["SECRETARY"]
+    E --> EN["ENGINEER"]
   end
 ```
 
@@ -133,6 +141,8 @@ flowchart TB
 | Example | EMPLOYEE → SECRETARY, ENGINEER | CAR, TRUCK → VEHICLE |
 
 ## Constraints on specialization and generalization | must | 2082, 2081
+
+> [!PLAIN] Two yes/no questions: can someone be in two subgroups at once, and must everyone be in one?
 
 > [!KEY]
 > Two main constraints: ==Disjointness== (can one entity be in **several** subclasses?) and ==Completeness== (must it be in **at least one**?).
@@ -195,6 +205,8 @@ text 480 265 overlapping + total
 
 ## Union types (categories) | basic
 
+> [!PLAIN] One role that can be filled by very different things: an owner may be a person, a bank or a company.
+
 > [!KEY]
 > A **category** is a subclass of the ==UNION of superclasses of different entity types==. Each member comes from **exactly one** of them.
 
@@ -224,6 +236,8 @@ sub u O
 A category can be **total** (holds every entity of the union) or **partial**.
 
 ## Aggregation | must | 2080, 2079
+
+> [!PLAIN] Wrap a relationship in a box and treat the box as a single thing, so something else can relate to it.
 
 > [!KEY]
 > ==Aggregation treats a relationship, with its participating entities, as one higher-level entity== so it can take part in another relationship.
@@ -265,6 +279,8 @@ line M G
 
 ## Relational model revised | basic
 
+> [!PLAIN] Everything is a table. Keys say which row is which and how tables point to each other.
+
 > [!KEY]
 > Data is stored in **relations (tables)**; rows are **tuples**, columns are **attributes**.
 
@@ -302,6 +318,8 @@ flowchart LR
 | ÷ ρ | Division, rename |
 
 ## Mapping ER and EER to relations | must | 2082, 2079
+
+> [!PLAIN] The recipe for turning a diagram into actual tables.
 
 > [!KEY]
 > ER part: **7 steps**. EER part: ==options 8A, 8B, 8C, 8D== for specialization and **step 9** for union types.
@@ -354,6 +372,8 @@ Create a table for the category with a **surrogate key** (Owner_id), and add Own
 
 ## SQL and advanced features | basic
 
+> [!PLAIN] The language used to create tables and ask them questions, plus extras that let the database do more work.
+
 > [!KEY]
 > SQL has DDL (define), DML (query and change), DCL (grant) and TCL (commit), plus advanced features such as views, triggers and recursion.
 
@@ -390,6 +410,8 @@ GROUP BY d.dname HAVING COUNT(*) > 5;
 
 ## File structures: primary file organization | imp | 2080
 
+> [!PLAIN] How rows are arranged on disk, like books piled anyhow, sorted on a shelf, or in numbered lockers.
+
 > [!KEY]
 > ==Primary file organization decides how records are physically placed in disk blocks==, and so how they can be found.
 
@@ -412,6 +434,8 @@ flowchart LR
 > Blocking factor **bfr = ⌊B/R⌋ = 10**; blocks **b = ⌈r/bfr⌉ = 3000**.
 
 ## Hashing | must | 2081, 2080
+
+> [!PLAIN] Work out where a record is from its key with a sum, instead of looking for it.
 
 > [!KEY]
 > ==Hashing computes the block address directly from the key==, so an equality search needs about **one disk access**.
@@ -472,6 +496,8 @@ flowchart LR
 
 ## Indexing | must | 2079
 
+> [!PLAIN] A short sorted list that says where each record is, like the index of a book.
+
 > [!KEY]
 > An index is a small ordered file of ==(key value, pointer)== entries, like the index at the back of a book.
 
@@ -501,6 +527,8 @@ flowchart LR
 > **Dense** = an entry for **every** record. **Sparse** = an entry for **some** (usually one per block). A file can have only one primary or clustering index, but many secondary ones.
 
 ## Multilevel index, B-tree and B+ tree | imp | 2079
+
+> [!PLAIN] When the index gets big, make an index for the index.
 
 > [!KEY]
 > A multilevel index is ==an index on the index==, repeated until the top level fits in **one block**. Search cost = **t + 1** block accesses (t levels).
@@ -539,3 +567,18 @@ flowchart TD
 | Data pointers in **all** nodes | Data pointers **only in leaves** |
 | Leaves not linked | **Leaves linked**: fast range scan |
 | Lower fan-out, deeper | Higher fan-out, shallower |
+
+## Which is which | must
+
+> [!PLAIN] The pairs in this unit that are easiest to swap by mistake. Cover the middle columns and test yourself.
+
+| Don't mix up | First one is | Second one is | Quick test |
+|---|---|---|---|
+| **Specialization** / **Generalization** | Split one into many | Merge many into one | Did you start with the big group? |
+| **Disjoint** / **Overlapping** | At most one subgroup | Several allowed | Can Ram be both? |
+| **Total** / **Partial** | Everyone is in a subgroup | Some are in none | Can Ram be in neither? |
+| **Shared subclass** / **Union type** | Member of **all** parents | Member of **one** parent | AND or OR? |
+| **Aggregation** / **Specialization** | has-a: boxes a relationship | is-a: kinds of an entity | Say “is a”. Does it make sense? |
+| **Primary** / **Secondary index** | On the field the file is sorted by | On any other field | Is the file sorted on it? |
+| **Dense** / **Sparse index** | Entry per record | Entry per block | Count the entries |
+| **B-tree** / **B+ tree** | Data pointers everywhere | Data pointers in linked leaves | Are leaves chained? |

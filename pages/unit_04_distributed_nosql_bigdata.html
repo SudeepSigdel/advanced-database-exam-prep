@@ -7,20 +7,26 @@ d.style.setProperty('--fs',(localStorage.getItem('adb:fs')||17)+'px');})();</scr
 <div class="search"><input id="q" type="search" placeholder="Search notes  ( / )" autocomplete="off" aria-label="Search"><div id="qr" hidden></div></div>
 <button class="ibtn" data-act="smaller" title="Smaller text">A−</button><button class="ibtn" data-act="bigger" title="Bigger text">A+</button>
 <button class="ibtn" data-act="theme" title="Light or dark">◐</button></header>
-<nav class="side"><a href="../index.html" class="">Home</a><h4>Learn</h4><a href="../pages/unit_01_eer_relational.html" class=""><i class="dot u1">1</i>EER &amp; Relational Model</a><a href="../pages/unit_02_object_db.html" class=""><i class="dot u2">2</i>Object &amp; Object-Relational</a><a href="../pages/unit_03_query_processing.html" class=""><i class="dot u3">3</i>Query Processing</a><a href="../pages/unit_04_distributed_nosql_bigdata.html" class="on"><i class="dot u4">4</i>Distributed, NoSQL, Big Data</a><a href="../pages/unit_05_advanced_models.html" class=""><i class="dot u5">5</i>Advanced Models</a><h4>Important questions</h4><a href="../pages/answers_unit_01_eer_relational.html" class=""><i class="dot u1">1</i>EER &amp; Relational Model</a><a href="../pages/answers_unit_02_object_db.html" class=""><i class="dot u2">2</i>Object &amp; Object-Relational</a><a href="../pages/answers_unit_03_query_processing.html" class=""><i class="dot u3">3</i>Query Processing</a><a href="../pages/answers_unit_04_distributed_nosql_bigdata.html" class=""><i class="dot u4">4</i>Distributed, NoSQL, Big Data</a><a href="../pages/answers_unit_05_advanced_models.html" class=""><i class="dot u5">5</i>Advanced Models</a><h4>Revise &amp; test</h4><a href="../pages/02_cheat_sheet.html" class="">Last-day revision sheet</a><a href="../pages/flashcards.html" class="">Flashcards</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../quiz/quiz.html" class="">MCQ quiz</a><a href="../pages/my_notes.html" class="">My highlights &amp; notes</a><h4>Exam</h4><a href="../pages/00_analysis.html" class="">Paper analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><a href="../STUDY_GUIDE.html" class="">Everything on one page</a></nav>
-<main class="has-toc"><div class="doc"><article><div class="hero"><span class="kicker">Unit 4 · 12 hours · asked in 4/4 papers</span><h1>Distributed Databases, NoSQL Systems, and BigData</h1>
+<nav class="side"><a href="../index.html" class="">Home</a><h4>Units (notes and questions)</h4><a href="../pages/unit_01_eer_relational.html" class=""><i class="dot">1</i>EER &amp; Relational Model</a><a href="../pages/unit_02_object_db.html" class=""><i class="dot">2</i>Object &amp; Object-Relational</a><a href="../pages/unit_03_query_processing.html" class=""><i class="dot">3</i>Query Processing</a><a href="../pages/unit_04_distributed_nosql_bigdata.html" class="on"><i class="dot">4</i>Distributed, NoSQL, Big Data</a><a href="../pages/unit_05_advanced_models.html" class=""><i class="dot">5</i>Advanced Models</a><h4>After studying</h4><a href="../pages/02_cheat_sheet.html" class="two ">Revision sheet<small>Everything on one page</small></a><a href="../pages/flashcards.html" class="two ">Flashcards<small>Remember the terms</small></a><a href="../pages/short_questions.html" class="two ">Short questions<small>One-line answers</small></a><a href="../quiz/quiz.html" class="two ">Quiz<small>Multiple choice, scored</small></a><a href="../pages/my_notes.html" class="two ">My highlights<small>What you marked</small></a><h4>About the exam</h4><a href="../pages/00_analysis.html" class="">Paper analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><a href="../STUDY_GUIDE.html" class="">Printable full guide</a></nav>
+<main class="has-toc"><div class="doc"><article><nav class="tabs"><a href="unit_04_distributed_nosql_bigdata.html" class="on">1. Notes<small>Understand it</small></a><a href="answers_unit_04_distributed_nosql_bigdata.html" class="">2. Questions and answers<small>Practise it</small></a></nav><div class="hero"><span class="kicker">Unit 4 · 12 hours · asked in 4/4 papers</span><h1>Distributed Databases, NoSQL Systems, and BigData</h1>
 <p>Focus on: Fragmentation, transparency, architectures, CAP, NoSQL.</p>
 <div class="modes"><div class="seg" role="group" aria-label="Reading mode">
 <button data-mode="learn">Learn</button><button data-mode="revise">Revise</button><button data-mode="recall">Recall test</button></div>
 <label class="chk"><input type="checkbox" id="onlymust"> Must-know only</label>
-<a class="btn" href="answers_unit_04_distributed_nosql_bigdata.html">Important questions →</a></div>
+</div>
 <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div></div>
 <p class="help"><b>Learn</b> shows everything. <b>Revise</b> keeps the one-line summaries, tables, diagrams and memory hooks. <b>Recall test</b> hides key terms until you click them. Select any text to highlight it or attach a note.</p><p><strong>Unit map:</strong> three parts. <strong>A</strong>
 distributed databases → <strong>B</strong> NoSQL and CAP →
 <strong>C</strong> Big Data, MapReduce, Hadoop. This is the biggest unit
 (12 hours).</p>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["A. Distributed DB"] --&gt; B["B. NoSQL"] --&gt; C["C. Big Data"]</pre></figure>
-<section class="topic must" id="distributed-database-concept-and-advantages" data-sec="distributed-database-concept-and-advantages"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>Distributed database: concept and advantages</h2><div class="callout key"><span class="cl">In one line</span>
+<details class="map" open><summary>What is in this unit</summary><div class="tw"><table><thead><tr><th>Topic</th><th>What it is about</th><th>Priority</th></tr></thead><tbody><tr><td><a href="#distributed-database-concept-and-advantages">Distributed database: concept and advantages</a></td><td>One database, physically spread over computers in different places.</td><td>Must know</td></tr><tr><td><a href="#types-of-distributed-database-systems">Types of distributed database systems</a></td><td>Are all the sites the same software, and how independent is each one?</td><td>Basics</td></tr><tr><td><a href="#transparency">Transparency</a></td><td>The user should not notice that the data is spread around.</td><td>Must know</td></tr><tr><td><a href="#data-fragmentation">Data fragmentation</a></td><td>Cut a table into pieces and keep each piece where it is used.</td><td>Must know</td></tr><tr><td><a href="#replication-and-allocation">Replication and allocation</a></td><td>Replication: how many copies. Allocation: where each piece or copy goes.</td><td>Must know</td></tr><tr><td><a href="#distributed-database-architectures">Distributed database architectures</a></td><td>The wiring plan: who holds the data, who does the work, who talks to whom.</td><td>Must know</td></tr><tr><td><a href="#nosql-introduction-and-features">NoSQL: introduction and features</a></td><td>Databases built to grow by adding ordinary machines, with looser rules than SQL tables.</td><td>Must know</td></tr><tr><td><a href="#cap-theorem">CAP theorem</a></td><td>When the network breaks between two copies, you must choose: answer with maybe-old data, or do not answer.</td><td>Must know</td></tr><tr><td><a href="#four-categories-of-nosql-systems">Four categories of NoSQL systems</a></td><td>Four shapes of storage: documents, a big dictionary, column groups, and a network of dots and lines.</td><td>Important</td></tr><tr><td><a href="#big-data">Big Data</a></td><td>Data so large, fast or mixed that ordinary tools cannot cope.</td><td>Must know</td></tr><tr><td><a href="#mapreduce">MapReduce</a></td><td>Many workers each count their own part, then the results are added up by group.</td><td>Must know</td></tr><tr><td><a href="#hadoop">Hadoop</a></td><td>The free software that stores huge files across many machines and runs MapReduce on them.</td><td>Important</td></tr></tbody></table></div></details><section class="topic must" id="distributed-database-concept-and-advantages" data-sec="distributed-database-concept-and-advantages"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>Distributed database: concept and advantages</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>One database, physically spread over computers in different
+places.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>A DDB is <mark>a collection of multiple, logically interrelated
 databases spread over a computer network</mark>. A
@@ -101,7 +107,13 @@ security risk, harder concurrency control, recovery and commit
 <p>Benefits = <strong>"RAPS-L"</strong>: Reliability, Availability,
 Performance, Scalability, Local autonomy.</p>
 </div>
-</section><section class="topic basic" id="types-of-distributed-database-systems" data-sec="types-of-distributed-database-systems"><div class="tags"><span class="pri p1">Basics</span></div><h2>Types of distributed database systems</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic basic" id="types-of-distributed-database-systems" data-sec="types-of-distributed-database-systems"><div class="tags"><span class="pri p1">Basics</span></div><h2>Types of distributed database systems</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Are all the sites the same software, and how independent is each
+one?</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Classified by <mark>homogeneity, autonomy and
 distribution</mark>.</p>
@@ -145,7 +157,12 @@ distribution</mark>.</p>
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic must" id="transparency" data-sec="transparency"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2080</span></div><h2>Transparency</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="transparency" data-sec="transparency"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2080</span></div><h2>Transparency</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The user should not notice that the data is spread around.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Transparency means <mark>hiding how data is distributed</mark>, so
 users see one ordinary database.</p>
@@ -211,7 +228,12 @@ transparency.</p>
 <p><strong>"L-N-R-F"</strong> first (Location, Naming, Replication,
 Fragmentation), then Design, Execution, and the system-level ones.</p>
 </div>
-</section><section class="topic must" id="data-fragmentation" data-sec="data-fragmentation"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080, 2079</span></div><h2>Data fragmentation</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="data-fragmentation" data-sec="data-fragmentation"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080, 2079</span></div><h2>Data fragmentation</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Cut a table into pieces and keep each piece where it is used.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Fragmentation <mark>splits a relation into pieces stored where they
 are used</mark>: <strong>horizontal</strong> (rows),
@@ -355,7 +377,13 @@ on Ssn.</p>
 <p>Leaving the <strong>primary key</strong> out of a vertical fragment.
 Then the table cannot be rebuilt.</p>
 </div>
-</section><section class="topic must" id="replication-and-allocation" data-sec="replication-and-allocation"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082</span></div><h2>Replication and allocation</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="replication-and-allocation" data-sec="replication-and-allocation"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082</span></div><h2>Replication and allocation</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Replication: how many copies. Allocation: where each piece or copy
+goes.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p><strong>Replication</strong> = keeping copies.
 <strong>Allocation</strong> = <mark>deciding which site stores which
@@ -440,7 +468,13 @@ is.</p>
 <p><strong>Read-heavy → replicate more. Update-heavy → replicate
 less.</strong></p>
 </div>
-</section><section class="topic must" id="distributed-database-architectures" data-sec="distributed-database-architectures"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081</span></div><h2>Distributed database architectures</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="distributed-database-architectures" data-sec="distributed-database-architectures"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081</span></div><h2>Distributed database architectures</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The wiring plan: who holds the data, who does the work, who talks to
+whom.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Four views to know: <mark>parallel, client-server, peer-to-peer (pure
 distributed) and federated</mark>.</p>
@@ -546,7 +580,13 @@ five-level schema architecture</h3>
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic must" id="nosql-introduction-and-features" data-sec="nosql-introduction-and-features"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2080, 2079</span></div><h2>NoSQL: introduction and features</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="nosql-introduction-and-features" data-sec="nosql-introduction-and-features"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2080, 2079</span></div><h2>NoSQL: introduction and features</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Databases built to grow by adding ordinary machines, with looser
+rules than SQL tables.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>NoSQL (<strong>Not Only SQL</strong>) systems are
 <mark>non-relational, distributed, horizontally scalable, with flexible
@@ -671,7 +711,13 @@ quick change.</p>
 
 <p>"NoSQL means no SQL." It means <strong>Not Only SQL</strong>.</p>
 </div>
-</section><section class="topic must" id="cap-theorem" data-sec="cap-theorem"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081, 2079</span></div><h2>CAP theorem</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="cap-theorem" data-sec="cap-theorem"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081, 2079</span></div><h2>CAP theorem</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>When the network breaks between two copies, you must choose: answer
+with maybe-old data, or do not answer.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>A distributed data system <mark>cannot guarantee Consistency,
 Availability and Partition tolerance all at once</mark>; at most two
@@ -732,13 +778,19 @@ split</td>
 </tr>
 </tbody>
 </table></div>
-<div class="callout exam"><span class="cl">Write this in the exam</span>
+<div class="callout exam"><span class="cl">Exam tip</span>
 
 <p>Add one line: <mark>since network partitions cannot be avoided, the
 real choice is C or A during a partition</mark>. Also note that CAP's
 "consistency" means replica consistency, not ACID's C.</p>
 </div>
-</section><section class="topic imp" id="four-categories-of-nosql-systems" data-sec="four-categories-of-nosql-systems"><div class="tags"><span class="pri p2">Important</span></div><h2>Four categories of NoSQL systems</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic imp" id="four-categories-of-nosql-systems" data-sec="four-categories-of-nosql-systems"><div class="tags"><span class="pri p2">Important</span></div><h2>Four categories of NoSQL systems</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Four shapes of storage: documents, a big dictionary, column groups,
+and a network of dots and lines.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p><mark>Document, key-value, column-based, graph</mark>. All four are
 named in the syllabus.</p>
@@ -807,7 +859,12 @@ named in the syllabus.</p>
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic must" id="big-data" data-sec="big-data"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080</span></div><h2>Big Data</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="big-data" data-sec="big-data"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080</span></div><h2>Big Data</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Data so large, fast or mixed that ordinary tools cannot cope.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Data <mark>too large, fast or varied for traditional tools</mark> to
 capture, store and analyze. The <strong>3 V's</strong> are Volume,
@@ -856,7 +913,13 @@ Velocity, Variety.</p>
 science. <strong>Challenges:</strong> storage, processing time, quality,
 privacy. <strong>Tools:</strong> Hadoop, MapReduce, Spark, NoSQL,
 Hive.</p>
-</section><section class="topic must" id="mapreduce" data-sec="mapreduce"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081</span></div><h2>MapReduce</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="mapreduce" data-sec="mapreduce"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081</span></div><h2>MapReduce</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Many workers each count their own part, then the results are added up
+by group.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>A programming model for parallel processing on a cluster: <mark>map
 emits key-value pairs, the framework groups them by key, reduce combines
@@ -947,7 +1010,13 @@ reduce(word, counts):
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic imp" id="hadoop" data-sec="hadoop"><div class="tags"><span class="pri p2">Important</span></div><h2>Hadoop</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic imp" id="hadoop" data-sec="hadoop"><div class="tags"><span class="pri p2">Important</span></div><h2>Hadoop</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The free software that stores huge files across many machines and
+runs MapReduce on them.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Apache Hadoop is an open-source framework for <mark>distributed
 storage (HDFS) and processing (MapReduce)</mark> on commodity machines,
@@ -1034,5 +1103,77 @@ copies by default)</td>
 <p><strong>Store = HDFS, Manage = YARN, Compute =
 MapReduce.</strong></p>
 </div>
+</section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The pairs in this unit that are easiest to swap by mistake. Cover the
+middle columns and test yourself.</p>
+</div>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Don't mix up</th>
+<th>First one is</th>
+<th>Second one is</th>
+<th>Quick test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fragmentation</strong> / <strong>Replication</strong></td>
+<td>Cut into pieces</td>
+<td>Make copies</td>
+<td>Pieces or duplicates?</td>
+</tr>
+<tr>
+<td><strong>Horizontal</strong> / <strong>Vertical</strong></td>
+<td>Rows, rebuilt by UNION</td>
+<td>Columns, rebuilt by JOIN</td>
+<td>Cut across or down?</td>
+</tr>
+<tr>
+<td><strong>Replication</strong> / <strong>Allocation</strong></td>
+<td>How many copies</td>
+<td>Which site gets what</td>
+<td>How many or where?</td>
+</tr>
+<tr>
+<td><strong>Reliability</strong> / <strong>Availability</strong></td>
+<td>Running right now</td>
+<td>Usable over a period</td>
+<td>A moment or an interval?</td>
+</tr>
+<tr>
+<td><strong>Homogeneous</strong> / <strong>Heterogeneous</strong></td>
+<td>Same DBMS everywhere</td>
+<td>Different DBMSs</td>
+<td>One product?</td>
+</tr>
+<tr>
+<td><strong>ACID</strong> / <strong>BASE</strong></td>
+<td>Correct at once</td>
+<td>Correct eventually</td>
+<td>Bank or social feed?</td>
+</tr>
+<tr>
+<td><strong>CP</strong> / <strong>AP</strong></td>
+<td>Refuses rather than be wrong</td>
+<td>Answers even if old</td>
+<td>What happens when the link breaks?</td>
+</tr>
+<tr>
+<td><strong>NameNode</strong> / <strong>DataNode</strong></td>
+<td>Knows where blocks are</td>
+<td>Holds the blocks</td>
+<td>Map or storage?</td>
+</tr>
+<tr>
+<td><strong>Map</strong> / <strong>Reduce</strong></td>
+<td>Emits key-value pairs</td>
+<td>Combines values of one key</td>
+<td>Splitting or summing?</td>
+</tr>
+</tbody>
+</table></div>
 </section><div class="pager"><a href="unit_03_query_processing.html"><small>Previous</small>Unit 3 · Query Processing</a><a class="r" href="answers_unit_04_distributed_nosql_bigdata.html"><small>Next</small>Unit 4 important questions</a></div></article><aside class="toc" id="toc"></aside></div></main>
 <script src="../assets/search.js"></script><script src="../assets/mermaid.min.js"></script><script src="../assets/app.js"></script></body></html>

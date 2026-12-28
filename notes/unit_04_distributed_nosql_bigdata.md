@@ -7,6 +7,8 @@ flowchart LR
 
 ## Distributed database: concept and advantages | must | 2080, 2079
 
+> [!PLAIN] One database, physically spread over computers in different places.
+
 > [!KEY]
 > A DDB is ==a collection of multiple, logically interrelated databases spread over a computer network==. A **DDBMS** manages it and makes the distribution **transparent**.
 
@@ -42,6 +44,8 @@ flowchart TD
 
 ## Types of distributed database systems | basic
 
+> [!PLAIN] Are all the sites the same software, and how independent is each one?
+
 > [!KEY]
 > Classified by ==homogeneity, autonomy and distribution==.
 
@@ -61,6 +65,8 @@ flowchart TD
 | Difficulty | Easiest | Hard: translation | Hardest for users |
 
 ## Transparency | must | 2082, 2080
+
+> [!PLAIN] The user should not notice that the data is spread around.
 
 > [!KEY]
 > Transparency means ==hiding how data is distributed==, so users see one ordinary database.
@@ -92,6 +98,8 @@ Location and naming together are called **distribution (network) transparency**,
 > **"L-N-R-F"** first (Location, Naming, Replication, Fragmentation), then Design, Execution, and the system-level ones.
 
 ## Data fragmentation | must | 2081, 2080, 2079
+
+> [!PLAIN] Cut a table into pieces and keep each piece where it is used.
 
 > [!KEY]
 > Fragmentation ==splits a relation into pieces stored where they are used==: **horizontal** (rows), **vertical** (columns), **mixed** (both).
@@ -146,6 +154,8 @@ flowchart TD
 
 ## Replication and allocation | must | 2082
 
+> [!PLAIN] Replication: how many copies. Allocation: where each piece or copy goes.
+
 > [!KEY]
 > **Replication** = keeping copies. **Allocation** = ==deciding which site stores which fragment or copy==.
 
@@ -186,6 +196,8 @@ The **replication schema** describes which fragments are copied; the **allocatio
 > **Read-heavy → replicate more. Update-heavy → replicate less.**
 
 ## Distributed database architectures | must | 2082, 2081
+
+> [!PLAIN] The wiring plan: who holds the data, who does the work, who talks to whom.
 
 > [!KEY]
 > Four views to know: ==parallel, client-server, peer-to-peer (pure distributed) and federated==.
@@ -256,6 +268,8 @@ flowchart BT
 
 ## NoSQL: introduction and features | must | 2082, 2080, 2079
 
+> [!PLAIN] Databases built to grow by adding ordinary machines, with looser rules than SQL tables.
+
 > [!KEY]
 > NoSQL (**Not Only SQL**) systems are ==non-relational, distributed, horizontally scalable, with flexible schemas==.
 
@@ -298,6 +312,8 @@ flowchart LR
 > "NoSQL means no SQL." It means **Not Only SQL**.
 
 ## CAP theorem | must | 2082, 2081, 2079
+
+> [!PLAIN] When the network breaks between two copies, you must choose: answer with maybe-old data, or do not answer.
 
 > [!KEY]
 > A distributed data system ==cannot guarantee Consistency, Availability and Partition tolerance all at once==; at most two (Eric Brewer).
@@ -342,6 +358,8 @@ flowchart LR
 
 ## Four categories of NoSQL systems | imp
 
+> [!PLAIN] Four shapes of storage: documents, a big dictionary, column groups, and a network of dots and lines.
+
 > [!KEY]
 > ==Document, key-value, column-based, graph==. All four are named in the syllabus.
 
@@ -379,6 +397,8 @@ flowchart LR
 
 ## Big Data | must | 2081, 2080
 
+> [!PLAIN] Data so large, fast or mixed that ordinary tools cannot cope.
+
 > [!KEY]
 > Data ==too large, fast or varied for traditional tools== to capture, store and analyze. The **3 V's** are Volume, Velocity, Variety.
 
@@ -401,6 +421,8 @@ flowchart TD
 **Sources:** social media, IoT, web logs, mobile, science. **Challenges:** storage, processing time, quality, privacy. **Tools:** Hadoop, MapReduce, Spark, NoSQL, Hive.
 
 ## MapReduce | must | 2081
+
+> [!PLAIN] Many workers each count their own part, then the results are added up by group.
 
 > [!KEY]
 > A programming model for parallel processing on a cluster: ==map emits key-value pairs, the framework groups them by key, reduce combines each group==.
@@ -448,6 +470,8 @@ reduce(word, counts):
 
 ## Hadoop | imp
 
+> [!PLAIN] The free software that stores huge files across many machines and runs MapReduce on them.
+
 > [!KEY]
 > Apache Hadoop is an open-source framework for ==distributed storage (HDFS) and processing (MapReduce)== on commodity machines, with **YARN** managing resources.
 
@@ -483,3 +507,19 @@ flowchart TD
 
 > [!REMEMBER]
 > **Store = HDFS, Manage = YARN, Compute = MapReduce.**
+
+## Which is which | must
+
+> [!PLAIN] The pairs in this unit that are easiest to swap by mistake. Cover the middle columns and test yourself.
+
+| Don't mix up | First one is | Second one is | Quick test |
+|---|---|---|---|
+| **Fragmentation** / **Replication** | Cut into pieces | Make copies | Pieces or duplicates? |
+| **Horizontal** / **Vertical** | Rows, rebuilt by UNION | Columns, rebuilt by JOIN | Cut across or down? |
+| **Replication** / **Allocation** | How many copies | Which site gets what | How many or where? |
+| **Reliability** / **Availability** | Running right now | Usable over a period | A moment or an interval? |
+| **Homogeneous** / **Heterogeneous** | Same DBMS everywhere | Different DBMSs | One product? |
+| **ACID** / **BASE** | Correct at once | Correct eventually | Bank or social feed? |
+| **CP** / **AP** | Refuses rather than be wrong | Answers even if old | What happens when the link breaks? |
+| **NameNode** / **DataNode** | Knows where blocks are | Holds the blocks | Map or storage? |
+| **Map** / **Reduce** | Emits key-value pairs | Combines values of one key | Splitting or summing? |

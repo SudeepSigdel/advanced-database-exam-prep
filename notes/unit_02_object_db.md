@@ -12,6 +12,8 @@ flowchart LR
 
 ## Object database concepts | must | 2081, 2080, 2079
 
+> [!PLAIN] Store things the way a Java or C++ program sees them: objects with data and actions, not flat rows.
+
 > [!KEY]
 > An object database stores ==objects = state (data) + behaviour (methods)==, each with a permanent **identity (OID)**.
 
@@ -59,6 +61,8 @@ flowchart TD
 
 ## Type constructors | must | 2081
 
+> [!PLAIN] Building blocks for making big data shapes out of small values: records, sets, lists.
+
 > [!KEY]
 > Type constructors are ==operators that build complex types from simpler ones==, and they can be **nested** to any depth.
 
@@ -99,6 +103,8 @@ define type Employee:
 
 ## Persistence: naming and reachability | imp | 2082
 
+> [!PLAIN] How an object survives after the program ends: give it a name, or link it to something that has one.
+
 > [!KEY]
 > A **transient** object dies with the program; a **persistent** one is stored. An object becomes persistent ==by naming or by reachability==.
 
@@ -127,6 +133,8 @@ d->has_emps.add(e1);                   // e1 persistent by reachability
 > Naming = a **nameplate** on the door. Reachability = **friends of a member get in**.
 
 ## Object features in SQL (object-relational) | must | 2080, 2079
+
+> [!PLAIN] Keep SQL and tables, and let columns and rows behave a bit like objects.
 
 > [!KEY]
 > Instead of replacing SQL, ==SQL:1999 and later add object features to relational tables== → **ORDBMS**.
@@ -170,6 +178,8 @@ classDiagram
 
 ## OODB vs ORDB | must | 2080
 
+> [!PLAIN] A new object-only database against an old table database that learned object tricks.
+
 > [!KEY]
 > **OODB** starts from objects (a new model). **ORDB** starts from tables and adds objects (an extension).
 
@@ -190,6 +200,8 @@ classDiagram
 > OODB = **revolution**. ORDB = **evolution**.
 
 ## ODMG object model | must | 2081, 2080, 2079
+
+> [!PLAIN] The agreed rulebook for what an object database contains, so products behave alike.
 
 > [!KEY]
 > ODMG (Object Data Management Group) is the ==standard for object databases: object model + ODL + OQL + language bindings==.
@@ -233,6 +245,8 @@ flowchart BT
 
 ## Object Definition Language (ODL) | must | 2080
 
+> [!PLAIN] How you write down the classes: the object version of CREATE TABLE.
+
 > [!KEY]
 > ODL is a ==language-independent way to define an object schema==: classes, attributes, relationships and operations. It is the object-world version of SQL's DDL.
 
@@ -273,6 +287,8 @@ class Manager extends Employee ( extent all_managers )
 
 ## Graphical notation for ODL schemas | imp | 2082
 
+> [!PLAIN] How you draw those classes and the links between them.
+
 > [!KEY]
 > Draw **classes as boxes**, **relationships as lines** with arrowheads for cardinality, and a **different arrow for inheritance**.
 
@@ -312,6 +328,8 @@ classDiagram
 > Line styles differ between textbooks and slides. Draw the figure, then ==add a small legend== saying what each symbol means. The legend is what protects your marks.
 
 ## Object Query Language (OQL) | must | 2079
+
+> [!PLAIN] How you ask questions: SQL-like, but you follow links with dots instead of joining.
 
 > [!KEY]
 > OQL is SQL-like **select-from-where** over objects. It ==follows relationships with dot paths instead of joins==.
@@ -356,6 +374,8 @@ COUNT(research_staff);
 
 ## Language binding in ODMG | basic
 
+> [!PLAIN] The bridge that lets C++, Java or Smalltalk code use the database directly.
+
 > [!KEY]
 > A binding lets a ==C++, Java or Smalltalk program use database objects directly==, without a mismatch between program types and stored types.
 
@@ -378,6 +398,8 @@ flowchart LR
 Java binding uses ordinary Java classes with persistence by reachability, plus `Database.open`, `bind`, `lookup`.
 
 ## Object database conceptual design | basic
+
+> [!PLAIN] Planning an object database: decide the classes, their links and what they can do.
 
 > [!KEY]
 > Like EER design, but **operations (behaviour) are part of the schema**, and relationships are references with inverses rather than foreign keys.
@@ -405,3 +427,17 @@ Java binding uses ordinary Java classes with persistence by reachability, plus `
 flowchart LR
   A["1 Identify classes"] --> B["2 Attributes"] --> C["3 Relationships + inverses"] --> D["4 Inheritance"] --> E["5 Operations"] --> F["6 Extents and keys"]
 ```
+
+## Which is which | must
+
+> [!PLAIN] The pairs in this unit that are easiest to swap by mistake. Cover the middle columns and test yourself.
+
+| Don't mix up | First one is | Second one is | Quick test |
+|---|---|---|---|
+| **OODB** / **ORDB** | Objects only, OQL | Tables plus object features, SQL | Is it still tables? |
+| **Object** / **Literal** | Has an OID, can change | Just a value, never changes | Does it have an identity? |
+| **Interface** / **Class** | Behaviour only | Data and behaviour | Can you create one? |
+| **ODL** / **OQL** / **OML** | ODL **defines** the schema | OQL **asks**; OML **changes** objects | Define, ask or change? |
+| **Set** / **Bag** | No duplicates | Duplicates allowed | Can 5 appear twice? |
+| **List** / **Array** | Ordered, grows freely | Ordered, reached by position number | Do you use an index [i]? |
+| **Naming** / **Reachability** | You give it a name | A named object points to it | Did you name it yourself? |

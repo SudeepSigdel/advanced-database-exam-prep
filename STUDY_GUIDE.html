@@ -7,14 +7,20 @@ d.style.setProperty('--fs',(localStorage.getItem('adb:fs')||17)+'px');})();</scr
 <div class="search"><input id="q" type="search" placeholder="Search notes  ( / )" autocomplete="off" aria-label="Search"><div id="qr" hidden></div></div>
 <button class="ibtn" data-act="smaller" title="Smaller text">A−</button><button class="ibtn" data-act="bigger" title="Bigger text">A+</button>
 <button class="ibtn" data-act="theme" title="Light or dark">◐</button></header>
-<nav class="side"><a href="index.html" class="">Home</a><h4>Learn</h4><a href="pages/unit_01_eer_relational.html" class=""><i class="dot u1">1</i>EER &amp; Relational Model</a><a href="pages/unit_02_object_db.html" class=""><i class="dot u2">2</i>Object &amp; Object-Relational</a><a href="pages/unit_03_query_processing.html" class=""><i class="dot u3">3</i>Query Processing</a><a href="pages/unit_04_distributed_nosql_bigdata.html" class=""><i class="dot u4">4</i>Distributed, NoSQL, Big Data</a><a href="pages/unit_05_advanced_models.html" class=""><i class="dot u5">5</i>Advanced Models</a><h4>Important questions</h4><a href="pages/answers_unit_01_eer_relational.html" class=""><i class="dot u1">1</i>EER &amp; Relational Model</a><a href="pages/answers_unit_02_object_db.html" class=""><i class="dot u2">2</i>Object &amp; Object-Relational</a><a href="pages/answers_unit_03_query_processing.html" class=""><i class="dot u3">3</i>Query Processing</a><a href="pages/answers_unit_04_distributed_nosql_bigdata.html" class=""><i class="dot u4">4</i>Distributed, NoSQL, Big Data</a><a href="pages/answers_unit_05_advanced_models.html" class=""><i class="dot u5">5</i>Advanced Models</a><h4>Revise &amp; test</h4><a href="pages/02_cheat_sheet.html" class="">Last-day revision sheet</a><a href="pages/flashcards.html" class="">Flashcards</a><a href="pages/short_questions.html" class="">Short questions</a><a href="quiz/quiz.html" class="">MCQ quiz</a><a href="pages/my_notes.html" class="">My highlights &amp; notes</a><h4>Exam</h4><a href="pages/00_analysis.html" class="">Paper analysis</a><a href="pages/03_study_plan.html" class="">Study plan</a><a href="pages/01_how_to_score_more.html" class="">How to score more</a><a href="STUDY_GUIDE.html" class="on">Everything on one page</a></nav>
+<nav class="side"><a href="index.html" class="">Home</a><h4>Units (notes and questions)</h4><a href="pages/unit_01_eer_relational.html" class=""><i class="dot">1</i>EER &amp; Relational Model</a><a href="pages/unit_02_object_db.html" class=""><i class="dot">2</i>Object &amp; Object-Relational</a><a href="pages/unit_03_query_processing.html" class=""><i class="dot">3</i>Query Processing</a><a href="pages/unit_04_distributed_nosql_bigdata.html" class=""><i class="dot">4</i>Distributed, NoSQL, Big Data</a><a href="pages/unit_05_advanced_models.html" class=""><i class="dot">5</i>Advanced Models</a><h4>After studying</h4><a href="pages/02_cheat_sheet.html" class="two ">Revision sheet<small>Everything on one page</small></a><a href="pages/flashcards.html" class="two ">Flashcards<small>Remember the terms</small></a><a href="pages/short_questions.html" class="two ">Short questions<small>One-line answers</small></a><a href="quiz/quiz.html" class="two ">Quiz<small>Multiple choice, scored</small></a><a href="pages/my_notes.html" class="two ">My highlights<small>What you marked</small></a><h4>About the exam</h4><a href="pages/00_analysis.html" class="">Paper analysis</a><a href="pages/03_study_plan.html" class="">Study plan</a><a href="pages/01_how_to_score_more.html" class="">How to score more</a><a href="STUDY_GUIDE.html" class="on">Printable full guide</a></nav>
 <main class=""><div class="doc"><article><div class="hero"><span class="kicker">CSC475</span><h1>Advanced Database: complete guide</h1></div><ol class="printtoc"><li><a href="#p0">Unit 1: EER &amp; Relational Model</a></li><li><a href="#p1">Unit 2: Object &amp; Object-Relational</a></li><li><a href="#p2">Unit 3: Query Processing</a></li><li><a href="#p3">Unit 4: Distributed, NoSQL, Big Data</a></li><li><a href="#p4">Unit 5: Advanced Models</a></li><li><a href="#p5">Unit 1 questions</a></li><li><a href="#p6">Unit 2 questions</a></li><li><a href="#p7">Unit 3 questions</a></li><li><a href="#p8">Unit 4 questions</a></li><li><a href="#p9">Unit 5 questions</a></li><li><a href="#p10">Last-day revision sheet</a></li></ol><div class="part" id="p0"><div class="hero"><span class="kicker">Unit 1 · 8 hours · asked in 4/4 papers</span><h1>Enhanced Entity Relationship Model and Relational Model</h1>
 <p>Focus on: EER constraints, aggregation, EER mapping, hashing, indexing.</p>
 </div><p><strong>Unit map:</strong> ER (the base) → EER (adds <em>is-a</em>,
 categories, aggregation) → map it to tables → SQL → how tables are
 stored on disk (files, hashing, indexing).</p>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["ER model"] --&gt; B["EER model"] --&gt; C["Relational tables"] --&gt; D["SQL"] --&gt; E["Files, hashing, indexes"]</pre></figure>
-<section class="topic basic" id="er-model-revised" data-sec="er-model-revised"><div class="tags"><span class="pri p1">Basics</span></div><h2>ER model revised</h2><div class="callout key"><span class="cl">In one line</span>
+<section class="topic basic" id="er-model-revised" data-sec="er-model-revised"><div class="tags"><span class="pri p1">Basics</span></div><h2>ER model revised</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Before building a database, draw it: which things exist, what we know
+about them, and how they connect.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>An ER model is a picture of data: <strong>entities</strong> (things),
 <strong>attributes</strong> (their properties) and
@@ -91,7 +97,13 @@ owner</td>
 or a relationship connected to another relationship. That is why
 <strong>EER</strong> exists.</p>
 </div>
-</section><section class="topic must" id="eer-model-and-its-features" data-sec="eer-model-and-its-features"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>EER model and its features</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="eer-model-and-its-features" data-sec="eer-model-and-its-features"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>EER model and its features</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>ER could not say “a secretary is a kind of employee”. EER adds that,
+and a few related tools.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p><mark>EER = ER + subclasses/superclasses, inheritance,
 specialization/generalization with constraints, union types and
@@ -157,7 +169,13 @@ aggregation.</mark></p>
 Hari Uses Apps" → Subclass, Inheritance, Specialization, Generalization,
 Constraints, Hierarchy, Union, Aggregation.</p>
 </div>
-</section><section class="topic must" id="superclass-subclass-and-inheritance" data-sec="superclass-subclass-and-inheritance"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082</span></div><h2>Superclass, subclass and inheritance</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="superclass-subclass-and-inheritance" data-sec="superclass-subclass-and-inheritance"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082</span></div><h2>Superclass, subclass and inheritance</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>A general group and a special group inside it. The special one gets
+everything the general one has, plus extras.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>A <strong>subclass</strong> is a meaningful sub-group of a
 <strong>superclass</strong>. Every subclass member <mark>IS-A</mark>
@@ -213,14 +231,20 @@ GPA (local).</p>
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic must" id="specialization-vs-generalization" data-sec="specialization-vs-generalization"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080</span></div><h2>Specialization vs generalization</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="specialization-vs-generalization" data-sec="specialization-vs-generalization"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080</span></div><h2>Specialization vs generalization</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The same family tree built two ways: split one big group, or join
+small groups into a big one.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p><mark>Specialization splits (top-down); generalization gathers
 (bottom-up).</mark> The final diagram can be identical; only the design
 direction differs.</p>
 </div>
 
-<figure class="fig"><pre class="mermaid">flowchart TB&#10;  subgraph S["Specialization: start general, split"]&#10;    direction TB&#10;    E["EMPLOYEE"] --&gt; SE["SECRETARY"]&#10;    E --&gt; EN["ENGINEER"]&#10;  end&#10;  subgraph G["Generalization: start specific, merge"]&#10;    direction BT&#10;    CAR["CAR"] --&gt; V["VEHICLE"]&#10;    TR["TRUCK"] --&gt; V&#10;  end</pre></figure>
+<figure class="fig"><pre class="mermaid">flowchart TB&#10;  subgraph G["Generalization: start specific, merge"]&#10;    direction BT&#10;    CAR["CAR"] --&gt; V["VEHICLE"]&#10;    TR["TRUCK"] --&gt; V&#10;  end&#10;  subgraph S["Specialization: start general, split"]&#10;    direction TB&#10;    E["EMPLOYEE"] --&gt; SE["SECRETARY"]&#10;    E --&gt; EN["ENGINEER"]&#10;  end</pre></figure>
 
 <div class="tw"><table>
 <thead>
@@ -263,7 +287,13 @@ direction differs.</p>
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic must" id="constraints-on-specialization-and-generalization" data-sec="constraints-on-specialization-and-generalization"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081</span></div><h2>Constraints on specialization and generalization</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="constraints-on-specialization-and-generalization" data-sec="constraints-on-specialization-and-generalization"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081</span></div><h2>Constraints on specialization and generalization</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Two yes/no questions: can someone be in two subgroups at once, and
+must everyone be in one?</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Two main constraints: <mark>Disjointness</mark> (can one entity be in
 <strong>several</strong> subclasses?) and <mark>Completeness</mark>
@@ -376,7 +406,13 @@ predicate-defined subclass.</li>
 <strong>independent</strong>: d/o is about <strong>overlap</strong>;
 total/partial is about <strong>completeness</strong>.</p>
 </div>
-</section><section class="topic basic" id="union-types-categories" data-sec="union-types-categories"><div class="tags"><span class="pri p1">Basics</span></div><h2>Union types (categories)</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic basic" id="union-types-categories" data-sec="union-types-categories"><div class="tags"><span class="pri p1">Basics</span></div><h2>Union types (categories)</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>One role that can be filled by very different things: an owner may be
+a person, a bank or a company.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>A <strong>category</strong> is a subclass of the <mark>UNION of
 superclasses of different entity types</mark>. Each member comes from
@@ -425,7 +461,13 @@ company. An owner inherits the attributes of only the one it actually is
 </table></div>
 <p>A category can be <strong>total</strong> (holds every entity of the
 union) or <strong>partial</strong>.</p>
-</section><section class="topic must" id="aggregation" data-sec="aggregation"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>Aggregation</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="aggregation" data-sec="aggregation"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>Aggregation</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Wrap a relationship in a box and treat the box as a single thing, so
+something else can relate to it.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p><mark>Aggregation treats a relationship, with its participating
 entities, as one higher-level entity</mark> so it can take part in
@@ -493,7 +535,13 @@ the project.</p>
 join <strong>in one fact</strong>; aggregation means one relationship
 happens first and another relates <strong>to it</strong>.</p>
 </div>
-</section><section class="topic basic" id="relational-model-revised" data-sec="relational-model-revised"><div class="tags"><span class="pri p1">Basics</span></div><h2>Relational model revised</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic basic" id="relational-model-revised" data-sec="relational-model-revised"><div class="tags"><span class="pri p1">Basics</span></div><h2>Relational model revised</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Everything is a table. Keys say which row is which and how tables
+point to each other.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Data is stored in <strong>relations (tables)</strong>; rows are
 <strong>tuples</strong>, columns are <strong>attributes</strong>.</p>
@@ -591,7 +639,12 @@ happens first and another relates <strong>to it</strong>.</p>
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic must" id="mapping-er-and-eer-to-relations" data-sec="mapping-er-and-eer-to-relations"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2079</span></div><h2>Mapping ER and EER to relations</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="mapping-er-and-eer-to-relations" data-sec="mapping-er-and-eer-to-relations"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2079</span></div><h2>Mapping ER and EER to relations</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The recipe for turning a diagram into actual tables.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>ER part: <strong>7 steps</strong>. EER part: <mark>options 8A, 8B,
 8C, 8D</mark> for specialization and <strong>step 9</strong> for union
@@ -710,7 +763,13 @@ lost.</li>
 <p><strong>A = All cases. B = only if Both total (and disjoint). C = one
 tyPe Column. D = many Digital flags.</strong></p>
 </div>
-</section><section class="topic basic" id="sql-and-advanced-features" data-sec="sql-and-advanced-features"><div class="tags"><span class="pri p1">Basics</span></div><h2>SQL and advanced features</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic basic" id="sql-and-advanced-features" data-sec="sql-and-advanced-features"><div class="tags"><span class="pri p1">Basics</span></div><h2>SQL and advanced features</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The language used to create tables and ask them questions, plus
+extras that let the database do more work.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>SQL has DDL (define), DML (query and change), DCL (grant) and TCL
 (commit), plus advanced features such as views, triggers and
@@ -783,7 +842,13 @@ GROUP BY d.dname HAVING COUNT(*) &gt; 5;</code></pre>
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic imp" id="file-structures-primary-file-organization" data-sec="file-structures-primary-file-organization"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2080</span></div><h2>File structures: primary file organization</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic imp" id="file-structures-primary-file-organization" data-sec="file-structures-primary-file-organization"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2080</span></div><h2>File structures: primary file organization</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>How rows are arranged on disk, like books piled anyhow, sorted on a
+shelf, or in numbered lockers.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p><mark>Primary file organization decides how records are physically
 placed in disk blocks</mark>, and so how they can be found.</p>
@@ -840,7 +905,13 @@ without moving the records.</p>
 records. Blocking factor <strong>bfr = ⌊B/R⌋ = 10</strong>; blocks
 <strong>b = ⌈r/bfr⌉ = 3000</strong>.</p>
 </div>
-</section><section class="topic must" id="hashing" data-sec="hashing"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080</span></div><h2>Hashing</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="hashing" data-sec="hashing"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080</span></div><h2>Hashing</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Work out where a record is from its key with a sum, instead of
+looking for it.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p><mark>Hashing computes the block address directly from the
 key</mark>, so an equality search needs about <strong>one disk
@@ -977,7 +1048,13 @@ efficiency</h3>
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic must" id="indexing" data-sec="indexing"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2079</span></div><h2>Indexing</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="indexing" data-sec="indexing"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2079</span></div><h2>Indexing</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>A short sorted list that says where each record is, like the index of
+a book.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>An index is a small ordered file of <mark>(key value, pointer)</mark>
 entries, like the index at the back of a book.</p>
@@ -1025,7 +1102,12 @@ update, delete.</p>
 one per block). A file can have only one primary or clustering index,
 but many secondary ones.</p>
 </div>
-</section><section class="topic imp" id="multilevel-index-b-tree-and-b-tree" data-sec="multilevel-index-b-tree-and-b-tree"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2079</span></div><h2>Multilevel index, B-tree and B+ tree</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic imp" id="multilevel-index-b-tree-and-b-tree" data-sec="multilevel-index-b-tree-and-b-tree"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2079</span></div><h2>Multilevel index, B-tree and B+ tree</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>When the index gets big, make an index for the index.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>A multilevel index is <mark>an index on the index</mark>, repeated
 until the top level fits in <strong>one block</strong>. Search cost =
@@ -1091,13 +1173,86 @@ until the top level fits in <strong>one block</strong>. Search cost =
 </tr>
 </tbody>
 </table></div>
+</section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The pairs in this unit that are easiest to swap by mistake. Cover the
+middle columns and test yourself.</p>
+</div>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Don't mix up</th>
+<th>First one is</th>
+<th>Second one is</th>
+<th>Quick test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Specialization</strong> /
+<strong>Generalization</strong></td>
+<td>Split one into many</td>
+<td>Merge many into one</td>
+<td>Did you start with the big group?</td>
+</tr>
+<tr>
+<td><strong>Disjoint</strong> / <strong>Overlapping</strong></td>
+<td>At most one subgroup</td>
+<td>Several allowed</td>
+<td>Can Ram be both?</td>
+</tr>
+<tr>
+<td><strong>Total</strong> / <strong>Partial</strong></td>
+<td>Everyone is in a subgroup</td>
+<td>Some are in none</td>
+<td>Can Ram be in neither?</td>
+</tr>
+<tr>
+<td><strong>Shared subclass</strong> / <strong>Union type</strong></td>
+<td>Member of <strong>all</strong> parents</td>
+<td>Member of <strong>one</strong> parent</td>
+<td>AND or OR?</td>
+</tr>
+<tr>
+<td><strong>Aggregation</strong> / <strong>Specialization</strong></td>
+<td>has-a: boxes a relationship</td>
+<td>is-a: kinds of an entity</td>
+<td>Say “is a”. Does it make sense?</td>
+</tr>
+<tr>
+<td><strong>Primary</strong> / <strong>Secondary index</strong></td>
+<td>On the field the file is sorted by</td>
+<td>On any other field</td>
+<td>Is the file sorted on it?</td>
+</tr>
+<tr>
+<td><strong>Dense</strong> / <strong>Sparse index</strong></td>
+<td>Entry per record</td>
+<td>Entry per block</td>
+<td>Count the entries</td>
+</tr>
+<tr>
+<td><strong>B-tree</strong> / <strong>B+ tree</strong></td>
+<td>Data pointers everywhere</td>
+<td>Data pointers in linked leaves</td>
+<td>Are leaves chained?</td>
+</tr>
+</tbody>
+</table></div>
 </section></div><div class="part" id="p1"><div class="hero"><span class="kicker">Unit 2 · 10 hours · asked in 4/4 papers</span><h1>Object and Object Relational Databases</h1>
 <p>Focus on: ODMG model, object concepts, type constructors, OODB vs ORDB.</p>
 </div><p><strong>Unit map:</strong> why objects → object concepts →
 persistence → objects inside SQL → the ODMG standard (model, ODL, OQL,
 bindings) → design.</p>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["Object concepts"] --&gt; B["SQL with objects (ORDB)"]&#10;  A --&gt; C["ODMG standard (OODB)"]&#10;  C --&gt; M["Object model"]&#10;  C --&gt; D["ODL"]&#10;  C --&gt; Q["OQL"]&#10;  C --&gt; L["Language bindings"]</pre></figure>
-<section class="topic must" id="object-database-concepts" data-sec="object-database-concepts"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080, 2079</span></div><h2>Object database concepts</h2><div class="callout key"><span class="cl">In one line</span>
+<section class="topic must" id="object-database-concepts" data-sec="object-database-concepts"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080, 2079</span></div><h2>Object database concepts</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Store things the way a Java or C++ program sees them: objects with
+data and actions, not flat rows.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>An object database stores <mark>objects = state (data) + behaviour
 (methods)</mark>, each with a permanent <strong>identity
@@ -1222,7 +1377,13 @@ binding</strong></td>
 <p><strong>"I-E-I-P-P"</strong>: Identity, Encapsulation, Inheritance,
 Polymorphism, Persistence are the five words an examiner looks for.</p>
 </div>
-</section><section class="topic must" id="type-constructors" data-sec="type-constructors"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081</span></div><h2>Type constructors</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="type-constructors" data-sec="type-constructors"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081</span></div><h2>Type constructors</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Building blocks for making big data shapes out of small values:
+records, sets, lists.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Type constructors are <mark>operators that build complex types from
 simpler ones</mark>, and they can be <strong>nested</strong> to any
@@ -1304,7 +1465,13 @@ depth.</p>
 <p><strong>A-S-S-B-L-A</strong>: Atom, Struct, Set, Bag, List,
 Array.</p>
 </div>
-</section><section class="topic imp" id="persistence-naming-and-reachability" data-sec="persistence-naming-and-reachability"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2082</span></div><h2>Persistence: naming and reachability</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic imp" id="persistence-naming-and-reachability" data-sec="persistence-naming-and-reachability"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2082</span></div><h2>Persistence: naming and reachability</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>How an object survives after the program ends: give it a name, or
+link it to something that has one.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>A <strong>transient</strong> object dies with the program; a
 <strong>persistent</strong> one is stored. An object becomes persistent
@@ -1348,7 +1515,13 @@ d-&gt;has_emps.add(e1);                   // e1 persistent by reachability</code
 <p>Naming = a <strong>nameplate</strong> on the door. Reachability =
 <strong>friends of a member get in</strong>.</p>
 </div>
-</section><section class="topic must" id="object-features-in-sql-object-relational" data-sec="object-features-in-sql-object-relational"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>Object features in SQL (object-relational)</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="object-features-in-sql-object-relational" data-sec="object-features-in-sql-object-relational"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>Object features in SQL (object-relational)</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Keep SQL and tables, and let columns and rows behave a bit like
+objects.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Instead of replacing SQL, <mark>SQL:1999 and later add object
 features to relational tables</mark> → <strong>ORDBMS</strong>.</p>
@@ -1420,7 +1593,13 @@ CREATE TABLE student OF StudentType UNDER person;
 
 SELECT p.name, p.address.city FROM person p WHERE p.address.city = &#39;Pokhara&#39;;</code></pre>
 <figure class="fig"><pre class="mermaid">classDiagram&#10;  class PersonType {&#10;    name&#10;    address&#10;  }&#10;  class StudentType {&#10;    major&#10;    marks&#10;  }&#10;  PersonType &lt;|-- StudentType : UNDER</pre></figure>
-</section><section class="topic must" id="oodb-vs-ordb" data-sec="oodb-vs-ordb"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080</span></div><h2>OODB vs ORDB</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="oodb-vs-ordb" data-sec="oodb-vs-ordb"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080</span></div><h2>OODB vs ORDB</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>A new object-only database against an old table database that learned
+object tricks.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p><strong>OODB</strong> starts from objects (a new model).
 <strong>ORDB</strong> starts from tables and adds objects (an
@@ -1493,7 +1672,13 @@ extension).</p>
 <p>OODB = <strong>revolution</strong>. ORDB =
 <strong>evolution</strong>.</p>
 </div>
-</section><section class="topic must" id="odmg-object-model" data-sec="odmg-object-model"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080, 2079</span></div><h2>ODMG object model</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="odmg-object-model" data-sec="odmg-object-model"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080, 2079</span></div><h2>ODMG object model</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The agreed rulebook for what an object database contains, so products
+behave alike.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>ODMG (Object Data Management Group) is the <mark>standard for object
 databases: object model + ODL + OQL + language bindings</mark>.</p>
@@ -1597,7 +1782,13 @@ transactions</td>
 </tbody>
 </table></div>
 <figure class="fig"><pre class="mermaid">flowchart BT&#10;  C["class Employee"] --&gt;|": behaviour only"| I["interface Object"]&#10;  M["class Manager"] --&gt;|"extends: state and behaviour"| C</pre></figure>
-</section><section class="topic must" id="object-definition-language-odl" data-sec="object-definition-language-odl"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080</span></div><h2>Object Definition Language (ODL)</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="object-definition-language-odl" data-sec="object-definition-language-odl"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080</span></div><h2>Object Definition Language (ODL)</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>How you write down the classes: the object version of CREATE
+TABLE.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>ODL is a <mark>language-independent way to define an object
 schema</mark>: classes, attributes, relationships and operations. It is
@@ -1661,7 +1852,12 @@ class Manager extends Employee ( extent all_managers )
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic imp" id="graphical-notation-for-odl-schemas" data-sec="graphical-notation-for-odl-schemas"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2082</span></div><h2>Graphical notation for ODL schemas</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic imp" id="graphical-notation-for-odl-schemas" data-sec="graphical-notation-for-odl-schemas"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2082</span></div><h2>Graphical notation for ODL schemas</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>How you draw those classes and the links between them.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Draw <strong>classes as boxes</strong>, <strong>relationships as
 lines</strong> with arrowheads for cardinality, and a <strong>different
@@ -1716,13 +1912,19 @@ arrow for inheritance</strong>.</p>
 </table></div>
 <figure class="fig"><pre class="mermaid">classDiagram&#10;  class Person {&#10;    &lt;&lt;interface&gt;&gt;&#10;    age()&#10;  }&#10;  class Employee {&#10;    ssn&#10;    name&#10;    give_raise()&#10;  }&#10;  class Department {&#10;    dname&#10;  }&#10;  class Manager {&#10;    bonus&#10;  }&#10;  Person &lt;|.. Employee&#10;  Employee &lt;|-- Manager : extends&#10;  Employee "N" -- "1" Department : works_for / has_emps</pre></figure>
 
-<div class="callout exam"><span class="cl">Write this in the exam</span>
+<div class="callout exam"><span class="cl">Exam tip</span>
 
 <p>Line styles differ between textbooks and slides. Draw the figure,
 then <mark>add a small legend</mark> saying what each symbol means. The
 legend is what protects your marks.</p>
 </div>
-</section><section class="topic must" id="object-query-language-oql" data-sec="object-query-language-oql"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2079</span></div><h2>Object Query Language (OQL)</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="object-query-language-oql" data-sec="object-query-language-oql"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2079</span></div><h2>Object Query Language (OQL)</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>How you ask questions: SQL-like, but you follow links with dots
+instead of joining.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>OQL is SQL-like <strong>select-from-where</strong> over objects. It
 <mark>follows relationships with dot paths instead of joins</mark>.</p>
@@ -1808,7 +2010,13 @@ COUNT(research_staff);</code></pre>
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic basic" id="language-binding-in-odmg" data-sec="language-binding-in-odmg"><div class="tags"><span class="pri p1">Basics</span></div><h2>Language binding in ODMG</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic basic" id="language-binding-in-odmg" data-sec="language-binding-in-odmg"><div class="tags"><span class="pri p1">Basics</span></div><h2>Language binding in ODMG</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The bridge that lets C++, Java or Smalltalk code use the database
+directly.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>A binding lets a <mark>C++, Java or Smalltalk program use database
 objects directly</mark>, without a mismatch between program types and
@@ -1861,7 +2069,13 @@ stored types.</p>
 <p>Java binding uses ordinary Java classes with persistence by
 reachability, plus <code>Database.open</code>, <code>bind</code>,
 <code>lookup</code>.</p>
-</section><section class="topic basic" id="object-database-conceptual-design" data-sec="object-database-conceptual-design"><div class="tags"><span class="pri p1">Basics</span></div><h2>Object database conceptual design</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic basic" id="object-database-conceptual-design" data-sec="object-database-conceptual-design"><div class="tags"><span class="pri p1">Basics</span></div><h2>Object database conceptual design</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Planning an object database: decide the classes, their links and what
+they can do.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Like EER design, but <strong>operations (behaviour) are part of the
 schema</strong>, and relationships are references with inverses rather
@@ -1947,12 +2161,79 @@ than foreign keys.</p>
 </tbody>
 </table></div>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["1 Identify classes"] --&gt; B["2 Attributes"] --&gt; C["3 Relationships + inverses"] --&gt; D["4 Inheritance"] --&gt; E["5 Operations"] --&gt; F["6 Extents and keys"]</pre></figure>
+</section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The pairs in this unit that are easiest to swap by mistake. Cover the
+middle columns and test yourself.</p>
+</div>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Don't mix up</th>
+<th>First one is</th>
+<th>Second one is</th>
+<th>Quick test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OODB</strong> / <strong>ORDB</strong></td>
+<td>Objects only, OQL</td>
+<td>Tables plus object features, SQL</td>
+<td>Is it still tables?</td>
+</tr>
+<tr>
+<td><strong>Object</strong> / <strong>Literal</strong></td>
+<td>Has an OID, can change</td>
+<td>Just a value, never changes</td>
+<td>Does it have an identity?</td>
+</tr>
+<tr>
+<td><strong>Interface</strong> / <strong>Class</strong></td>
+<td>Behaviour only</td>
+<td>Data and behaviour</td>
+<td>Can you create one?</td>
+</tr>
+<tr>
+<td><strong>ODL</strong> / <strong>OQL</strong> /
+<strong>OML</strong></td>
+<td>ODL <strong>defines</strong> the schema</td>
+<td>OQL <strong>asks</strong>; OML <strong>changes</strong> objects</td>
+<td>Define, ask or change?</td>
+</tr>
+<tr>
+<td><strong>Set</strong> / <strong>Bag</strong></td>
+<td>No duplicates</td>
+<td>Duplicates allowed</td>
+<td>Can 5 appear twice?</td>
+</tr>
+<tr>
+<td><strong>List</strong> / <strong>Array</strong></td>
+<td>Ordered, grows freely</td>
+<td>Ordered, reached by position number</td>
+<td>Do you use an index [i]?</td>
+</tr>
+<tr>
+<td><strong>Naming</strong> / <strong>Reachability</strong></td>
+<td>You give it a name</td>
+<td>A named object points to it</td>
+<td>Did you name it yourself?</td>
+</tr>
+</tbody>
+</table></div>
 </section></div><div class="part" id="p2"><div class="hero"><span class="kicker">Unit 3 · 7 hours · asked in 4/4 papers</span><h1>Query Processing and Optimization</h1>
 <p>Focus on: Heuristic optimization, query trees, cost-based optimization.</p>
 </div><p><strong>Unit map:</strong> SQL comes in → parsed → turned into
 relational algebra → optimized (rules, then costs) → executed.</p>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["SQL"] --&gt; B["Parse"] --&gt; C["Query tree"] --&gt; D["Optimize"] --&gt; E["Plan"] --&gt; F["Run"]</pre></figure>
-<section class="topic must" id="query-processing-and-its-steps" data-sec="query-processing-and-its-steps"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>Query processing and its steps</h2><div class="callout key"><span class="cl">In one line</span>
+<section class="topic must" id="query-processing-and-its-steps" data-sec="query-processing-and-its-steps"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>Query processing and its steps</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>What happens between pressing Enter on a query and seeing the
+rows.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Query processing is <mark>all the work from an SQL statement to its
 result</mark>: scan, parse, validate, translate, optimize, generate
@@ -2030,7 +2311,13 @@ code, execute.</p>
 <p><strong>S-P-V-T-O-C-R</strong>: Scan, Parse, Validate, Translate,
 Optimize, Code, Run.</p>
 </div>
-</section><section class="topic must" id="sql-to-relational-algebra" data-sec="sql-to-relational-algebra"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082</span></div><h2>SQL to relational algebra</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="sql-to-relational-algebra" data-sec="sql-to-relational-algebra"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082</span></div><h2>SQL to relational algebra</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Turn the wish (SQL) into a list of steps the computer can rearrange
+and run.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>SQL says <strong>what</strong> you want; algebra says <mark>how, step
 by step</mark>, and can be rewritten using equivalence rules.</p>
@@ -2105,7 +2392,13 @@ constant <strong>c</strong></li>
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic must" id="why-optimize-a-query" data-sec="why-optimize-a-query"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080, 2079</span></div><h2>Why optimize a query</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="why-optimize-a-query" data-sec="why-optimize-a-query"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080, 2079</span></div><h2>Why optimize a query</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Two routes give the same answer, but one can be a thousand times
+slower.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Many plans give the <strong>same answer</strong> with <mark>very
 different cost</mark>; the DBMS, not the user, should pick the cheap
@@ -2145,7 +2438,13 @@ one.</p>
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic must" id="query-trees-and-query-graphs" data-sec="query-trees-and-query-graphs"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081</span></div><h2>Query trees and query graphs</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="query-trees-and-query-graphs" data-sec="query-trees-and-query-graphs"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081</span></div><h2>Query trees and query graphs</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>A drawing of the steps: tables at the bottom, the answer at the
+top.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>A query tree shows an algebra expression: <mark>leaves are tables,
 inner nodes are operations, the root is the result</mark>. It runs
@@ -2204,7 +2503,13 @@ inner nodes are operations, the root is the result</mark>. It runs
 </tbody>
 </table></div>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  E(("E")) ---|"E.Dno = D.Dnumber"| D(("D"))&#10;  D ---|"Dname ="| C(("Research"))</pre></figure>
-</section><section class="topic must" id="heuristic-optimization" data-sec="heuristic-optimization"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081, 2080</span></div><h2>Heuristic optimization</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="heuristic-optimization" data-sec="heuristic-optimization"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081, 2080</span></div><h2>Heuristic optimization</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Rules of thumb: throw away unneeded rows and columns first, combine
+tables last.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Transform the query tree with general rules, without computing costs:
 <mark>do SELECT and PROJECT early, JOIN late</mark>.</p>
@@ -2273,7 +2578,7 @@ selection on top.</p>
 first because only one project matches.</p>
 <figure class="fig"><pre class="mermaid">flowchart BT&#10;  P[("PROJECT")] --&gt; S1["σ Pname='Aquarius'"] --&gt; P1["π Pnumber"] --&gt; J1["⋈ Pnumber=Pno"]&#10;  W[("WORKS_ON")] --&gt; P2["π Essn, Pno"] --&gt; J1&#10;  J1 --&gt; P3["π Essn"] --&gt; J2["⋈ Essn=Ssn"]&#10;  E[("EMPLOYEE")] --&gt; S2["σ Bdate&gt;'1957-12-31'"] --&gt; P4["π Ssn, Lname"] --&gt; J2&#10;  J2 --&gt; R["π Lname"]</pre></figure>
 
-<div class="callout exam"><span class="cl">Write this in the exam</span>
+<div class="callout exam"><span class="cl">Exam tip</span>
 
 <p>For 10 marks: definition, the <strong>six steps</strong>,
 <strong>before and after</strong> trees, one sentence on why the final
@@ -2285,7 +2590,13 @@ tree is cheaper.</p>
 <p>Saying heuristic optimization uses cost estimates. It uses
 <strong>rules only</strong>.</p>
 </div>
-</section><section class="topic imp" id="transformation-rules" data-sec="transformation-rules"><div class="tags"><span class="pri p2">Important</span></div><h2>Transformation rules</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic imp" id="transformation-rules" data-sec="transformation-rules"><div class="tags"><span class="pri p2">Important</span></div><h2>Transformation rules</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The moves you are allowed to make on the tree without changing the
+answer.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>These are the legal rewrites; each keeps the result the same.</p>
 </div>
@@ -2341,7 +2652,13 @@ tree is cheaper.</p>
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic imp" id="choice-of-query-execution-plans" data-sec="choice-of-query-execution-plans"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2079</span></div><h2>Choice of query execution plans</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic imp" id="choice-of-query-execution-plans" data-sec="choice-of-query-execution-plans"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2079</span></div><h2>Choice of query execution plans</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Picking the actual method: use an index or not, which join, in what
+order.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>An execution plan is the tree <strong>plus</strong> <mark>an
 algorithm and access path for every operation</mark>.</p>
@@ -2416,7 +2733,13 @@ algorithm and access path for every operation</mark>.</p>
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic must" id="cost-based-optimization" data-sec="cost-based-optimization"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082</span></div><h2>Cost-based optimization</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="cost-based-optimization" data-sec="cost-based-optimization"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082</span></div><h2>Cost-based optimization</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Estimate the price of each plan from statistics, then take the
+cheapest.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Estimate the cost of several plans from <mark>catalog
 statistics</mark> and choose the <strong>cheapest</strong>.</p>
@@ -2590,6 +2913,61 @@ outer loop.</p>
 "check the traffic numbers before choosing a road". Real DBMSs use
 <strong>both</strong>.</p>
 </div>
+</section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The pairs in this unit that are easiest to swap by mistake. Cover the
+middle columns and test yourself.</p>
+</div>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Don't mix up</th>
+<th>First one is</th>
+<th>Second one is</th>
+<th>Quick test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Query processing</strong> /
+<strong>optimization</strong></td>
+<td>The whole journey</td>
+<td>One step: pick the plan</td>
+<td>All steps or one?</td>
+</tr>
+<tr>
+<td><strong>Heuristic</strong> / <strong>Cost-based</strong></td>
+<td>Rules of thumb</td>
+<td>Numbers from statistics</td>
+<td>Is anything calculated?</td>
+</tr>
+<tr>
+<td><strong>Query tree</strong> / <strong>Query graph</strong></td>
+<td>Shows the order of steps</td>
+<td>Shows only what connects to what</td>
+<td>Is there an order?</td>
+</tr>
+<tr>
+<td><strong>σ select</strong> / <strong>π project</strong></td>
+<td>Keeps some <strong>rows</strong></td>
+<td>Keeps some <strong>columns</strong></td>
+<td>Rows or columns?</td>
+</tr>
+<tr>
+<td><strong>Materialized</strong> / <strong>Pipelined</strong></td>
+<td>Saves results to disk first</td>
+<td>Passes rows straight on</td>
+<td>Is there a temporary file?</td>
+</tr>
+<tr>
+<td><strong>Left-deep</strong> / <strong>Bushy</strong></td>
+<td>Right side is always a table</td>
+<td>Both sides may be joins</td>
+<td>Look at the right child</td>
+</tr>
+</tbody>
+</table></div>
 </section></div><div class="part" id="p3"><div class="hero"><span class="kicker">Unit 4 · 12 hours · asked in 4/4 papers</span><h1>Distributed Databases, NoSQL Systems, and BigData</h1>
 <p>Focus on: Fragmentation, transparency, architectures, CAP, NoSQL.</p>
 </div><p><strong>Unit map:</strong> three parts. <strong>A</strong>
@@ -2597,7 +2975,13 @@ distributed databases → <strong>B</strong> NoSQL and CAP →
 <strong>C</strong> Big Data, MapReduce, Hadoop. This is the biggest unit
 (12 hours).</p>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["A. Distributed DB"] --&gt; B["B. NoSQL"] --&gt; C["C. Big Data"]</pre></figure>
-<section class="topic must" id="distributed-database-concept-and-advantages" data-sec="distributed-database-concept-and-advantages"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>Distributed database: concept and advantages</h2><div class="callout key"><span class="cl">In one line</span>
+<section class="topic must" id="distributed-database-concept-and-advantages" data-sec="distributed-database-concept-and-advantages"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>Distributed database: concept and advantages</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>One database, physically spread over computers in different
+places.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>A DDB is <mark>a collection of multiple, logically interrelated
 databases spread over a computer network</mark>. A
@@ -2678,7 +3062,13 @@ security risk, harder concurrency control, recovery and commit
 <p>Benefits = <strong>"RAPS-L"</strong>: Reliability, Availability,
 Performance, Scalability, Local autonomy.</p>
 </div>
-</section><section class="topic basic" id="types-of-distributed-database-systems" data-sec="types-of-distributed-database-systems"><div class="tags"><span class="pri p1">Basics</span></div><h2>Types of distributed database systems</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic basic" id="types-of-distributed-database-systems" data-sec="types-of-distributed-database-systems"><div class="tags"><span class="pri p1">Basics</span></div><h2>Types of distributed database systems</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Are all the sites the same software, and how independent is each
+one?</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Classified by <mark>homogeneity, autonomy and
 distribution</mark>.</p>
@@ -2722,7 +3112,12 @@ distribution</mark>.</p>
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic must" id="transparency" data-sec="transparency"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2080</span></div><h2>Transparency</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="transparency" data-sec="transparency"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2080</span></div><h2>Transparency</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The user should not notice that the data is spread around.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Transparency means <mark>hiding how data is distributed</mark>, so
 users see one ordinary database.</p>
@@ -2788,7 +3183,12 @@ transparency.</p>
 <p><strong>"L-N-R-F"</strong> first (Location, Naming, Replication,
 Fragmentation), then Design, Execution, and the system-level ones.</p>
 </div>
-</section><section class="topic must" id="data-fragmentation" data-sec="data-fragmentation"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080, 2079</span></div><h2>Data fragmentation</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="data-fragmentation" data-sec="data-fragmentation"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080, 2079</span></div><h2>Data fragmentation</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Cut a table into pieces and keep each piece where it is used.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Fragmentation <mark>splits a relation into pieces stored where they
 are used</mark>: <strong>horizontal</strong> (rows),
@@ -2932,7 +3332,13 @@ on Ssn.</p>
 <p>Leaving the <strong>primary key</strong> out of a vertical fragment.
 Then the table cannot be rebuilt.</p>
 </div>
-</section><section class="topic must" id="replication-and-allocation" data-sec="replication-and-allocation"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082</span></div><h2>Replication and allocation</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="replication-and-allocation" data-sec="replication-and-allocation"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082</span></div><h2>Replication and allocation</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Replication: how many copies. Allocation: where each piece or copy
+goes.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p><strong>Replication</strong> = keeping copies.
 <strong>Allocation</strong> = <mark>deciding which site stores which
@@ -3017,7 +3423,13 @@ is.</p>
 <p><strong>Read-heavy → replicate more. Update-heavy → replicate
 less.</strong></p>
 </div>
-</section><section class="topic must" id="distributed-database-architectures" data-sec="distributed-database-architectures"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081</span></div><h2>Distributed database architectures</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="distributed-database-architectures" data-sec="distributed-database-architectures"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081</span></div><h2>Distributed database architectures</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The wiring plan: who holds the data, who does the work, who talks to
+whom.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Four views to know: <mark>parallel, client-server, peer-to-peer (pure
 distributed) and federated</mark>.</p>
@@ -3123,7 +3535,13 @@ five-level schema architecture</h3>
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic must" id="nosql-introduction-and-features" data-sec="nosql-introduction-and-features"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2080, 2079</span></div><h2>NoSQL: introduction and features</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="nosql-introduction-and-features" data-sec="nosql-introduction-and-features"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2080, 2079</span></div><h2>NoSQL: introduction and features</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Databases built to grow by adding ordinary machines, with looser
+rules than SQL tables.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>NoSQL (<strong>Not Only SQL</strong>) systems are
 <mark>non-relational, distributed, horizontally scalable, with flexible
@@ -3248,7 +3666,13 @@ quick change.</p>
 
 <p>"NoSQL means no SQL." It means <strong>Not Only SQL</strong>.</p>
 </div>
-</section><section class="topic must" id="cap-theorem" data-sec="cap-theorem"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081, 2079</span></div><h2>CAP theorem</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="cap-theorem" data-sec="cap-theorem"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081, 2079</span></div><h2>CAP theorem</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>When the network breaks between two copies, you must choose: answer
+with maybe-old data, or do not answer.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>A distributed data system <mark>cannot guarantee Consistency,
 Availability and Partition tolerance all at once</mark>; at most two
@@ -3309,13 +3733,19 @@ split</td>
 </tr>
 </tbody>
 </table></div>
-<div class="callout exam"><span class="cl">Write this in the exam</span>
+<div class="callout exam"><span class="cl">Exam tip</span>
 
 <p>Add one line: <mark>since network partitions cannot be avoided, the
 real choice is C or A during a partition</mark>. Also note that CAP's
 "consistency" means replica consistency, not ACID's C.</p>
 </div>
-</section><section class="topic imp" id="four-categories-of-nosql-systems" data-sec="four-categories-of-nosql-systems"><div class="tags"><span class="pri p2">Important</span></div><h2>Four categories of NoSQL systems</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic imp" id="four-categories-of-nosql-systems" data-sec="four-categories-of-nosql-systems"><div class="tags"><span class="pri p2">Important</span></div><h2>Four categories of NoSQL systems</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Four shapes of storage: documents, a big dictionary, column groups,
+and a network of dots and lines.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p><mark>Document, key-value, column-based, graph</mark>. All four are
 named in the syllabus.</p>
@@ -3384,7 +3814,12 @@ named in the syllabus.</p>
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic must" id="big-data" data-sec="big-data"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080</span></div><h2>Big Data</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="big-data" data-sec="big-data"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080</span></div><h2>Big Data</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Data so large, fast or mixed that ordinary tools cannot cope.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Data <mark>too large, fast or varied for traditional tools</mark> to
 capture, store and analyze. The <strong>3 V's</strong> are Volume,
@@ -3433,7 +3868,13 @@ Velocity, Variety.</p>
 science. <strong>Challenges:</strong> storage, processing time, quality,
 privacy. <strong>Tools:</strong> Hadoop, MapReduce, Spark, NoSQL,
 Hive.</p>
-</section><section class="topic must" id="mapreduce" data-sec="mapreduce"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081</span></div><h2>MapReduce</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="mapreduce" data-sec="mapreduce"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081</span></div><h2>MapReduce</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Many workers each count their own part, then the results are added up
+by group.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>A programming model for parallel processing on a cluster: <mark>map
 emits key-value pairs, the framework groups them by key, reduce combines
@@ -3524,7 +3965,13 @@ reduce(word, counts):
 </tr>
 </tbody>
 </table></div>
-</section><section class="topic imp" id="hadoop" data-sec="hadoop"><div class="tags"><span class="pri p2">Important</span></div><h2>Hadoop</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic imp" id="hadoop" data-sec="hadoop"><div class="tags"><span class="pri p2">Important</span></div><h2>Hadoop</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The free software that stores huge files across many machines and
+runs MapReduce on them.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Apache Hadoop is an open-source framework for <mark>distributed
 storage (HDFS) and processing (MapReduce)</mark> on commodity machines,
@@ -3611,6 +4058,78 @@ copies by default)</td>
 <p><strong>Store = HDFS, Manage = YARN, Compute =
 MapReduce.</strong></p>
 </div>
+</section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The pairs in this unit that are easiest to swap by mistake. Cover the
+middle columns and test yourself.</p>
+</div>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Don't mix up</th>
+<th>First one is</th>
+<th>Second one is</th>
+<th>Quick test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fragmentation</strong> / <strong>Replication</strong></td>
+<td>Cut into pieces</td>
+<td>Make copies</td>
+<td>Pieces or duplicates?</td>
+</tr>
+<tr>
+<td><strong>Horizontal</strong> / <strong>Vertical</strong></td>
+<td>Rows, rebuilt by UNION</td>
+<td>Columns, rebuilt by JOIN</td>
+<td>Cut across or down?</td>
+</tr>
+<tr>
+<td><strong>Replication</strong> / <strong>Allocation</strong></td>
+<td>How many copies</td>
+<td>Which site gets what</td>
+<td>How many or where?</td>
+</tr>
+<tr>
+<td><strong>Reliability</strong> / <strong>Availability</strong></td>
+<td>Running right now</td>
+<td>Usable over a period</td>
+<td>A moment or an interval?</td>
+</tr>
+<tr>
+<td><strong>Homogeneous</strong> / <strong>Heterogeneous</strong></td>
+<td>Same DBMS everywhere</td>
+<td>Different DBMSs</td>
+<td>One product?</td>
+</tr>
+<tr>
+<td><strong>ACID</strong> / <strong>BASE</strong></td>
+<td>Correct at once</td>
+<td>Correct eventually</td>
+<td>Bank or social feed?</td>
+</tr>
+<tr>
+<td><strong>CP</strong> / <strong>AP</strong></td>
+<td>Refuses rather than be wrong</td>
+<td>Answers even if old</td>
+<td>What happens when the link breaks?</td>
+</tr>
+<tr>
+<td><strong>NameNode</strong> / <strong>DataNode</strong></td>
+<td>Knows where blocks are</td>
+<td>Holds the blocks</td>
+<td>Map or storage?</td>
+</tr>
+<tr>
+<td><strong>Map</strong> / <strong>Reduce</strong></td>
+<td>Emits key-value pairs</td>
+<td>Combines values of one key</td>
+<td>Splitting or summing?</td>
+</tr>
+</tbody>
+</table></div>
 </section></div><div class="part" id="p4"><div class="hero"><span class="kicker">Unit 5 · 8 hours · asked in 4/4 papers</span><h1>Advanced Database Models, Systems, and Applications</h1>
 <p>Focus on: Triggers, spatial, deductive, temporal, information retrieval.</p>
 </div><p><strong>Unit map:</strong> six special kinds of database, each adding
@@ -3656,7 +4175,13 @@ one new ability.</p>
 </tr>
 </tbody>
 </table></div>
-<section class="topic must" id="active-databases-and-triggers" data-sec="active-databases-and-triggers"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081, 2080, 2079</span></div><h2>Active databases and triggers</h2><div class="callout key"><span class="cl">In one line</span>
+<section class="topic must" id="active-databases-and-triggers" data-sec="active-databases-and-triggers"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081, 2080, 2079</span></div><h2>Active databases and triggers</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The database notices something happened and does something by
+itself.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>An active database <mark>runs rules automatically when events
 happen</mark>. A rule follows <strong>Event → Condition → Action
@@ -3790,7 +4315,12 @@ transaction)</td>
 <p>Forgetting <code>NEW</code> and <code>OLD</code>, or using
 <code>OLD</code> in an INSERT trigger.</p>
 </div>
-</section><section class="topic imp" id="temporal-databases" data-sec="temporal-databases"><div class="tags"><span class="pri p2">Important</span></div><h2>Temporal databases</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic imp" id="temporal-databases" data-sec="temporal-databases"><div class="tags"><span class="pri p2">Important</span></div><h2>Temporal databases</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Keeps the old values too, with the dates when each was true.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>A temporal database stores <mark>history: when a fact was true, and
 when the database knew it</mark>.</p>
@@ -3918,7 +4448,13 @@ added.</p>
 </table></div>
 <p><strong>Uses:</strong> HR, banking, medical and insurance records,
 audit. <strong>Standards:</strong> TSQL2, SQL:2011 temporal tables.</p>
-</section><section class="topic must" id="spatial-databases" data-sec="spatial-databases"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081, 2079</span></div><h2>Spatial databases</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="spatial-databases" data-sec="spatial-databases"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081, 2079</span></div><h2>Spatial databases</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>A database that understands maps: where things are and how near they
+are.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>A spatial database <mark>stores and queries objects in space</mark>
 (points, lines, polygons) with spatial operators and indexes.</p>
@@ -4047,7 +4583,13 @@ WHERE d.name = &#39;Kaski&#39; AND ST_Within(h.location, d.boundary);</code></pr
 (MBRs)</strong>, arranged in a tree. A search skips every rectangle that
 does not touch the query area.</p>
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  R["Root"] --&gt; A["MBR A: north"]&#10;  R --&gt; B["MBR B: south"]&#10;  A --&gt; a1["obj 1"]&#10;  A --&gt; a2["obj 2"]&#10;  B --&gt; b1["obj 3"]&#10;  B --&gt; b2["obj 4"]</pre></figure>
-</section><section class="topic imp" id="multimedia-databases" data-sec="multimedia-databases"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2081</span></div><h2>Multimedia databases</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic imp" id="multimedia-databases" data-sec="multimedia-databases"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2081</span></div><h2>Multimedia databases</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>A database for pictures, sound and video that can search by what is
+inside them.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>A multimedia database manages <mark>text, images, audio, video and
 graphics</mark>, and can search them <strong>by content</strong>.</p>
@@ -4111,7 +4653,13 @@ graphics</mark>, and can search them <strong>by content</strong>.</p>
 (tags, date) or by <strong>content</strong> (content-based retrieval).
 <strong>Uses:</strong> medical imaging, digital libraries, video on
 demand, surveillance, e-commerce.</p>
-</section><section class="topic must" id="deductive-databases" data-sec="deductive-databases"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2079</span></div><h2>Deductive databases</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic must" id="deductive-databases" data-sec="deductive-databases"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2079</span></div><h2>Deductive databases</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>You give facts and rules, and it works out answers nobody typed
+in.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Facts <strong>+</strong> rules <strong>+</strong> an inference engine
 → <mark>new facts that were never stored</mark>.</p>
@@ -4197,7 +4745,12 @@ ancestor(X, Y) :- parent(X, Z), ancestor(Z, Y).      % recursive rule
 </table></div>
 <p><strong>Uses:</strong> expert systems, bill of materials, access
 control, family trees.</p>
-</section><section class="topic imp" id="information-retrieval" data-sec="information-retrieval"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2080</span></div><h2>Information retrieval</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic imp" id="information-retrieval" data-sec="information-retrieval"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2080</span></div><h2>Information retrieval</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Finding the best documents for some search words.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>IR finds <mark>relevant documents in unstructured text</mark> for a
 keyword query and <strong>ranks</strong> them.</p>
@@ -4307,7 +4860,13 @@ document and rare overall scores high.</p>
 relevant. P = 60/80 = <strong>0.75</strong>, R = 60/100 =
 <strong>0.60</strong>, F = <strong>0.67</strong>.</p>
 </div>
-</section><section class="topic basic" id="web-search" data-sec="web-search"><div class="tags"><span class="pri p1">Basics</span></div><h2>Web search</h2><div class="callout key"><span class="cl">In one line</span>
+</section><section class="topic basic" id="web-search" data-sec="web-search"><div class="tags"><span class="pri p1">Basics</span></div><h2>Web search</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Collect web pages, list which words are where, then put the best
+pages first.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
 
 <p>Crawl → index → rank. <mark>Links between pages</mark> are used to
 judge importance.</p>
@@ -4362,6 +4921,60 @@ judge importance.</p>
 </table></div>
 <p><strong>Challenges:</strong> scale, spam, freshness, duplicate
 pages.</p>
+</section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The pairs in this unit that are easiest to swap by mistake. Cover the
+middle columns and test yourself.</p>
+</div>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Don't mix up</th>
+<th>First one is</th>
+<th>Second one is</th>
+<th>Quick test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Valid</strong> / <strong>Transaction time</strong></td>
+<td>True in real life</td>
+<td>Recorded in the database</td>
+<td>World or computer?</td>
+</tr>
+<tr>
+<td><strong>BEFORE</strong> / <strong>AFTER</strong> trigger</td>
+<td>Can check or change the new row</td>
+<td>Reacts once the change is done</td>
+<td>Block it or follow it?</td>
+</tr>
+<tr>
+<td><strong>Row</strong> / <strong>Statement</strong> trigger</td>
+<td>Runs once per row</td>
+<td>Runs once per command</td>
+<td>Is FOR EACH ROW written?</td>
+</tr>
+<tr>
+<td><strong>Facts</strong> / <strong>Rules</strong></td>
+<td>Stored data</td>
+<td>Logic that derives data</td>
+<td>Is there a <code>:-</code>?</td>
+</tr>
+<tr>
+<td><strong>Precision</strong> / <strong>Recall</strong></td>
+<td>Of what I got, how much is right</td>
+<td>Of all that is right, how much I got</td>
+<td>Divide by retrieved or by relevant?</td>
+</tr>
+<tr>
+<td><strong>Spatial</strong> / <strong>Temporal</strong></td>
+<td>Where</td>
+<td>When</td>
+<td>Map or calendar?</td>
+</tr>
+</tbody>
+</table></div>
 </section></div><div class="part" id="p5"><h1>Unit 1: important questions</h1><section class="qa" id="q1-1" data-sec="q1-1" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">10<small>marks</small></span><span class="qt">Explain the features of the EER model. Compare specialization with generalization.</span></button><div class="tags"><span class="yr">2080 Q1</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>semantic modelling</li><li>superclass/subclass</li><li>inheritance</li><li>specialization (top-down)</li><li>generalization (bottom-up)</li><li>disjoint/overlap</li><li>total/partial</li><li>union type</li><li>aggregation</li></ul></div><p><strong>Introduction.</strong> The <strong>Enhanced Entity
