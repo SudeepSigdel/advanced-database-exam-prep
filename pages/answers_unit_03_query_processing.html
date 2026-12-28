@@ -1,244 +1,170 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Answers · Unit 3 — Advanced Database</title><link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
-window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
-function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
-addEventListener('DOMContentLoaded',lab)})();</script></head><body>
-<header class="top"><button class="ibtn menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-<a class="brand" href="../index.html">Advanced Database<small>CSC475 · Exam preparation</small></a><span class="sp"></span>
-<button class="ibtn" id="tbtn" onclick="toggleTheme()">Dark mode</button></header>
-<nav class="side"><a href="../index.html" class="">Overview</a><h4>Start here</h4><a href="../pages/00_analysis.html" class="">Analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><h4>Study notes</h4><a href="../pages/unit_01_eer_relational.html" class="">Unit 1 · EER and Relational Model</a><a href="../pages/unit_02_object_db.html" class="">Unit 2 · Object and Object-Relational DB</a><a href="../pages/unit_03_query_processing.html" class="">Unit 3 · Query Processing and Optimization</a><a href="../pages/unit_04_distributed_nosql_bigdata.html" class="">Unit 4 · Distributed DB, NoSQL, Big Data</a><a href="../pages/unit_05_advanced_models.html" class="">Unit 5 · Advanced Models</a><h4>Model answers</h4><a href="../pages/answers_unit_01_eer_relational.html" class="">Answers · Unit 1</a><a href="../pages/answers_unit_02_object_db.html" class="">Answers · Unit 2</a><a href="../pages/answers_unit_03_query_processing.html" class="on">Answers · Unit 3</a><a href="../pages/answers_unit_04_distributed_nosql_bigdata.html" class="">Answers · Unit 4</a><a href="../pages/answers_unit_05_advanced_models.html" class="">Answers · Unit 5</a><h4>Revision</h4><a href="../pages/02_cheat_sheet.html" class="">Cheat sheet</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../pages/flashcards.html" class="">Flashcards</a><h4>Practice</h4><a href="../quiz/quiz.html" class="">Multiple-choice quiz</a><a href="../STUDY_GUIDE.html">Complete guide (single page)</a><a href="../STUDY_GUIDE.pdf">Complete guide (PDF)</a></nav>
-<main class="has-toc"><div class="doc"><article><h1
-id="model-answers--unit-3-query-processing--optimization-starstarstar">Model
-Answers — Unit 3: Query Processing &amp; Optimization <span class="pri p3">Must-know</span></h1>
-<p><em>(Sorted by priority. Marks in brackets. Write answers exactly in
-this shape.)</em></p>
-<hr />
-<h2
-id="a31-10-marks-discuss-the-reasons-for-converting-sql-queries-into-relational-algebra-what-is-meant-by-heuristic-optimization-discuss-the-main-heuristics-applied-during-query-optimization-with-an-example">A3.1
-[10 marks] Discuss the reasons for converting SQL queries into
-relational algebra. What is meant by heuristic optimization? Discuss the
-main heuristics applied during query optimization with an example.</h2>
-<p><strong>Asked: 2082 Q1</strong></p>
-<h3 id="introduction">Introduction</h3>
-<p>A user writes a query in <strong>SQL, a declarative language</strong>
-that says <em>what</em> result is wanted. The DBMS must decide
-<em>how</em> to compute it. To do so, the query is first translated into
-an <strong>internal representation based on relational algebra</strong>,
-which is then optimized.</p>
-<h3 id="reasons-for-converting-sql-into-relational-algebra">Reasons for
-converting SQL into relational algebra</h3>
+<title>Unit 3 questions · Advanced Database</title><script>(function(){var d=document.documentElement;d.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+d.style.setProperty('--fs',(localStorage.getItem('adb:fs')||17)+'px');})();</script><link rel="stylesheet" href="../assets/site.css"></head>
+<body class="app u3" data-page="answers_unit_03_query_processing" data-root="../" data-title="Unit 3 questions">
+<header class="top"><button class="ibtn menu" data-act="menu">Menu</button>
+<a class="brand" href="../index.html">Advanced Database<small>CSC475 · TU CSIT VIII</small></a><span class="sp"></span>
+<div class="search"><input id="q" type="search" placeholder="Search notes  ( / )" autocomplete="off" aria-label="Search"><div id="qr" hidden></div></div>
+<button class="ibtn" data-act="smaller" title="Smaller text">A−</button><button class="ibtn" data-act="bigger" title="Bigger text">A+</button>
+<button class="ibtn" data-act="theme" title="Light or dark">◐</button></header>
+<nav class="side"><a href="../index.html" class="">Home</a><h4>Learn</h4><a href="../pages/unit_01_eer_relational.html" class=""><i class="dot u1">1</i>EER &amp; Relational Model</a><a href="../pages/unit_02_object_db.html" class=""><i class="dot u2">2</i>Object &amp; Object-Relational</a><a href="../pages/unit_03_query_processing.html" class=""><i class="dot u3">3</i>Query Processing</a><a href="../pages/unit_04_distributed_nosql_bigdata.html" class=""><i class="dot u4">4</i>Distributed, NoSQL, Big Data</a><a href="../pages/unit_05_advanced_models.html" class=""><i class="dot u5">5</i>Advanced Models</a><h4>Important questions</h4><a href="../pages/answers_unit_01_eer_relational.html" class=""><i class="dot u1">1</i>EER &amp; Relational Model</a><a href="../pages/answers_unit_02_object_db.html" class=""><i class="dot u2">2</i>Object &amp; Object-Relational</a><a href="../pages/answers_unit_03_query_processing.html" class="on"><i class="dot u3">3</i>Query Processing</a><a href="../pages/answers_unit_04_distributed_nosql_bigdata.html" class=""><i class="dot u4">4</i>Distributed, NoSQL, Big Data</a><a href="../pages/answers_unit_05_advanced_models.html" class=""><i class="dot u5">5</i>Advanced Models</a><h4>Revise &amp; test</h4><a href="../pages/02_cheat_sheet.html" class="">Last-day revision sheet</a><a href="../pages/flashcards.html" class="">Flashcards</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../quiz/quiz.html" class="">MCQ quiz</a><a href="../pages/my_notes.html" class="">My highlights &amp; notes</a><h4>Exam</h4><a href="../pages/00_analysis.html" class="">Paper analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><a href="../STUDY_GUIDE.html" class="">Everything on one page</a></nav>
+<main class=""><div class="doc"><article><div class="hero"><span class="kicker">Unit 3 · 10 questions with full answers</span><h1>Query Processing: important questions</h1>
+<p>Answer each one aloud or on paper first, then open it and check your keywords.</p>
+<div class="modes"><button class="btn primary" data-act="openall">Open all answers</button><button class="btn" data-act="closeall">Close all</button>
+<label class="chk"><input type="checkbox" id="onlypast"> Past-paper questions only</label>
+<a class="btn" href="unit_03_query_processing.html">← Unit notes</a></div>
+<div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div></div>
+<section class="qa" id="q3-1" data-sec="q3-1" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">10<small>marks</small></span><span class="qt">Discuss the reasons for converting SQL queries into relational algebra. What is heuristic optimization? Discuss the main heuristics with an example.</span></button><div class="tags"><span class="yr">2082 Q1</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>declarative vs procedural</li><li>equivalence rules</li><li>query tree</li><li>query block</li><li>select early</li><li>project early</li><li>join late</li><li>cascade of σ</li><li>pipelining</li></ul></div><p><strong>Why convert SQL into relational algebra</strong></p>
 <ol type="1">
-<li><strong>SQL is declarative; algebra is procedural</strong> — algebra
-specifies a <strong>sequence of operations</strong> (σ, π, ⋈) that can
-be executed.</li>
-<li><strong>Direct mapping to physical algorithms</strong> — each
-algebra operator corresponds to implemented algorithms (scan, index
-search, join).</li>
-<li><strong>Equivalence rules</strong> exist — an expression can be
-<strong>rewritten</strong> into many equivalent, cheaper
-expressions.</li>
-<li><strong>Tree representation</strong> — algebra expression forms a
-<strong>query tree</strong>, easy for the optimizer to manipulate.</li>
-<li><strong>Cost estimation</strong> is possible for each operator.</li>
-<li>SQL is split into <strong>query blocks</strong>
-(SELECT-FROM-WHERE-GROUP BY-HAVING), each translated &amp; optimized
-separately (nested queries become separate blocks).</li>
+<li>SQL is <strong>declarative</strong> (what); algebra is
+<strong>procedural</strong> (how).</li>
+<li>Each algebra operator maps to an <strong>implemented
+algorithm</strong>.</li>
+<li><strong>Equivalence rules</strong> allow rewriting into cheaper
+forms.</li>
+<li>Algebra forms a <strong>query tree</strong> that is easy to
+manipulate and cost.</li>
+<li>SQL is split into <strong>query blocks</strong>, each translated and
+optimized separately.</li>
 </ol>
-<h3 id="heuristic-optimization">Heuristic optimization</h3>
-<p><strong>Heuristic optimization</strong> is the technique of
-<strong>transforming the initial query tree into an equivalent, more
-efficient tree using general rules of thumb (transformation rules)
-without calculating actual costs.</strong> Core principle: <strong>apply
-SELECT and PROJECT first to shrink intermediate results; apply JOIN
-last.</strong></p>
-<h3 id="main-heuristics">Main heuristics</h3>
+<p><strong>Heuristic optimization</strong> transforms the initial query
+tree into an equivalent, more efficient one using <strong>general
+rules</strong>, without computing costs. Principle: <strong>SELECT and
+PROJECT early, JOIN late</strong>.</p>
+<p><strong>Main heuristics</strong></p>
 <ol type="1">
-<li><strong>Break up conjunctive selections</strong> — σ c1∧c2∧c3 (R) →
-σ c1(σ c2(σ c3(R))).</li>
-<li><strong>Push selections down</strong> the tree as far as possible →
-fewer tuples early.</li>
-<li><strong>Rearrange leaf nodes</strong> — most restrictive selection /
-smallest relation first; avoid Cartesian products of big tables.</li>
-<li><strong>Replace (Cartesian product + selection) by
-JOIN.</strong></li>
-<li><strong>Push projections down</strong> — keep only attributes needed
-later.</li>
-<li><strong>Identify subtrees for pipelining</strong> — pass tuples
-directly to next operator.</li>
+<li>Break conjunctive selections into a cascade of σ.</li>
+<li>Push selections down the tree.</li>
+<li>Rearrange leaves so the most restrictive operation runs first.</li>
+<li>Combine a Cartesian product with its selection into a
+<strong>join</strong>.</li>
+<li>Push projections down.</li>
+<li>Identify subtrees that can be <strong>pipelined</strong>.</li>
 </ol>
-<h3 id="example">Example</h3>
+<p><strong>Example</strong></p>
 <pre class="sql"><code>SELECT Lname FROM EMPLOYEE, WORKS_ON, PROJECT
-WHERE Pname=&#39;Aquarius&#39; AND Pnumber=Pno AND Essn=Ssn AND Bdate &gt; &#39;1957-12-31&#39;;</code></pre>
-<p><strong>(a) Initial query tree</strong> (poor: builds EMPLOYEE ×
-WORKS_ON × PROJECT first)</p>
-<pre class="mermaid">flowchart TD
-    P0[&quot;π Lname&quot;] --&gt; S0[&quot;σ Pname=&#39;Aquarius&#39; AND Pnumber=Pno AND Essn=Ssn AND Bdate&gt;&#39;1957-12-31&#39;&quot;]
-    S0 --&gt; X1[&quot;×&quot;]
-    X1 --&gt; X2[&quot;×&quot;]
-    X1 --&gt; PR[&quot;PROJECT&quot;]
-    X2 --&gt; EM[&quot;EMPLOYEE&quot;]
-    X2 --&gt; WO[&quot;WORKS_ON&quot;]</pre>
-<p><strong>(b) Optimized query tree</strong> (after heuristics 1–5)</p>
-<pre class="mermaid">flowchart TD
-    P[&quot;π Lname&quot;] --&gt; J2[&quot;⋈ Essn=Ssn&quot;]
-    J2 --&gt; J1[&quot;⋈ Pnumber=Pno&quot;]
-    J2 --&gt; PE[&quot;π Ssn, Lname&lt;br/&gt;σ Bdate&gt;&#39;1957-12-31&#39;&lt;br/&gt;EMPLOYEE&quot;]
-    J1 --&gt; PP[&quot;π Pnumber&lt;br/&gt;σ Pname=&#39;Aquarius&#39;&lt;br/&gt;PROJECT&quot;]
-    J1 --&gt; PW[&quot;π Essn, Pno&lt;br/&gt;WORKS_ON&quot;]</pre>
-<p><strong>Effect:</strong> PROJECT is cut to <strong>one</strong> row
-(Aquarius) <em>before</em> joining; EMPLOYEE is filtered by birth date;
-unneeded columns dropped; both Cartesian products became
-<strong>joins</strong> → intermediate results are tiny.</p>
-<h3 id="conclusion">Conclusion</h3>
-<p>Converting SQL to algebra gives the optimizer a manipulable form, and
-heuristic rules (select/project early, join late) produce much cheaper
-plans; real systems follow this with <strong>cost-based</strong> choice
-of algorithms.</p>
-<blockquote>
-<p><strong>Why this scores full marks:</strong> answers all <strong>3
-parts</strong> (reasons, definition, heuristics+example), lists all
-<strong>6 heuristics</strong>, draws <strong>before &amp; after
-trees</strong>, ends with conclusion.</p>
-</blockquote>
-<hr />
-<h2
-id="a32-10-marks-why-do-we-need-query-optimization-in-databases-explain-heuristic-query-optimization-with-examples">A3.2
-[10 marks] Why do we need query optimization in databases? Explain
-heuristic query optimization with examples.</h2>
-<p><strong>Asked: 2081 Q2</strong> <em>(also 2080 Q8, 2079 Q8 at 5
-marks)</em></p>
-<h3 id="need-for-query-optimization">Need for query optimization</h3>
+WHERE Pname=&#39;Aquarius&#39; AND Pnumber=Pno AND Essn=Ssn AND Bdate&gt;&#39;1957-12-31&#39;;</code></pre>
+<p><em>Initial tree</em></p>
+<figure class="fig"><pre class="mermaid">flowchart BT&#10;  E[("EMPLOYEE")] --&gt; X1["×"]&#10;  W[("WORKS_ON")] --&gt; X1&#10;  X1 --&gt; X2["×"]&#10;  P[("PROJECT")] --&gt; X2&#10;  X2 --&gt; S["σ Pname='Aquarius' AND Pnumber=Pno AND Essn=Ssn AND Bdate&gt;'1957-12-31'"]&#10;  S --&gt; R["π Lname"]</pre></figure>
+
+<p><em>Optimized tree</em></p>
+<figure class="fig"><pre class="mermaid">flowchart BT&#10;  P[("PROJECT")] --&gt; S1["σ Pname='Aquarius'"] --&gt; P1["π Pnumber"] --&gt; J1["⋈ Pnumber=Pno"]&#10;  W[("WORKS_ON")] --&gt; P2["π Essn, Pno"] --&gt; J1&#10;  J1 --&gt; P3["π Essn"] --&gt; J2["⋈ Essn=Ssn"]&#10;  E[("EMPLOYEE")] --&gt; S2["σ Bdate&gt;'1957-12-31'"] --&gt; P4["π Ssn, Lname"] --&gt; J2&#10;  J2 --&gt; R["π Lname"]</pre></figure>
+
+<p><strong>Effect:</strong> PROJECT is reduced to one row before
+joining, EMPLOYEE is filtered early, and no Cartesian product
+remains.</p>
+<p><strong>Conclusion.</strong> Algebra gives the optimizer something to
+rewrite; heuristics rewrite it cheaply, and cost-based methods then pick
+algorithms.</p>
+</div></section><section class="qa" id="q3-2" data-sec="q3-2" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">10<small>marks</small></span><span class="qt">Why do we need query optimization? Explain heuristic query optimization with examples.</span></button><div class="tags"><span class="yr">2081 Q2</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>equivalent plans</li><li>disk I/O</li><li>intermediate results</li><li>response time</li><li>transformation rules</li><li>select early</li><li>join late</li></ul></div><p><strong>Need</strong></p>
 <ol type="1">
-<li>One query has <strong>many equivalent execution strategies</strong>
-with <strong>very different costs</strong> (seconds vs hours).</li>
-<li>Users write SQL without caring about efficiency; the <strong>DBMS
-must choose</strong> the strategy.</li>
-<li><strong>Reduces disk I/O</strong> (dominant cost), CPU, memory →
-<strong>faster response</strong>.</li>
-<li>Avoids <strong>huge intermediate results</strong> (e.g., Cartesian
-product).</li>
-<li>Improves <strong>throughput</strong> with many concurrent
-users.</li>
-<li>Better <strong>use of indexes</strong>, join order, algorithms.</li>
+<li>One query has many equivalent strategies with <strong>very different
+costs</strong>.</li>
+<li>Users write SQL without thinking about efficiency.</li>
+<li><strong>Disk I/O</strong> dominates, and optimization reduces
+it.</li>
+<li>It avoids large intermediate results.</li>
+<li>It improves response time and throughput.</li>
 </ol>
-<p><em>Illustration:</em> EMPLOYEE (10,000 rows), DEPARTMENT (100).
-<code>σ dname='Research'(EMPLOYEE × DEPARTMENT)</code> forms 1,000,000
-tuples; <code>EMPLOYEE ⋈ σ dname='Research'(DEPARTMENT)</code> filters
-first to 1 department → ~100× less work.</p>
-<h3 id="heuristic-query-optimization">Heuristic query optimization</h3>
-<p>Defined as in A3.1: rule-based transformation of the query tree.
-Principle: <strong>SELECT/PROJECT early, JOIN late.</strong></p>
-<p><strong>Steps/rules:</strong> (1) break up selections (2) push
-selects down (3) rearrange leaves (most restrictive first) (4) × + σ → ⋈
-(5) push projections down (6) pipelining.</p>
-<p><strong>Example 1:</strong>
-<code>SELECT Name FROM STUDENT S, ENROLL E WHERE S.Id = E.Sid AND E.Course = 'DB' AND S.Age &gt; 20;</code></p>
+<p><strong>Illustration.</strong> 10,000 employees, 100 departments.
+Product then select builds <strong>1,000,000</strong> tuples; select the
+one department first and then join, and the work is about 10,000
+comparisons.</p>
+<p><strong>Heuristic optimization</strong> rewrites the query tree with
+rules: (1) break σ, (2) push σ down, (3) order leaves, (4) × + σ → ⋈,
+(5) push π down, (6) pipeline.</p>
+<p><strong>Example 1</strong></p>
+<pre class="sql"><code>SELECT S.Name FROM STUDENT S, ENROLL E
+WHERE S.Id = E.Sid AND E.Course = &#39;DB&#39; AND S.Age &gt; 20;</code></pre>
+<p>Initial:
+<code>π Name (σ Id=Sid ∧ Course='DB' ∧ Age&gt;20 (STUDENT × ENROLL))</code></p>
+<figure class="fig"><pre class="mermaid">flowchart BT&#10;  S[("STUDENT")] --&gt; A["σ Age&gt;20"] --&gt; PA["π Id, Name"] --&gt; J["⋈ Id=Sid"]&#10;  E[("ENROLL")] --&gt; B["σ Course='DB'"] --&gt; PB["π Sid"] --&gt; J&#10;  J --&gt; P["π Name"]</pre></figure>
+
+<p><strong>Example 2.</strong>
+<code>σ Dname='Research' (EMPLOYEE × DEPARTMENT)</code> with the join
+condition becomes
+<code>EMPLOYEE ⋈ Dno=Dnumber σ Dname='Research'(DEPARTMENT)</code>.</p>
+<p><strong>Conclusion.</strong> Heuristic optimization is cheap and
+effective, but does not guarantee the best plan; cost-based optimization
+complements it.</p>
+</div></section><section class="qa" id="q3-3" data-sec="q3-3" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">What are the uses of query trees in query processing? Explain.</span></button><div class="tags"><span class="yr">2081 Q7</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>internal representation</li><li>leaves are relations</li><li>internal nodes are operations</li><li>bottom-up execution</li><li>rewrite rules</li><li>cost estimation</li><li>pipelining</li></ul></div><p>A <strong>query tree</strong> represents a relational algebra
+expression: <strong>leaf nodes are input relations</strong>,
+<strong>internal nodes are operations</strong>, and the
+<strong>root</strong> gives the result. Execution is
+<strong>bottom-up</strong>.</p>
+<figure class="fig"><pre class="mermaid">flowchart BT&#10;  E[("EMPLOYEE")] --&gt; J["⋈ Dno=Dnumber"]&#10;  D[("DEPARTMENT")] --&gt; J&#10;  J --&gt; S["σ Salary&gt;30000"] --&gt; P["π Name"]</pre></figure>
+
+<p><strong>Uses</strong></p>
+<ol type="1">
+<li>Internal representation of the parsed query.</li>
+<li>Shows the order of execution.</li>
+<li>Lets heuristic rules move and merge operations.</li>
+<li>Supports cost and size estimation at each node.</li>
+<li>Helps choose join order and tree shape.</li>
+<li>Identifies subtrees for pipelining.</li>
+<li>Input to the code generator.</li>
+</ol>
+<p><strong>Example improvement:</strong> moving
+<code>σ Salary&gt;30000</code> below the join reduces the rows that
+enter it.</p>
+</div></section><section class="qa" id="q3-4" data-sec="q3-4" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Explain the different steps in query processing.</span></button><div class="tags"><span class="yr">2080 Q7</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>scanner</li><li>parser</li><li>validator</li><li>query tree</li><li>optimizer</li><li>execution plan</li><li>code generator</li><li>runtime database processor</li></ul></div><figure class="fig"><pre class="mermaid">flowchart TD&#10;  A["SQL query"] --&gt; B["Scan, parse, validate"]&#10;  B --&gt; C["Query tree (algebra)"]&#10;  C --&gt; D["Optimizer"]&#10;  D --&gt; E["Execution plan"]&#10;  E --&gt; F["Code generator"]&#10;  F --&gt; G["Runtime processor"]&#10;  G --&gt; H["Result"]</pre></figure>
+
+<ol type="1">
+<li><strong>Scanning:</strong> tokens such as keywords and names are
+identified.</li>
+<li><strong>Parsing:</strong> syntax is checked.</li>
+<li><strong>Validation:</strong> relation and attribute names are
+checked against the catalog.</li>
+<li><strong>Translation:</strong> into relational algebra as a query
+tree.</li>
+<li><strong>Optimization:</strong> heuristic rules and cost estimates
+choose an execution plan.</li>
+<li><strong>Code generation:</strong> code is produced for the
+plan.</li>
+<li><strong>Execution:</strong> the runtime database processor runs it
+and returns results.</li>
+</ol>
+<p><strong>Example.</strong>
+<code>SELECT name FROM emp WHERE dno = 5</code> →
+<code>π name (σ dno=5 (emp))</code> → index on dno chosen →
+executed.</p>
+</div></section><section class="qa" id="q3-5" data-sec="q3-5" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Why is query optimization essential? What is heuristic optimization?</span></button><div class="tags"><span class="yr">2080 Q8</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>many equivalent plans</li><li>cost</li><li>disk I/O</li><li>rules</li><li>reduce intermediate results</li><li>select and project early</li></ul></div><p><strong>Why essential</strong></p>
 <ul>
-<li><strong>Initial:</strong> π Name ( σ S.Id=E.Sid ∧ Course='DB' ∧
-Age&gt;20 (STUDENT × ENROLL) )</li>
-<li><strong>Optimized:</strong> π Name ( (π Id,Name σ Age&gt;20
-(STUDENT)) ⋈ Id=Sid (π Sid σ Course='DB' (ENROLL)) )</li>
+<li>Equivalent plans differ greatly in cost.</li>
+<li>SQL does not say how to execute.</li>
+<li>Less disk I/O, CPU and memory.</li>
+<li>Faster response and higher throughput.</li>
 </ul>
-<pre class="mermaid">flowchart TD
-    P[&quot;π Name&quot;] --&gt; J[&quot;⋈ Id = Sid&quot;]
-    J --&gt; A[&quot;π Id, Name&lt;br/&gt;σ Age &gt; 20&lt;br/&gt;STUDENT&quot;]
-    J --&gt; B[&quot;π Sid&lt;br/&gt;σ Course = &#39;DB&#39;&lt;br/&gt;ENROLL&quot;]</pre>
-<p><strong>Example 2:</strong> the EMPLOYEE–WORKS_ON–PROJECT query of
-A3.1 (draw both trees).</p>
-<h3 id="conclusion-1">Conclusion</h3>
-<p>Heuristic optimization is <strong>cheap and effective</strong>; it is
-the first phase, followed by <strong>cost-based</strong> selection.</p>
-<blockquote>
-<p><strong>Why this scores full marks:</strong> two clear parts (need +
-heuristics), <strong>two examples</strong>, diagram, rules listed.</p>
-</blockquote>
-<hr />
-<h2
-id="a33-5-marks-what-are-the-uses-of-query-trees-in-query-processing-explain">A3.3
-[5 marks] What are the uses of query trees in query processing?
-Explain.</h2>
-<p><strong>Asked: 2081 Q7</strong></p>
-<p>A <strong>query tree</strong> is a tree data structure that
-represents a relational-algebra expression: <strong>leaves = input
-relations</strong>, <strong>internal nodes = relational
-operations</strong>; the <strong>root</strong> produces the result;
-evaluation goes <strong>bottom-up</strong>.</p>
-<p><strong>Uses:</strong></p>
-<ol type="1">
-<li><strong>Internal representation</strong> of a query after
-parsing/translation.</li>
-<li><strong>Shows order of execution</strong> — operations lower in the
-tree run first.</li>
-<li>Enables <strong>heuristic optimization</strong> — rules are applied
-by moving/merging nodes (push σ/π down, combine × and σ).</li>
-<li>Helps <strong>cost estimation</strong> of intermediate results at
-each node.</li>
-<li>Helps choose <strong>join order</strong> and <strong>tree
-shape</strong> (left-deep).</li>
-<li>Identifies <strong>subtrees for pipelining/reuse</strong>.</li>
-<li>Input for the <strong>plan/code generator</strong>.</li>
-</ol>
-<pre class="mermaid">flowchart TD
-    P[&quot;π Name, Salary&quot;] --&gt; S[&quot;σ Salary &gt; 30000&quot;]
-    S --&gt; J[&quot;⋈ Dno = Dnumber&quot;]
-    J --&gt; E[&quot;EMPLOYEE&quot;]
-    J --&gt; D[&quot;DEPARTMENT&quot;]</pre>
-<p><em>(Leaves EMPLOYEE, DEPARTMENT; ⋈ runs first, then σ, then
-π.)</em></p>
-<blockquote>
-<p><strong>Why full marks:</strong> definition + 7 uses + small labelled
-tree.</p>
-</blockquote>
-<hr />
-<h2
-id="a34-5-marks-explain-the-different-steps-in-query-processing">A3.4 [5
-marks] Explain the different steps in query processing.</h2>
-<p><strong>Asked: 2080 Q7</strong></p>
-<pre class="mermaid">flowchart TD
-    A[&quot;SQL query&quot;] --&gt; B[&quot;Scanner, Parser, Validator&quot;]
-    B --&gt; C[&quot;Relational algebra / Query tree&quot;]
-    C --&gt; D[&quot;Query Optimizer&quot;]
-    D --&gt; E[&quot;Execution plan&quot;]
-    E --&gt; F[&quot;Code generator&quot;]
-    F --&gt; G[&quot;Runtime database processor&quot;]
-    G --&gt; H[&quot;Result&quot;]
-    S[(&quot;Catalog statistics&quot;)] -.-&gt; D</pre>
-<ol type="1">
-<li><strong>Scanning, parsing, validation</strong> — tokens identified;
-syntax checked; attribute/relation names verified against schema.</li>
-<li><strong>Translation</strong> — to <strong>relational algebra / query
-tree</strong> (query blocks).</li>
-<li><strong>Optimization</strong> — heuristic rules + cost estimation
-using catalog → <strong>execution plan</strong>.</li>
-<li><strong>Code generation</strong> — plan converted to executable
-code.</li>
-<li><strong>Execution</strong> — the <strong>runtime database
-processor</strong> runs it and returns the result.</li>
-</ol>
-<blockquote>
-<p><strong>Why full marks:</strong> flowchart + every step explained in
-one line each.</p>
-</blockquote>
-<hr />
-<h2
-id="a35-5-marks-why-is-query-optimization-essential-what-is-heuristic-optimization">A3.5
-[5 marks] Why is query optimization essential? What is heuristic
-optimization?</h2>
-<p><strong>Asked: 2080 Q8</strong> — Use A3.2 "need" (6 points, 1
-illustration) + A3.1 definition &amp; 6 heuristics + small tree (Example
-1).</p>
-<hr />
-<h2
-id="a36-5-marks-what-is-query-processing-differentiate-query-processing-from-query-optimization">A3.6
-[5 marks] What is query processing? Differentiate query processing from
-query optimization.</h2>
-<p><strong>Asked: 2079 Q7</strong></p>
-<p><strong>Query processing:</strong> the <strong>complete set of
-activities</strong> to extract data from a DB — translating a high-level
-query to low-level operations, optimizing and executing it (steps in
-A3.4). <strong>Query optimization:</strong> the <strong>step
-within</strong> query processing that <strong>selects the most efficient
-execution strategy</strong> among alternatives.</p>
+<p><strong>Heuristic optimization</strong> applies general rules to the
+query tree to get a cheaper equivalent tree, <strong>without cost
+figures</strong>. Key rules: push <strong>selections</strong> and
+<strong>projections</strong> down, replace <strong>product +
+selection</strong> by <strong>join</strong>, and execute the most
+restrictive operations first.</p>
+<p><strong>Example</strong></p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  subgraph Before&#10;    a["σ Dname='HR' ∧ Dno=Dnumber"] --&gt; b["×"]&#10;    b --&gt; c["EMPLOYEE"]&#10;    b --&gt; d["DEPARTMENT"]&#10;  end&#10;  subgraph After&#10;    e["⋈ Dno=Dnumber"] --&gt; f["EMPLOYEE"]&#10;    e --&gt; g["σ Dname='HR'"] --&gt; h["DEPARTMENT"]&#10;  end</pre></figure>
+
+<p>With 10,000 × 100 rows, the first builds a million tuples; the second
+never does.</p>
+</div></section><section class="qa" id="q3-6" data-sec="q3-6" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">What is query processing? Differentiate query processing and query optimization.</span></button><div class="tags"><span class="yr">2079 Q7</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>whole process</li><li>one phase</li><li>parse, translate, optimize, execute</li><li>execution plan</li><li>cheapest</li></ul></div><p><strong>Query processing</strong> is the full set of activities that
+extract data for a high-level query: scanning, parsing, validation,
+translation, optimization, code generation and execution.</p>
+<p><strong>Query optimization</strong> is the phase that <strong>chooses
+an efficient execution strategy</strong>.</p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["Parse"] --&gt; B["Translate"] --&gt; C["Optimize"] --&gt; D["Generate code"] --&gt; E["Execute"]&#10;  style C stroke-width:3px</pre></figure>
+
 <div class="tw"><table>
 <thead>
 <tr>
@@ -250,127 +176,240 @@ execution strategy</strong> among alternatives.</p>
 <tbody>
 <tr>
 <td>Scope</td>
-<td>Entire pipeline</td>
+<td>Whole pipeline</td>
 <td>One phase</td>
 </tr>
 <tr>
 <td>Aim</td>
 <td>Correct result</td>
-<td>Cheapest plan</td>
+<td>Lowest cost</td>
 </tr>
 <tr>
-<td>Steps</td>
-<td>Parse, translate, optimize, generate, execute</td>
-<td>Heuristic rules, cost estimates, plan choice</td>
+<td>Input</td>
+<td>SQL text</td>
+<td>Query tree and statistics</td>
 </tr>
 <tr>
 <td>Output</td>
-<td>Result tuples</td>
+<td>Tuples</td>
 <td>Execution plan</td>
 </tr>
 <tr>
-<td>Uses</td>
+<td>Components</td>
 <td>Parser, optimizer, executor</td>
-<td>Catalog statistics, cost functions</td>
+<td>Rules, cost functions</td>
 </tr>
 </tbody>
 </table></div>
-<blockquote>
-<p><strong>Full marks:</strong> definitions + 5-row table.</p>
-</blockquote>
-<hr />
-<h2
-id="a37-5-marks-why-is-query-optimization-necessary-illustrate-the-choices-of-query-execution-plans">A3.7
-[5 marks] Why is query optimization necessary? Illustrate the choices of
-query execution plans.</h2>
-<p><strong>Asked: 2079 Q8</strong></p>
-<p><strong>Necessity:</strong> (use 4 points from A3.2 + the 1,000,000
-vs 10,000 illustration.)</p>
-<p><strong>Choices of execution plans:</strong> For one query, the
-optimizer chooses among:</p>
+<p><strong>Example:</strong> processing handles a syntax error;
+optimization decides between an index and a full scan.</p>
+</div></section><section class="qa" id="q3-7" data-sec="q3-7" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Why is query optimization necessary? Illustrate the choices of query execution plans.</span></button><div class="tags"><span class="yr">2079 Q8</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>join order</li><li>access path</li><li>join algorithm</li><li>left-deep tree</li><li>materialized</li><li>pipelined</li><li>lowest cost</li></ul></div><p><strong>Necessity:</strong> the same result can cost very different
+amounts of I/O; optimization picks a cheap plan.</p>
+<p><strong>Choices</strong></p>
 <ol type="1">
-<li><strong>Join order</strong> — (A⋈B)⋈C vs A⋈(B⋈C) vs (A⋈C)⋈B.</li>
-<li><strong>Selection algorithm</strong> — full scan, binary search,
-primary/secondary index, hash.</li>
-<li><strong>Join algorithm</strong> — nested-loop, index (single-loop),
+<li><strong>Access path:</strong> linear scan, binary search, primary or
+secondary index, hash.</li>
+<li><strong>Join algorithm:</strong> nested loop, index-based,
 sort-merge, hash join.</li>
-<li><strong>Tree shape</strong> — left-deep (pipeline-friendly) vs
-bushy.</li>
-<li><strong>Evaluation style</strong> — <strong>materialized</strong>
-(store intermediate result) vs <strong>pipelined</strong>.</li>
+<li><strong>Join order:</strong> (A⋈B)⋈C or A⋈(B⋈C).</li>
+<li><strong>Tree shape:</strong> left-deep or bushy.</li>
+<li><strong>Evaluation:</strong> materialized or pipelined.</li>
 </ol>
-<p><strong>Illustration:</strong> Query
-<code>σ Ssn='123' (EMPLOYEE)</code>, EMPLOYEE 2000 blocks with primary
-index on Ssn (x=2):</p>
-<ul>
-<li>Plan 1: linear scan = <strong>2000</strong> (avg 1000)</li>
-<li>Plan 2: binary search = ⌈log₂ 2000⌉ = <strong>11</strong></li>
-<li>Plan 3: primary index = x + 1 = <strong>3</strong> ← chosen.</li>
-</ul>
-<pre class="mermaid">flowchart LR
-    Q[&quot;Query&quot;] --&gt; P1[&quot;Plan 1 Linear scan: 2000&quot;]
-    Q --&gt; P2[&quot;Plan 2 Binary search: 11&quot;]
-    Q --&gt; P3[&quot;Plan 3 Primary index: 3&quot;]
-    P3 --&gt; BEST[&quot;Choose Plan 3&quot;]</pre>
-<hr />
-<h2 id="a38-5-marks-what-is-cost-based-query-optimization">A3.8 [5
-marks] What is cost-based query optimization?</h2>
-<p><strong>Asked: 2082 Q5(b)</strong></p>
-<p><strong>Definition:</strong> Cost-based optimization
-<strong>estimates the cost of several candidate execution plans using
-statistics from the catalog and chooses the plan with minimum estimated
-cost</strong>.</p>
-<p><strong>Cost components:</strong> (1) <strong>disk access
-cost</strong> (dominant) (2) storage cost for temporary files (3)
-computation (CPU) cost (4) memory usage cost (5) communication cost
-(distributed).</p>
-<p><strong>Catalog information:</strong> number of records r, record
-size R, blocking factor bfr, number of blocks b, index levels x,
-distinct values d, selectivity sl, selection cardinality s.</p>
-<p><strong>Example (nested-loop join):</strong> b_R = 2000, b_S = 10,
-buffers n_B = 3. Cost = b_outer + ⌈b_outer/(n_B−2)⌉ × b_inner.</p>
-<ul>
-<li>R outer: 2000 + 2000×10 = <strong>22,000</strong>; S outer: 10 +
-10×2000 = <strong>20,010</strong> → choose <strong>S as
-outer</strong>.</li>
-</ul>
-<p><strong>Heuristic vs cost-based:</strong> heuristic = rules only, no
-statistics; cost-based = numeric estimates, finds cheaper plan but
-overhead to compute. Practical optimizers <strong>use both</strong>.</p>
-<blockquote>
-<p><strong>Full marks:</strong> definition + components + statistics +
-numeric example + comparison.</p>
-</blockquote>
-<hr />
-<h2
-id="a39-10-marks-predicted-explain-cost-based-optimization-with-cost-formulas-for-selection-and-join">A3.9
-[10 marks] <em>(PREDICTED)</em> Explain cost-based optimization with
-cost formulas for selection and join.</h2>
-<p>Answer = A3.8 expanded with the selection-cost table (linear
-<strong>b</strong>, binary <strong>⌈log₂ b⌉</strong>, primary index
-<strong>x+1</strong>, hash <strong>≈1</strong>, secondary
-<strong>x+1+s</strong>) and join methods (nested-loop, single-loop,
-sort-merge ≈ b_R + b_S, hash join ≈ 3(b_R+b_S)), plus the plan-selection
-flowchart from notes §3.5.</p>
-<h2
-id="a310-5-marks-predicted-why-convert-sql-into-relational-algebra">A3.10
-[5 marks] <em>(PREDICTED)</em> Why convert SQL into relational
-algebra?</h2>
-<p>Answer = "Reasons" section of A3.1 + the nested-query/query-block
-example.</p>
-<div class="pager"><a href="answers_unit_02_object_db.html"><small>Previous</small>Answers · Unit 2</a><a href="answers_unit_04_distributed_nosql_bigdata.html" style="text-align:right"><small>Next</small>Answers · Unit 4</a></div></article><aside class="toc" id="toc"></aside></div></main><script src="../assets/mermaid.min.js"></script><script>
-mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral',fontFamily:'Segoe UI, system-ui, sans-serif'});
-(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
-for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
-document.body.setAttribute('data-done','1')})();
-(function(){const hs=[...document.querySelectorAll('article h1,article h2')],box=document.getElementById('toc');if(!box)return;
-if(hs.length<3){box.remove();document.querySelector('main').classList.remove('has-toc');return}
-box.innerHTML='<b>On this page</b>';
-hs.forEach((h,i)=>{if(!h.id)h.id='h'+i;const c=h.cloneNode(true);c.querySelectorAll('.pri').forEach(x=>x.remove());
-const a=document.createElement('a');a.href='#'+h.id;a.textContent=c.textContent.trim().slice(0,56);if(h.tagName==='H2')a.className='l2';box.appendChild(a)});
-const links=[...box.querySelectorAll('a')];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-70px 0px -72% 0px'});
-hs.forEach(h=>io.observe(h));
-document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
-})();
-</script></body></html>
+<p><strong>Illustration.</strong> <code>σ Ssn='123' (EMPLOYEE)</code>,
+2000 blocks, primary index with x = 2.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Plan</th>
+<th>Block reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear search</td>
+<td>1000 (average)</td>
+</tr>
+<tr>
+<td>Binary search</td>
+<td>⌈log₂ 2000⌉ = 11</td>
+</tr>
+<tr>
+<td><strong>Primary index</strong></td>
+<td>x + 1 = <strong>3</strong></td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  Q["Query"] --&gt; P1["Linear: 1000"]&#10;  Q --&gt; P2["Binary: 11"]&#10;  Q --&gt; P3["Index: 3 (chosen)"]</pre></figure>
+</div></section><section class="qa" id="q3-8" data-sec="q3-8" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">State what is meant by cost-based query optimization.</span></button><div class="tags"><span class="yr">2082 Q5</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>estimate cost</li><li>catalog statistics</li><li>selectivity</li><li>disk access</li><li>minimum cost</li><li>nested-loop formula</li></ul></div><p><em>(Question 5 of 2082 also asks for the CAP theorem, answered in
+Unit 4.)</em></p>
+<p><strong>Definition.</strong> Cost-based optimization
+<strong>estimates the cost of alternative execution plans using catalog
+statistics and chooses the cheapest</strong>.</p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["Candidate plans"] --&gt; B["Estimate costs"] --&gt; C["Choose minimum"]&#10;  S[("r, b, bfr, x, d, selectivity")] --&gt; B</pre></figure>
+
+<p><strong>Cost components:</strong> disk access (dominant), storage of
+temporary files, CPU, memory, communication.</p>
+<p><strong>Example</strong> (nested-loop join, b_R = 2000, b_S = 10, 3
+buffers):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Outer</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R</td>
+<td>2000 + 2000 × 10 = 22,000</td>
+</tr>
+<tr>
+<td><strong>S</strong></td>
+<td>10 + 10 × 2000 = <strong>20,010</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>So S, the smaller relation, is the outer.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Heuristic</th>
+<th>Cost-based</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rules</td>
+<td>Numbers</td>
+</tr>
+<tr>
+<td>Fast to apply</td>
+<td>Costlier to optimize</td>
+</tr>
+<tr>
+<td>May miss the best plan</td>
+<td>Usually better</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section class="qa" id="q3-9" data-sec="q3-9" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">10<small>marks</small></span><span class="qt">Explain cost-based optimization with cost functions for selection and join.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>selectivity</li><li>linear search b</li><li>binary search log b</li><li>primary index x+1</li><li>hash</li><li>nested loop</li><li>sort-merge</li><li>hash join</li></ul></div><p><strong>Cost-based optimization</strong> enumerates plans, estimates
+each cost from statistics (r, b, bfr, x, d, sl) and picks the
+minimum.</p>
+<p><strong>Selection</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Cost in blocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear search</td>
+<td>b</td>
+</tr>
+<tr>
+<td>Binary search</td>
+<td>log₂ b + ⌈s/bfr⌉ − 1</td>
+</tr>
+<tr>
+<td>Primary index (key)</td>
+<td>x + 1</td>
+</tr>
+<tr>
+<td>Hash key</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Secondary index (non-key)</td>
+<td>x + 1 + s</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Join</strong> (R ⋈ S)</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Approximate cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nested loop</td>
+<td>b_R + ⌈b_R/(n_B−2)⌉ × b_S</td>
+</tr>
+<tr>
+<td>Index nested loop</td>
+<td>b_R + r_R × (x + 1)</td>
+</tr>
+<tr>
+<td>Sort-merge (already sorted)</td>
+<td>b_R + b_S</td>
+</tr>
+<tr>
+<td>Hash join</td>
+<td>3 (b_R + b_S)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Selectivity:</strong> for equality on a key, sl = 1/r; on a
+non-key with d values, sl ≈ 1/d. So s = sl × r.</p>
+<p><strong>Example.</strong> r = 10,000, Dno has d = 50 values: s = 200
+matching employees.</p>
+<figure class="fig"><pre class="mermaid">flowchart TD&#10;  Q["σ Dno=5 (EMPLOYEE)"] --&gt; A["Full scan: b = 2000"]&#10;  Q --&gt; B["Secondary index: x+1+s = 2+1+200 = 203"]&#10;  B --&gt; W["Choose index"]</pre></figure>
+</div></section><section class="qa" id="q3-10" data-sec="q3-10" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Explain the transformation rules of relational algebra.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>cascade of selection</li><li>commutativity</li><li>associativity of join</li><li>pushing selection</li><li>product to join</li><li>equivalence</li></ul></div><p>Two expressions are <strong>equivalent</strong> if they give the same
+result on every database state. Optimizers use these rules:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Form</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cascade σ</td>
+<td>σ c1∧c2 (R) ≡ σ c1(σ c2(R))</td>
+</tr>
+<tr>
+<td>Commute σ</td>
+<td>σ c1(σ c2(R)) ≡ σ c2(σ c1(R))</td>
+</tr>
+<tr>
+<td>Cascade π</td>
+<td>π L1(π L2(R)) ≡ π L1(R)</td>
+</tr>
+<tr>
+<td>Commute ⋈</td>
+<td>R ⋈ S ≡ S ⋈ R</td>
+</tr>
+<tr>
+<td>Associate ⋈</td>
+<td>(R⋈S)⋈T ≡ R⋈(S⋈T)</td>
+</tr>
+<tr>
+<td>Push σ</td>
+<td>σ c(R⋈S) ≡ σ c(R) ⋈ S, c uses only R</td>
+</tr>
+<tr>
+<td>Make join</td>
+<td>σ c(R×S) ≡ R ⋈c S</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["σ c (R ⋈ S)"] --&gt;|push σ| B["σ c (R) ⋈ S"]</pre></figure>
+
+<p><strong>Example:</strong> <code>σ Salary&gt;50000 (EMP ⋈ DEPT)</code>
+→ <code>σ Salary&gt;50000 (EMP) ⋈ DEPT</code>, so only high earners are
+joined.</p>
+</div></section><div class="pager"><a href="unit_03_query_processing.html"><small>Previous</small>Unit 3 notes</a><a class="r" href="unit_04_distributed_nosql_bigdata.html"><small>Next</small>Unit 4 · Distributed, NoSQL, Big Data</a></div></article></div></main>
+<script src="../assets/search.js"></script><script src="../assets/mermaid.min.js"></script><script src="../assets/app.js"></script></body></html>

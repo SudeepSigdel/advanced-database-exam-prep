@@ -1,236 +1,437 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Answers · Unit 2 — Advanced Database</title><link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
-window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
-function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
-addEventListener('DOMContentLoaded',lab)})();</script></head><body>
-<header class="top"><button class="ibtn menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-<a class="brand" href="../index.html">Advanced Database<small>CSC475 · Exam preparation</small></a><span class="sp"></span>
-<button class="ibtn" id="tbtn" onclick="toggleTheme()">Dark mode</button></header>
-<nav class="side"><a href="../index.html" class="">Overview</a><h4>Start here</h4><a href="../pages/00_analysis.html" class="">Analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><h4>Study notes</h4><a href="../pages/unit_01_eer_relational.html" class="">Unit 1 · EER and Relational Model</a><a href="../pages/unit_02_object_db.html" class="">Unit 2 · Object and Object-Relational DB</a><a href="../pages/unit_03_query_processing.html" class="">Unit 3 · Query Processing and Optimization</a><a href="../pages/unit_04_distributed_nosql_bigdata.html" class="">Unit 4 · Distributed DB, NoSQL, Big Data</a><a href="../pages/unit_05_advanced_models.html" class="">Unit 5 · Advanced Models</a><h4>Model answers</h4><a href="../pages/answers_unit_01_eer_relational.html" class="">Answers · Unit 1</a><a href="../pages/answers_unit_02_object_db.html" class="on">Answers · Unit 2</a><a href="../pages/answers_unit_03_query_processing.html" class="">Answers · Unit 3</a><a href="../pages/answers_unit_04_distributed_nosql_bigdata.html" class="">Answers · Unit 4</a><a href="../pages/answers_unit_05_advanced_models.html" class="">Answers · Unit 5</a><h4>Revision</h4><a href="../pages/02_cheat_sheet.html" class="">Cheat sheet</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../pages/flashcards.html" class="">Flashcards</a><h4>Practice</h4><a href="../quiz/quiz.html" class="">Multiple-choice quiz</a><a href="../STUDY_GUIDE.html">Complete guide (single page)</a><a href="../STUDY_GUIDE.pdf">Complete guide (PDF)</a></nav>
-<main class="has-toc"><div class="doc"><article><h1
-id="model-answers--unit-2-object--object-relational-databases-starstarstar">Model
-Answers — Unit 2: Object &amp; Object-Relational Databases <span class="pri p3">Must-know</span></h1>
-<hr />
-<h2
-id="a21-10-explain-different-object-database-concepts-in-brief-what-are-type-constructors">A2.1
-[10] Explain different object database concepts in brief. What are type
-constructors?</h2>
-<p><strong>Asked: 2081 Q1</strong> · (2079 Q2: concepts &amp; features
-of OODB + object-relational model)</p>
-<h3 id="introduction">Introduction</h3>
-<p>Relational DBs store flat tables and struggle with <strong>complex
-data</strong> (CAD, GIS, multimedia). <strong>Object databases</strong>
-store data as <strong>objects</strong> — combining <strong>data and
-behaviour</strong> — and integrate with OO programming languages.</p>
-<h3 id="main-concepts">Main concepts</h3>
+<title>Unit 2 questions · Advanced Database</title><script>(function(){var d=document.documentElement;d.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+d.style.setProperty('--fs',(localStorage.getItem('adb:fs')||17)+'px');})();</script><link rel="stylesheet" href="../assets/site.css"></head>
+<body class="app u2" data-page="answers_unit_02_object_db" data-root="../" data-title="Unit 2 questions">
+<header class="top"><button class="ibtn menu" data-act="menu">Menu</button>
+<a class="brand" href="../index.html">Advanced Database<small>CSC475 · TU CSIT VIII</small></a><span class="sp"></span>
+<div class="search"><input id="q" type="search" placeholder="Search notes  ( / )" autocomplete="off" aria-label="Search"><div id="qr" hidden></div></div>
+<button class="ibtn" data-act="smaller" title="Smaller text">A−</button><button class="ibtn" data-act="bigger" title="Bigger text">A+</button>
+<button class="ibtn" data-act="theme" title="Light or dark">◐</button></header>
+<nav class="side"><a href="../index.html" class="">Home</a><h4>Learn</h4><a href="../pages/unit_01_eer_relational.html" class=""><i class="dot u1">1</i>EER &amp; Relational Model</a><a href="../pages/unit_02_object_db.html" class=""><i class="dot u2">2</i>Object &amp; Object-Relational</a><a href="../pages/unit_03_query_processing.html" class=""><i class="dot u3">3</i>Query Processing</a><a href="../pages/unit_04_distributed_nosql_bigdata.html" class=""><i class="dot u4">4</i>Distributed, NoSQL, Big Data</a><a href="../pages/unit_05_advanced_models.html" class=""><i class="dot u5">5</i>Advanced Models</a><h4>Important questions</h4><a href="../pages/answers_unit_01_eer_relational.html" class=""><i class="dot u1">1</i>EER &amp; Relational Model</a><a href="../pages/answers_unit_02_object_db.html" class="on"><i class="dot u2">2</i>Object &amp; Object-Relational</a><a href="../pages/answers_unit_03_query_processing.html" class=""><i class="dot u3">3</i>Query Processing</a><a href="../pages/answers_unit_04_distributed_nosql_bigdata.html" class=""><i class="dot u4">4</i>Distributed, NoSQL, Big Data</a><a href="../pages/answers_unit_05_advanced_models.html" class=""><i class="dot u5">5</i>Advanced Models</a><h4>Revise &amp; test</h4><a href="../pages/02_cheat_sheet.html" class="">Last-day revision sheet</a><a href="../pages/flashcards.html" class="">Flashcards</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../quiz/quiz.html" class="">MCQ quiz</a><a href="../pages/my_notes.html" class="">My highlights &amp; notes</a><h4>Exam</h4><a href="../pages/00_analysis.html" class="">Paper analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><a href="../STUDY_GUIDE.html" class="">Everything on one page</a></nav>
+<main class=""><div class="doc"><article><div class="hero"><span class="kicker">Unit 2 · 11 questions with full answers</span><h1>Object &amp; Object-Relational: important questions</h1>
+<p>Answer each one aloud or on paper first, then open it and check your keywords.</p>
+<div class="modes"><button class="btn primary" data-act="openall">Open all answers</button><button class="btn" data-act="closeall">Close all</button>
+<label class="chk"><input type="checkbox" id="onlypast"> Past-paper questions only</label>
+<a class="btn" href="unit_02_object_db.html">← Unit notes</a></div>
+<div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div></div>
+<section class="qa" id="q2-1" data-sec="q2-1" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">10<small>marks</small></span><span class="qt">Explain the object database concepts. What are type constructors?</span></button><div class="tags"><span class="yr">2081 Q1</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>object identity (OID)</li><li>state and behaviour</li><li>encapsulation</li><li>inheritance</li><li>polymorphism</li><li>complex objects</li><li>persistence</li><li>atom, struct, set, bag, list, array</li></ul></div><p><strong>Introduction.</strong> Relational databases store flat tables
+and handle <strong>complex data</strong> (CAD, GIS, multimedia) poorly.
+An <strong>object database</strong> stores data as
+<strong>objects</strong> combining <strong>state and behaviour</strong>,
+and integrates with object-oriented languages.</p>
+<figure class="fig"><pre class="mermaid">flowchart TD&#10;  O["Object"] --&gt; I["OID"]&#10;  O --&gt; S["State"]&#10;  O --&gt; B["Methods"]&#10;  S --&gt; T["Type constructors"]</pre></figure>
+
+<p><strong>Main concepts</strong></p>
 <ol type="1">
-<li><strong>Object identity (OID):</strong> system-generated,
-<strong>unique, immutable</strong>, independent of values.</li>
-<li><strong>Object structure:</strong> object = <strong>(OID, type
-constructor, state)</strong>; state = attributes + relationships;
-behaviour = <strong>methods</strong>.</li>
-<li><strong>Encapsulation:</strong> data + operations bundled; access
-through <strong>interface</strong>; internals hidden.</li>
-<li><strong>Class and instances:</strong> class is a template; objects
-are instances; <strong>extent</strong> = set of instances.</li>
-<li><strong>Inheritance:</strong> subclasses reuse attributes/methods;
-supports <strong>specialization</strong>; (multiple inheritance in
-some).</li>
-<li><strong>Polymorphism &amp; operator overloading:</strong> same
-operation name, different behaviour; <strong>late binding</strong>.</li>
-<li><strong>Complex objects:</strong> nested objects built by
-<strong>type constructors</strong>.</li>
-<li><strong>Persistence:</strong> transient vs
-<strong>persistent</strong> objects (by naming / reachability).</li>
-<li><strong>Versioning, schema evolution.</strong></li>
+<li><strong>Object identity:</strong> a system-generated, unique,
+immutable OID, independent of attribute values.</li>
+<li><strong>Object structure:</strong> state made of attributes and
+references, built using constructors.</li>
+<li><strong>Encapsulation:</strong> data is accessed only through the
+object's operations (interface).</li>
+<li><strong>Class and instance:</strong> a class defines type and
+methods; the <strong>extent</strong> is the set of its instances.</li>
+<li><strong>Inheritance:</strong> a subclass reuses the superclass's
+structure and behaviour.</li>
+<li><strong>Polymorphism:</strong> one operation name, different
+behaviour by class (<code>area()</code> of Circle and Rectangle), with
+late binding.</li>
+<li><strong>Complex objects:</strong> objects nested inside objects,
+plus large unstructured objects (BLOB).</li>
+<li><strong>Persistence:</strong> transient objects die with the
+program; persistent objects are stored, by <strong>naming</strong> or
+<strong>reachability</strong>.</li>
 </ol>
-<pre class="mermaid">flowchart TD
-    O[&quot;Object&quot;] --&gt; I[&quot;OID&quot;]
-    O --&gt; S[&quot;State: attributes + relationships&quot;]
-    O --&gt; B[&quot;Behaviour: methods&quot;]
-    S --&gt; T[&quot;Type constructors: atom, struct, set, bag, list, array&quot;]</pre>
-<p><strong>Example:</strong> <code>Employee</code> object: OID #101,
-state (name, dob, dept → ref, skills: set), methods <code>age()</code>,
-<code>give_raise()</code>.</p>
-<h3 id="type-constructors">Type constructors</h3>
-<p><strong>Type constructors</strong> are operators for <strong>building
-complex types from simpler ones</strong>, applied recursively:</p>
+<p><strong>Type constructors</strong> are operators that <strong>build
+complex types from simpler ones</strong>, and can be nested.</p>
 <div class="tw"><table>
 <thead>
 <tr>
 <th>Constructor</th>
-<th>Meaning</th>
+<th>Property</th>
 <th>Example</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Atom</strong></td>
-<td>basic value</td>
-<td>integer, string</td>
+<td>Atom</td>
+<td>Single basic value</td>
+<td><code>25</code></td>
 </tr>
 <tr>
-<td><strong>Struct (tuple)</strong></td>
-<td>named components</td>
-<td>Address(city, street)</td>
+<td>Struct (tuple)</td>
+<td>Named components</td>
+<td><code>Address(city, street)</code></td>
 </tr>
 <tr>
-<td><strong>Set</strong></td>
-<td>unordered, no duplicates</td>
-<td>{SQL, Java}</td>
+<td>Set</td>
+<td>Unordered, no duplicates</td>
+<td><code>{SQL, Java}</code></td>
 </tr>
 <tr>
-<td><strong>Bag</strong></td>
-<td>unordered, duplicates</td>
-<td>{5,5,7}</td>
+<td>Bag</td>
+<td>Unordered, duplicates</td>
+<td><code>{5, 5, 7}</code></td>
 </tr>
 <tr>
-<td><strong>List</strong></td>
-<td>ordered, duplicates</td>
-<td>(a,b,a)</td>
+<td>List</td>
+<td>Ordered</td>
+<td><code>(a, b, a)</code></td>
 </tr>
 <tr>
-<td><strong>Array</strong></td>
-<td>indexed</td>
-<td>float[10]</td>
+<td>Array</td>
+<td>Ordered, indexed</td>
+<td><code>marks[5]</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>Object triple <strong>(i, c, v)</strong> e.g.
-<code>(i3, set, {i1,i2})</code>.</p>
-<blockquote>
-<p><em>Full marks:</em> concepts (≥8) + diagram + constructor table +
-examples.</p>
-</blockquote>
-<hr />
-<h2
-id="a22-10-compare-oodb-with-ordb-what-object-database-features-have-been-included-in-sql">A2.2
-[10] Compare OODB with ORDB. What object database features have been
-included in SQL?</h2>
-<p><strong>Asked: 2080 Q2</strong> (+ 2079 Q2 object-relational
-model)</p>
-<p><strong>OODB vs ORDB:</strong> use the <strong>12-row table</strong>
-from notes §2.5 (model, storage, query language OQL vs SQL, identity OID
-vs PK/REF, relationships, language integration, inheritance, standard,
-performance, maturity, examples, usage).</p>
-<p><strong>Object features in SQL (SQL:1999/2003):</strong></p>
+<pre class="text"><code>define type Employee:
+  tuple( name: tuple(fname: string; lname: string);
+         skills: set(string);
+         projects: list(Project) );</code></pre>
+<p><strong>Conclusion.</strong> Type constructors give object databases
+their ability to model complex real-world data directly.</p>
+</div></section><section class="qa" id="q2-2" data-sec="q2-2" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">10<small>marks</small></span><span class="qt">What are the concepts and features of object-oriented databases? What is the object-relational model?</span></button><div class="tags"><span class="yr">2079 Q2</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>OID</li><li>encapsulation</li><li>inheritance</li><li>polymorphism</li><li>complex objects</li><li>persistence</li><li>ORDB</li><li>UDT</li><li>REF</li><li>collections</li><li>SQL:1999</li></ul></div><p><strong>Object-oriented database (OODB):</strong> data stored as
+objects, managed by an <strong>OODBMS</strong> closely integrated with
+an OO language.</p>
+<p><strong>Concepts and features</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Object identity</td>
+<td>Permanent unique OID</td>
+</tr>
+<tr>
+<td>Complex objects</td>
+<td>Built with tuple, set, list, bag, array</td>
+</tr>
+<tr>
+<td>Encapsulation</td>
+<td>Operations hide the internal structure</td>
+</tr>
+<tr>
+<td>Classes and extents</td>
+<td>Templates and their instance sets</td>
+</tr>
+<tr>
+<td>Inheritance</td>
+<td>Reuse through class hierarchies</td>
+</tr>
+<tr>
+<td>Polymorphism</td>
+<td>Overriding and late binding</td>
+</tr>
+<tr>
+<td>Persistence</td>
+<td>Naming and reachability</td>
+</tr>
+<tr>
+<td>Versioning</td>
+<td>Multiple versions of objects</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><svg class="eer" viewBox="0 0 560 230" width="560" role="img" aria-label="EER diagram"><line x1="150" y1="180" x2="280" y2="40"/><line x1="410" y1="180" x2="280" y2="40"/><rect class="ent" x="227" y="11" width="106" height="58" rx="3"/><text x="280" y="36.0" class="b">Person</text><text x="280" y="53.0" class="sm">name, age()</text><rect class="ent" x="93" y="151" width="113" height="58" rx="3"/><text x="150" y="176.0" class="b">Student</text><text x="150" y="193.0" class="sm">major, gpa()</text><rect class="ent" x="346" y="151" width="128" height="58" rx="3"/><text x="410" y="176.0" class="b">Teacher</text><text x="410" y="193.0" class="sm">salary, rank()</text><text x="280" y="115" class="sm">inherits</text></svg></figure>
+
+<p><strong>Object-relational model:</strong> a <strong>hybrid</strong>
+that keeps tables and SQL but <strong>adds object features</strong>
+(SQL:1999 onward):</p>
+<ul>
+<li>user-defined structured types with methods,</li>
+<li>typed tables and <strong>REF</strong> references,</li>
+<li><strong>ARRAY</strong> and <strong>MULTISET</strong>
+collections,</li>
+<li>type and table inheritance with <code>UNDER</code>,</li>
+<li>large objects (BLOB, CLOB).</li>
+</ul>
+<pre class="sql"><code>CREATE TYPE PersonType AS (name VARCHAR(30), city VARCHAR(20)) NOT FINAL;
+CREATE TABLE person OF PersonType (REF IS pid SYSTEM GENERATED);</code></pre>
+<p><strong>Examples:</strong> OODB: ObjectStore, db4o, Versant. ORDB:
+PostgreSQL, Oracle, DB2.</p>
+</div></section><section class="qa" id="q2-3" data-sec="q2-3" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">10<small>marks</small></span><span class="qt">Compare object-oriented databases with object-relational databases. What object database features are included in SQL?</span></button><div class="tags"><span class="yr">2080 Q2</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>OQL vs SQL</li><li>OID vs primary key</li><li>UDT</li><li>typed table</li><li>REF</li><li>UNDER</li><li>ARRAY</li><li>MULTISET</li><li>methods</li><li>LOB</li></ul></div><p><strong>Comparison</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>OODB</th>
+<th>ORDB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model</td>
+<td>Pure object-oriented</td>
+<td>Relational, extended</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Objects</td>
+<td>Tables</td>
+</tr>
+<tr>
+<td>Query</td>
+<td>OQL (ODMG)</td>
+<td>SQL:1999 and later</td>
+</tr>
+<tr>
+<td>Identity</td>
+<td>OID</td>
+<td>Primary key and REF</td>
+</tr>
+<tr>
+<td>Relationships</td>
+<td>References with inverses</td>
+<td>Foreign keys and REF</td>
+</tr>
+<tr>
+<td>Language fit</td>
+<td>Seamless</td>
+<td>Some impedance mismatch</td>
+</tr>
+<tr>
+<td>Inheritance</td>
+<td>Full</td>
+<td><code>UNDER</code> (single)</td>
+</tr>
+<tr>
+<td>Strength</td>
+<td>Navigation of complex data</td>
+<td>Ad hoc queries, maturity</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>ObjectStore, Versant</td>
+<td>PostgreSQL, Oracle</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  R["Relational model"] --&gt;|add object features| OR["ORDB"]&#10;  OOP["OO programming"] --&gt;|add persistence| OO["OODB"]</pre></figure>
+
+<p><strong>Object features included in SQL</strong></p>
 <ol type="1">
-<li><strong>User-defined types (UDT)</strong> —
-<code>CREATE TYPE</code>, structured types with methods.</li>
-<li><strong>Typed tables / row types</strong> with OIDs.</li>
-<li><strong>REF types</strong> (object references, dereference
-<code>-&gt;</code>).</li>
-<li><strong>Collection types:</strong> ARRAY, MULTISET (nested
-relations).</li>
-<li><strong>Inheritance:</strong> <code>UNDER</code> for types and
-tables.</li>
-<li><strong>Methods, encapsulation,
-polymorphism/overloading.</strong></li>
-<li><strong>LOBs:</strong> BLOB/CLOB.</li>
-<li><strong>Path expressions</strong> (dot notation).</li>
+<li><strong>User-defined types</strong> (<code>CREATE TYPE</code>).</li>
+<li><strong>Typed tables</strong> whose rows have identifiers.</li>
+<li><strong>Reference types</strong> (<code>REF</code>, dereferenced
+with <code>-&gt;</code>).</li>
+<li><strong>Row types</strong> (nested records).</li>
+<li><strong>Collection types</strong> (<code>ARRAY</code>,
+<code>MULTISET</code>).</li>
+<li><strong>Inheritance</strong> (<code>UNDER</code>).</li>
+<li><strong>Methods</strong>, encapsulation and overloading.</li>
+<li><strong>Large objects</strong> (<code>BLOB</code>,
+<code>CLOB</code>).</li>
 </ol>
 <pre class="sql"><code>CREATE TYPE PersonType AS (name VARCHAR(30), dob DATE) NOT FINAL;
-CREATE TYPE StudentType UNDER PersonType AS (major VARCHAR(20));
+CREATE TYPE StudentType UNDER PersonType AS (major VARCHAR(20), phones VARCHAR(15) ARRAY[3]);
 CREATE TABLE student OF StudentType;
-SELECT s.name FROM student s WHERE s.major = &#39;CSIT&#39;;</code></pre>
-<p><strong>Object-relational model (2079):</strong> relational model +
-object features (UDTs, nested collections, inheritance, REF, methods)
-while retaining SQL.</p>
-<hr />
-<h2
-id="a23-5-explain-the-odmg-object-model-what-is-object-definition-language">A2.3
-[5] Explain the ODMG object model. What is object definition
-language?</h2>
-<p><strong>Asked: 2081 Q6, 2080 Q6, 2079 Q6</strong></p>
-<p><strong>ODMG:</strong> standard by <strong>Object Data Management
-Group</strong> for portable object databases: <strong>Object Model + ODL
-+ OQL + language bindings (C++, Java, Smalltalk)</strong>.</p>
-<p><strong>Object model features:</strong></p>
-<ul>
-<li><strong>Object</strong> (has OID, mutable) vs
-<strong>literal</strong> (no OID, immutable).</li>
-<li><strong>Types:</strong> atomic, <strong>collection (set, bag, list,
-array, dictionary)</strong>, structured (date, time, struct).</li>
-<li><strong>Properties:</strong> <strong>attributes</strong>,
-<strong>relationships</strong> (binary, with inverses),
-<strong>operations</strong>.</li>
-<li><strong>Interface</strong> (abstract behaviour) vs
-<strong>class</strong> (state+behaviour, instantiable);
-<strong>extends</strong> for inheritance.</li>
-<li><strong>Extent</strong> (set of instances) and
-<strong>key</strong>.</li>
-<li><strong>Object lifetime</strong> (transient/persistent),
-<strong>factory</strong>, <strong>database</strong>,
-<strong>transactions</strong>.</li>
-</ul>
-<pre class="mermaid">flowchart TD
-    ODMG[&quot;ODMG standard&quot;] --&gt; OM[&quot;Object model&quot;]
-    ODMG --&gt; ODL[&quot;ODL&quot;]
-    ODMG --&gt; OQL[&quot;OQL&quot;]
-    ODMG --&gt; LB[&quot;Language bindings&quot;]</pre>
-<p><strong>ODL:</strong> language-independent <strong>schema definition
-language</strong> for classes/interfaces conforming to ODMG model.</p>
-<pre><code>class Employee ( extent all_employees key ssn ) {
-   attribute string name;  attribute string ssn;
-   relationship Department works_for inverse Department::has_emps;
-   short age(); };
-class Department ( extent all_departments key dname ) {
-   attribute string dname;
-   relationship set&lt;Employee&gt; has_emps inverse Employee::works_for; };</code></pre>
-<p><strong>OQL (2079 part):</strong> SQL-like query language for ODMG:
-<code>SELECT e.name FROM e IN all_employees WHERE e.works_for.dname = "Research";</code>
-(path expressions, struct, aggregates, <code>define</code>).</p>
-<hr />
-<h2
-id="a24-5-describe-the-different-graphical-notations-for-representing-odl-schemas">A2.4
-[5] Describe the different graphical notations for representing ODL
-schemas.</h2>
-<p><strong>Asked: 2082 Q10</strong> <em>(Interpretation: notation of
-E&amp;N "Object database conceptual design" diagrams.)</em></p>
-<ul>
-<li><strong>Class/interface:</strong> <strong>rectangle</strong> (with
-name; attributes/operations listed).</li>
-<li><strong>Relationship:</strong> <strong>line</strong> between classes
-labelled with relationship name and its <strong>inverse</strong>.</li>
-<li><strong>Cardinality:</strong> <strong>single arrow = single-valued
-(1)</strong>; <strong>double arrow = collection-valued (many)</strong> →
-1:1, 1:N, M:N.</li>
-<li><strong>Inheritance (extends):</strong> <strong>triangle ▷</strong>
-pointing to superclass.</li>
-<li><strong>Interface:</strong> <code>«interface»</code> stereotype;
-<strong>attributes</strong> inside box; <strong>operations</strong> with
-().</li>
-</ul>
-<pre class="mermaid">classDiagram
-    class Employee { name  ssn  age() }
-    class Department { dname  dnumber }
-    class Manager { bonus }
-    Employee &lt;|-- Manager
-    Employee &quot;many&quot; --&gt; &quot;1&quot; Department : works_for
-    Department &quot;1&quot; --&gt; &quot;many&quot; Employee : has_emps</pre>
-<hr />
-<h2
-id="a25-5-how-do-you-specify-object-persistence-via-naming-and-reachability">A2.5
-[5] How do you specify object persistence via naming and
-reachability?</h2>
-<p><strong>Asked: 2082 Q12</strong></p>
-<p><strong>Persistent object</strong> — stored permanently in the
-database; <strong>transient</strong> — only in program memory.</p>
-<ol type="1">
-<li><strong>Naming:</strong> give the object a <strong>unique persistent
-name</strong> (entry point/root):
-<code>database.bind(d, "Research_Dept")</code>; it can be <strong>looked
-up by name</strong> later (used for extents, root objects).</li>
-<li><strong>Reachability:</strong> an object is persistent if
-<strong>reachable via references from a persistent (named)
-object</strong>. Adding an object to a persistent collection
-(<code>Research_Dept.has_emps.add(e1)</code>) makes it persistent
-automatically. Unreachable objects are transient/garbage.</li>
-</ol>
-<pre class="mermaid">flowchart LR
-    N[&quot;Named root (Research_Dept)&quot;] --&gt; E1[&quot;Employee e1 - persistent&quot;]
-    N --&gt; E2[&quot;Employee e2 - persistent&quot;]
-    E1 --&gt; A[&quot;Address - persistent&quot;]</pre>
+SELECT s.name, s.phones[1] FROM student s WHERE s.major = &#39;CSIT&#39;;</code></pre>
+<p><strong>Conclusion.</strong> OODB suits complex engineering data;
+ORDB suits business systems that need some complexity while keeping
+SQL.</p>
+</div></section><section class="qa" id="q2-4" data-sec="q2-4" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Explain the ODMG object model.</span></button><div class="tags"><span class="yr">2081 Q6</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>Object Data Management Group</li><li>objects vs literals</li><li>atomic, structured, collection</li><li>attributes, relationships, operations</li><li>interface, class</li><li>extent</li><li>key</li></ul></div><p><strong>ODMG</strong> is the <strong>standard</strong> for object
+databases. Its <strong>object model</strong> is the basis of ODL and OQL
+and gives portability.</p>
+<figure class="fig"><pre class="mermaid">flowchart TD&#10;  G["ODMG standard"] --&gt; OM["Object model"]&#10;  G --&gt; D["ODL"]&#10;  G --&gt; Q["OQL"]&#10;  G --&gt; L["C++, Java, Smalltalk bindings"]</pre></figure>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Object</strong></td>
+<td>Has an OID; state can change</td>
+</tr>
+<tr>
+<td><strong>Literal</strong></td>
+<td>Value only, no OID, immutable</td>
+</tr>
+<tr>
+<td><strong>Types</strong></td>
+<td>Atomic, structured (<code>date</code>, <code>struct</code>),
+collection (<code>set</code>, <code>bag</code>, <code>list</code>,
+<code>array</code>, <code>dictionary</code>)</td>
+</tr>
+<tr>
+<td><strong>Properties</strong></td>
+<td>Attributes and binary relationships with
+<strong>inverses</strong></td>
+</tr>
+<tr>
+<td><strong>Operations</strong></td>
+<td>Method signatures with exceptions</td>
+</tr>
+<tr>
+<td><strong>Interface</strong></td>
+<td>Behaviour only, not instantiable</td>
+</tr>
+<tr>
+<td><strong>Class</strong></td>
+<td>State and behaviour, instantiable, <code>extends</code></td>
+</tr>
+<tr>
+<td><strong>Extent and key</strong></td>
+<td>All instances; unique attribute</td>
+</tr>
+<tr>
+<td><strong>Factory, database, transaction</strong></td>
+<td>Create, name, look up and control objects</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example</strong></p>
+<pre class="cpp"><code>class Student ( extent students key roll )
+{ attribute long roll;  attribute string name;
+  relationship Department majors_in inverse Department::has_students;
+  float gpa(); };</code></pre>
+</div></section><section class="qa" id="q2-5" data-sec="q2-5" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">What is the ODMG object model? What is the object definition language?</span></button><div class="tags"><span class="yr">2080 Q6</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>ODMG standard</li><li>object and literal</li><li>ODL</li><li>schema definition</li><li>language independent</li><li>extent</li><li>key</li><li>relationship inverse</li><li>extends</li></ul></div><p><strong>ODMG object model:</strong> the standard data model for
+object databases. It defines <strong>objects</strong> (with OID) and
+<strong>literals</strong> (without), their <strong>types</strong>,
+<strong>properties</strong> (attributes, relationships),
+<strong>operations</strong>, <strong>interfaces and classes</strong>,
+<strong>extents</strong> and <strong>keys</strong>.</p>
+<p><strong>ODL (Object Definition Language):</strong> a
+<strong>language-independent specification language</strong> that
+defines the <strong>schema</strong> (classes and interfaces) according
+to the model. It does not manipulate data.</p>
+<pre class="cpp"><code>class Department ( extent all_departments key dname )
+{ attribute string dname;
+  relationship set&lt;Employee&gt; has_emps inverse Employee::works_for; };
+
+class Employee ( extent all_employees key ssn )
+{ attribute string ssn;
+  attribute string name;
+  relationship Department works_for inverse Department::has_emps;
+  short age(); };
+
+class Manager extends Employee ( extent all_managers )
+{ attribute float bonus; };</code></pre>
+<figure class="fig"><pre class="mermaid">classDiagram&#10;  class Employee {&#10;    ssn&#10;    name&#10;    age()&#10;  }&#10;  class Department {&#10;    dname&#10;  }&#10;  Employee &lt;|-- Manager : extends&#10;  Employee "many" -- "1" Department : works_for</pre></figure>
+
+<p><strong>ODL maps to</strong> C++, Java or Smalltalk classes.</p>
+</div></section><section class="qa" id="q2-6" data-sec="q2-6" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">What is the ODMG object model? What is Object Query Language (OQL)?</span></button><div class="tags"><span class="yr">2079 Q6</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>ODMG standard</li><li>OQL</li><li>select-from-where</li><li>entry point</li><li>iterator variable</li><li>path expression</li><li>struct</li><li>collection result</li></ul></div><p><strong>ODMG object model:</strong> the standard model (objects with
+OID, literals, attributes, relationships, operations, classes, extents)
+on which <strong>ODL, OQL and language bindings</strong> are built.</p>
+<p><strong>OQL:</strong> the <strong>declarative query language</strong>
+of ODMG, with SQL-like <strong>select-from-where</strong> syntax that
+works on objects and collections.</p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  E["Entry point: all_employees"] --&gt; V["iterator e"] --&gt; P["path e.works_for.dname"] --&gt; R["result bag"]</pre></figure>
+
+<p><strong>Features:</strong> entry points (extents, named objects),
+iterator variables, <strong>path expressions</strong>,
+<code>struct</code> results, aggregates, quantifiers, method calls,
+named queries with <code>DEFINE</code>.</p>
+<pre class="sql"><code>SELECT e.name FROM e IN all_employees
+WHERE  e.works_for.dname = &quot;Research&quot;;
+
+SELECT struct(dept: d.dname, n: COUNT(d.has_emps))
+FROM   d IN all_departments;</code></pre>
+<p><strong>Difference from SQL:</strong> relationships are followed by
+paths, so no explicit join is written.</p>
+</div></section><section class="qa" id="q2-7" data-sec="q2-7" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Describe the graphical notations for representing ODL schemas.</span></button><div class="tags"><span class="yr">2082 Q10</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>class box</li><li>interface</li><li>relationship line</li><li>single-headed and double-headed arrow</li><li>1:1, 1:N, M:N</li><li>inheritance with extends and colon</li><li>legend</li></ul></div><p>An ODL schema can be drawn so that classes and their links are
+visible at a glance.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Construct</th>
+<th>Notation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Class</strong></td>
+<td>Rectangle with solid border, name inside</td>
+</tr>
+<tr>
+<td><strong>Interface</strong></td>
+<td>Rectangle marked «interface»</td>
+</tr>
+<tr>
+<td><strong>Relationship</strong></td>
+<td>Line joining two classes, labelled with the relationship and inverse
+names</td>
+</tr>
+<tr>
+<td><strong>Single-valued end (1)</strong></td>
+<td>Single arrowhead →</td>
+</tr>
+<tr>
+<td><strong>Multi-valued end (many)</strong></td>
+<td>Double arrowhead ↠</td>
+</tr>
+<tr>
+<td><strong>1:1</strong></td>
+<td>←→</td>
+</tr>
+<tr>
+<td><strong>1:N</strong></td>
+<td>← ↠</td>
+</tr>
+<tr>
+<td><strong>M:N</strong></td>
+<td>↞ ↠</td>
+</tr>
+<tr>
+<td><strong>Class inheritance (<code>extends</code>)</strong></td>
+<td>Heavy or double arrow to the superclass</td>
+</tr>
+<tr>
+<td><strong>Interface inheritance (<code>:</code>)</strong></td>
+<td>Plain or dashed arrow to the interface</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><pre class="mermaid">classDiagram&#10;  class Person {&#10;    &lt;&lt;interface&gt;&gt;&#10;    age()&#10;  }&#10;  class Student {&#10;    roll&#10;    gpa()&#10;  }&#10;  class Course {&#10;    code&#10;  }&#10;  class Graduate {&#10;    thesis&#10;  }&#10;  Person &lt;|.. Student : implements&#10;  Student &lt;|-- Graduate : extends&#10;  Student "M" -- "N" Course : takes / taken_by</pre></figure>
+
+<p><strong>The same schema in ODL</strong></p>
+<pre class="cpp"><code>class Student : Person ( extent students )
+{ relationship set&lt;Course&gt; takes inverse Course::taken_by; };
+class Course ( extent courses )
+{ relationship set&lt;Student&gt; taken_by inverse Student::takes; };
+class Graduate extends Student { attribute string thesis; };</code></pre>
+<p>Both ends are sets, so <em>takes</em> is <strong>M:N</strong>. Always
+add a <strong>legend</strong>, since drawing styles vary between
+books.</p>
+</div></section><section class="qa" id="q2-8" data-sec="q2-8" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">How do you specify object persistence via naming and reachability?</span></button><div class="tags"><span class="yr">2082 Q12</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>transient vs persistent</li><li>persistent name</li><li>entry point</li><li>bind</li><li>reachability</li><li>reference chain</li></ul></div><p>A <strong>transient</strong> object exists only while the program
+runs. A <strong>persistent</strong> object is stored in the
+database.</p>
+<p><strong>1. Naming:</strong> give the object a <strong>unique
+persistent name</strong>. It becomes an <strong>entry point</strong>
+that programs can look up.</p>
+<p><strong>2. Reachability:</strong> an object is persistent if it can
+be <strong>reached through references from a persistent
+object</strong>.</p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  N["'Research_Dept' (named)"] --&gt; E1["e1"] --&gt; A["address"]&#10;  N --&gt; E2["e2"]&#10;  X["x (unreferenced, transient)"]</pre></figure>
+
+<pre class="cpp"><code>Department *d = new Department;          // transient
+database.bind(d, &quot;Research_Dept&quot;);       // persistent by naming
+Employee *e1 = new Employee;             // transient
+d-&gt;has_emps.add(e1);                     // now persistent by reachability</code></pre>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -240,40 +441,140 @@ automatically. Unreachable objects are transient/garbage.</li>
 </thead>
 <tbody>
 <tr>
-<td>Explicit name</td>
-<td>Implicit via references</td>
+<td>Explicit</td>
+<td>Automatic</td>
 </tr>
 <tr>
-<td>Few entry points</td>
+<td>Few root objects</td>
 <td>Most objects</td>
+</tr>
+<tr>
+<td>Needed to start navigation</td>
+<td>Depends on a named root</td>
 </tr>
 </tbody>
 </table></div>
-<hr />
-<h2 id="a26-5-predicted-oql-with-examples">A2.6 [5] <em>(PREDICTED)</em>
-OQL with examples</h2>
-<p>Answer = notes §2.7: definition, features (path expressions, struct,
-aggregates, define), 3–4 queries with outputs, <strong>OQL vs
-SQL</strong> line.</p>
-<h2
-id="a27-5-predicted-language-binding-in-odmg-object-db-conceptual-design">A2.7
-[5] <em>(PREDICTED)</em> Language binding in ODMG; object DB conceptual
-design</h2>
-<p>Answer = notes §2.8 (C++/Java/Smalltalk, ODL/OML/OQL) and §2.9
-(EER→ODL mapping rules, relational vs ODB design table).</p>
-<div class="pager"><a href="answers_unit_01_eer_relational.html"><small>Previous</small>Answers · Unit 1</a><a href="answers_unit_03_query_processing.html" style="text-align:right"><small>Next</small>Answers · Unit 3</a></div></article><aside class="toc" id="toc"></aside></div></main><script src="../assets/mermaid.min.js"></script><script>
-mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral',fontFamily:'Segoe UI, system-ui, sans-serif'});
-(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
-for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
-document.body.setAttribute('data-done','1')})();
-(function(){const hs=[...document.querySelectorAll('article h1,article h2')],box=document.getElementById('toc');if(!box)return;
-if(hs.length<3){box.remove();document.querySelector('main').classList.remove('has-toc');return}
-box.innerHTML='<b>On this page</b>';
-hs.forEach((h,i)=>{if(!h.id)h.id='h'+i;const c=h.cloneNode(true);c.querySelectorAll('.pri').forEach(x=>x.remove());
-const a=document.createElement('a');a.href='#'+h.id;a.textContent=c.textContent.trim().slice(0,56);if(h.tagName==='H2')a.className='l2';box.appendChild(a)});
-const links=[...box.querySelectorAll('a')];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-70px 0px -72% 0px'});
-hs.forEach(h=>io.observe(h));
-document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
-})();
-</script></body></html>
+<p>Naming every object would be impractical, so <strong>a few are named
+and the rest follow by reachability</strong>.</p>
+</div></section><section class="qa" id="q2-9" data-sec="q2-9" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Explain OQL features with examples.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>select-from-where</li><li>path expression</li><li>struct</li><li>DEFINE</li><li>quantifiers</li><li>aggregates</li><li>ORDER BY returns list</li></ul></div><p><strong>OQL</strong> queries objects using
+<strong>select-from-where</strong> and <strong>dot paths</strong>.</p>
+<pre class="sql"><code>-- path
+SELECT e.name FROM e IN all_employees WHERE e.works_for.dname = &quot;HR&quot;;
+-- struct result
+SELECT struct(n: e.name, a: e.age()) FROM e IN all_employees;
+-- named query and aggregate
+DEFINE hr AS SELECT e FROM e IN all_employees WHERE e.works_for.dname = &quot;HR&quot;;
+COUNT(hr);
+-- quantifier
+EXISTS e IN hr : e.age() &lt; 25;
+-- ordering gives a list
+SELECT e.name FROM e IN all_employees ORDER BY e.name;</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Query form</th>
+<th>Result type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plain select</td>
+<td>bag</td>
+</tr>
+<tr>
+<td><code>DISTINCT</code></td>
+<td>set</td>
+</tr>
+<tr>
+<td><code>ORDER BY</code></td>
+<td>list</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  X["extent"] --&gt; I["iterate"] --&gt; W["filter"] --&gt; S["build result"]</pre></figure>
+</div></section><section class="qa" id="q2-10" data-sec="q2-10" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Explain language binding in ODMG and object database conceptual design.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>C++, Java, Smalltalk</li><li>ODL, OML, OQL</li><li>d_Ref</li><li>EER to ODL mapping</li><li>inverse relationship</li><li>operations</li></ul></div><p><strong>Language binding</strong> lets programs in an OO language
+<strong>create, change and query persistent objects
+directly</strong>.</p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["ODL schema"] --&gt; B["Preprocessor"] --&gt; C["C++ classes"]&#10;  D["Application code"] --&gt; C&#10;  C --&gt; E["Link with ODBMS"] --&gt; F[("Database")]</pre></figure>
+
+<p>The <strong>C++ binding</strong> provides <code>d_Ref&lt;T&gt;</code>
+(persistent pointer), <code>d_Set&lt;T&gt;</code> and other collections,
+<code>d_Transaction</code>, and <code>d_OQL_Query</code>.</p>
+<pre class="cpp"><code>d_Transaction t;  t.begin();
+d_Ref&lt;Employee&gt; e = new(&amp;db, &quot;Employee&quot;) Employee(&quot;Ram&quot;);
+t.commit();</code></pre>
+<p><strong>Conceptual design</strong> is like EER design but also
+declares <strong>operations</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>EER</th>
+<th>ODL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entity</td>
+<td>class</td>
+</tr>
+<tr>
+<td>Relationship</td>
+<td>relationship with inverse on both sides</td>
+</tr>
+<tr>
+<td>Multivalued / composite</td>
+<td>set, list / struct</td>
+</tr>
+<tr>
+<td>Subclass</td>
+<td>extends</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section class="qa" id="q2-11" data-sec="q2-11" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Compare object identity with a primary key. What is an object's structure?</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>system generated</li><li>immutable</li><li>value independent</li><li>(i, c, v)</li><li>constructor</li><li>value</li></ul></div><div class="tw"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>OID</th>
+<th>Primary key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Created by</td>
+<td>System</td>
+<td>Designer or user</td>
+</tr>
+<tr>
+<td>Changes?</td>
+<td>Never</td>
+<td>Can be updated</td>
+</tr>
+<tr>
+<td>Depends on values?</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>Whole database</td>
+<td>One table</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two objects with identical values are still <strong>different
+objects</strong> because their OIDs differ.</p>
+<p><strong>Object structure:</strong> a triple <strong>(i, c,
+v)</strong>: identifier, type constructor, value.</p>
+<pre class="text"><code>o1 = (i1, atom,  &#39;Research&#39;)
+o2 = (i2, set,   {i5, i7})
+o3 = (i3, tuple, &lt;Dname: i1, Employees: i2&gt;)</code></pre>
+<figure class="fig"><pre class="mermaid">flowchart TD&#10;  o3["i3: tuple"] --&gt; o1["i1: atom 'Research'"]&#10;  o3 --&gt; o2["i2: set"]&#10;  o2 --&gt; a["i5"]&#10;  o2 --&gt; b["i7"]</pre></figure>
+</div></section><div class="pager"><a href="unit_02_object_db.html"><small>Previous</small>Unit 2 notes</a><a class="r" href="unit_03_query_processing.html"><small>Next</small>Unit 3 · Query Processing</a></div></article></div></main>
+<script src="../assets/search.js"></script><script src="../assets/mermaid.min.js"></script><script src="../assets/app.js"></script></body></html>

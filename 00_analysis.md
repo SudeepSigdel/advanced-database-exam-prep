@@ -177,38 +177,38 @@ Legend: **A** = Section A (10 marks), **B** = Section B (5 marks). ✔ = appeare
 
 | Syllabus sub-topic | Notes section | Gap? |
 |---|---|---|
-| ER model revised | U1 §1.1 | ✅ |
-| Subclasses, superclasses, inheritance | U1 §1.3 | ✅ |
-| Specialization & generalization | U1 §1.4 | ✅ |
-| Constraints & characteristics | U1 §1.5 | ✅ |
-| Union types | U1 §1.6 | ✅ |
-| Aggregation | U1 §1.7 | ✅ |
-| Relational model revised | U1 §1.8 | ✅ |
-| Converting ER & EER → relational | U1 §1.9 (+ library example) | ✅ |
-| SQL and advanced features | U1 §1.10 | ✅ |
-| File structures, hashing, indexing | U1 §1.11–1.13 | ✅ |
-| Object database concepts | U2 §2.1–2.3 | ✅ |
-| Object DB extensions to SQL | U2 §2.4–2.5 | ✅ |
-| ODMG object model & ODL | U2 §2.6 | ✅ |
-| Object DB conceptual design | U2 §2.9 | ✅ |
-| OQL | U2 §2.7 | ✅ |
-| Language binding in ODMG | U2 §2.8 | ✅ |
-| Concept of query processing | U3 §3.1 | ✅ |
-| Query trees & heuristics | U3 §3.3 | ✅ |
-| Choice of query execution plans | U3 §3.4 | ✅ |
-| Cost-based optimization | U3 §3.5 | ✅ |
-| DDB concepts & advantages | U4 §4.1 | ✅ |
-| Fragmentation, replication, allocation | U4 §4.4–4.5 | ✅ |
-| Types of DDBS | U4 §4.2 | ✅ |
-| DDB architectures | U4 §4.6 | ✅ |
-| Intro to NoSQL, CAP | U4 §4.7–4.8 | ✅ |
-| Document / key-value / column / graph | U4 §4.9 | ✅ |
-| Big Data, MapReduce, Hadoop | U4 §4.10–4.12 | ✅ |
-| Active DB & triggers | U5 §5.1 | ✅ |
-| Temporal DB | U5 §5.2 | ✅ |
-| Spatial DB | U5 §5.3 | ✅ |
-| Multimedia DB | U5 §5.4 | ✅ |
-| Deductive DB | U5 §5.5 | ✅ |
-| Information retrieval & web search | U5 §5.6 | ✅ |
+| ER model revised | Unit 1 notes | ✅ |
+| Subclasses, superclasses, inheritance | Unit 1 notes | ✅ |
+| Specialization & generalization | Unit 1 notes | ✅ |
+| Constraints & characteristics | Unit 1 notes | ✅ |
+| Union types | Unit 1 notes | ✅ |
+| Aggregation | Unit 1 notes | ✅ |
+| Relational model revised | Unit 1 notes | ✅ |
+| Converting ER & EER → relational | Unit 1 notes | ✅ |
+| SQL and advanced features | Unit 1 notes | ✅ |
+| File structures, hashing, indexing | Unit 1 notes | ✅ |
+| Object database concepts | Unit 2 notes | ✅ |
+| Object DB extensions to SQL | Unit 2 notes | ✅ |
+| ODMG object model & ODL | Unit 2 notes | ✅ |
+| Object DB conceptual design | Unit 2 notes | ✅ |
+| OQL | Unit 2 notes | ✅ |
+| Language binding in ODMG | Unit 2 notes | ✅ |
+| Concept of query processing | Unit 3 notes | ✅ |
+| Query trees & heuristics | Unit 3 notes | ✅ |
+| Choice of query execution plans | Unit 3 notes | ✅ |
+| Cost-based optimization | Unit 3 notes | ✅ |
+| DDB concepts & advantages | Unit 4 notes | ✅ |
+| Fragmentation, replication, allocation | Unit 4 notes | ✅ |
+| Types of DDBS | Unit 4 notes | ✅ |
+| DDB architectures | Unit 4 notes | ✅ |
+| Intro to NoSQL, CAP | Unit 4 notes | ✅ |
+| Document / key-value / column / graph | Unit 4 notes | ✅ |
+| Big Data, MapReduce, Hadoop | Unit 4 notes | ✅ |
+| Active DB & triggers | Unit 5 notes | ✅ |
+| Temporal DB | Unit 5 notes | ✅ |
+| Spatial DB | Unit 5 notes | ✅ |
+| Multimedia DB | Unit 5 notes | ✅ |
+| Deductive DB | Unit 5 notes | ✅ |
+| Information retrieval & web search | Unit 5 notes | ✅ |
 
 **No gaps found.** *Interpretation notes:* (1) the 10/5 mark split is inferred; (2) the "graphical notation for ODL schemas" answer follows the Elmasri & Navathe style (boxes, single/double arrows, inheritance triangle) — adapt to whatever your class notes drew; (3) CAP classifications of products (e.g., MongoDB = CP, Cassandra = AP) are the common textbook labels and vary by configuration.

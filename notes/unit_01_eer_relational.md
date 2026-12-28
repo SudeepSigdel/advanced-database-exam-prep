@@ -1,448 +1,541 @@
-# Unit 1 — Enhanced ER Model and Relational Model (8 hrs) ⭐⭐⭐
-
-> 🔥 EER constraints/aggregation asked in **every** paper. Hashing 2/4, Indexing 1/4, Mapping 2/4.
-
----
-
-## 1.1 ER Model Revised ⭐
-**Simple idea:** ER model = a picture of data: **entities** (things), **attributes** (properties), **relationships** (links).
-
-| Concept | Meaning | Symbol |
-|---|---|---|
-| **Entity** | Real-world object (Student) | Rectangle |
-| **Weak entity** | No key of its own; depends on owner | Double rectangle |
-| **Attribute** | Property (name) | Oval |
-| **Key attribute** | Unique identifier | Underlined oval |
-| **Multivalued attribute** | Many values (phones) | Double oval |
-| **Derived attribute** | Computed (age from DOB) | Dashed oval |
-| **Composite attribute** | Made of parts (name = first+last) | Oval with sub-ovals |
-| **Relationship** | Association among entities | Diamond |
-| **Cardinality** | 1:1, 1:N, M:N | 1 / N labels |
-| **Participation** | **Total** (double line) / **Partial** (single) | |
-
-The basic ER model **cannot** express "is-a" relationships, categories or relationships between relationships → hence **EER**.
-
----
-
-## 1.2 Enhanced ER (EER) Model — Features ⭐⭐⭐
-**Asked in:** 2080 (Q1), 2079 (Q1)
-
-**Definition:** **EER model** = ER model **plus** semantic-modelling concepts: **subclass/superclass, inheritance, specialization/generalization, constraints, union types (categories) and aggregation**.
-
-**Features of EER:** (1) Subclasses & superclasses (2) Attribute & relationship **inheritance** (3) **Specialization** (4) **Generalization** (5) **Constraints** on them (disjoint/overlap, total/partial) (6) **Union types / categories** (7) **Aggregation** (8) Hierarchies and **lattices**, multiple inheritance.
-
----
-
-## 1.3 Subclasses, Superclasses and Inheritance (Super type / Sub type) ⭐⭐⭐
-**Asked in:** 2082 (Q8)
-
-**Simple idea:** An EMPLOYEE can be a SECRETARY, ENGINEER or TECHNICIAN. Each of these **is still an employee** (has name, ssn) but has **extra** things (typing speed, engineering degree).
-
-- **Superclass (super type):** the **general** entity type (EMPLOYEE).
-- **Subclass (sub type):** a **more specific, meaningful subgrouping** of the superclass (SECRETARY, ENGINEER).
-- Every subclass entity **is a** (IS-A) member of the superclass: *same real-world entity* in a distinct role.
-- **Type inheritance:** subclass **inherits all attributes and relationships** of its superclass, and may have **its own (local/specific) attributes** and relationships.
-
-```mermaid
-flowchart TD
-    E["EMPLOYEE<br/>Ssn, Name, Birth_date, Address"] --> D(("d"))
-    D --> S["SECRETARY<br/>Typing_speed"]
-    D --> T["TECHNICIAN<br/>Tgrade"]
-    D --> G["ENGINEER<br/>Eng_type"]
-```
-**Draw it like:** rectangle EMPLOYEE → line to a circle with **d** (or **o**) → lines to subclasses with a **⊂ (U-shaped)** symbol facing the superclass; **double line** from superclass to circle if **total**.
-
-**Example:** `STUDENT` ISA `PERSON`: PERSON(Id, Name, DOB); STUDENT(Major, GPA). Student inherits Id, Name, DOB.
-
-**Hierarchy vs lattice:** hierarchy = each subclass has **one** superclass (**single inheritance**); lattice = a subclass can have **several** superclasses (**multiple inheritance**) — e.g., ENGINEERING_MANAGER ⊂ ENGINEER, MANAGER, SALARIED_EMPLOYEE (**shared subclass**).
-
----
-
-## 1.4 Specialization and Generalization ⭐⭐⭐
-**Asked in:** 2080 (Q1)
-
-- **Specialization (top-down):** defining a **set of subclasses** of an entity type, based on distinguishing characteristics. EMPLOYEE → {SECRETARY, TECHNICIAN, ENGINEER} by *job type*.
-- **Generalization (bottom-up):** **abstracting** common features of several entity types into a **superclass**. CAR and TRUCK → VEHICLE (common: Vehicle_id, Price, License_no).
+**Unit map:** ER (the base) → EER (adds *is-a*, categories, aggregation) → map it to tables → SQL → how tables are stored on disk (files, hashing, indexing).
 
 ```mermaid
 flowchart LR
-    subgraph Specialization["SPECIALIZATION (top-down)"]
-    A1["Superclass"] --> A2["Sub 1"]
-    A1 --> A3["Sub 2"]
-    end
-    subgraph Generalization["GENERALIZATION (bottom-up)"]
-    B2["Class 1"] --> B1["Superclass"]
-    B3["Class 2"] --> B1
-    end
+  A["ER model"] --> B["EER model"] --> C["Relational tables"] --> D["SQL"] --> E["Files, hashing, indexes"]
 ```
 
-### Compare specialization with generalization
+## ER model revised | basic
+
+> [!KEY]
+> An ER model is a picture of data: **entities** (things), **attributes** (their properties) and **relationships** (links between things).
+
+| Symbol (Chen notation) | Meaning | Example |
+|---|---|---|
+| Rectangle | **Entity type** | STUDENT |
+| Double rectangle | **Weak entity**: no key of its own, depends on an owner | DEPENDENT of EMPLOYEE |
+| Oval | Attribute | Name |
+| Underlined oval | **Key attribute**: unique for every entity | Roll_no |
+| Double oval | **Multivalued** attribute | Phone numbers |
+| Dashed oval | **Derived** attribute | Age (from DOB) |
+| Oval with sub-ovals | **Composite** attribute | Name = First + Last |
+| Diamond | **Relationship** | ENROLLS |
+| 1, N, M on the lines | **Cardinality ratio**: 1:1, 1:N, M:N | one department, many employees |
+| Double line | **Total participation**: every entity takes part | every LOAN has a BOOK |
+
+```eer
+canvas 620 150
+rect S 90 60 STUDENT
+dia R 310 60 ENROLLS
+rect C 530 60 COURSE
+line S R M
+line R C N
+text 90 125 entity
+text 310 125 relationship (M:N)
+text 530 125 entity
+```
+
+> [!REMEMBER]
+> Plain ER **cannot** show "is-a" hierarchies, categories, or a relationship connected to another relationship. That is why **EER** exists.
+
+## EER model and its features | must | 2080, 2079
+
+> [!KEY]
+> ==EER = ER + subclasses/superclasses, inheritance, specialization/generalization with constraints, union types and aggregation.==
+
+| # | Feature | One-line meaning |
+|---|---|---|
+| 1 | **Superclass and subclass** | General type and its special sub-groups |
+| 2 | **Inheritance** | Subclass gets the superclass's attributes and relationships |
+| 3 | **Specialization** | Split a superclass into subclasses (top-down) |
+| 4 | **Generalization** | Merge classes into a superclass (bottom-up) |
+| 5 | **Constraints** | Disjoint/overlap and total/partial |
+| 6 | **Hierarchy and lattice** | Single or multiple inheritance |
+| 7 | **Union type (category)** | Subclass of a union of different superclasses |
+| 8 | **Aggregation** | A relationship treated as an entity |
+
+```mermaid
+mindmap
+  root((EER))
+    Superclass and subclass
+      Inheritance
+    Specialization
+    Generalization
+    Constraints
+      Disjoint or overlap
+      Total or partial
+    Union type
+    Aggregation
+```
+
+> [!REMEMBER]
+> **S-I-S-G-C-H-U-A**: "Some Indian Students Get Coaching; Hari Uses Apps" → Subclass, Inheritance, Specialization, Generalization, Constraints, Hierarchy, Union, Aggregation.
+
+## Superclass, subclass and inheritance | must | 2082
+
+> [!KEY]
+> A **subclass** is a meaningful sub-group of a **superclass**. Every subclass member ==IS-A== member of the superclass and **inherits** all its attributes and relationships.
+
+- **Superclass (supertype):** holds what is common, for example EMPLOYEE(Ssn, Name, Address).
+- **Subclass (subtype):** adds its own **local (specific)** attributes and relationships, for example SECRETARY(Typing_speed).
+- It is the **same real-world entity** in a more specific role, not a second object.
+
+```eer
+canvas 640 290
+rect E 320 40 EMPLOYEE / Ssn, Name, Address
+circ d 320 135 d
+rect S 120 235 SECRETARY / Typing_speed
+rect T 320 235 TECHNICIAN / Tgrade
+rect G 520 235 ENGINEER / Eng_type
+line E d
+sub d S
+sub d T
+sub d G
+```
+
+**How to draw it in the exam:** superclass rectangle → line to a small circle containing **d** or **o** → one line to each subclass with the **⊂ symbol** (open side facing the superclass).
+
+> [!EXAMPLE]
+> PERSON(Id, Name, DOB) with subclass STUDENT(Major, GPA). The student "Sita" has Id, Name and DOB (inherited) **plus** Major and GPA (local).
+
+| | Hierarchy | Lattice |
+|---|---|---|
+| Parents per subclass | **Exactly one** | **More than one** |
+| Inheritance | Single | Multiple (**shared subclass**) |
+| Example | SECRETARY under EMPLOYEE | ENGINEERING_MANAGER under ENGINEER and MANAGER |
+
+## Specialization vs generalization | must | 2080
+
+> [!KEY]
+> ==Specialization splits (top-down); generalization gathers (bottom-up).== The final diagram can be identical; only the design direction differs.
+
+```mermaid
+flowchart TB
+  subgraph S["Specialization: start general, split"]
+    direction TB
+    E["EMPLOYEE"] --> SE["SECRETARY"]
+    E --> EN["ENGINEER"]
+  end
+  subgraph G["Generalization: start specific, merge"]
+    direction BT
+    CAR["CAR"] --> V["VEHICLE"]
+    TR["TRUCK"] --> V
+  end
+```
+
 | Basis | Specialization | Generalization |
 |---|---|---|
 | Direction | **Top-down** | **Bottom-up** |
-| Starts with | One entity set (superclass) | Several entity sets |
-| Process | **Splits** into sub-groups by differences | **Merges** by common features |
-| Emphasis | **Differences** between entities | **Similarities** |
-| Result | New subclasses with **extra attributes** | New **superclass** with shared attributes |
-| Attributes | Adds specific (local) attributes | Pulls common attributes up |
+| Starts with | One entity type | Several entity types |
+| Looks for | **Differences** | **Similarities** |
+| Result | New subclasses with extra attributes | New superclass with shared attributes |
+| Thinking | Refinement | Abstraction |
 | Example | EMPLOYEE → SECRETARY, ENGINEER | CAR, TRUCK → VEHICLE |
-| Concept | Refinement | Abstraction |
 
-> 💡 Both give the **same final structure** (ISA hierarchy); they differ only in *design direction*.
+## Constraints on specialization and generalization | must | 2082, 2081
 
----
+> [!KEY]
+> Two main constraints: ==Disjointness== (can one entity be in **several** subclasses?) and ==Completeness== (must it be in **at least one**?).
 
-## 1.5 Constraints and Characteristics of Specialization & Generalization ⭐⭐⭐
-**Asked in:** 2082 (Q7, Q9), 2081 (Q4)
+### 1. Disjointness
 
-### A. Constraints on **membership** (how entities are assigned to subclasses)
-- **Predicate-defined (condition-defined):** subclass members decided by a **condition on an attribute** of the superclass, e.g., `Job_type = 'Secretary'`.
-- **Attribute-defined:** all subclasses defined by the **same attribute** (**defining attribute**) — `Job_type`.
-- **User-defined:** **user** manually assigns entities to a subclass (no condition).
-
-### B. The **two main constraints** (always answer these)
-**1. Disjointness (disjoint / overlap) constraint** — can an entity belong to more than one subclass?
-- **Disjoint (d):** an entity can be a member of **at most ONE** subclass. e.g., EMPLOYEE is *either* SECRETARY *or* ENGINEER.
-- **Overlapping (o):** an entity **may be a member of more than one** subclass. e.g., a PART can be both MANUFACTURED and PURCHASED; a person can be STUDENT and EMPLOYEE.
-
-**2. Completeness (totalness) constraint** — must every superclass entity be in a subclass?
-- **Total (double line):** **every** entity in the superclass **must** be a member of **at least one** subclass. e.g., every VEHICLE is a CAR or TRUCK.
-- **Partial (single line):** an entity **need not** belong to any subclass. e.g., some EMPLOYEEs are neither SECRETARY, ENGINEER nor TECHNICIAN.
-
-**Four combinations:** disjoint-total, disjoint-partial, overlap-total, overlap-partial.
-
-```mermaid
-flowchart TD
-    subgraph one["Disjoint + Partial"]
-    P1["EMPLOYEE"] --- D1(("d")) --> S1["SECRETARY"]
-    D1 --> E1["ENGINEER"]
-    end
-    subgraph two["Overlapping + Total"]
-    P2["PART"] === O2(("o")) --> M2["MANUFACTURED"]
-    O2 --> U2["PURCHASED"]
-    end
-```
-*(Double line = total. In your exam, draw `=` double line between superclass and circle.)*
-
-### Disjointness vs overlap (asked 2082 Q9)
-| Basis | Disjoint | Overlap |
+| | Disjoint | Overlapping |
 |---|---|---|
-| Symbol | **d** in circle | **o** in circle |
-| Meaning | Entity in **at most one** subclass | Entity may be in **several** subclasses |
-| Subclass sets | **Mutually exclusive** | **Intersect** |
-| Example | Employee: Secretary / Engineer | Person: Student & Employee |
-| Representation | Subclass sets don't intersect | Venn diagram circles intersect |
+| Letter in circle | **d** | **o** |
+| An entity can be in | **At most one** subclass | **Several** subclasses |
+| Subclass sets | Mutually exclusive | Intersect |
+| Example | An employee is a Secretary **or** an Engineer | A person is a Student **and** an Employee |
 
-### Total vs partial
-| Total | Partial |
-|---|---|
-| Every superclass entity is in ≥1 subclass | Some entities are in none |
-| **Double line** | **Single line** |
+### 2. Completeness (totalness)
 
-### Characteristics (rules) of specialization/generalization hierarchies
-- A subclass **inherits** all superclass attributes & relationships (and transitively through levels).
-- A subclass may have **local** attributes/relationships.
-- A subclass can **participate in relationships** not shared by superclass.
-- **Hierarchy** (single inheritance) vs **lattice** (multiple inheritance).
-- A subclass entity **must also exist in superclass** (same entity, different role).
-- Can have **multiple specializations** of the same superclass (by job type AND by pay method).
+| | Total | Partial |
+|---|---|---|
+| Line from superclass | **Double** | **Single** |
+| Meaning | **Every** superclass entity is in some subclass | Some entities may be in **none** |
+| Example | Every VEHICLE is a CAR or a TRUCK | Some employees have no special job type |
 
----
-
-## 1.6 Union Types (Categories) ⭐
-**Simple idea:** Sometimes a subclass must pick its members from **different, unrelated** superclasses. e.g., an **OWNER** of a vehicle can be a PERSON, a BANK, or a COMPANY.
-
-**Definition:** A **union type (category)** is a **subclass of the UNION of two or more superclasses** of **different entity types**; each member belongs to **exactly one** of the superclasses (not all) → inherits **selectively**.
-
-```mermaid
-flowchart TD
-    PE["PERSON"] --> U(("U"))
-    BA["BANK"] --> U
-    CO["COMPANY"] --> U
-    U --> OW["OWNER"]
-    OW --- REG["REGISTERED_VEHICLE"]
+```eer
+canvas 640 270
+rect E 160 40 EMPLOYEE
+circ d 160 135 d
+rect S 80 230 SECRETARY
+rect G 240 230 ENGINEER
+line E d
+sub d S
+sub d G
+rect P 480 40 PART
+circ o 480 135 o
+rect M 400 230 MANUFACTURED
+rect U 565 230 PURCHASED
+dbl P o
+sub o M
+sub o U
+text 160 265 disjoint + partial
+text 480 265 overlapping + total
 ```
-**Difference from shared subclass:** shared subclass (multiple inheritance) member belongs to **ALL** superclasses (**intersection**); category member belongs to **ONE of** them (**union**).
 
-| Shared subclass | Union type (category) |
-|---|---|
-| ENGINEERING_MANAGER ⊂ ENGINEER ∩ MANAGER | OWNER ⊂ PERSON ∪ COMPANY ∪ BANK |
-| Must be in **all** superclasses | In **one** superclass |
-| Superclasses same type | Superclasses of **different types** |
-| **Total/partial** both | Total or partial |
+**Four combinations:** disjoint-total, disjoint-partial, overlapping-total, overlapping-partial.
 
----
+### 3. How membership is decided
 
-## 1.7 Aggregation ⭐⭐⭐
-**Asked in:** 2080 (Q5), 2079 (Q5)
+| Type | Membership decided by | Example |
+|---|---|---|
+| **Predicate (condition) defined** | A condition on a superclass attribute | `Job_type = 'Secretary'` |
+| **Attribute defined** | All subclasses use the **same** defining attribute | Job_type |
+| **User defined** | A user assigns each entity by hand | Manager picks team members |
 
-**Problem:** ER model can't relate a **relationship** to another entity directly.
+### 4. Insertion and deletion rules
 
-**Definition:** **Aggregation** is an abstraction where a **relationship set (together with its participating entities) is treated as a single higher-level entity**, so it can take part in **another relationship**. It represents a **"has-a / part-of"** relationship.
+- Deleting from a superclass **deletes it from all its subclasses**.
+- Inserting into a superclass must also insert it into the matching predicate-defined subclass.
+- With **total** specialization, a new superclass entity **must** be put into at least one subclass.
 
-**Example:** EMPLOYEE *works_on* PROJECT. A **MANAGER** *monitors* each (employee, project) assignment — i.e., monitors the whole works_on relationship.
+> [!TRAP]
+> Writing "disjoint means total". They are **independent**: d/o is about **overlap**; total/partial is about **completeness**.
 
-```mermaid
-flowchart LR
-    subgraph AGG["Aggregation: WORKS_ON"]
-    EMP["EMPLOYEE"] --- W{"works_on"} --- PRJ["PROJECT"]
-    end
-    AGG --- MON{"monitors"} --- MGR["MANAGER"]
+## Union types (categories) | basic
+
+> [!KEY]
+> A **category** is a subclass of the ==UNION of superclasses of different entity types==. Each member comes from **exactly one** of them.
+
+```eer
+canvas 640 270
+rect P 110 40 PERSON
+rect B 320 40 BANK
+rect C 530 40 COMPANY
+circ u 320 135 U
+rect O 320 230 OWNER
+line P u
+line B u
+line C u
+sub u O
 ```
-**Draw:** put a **dotted/solid box around** (EMPLOYEE – works_on – PROJECT); connect the *monitors* diamond to that box; other end MANAGER.
 
-**Mapping to tables**
-- `EMPLOYEE(Emp_id, ...)`, `PROJECT(Proj_id, ...)`, `MANAGER(Mgr_id, ...)`
-- `WORKS_ON(Emp_id, Proj_id)` — PK(Emp_id, Proj_id)
-- `MONITORS(Emp_id, Proj_id, Mgr_id)` — PK(Emp_id, Proj_id, Mgr_id); FK(Emp_id, Proj_id) → WORKS_ON; FK(Mgr_id) → MANAGER
+> [!EXAMPLE]
+> A vehicle OWNER can be a person, a bank **or** a company. An owner inherits the attributes of only the one it actually is (**selective inheritance**).
 
-**Other examples:** CUSTOMER *buys* PRODUCT (sale) and SALESPERSON *approves* each sale; Doctor *treats* Patient, *Lab* tests each treatment.
+| | Shared subclass | Union type (category) |
+|---|---|---|
+| Set operation | **Intersection** | **Union** |
+| A member belongs to | **All** superclasses | **One** superclass |
+| Inherits | From all of them | Only from its own |
+| Example | ENGINEERING_MANAGER | OWNER |
 
-| Aggregation | Specialization/Generalization |
+A category can be **total** (holds every entity of the union) or **partial**.
+
+## Aggregation | must | 2080, 2079
+
+> [!KEY]
+> ==Aggregation treats a relationship, with its participating entities, as one higher-level entity== so it can take part in another relationship.
+
+**Why:** ER cannot connect a diamond to another diamond.
+
+```eer
+canvas 640 300
+area 40 20 560 100 WORKS_ON (treated as one entity)
+rect E 130 75 EMPLOYEE
+dia W 320 75 works_on
+rect P 510 75 PROJECT
+dia M 320 180 monitors
+rect G 320 265 MANAGER
+line E W M
+line W P N
+line 320,120 M
+line M G
+```
+
+> [!EXAMPLE]
+> Employees work on projects. A manager monitors **each (employee, project) assignment**, not just the employee or just the project.
+
+**Tables:**
+
+| Table | Primary key | Foreign keys |
+|---|---|---|
+| WORKS_ON | (Emp_id, Proj_id) | → EMPLOYEE, → PROJECT |
+| MONITORS | (Emp_id, Proj_id, Mgr_id) | (Emp_id, Proj_id) → WORKS_ON; Mgr_id → MANAGER |
+
+| Aggregation | Specialization |
 |---|---|
 | **has-a / part-of** | **is-a** |
-| Combines related entities+relationship | Classifies entities |
+| Groups a relationship | Classifies entities |
 | No inheritance | Inheritance |
 
-> ⚠️ **COMMON MISTAKE:** Confusing aggregation with generalization; or drawing a ternary relationship instead. Use ternary only when all three entities participate jointly in one relationship.
+> [!TRAP]
+> Drawing a ternary relationship instead. A ternary means all three join **in one fact**; aggregation means one relationship happens first and another relates **to it**.
 
----
+## Relational model revised | basic
 
-## 1.8 Relational Model Revised ⭐
-- **Relation** = table; **tuple** = row; **attribute** = column; **domain** = allowed values; **degree** = #attributes; **cardinality** = #tuples.
-- **Keys:** **superkey** (unique set), **candidate key** (minimal superkey), **primary key** (chosen CK, NOT NULL), **alternate key**, **foreign key** (references PK of another relation).
-- **Integrity constraints:** **domain**, **key**, **entity integrity** (PK not null), **referential integrity** (FK matches existing PK or null), **semantic/business rules**.
-- **Relational algebra:** σ select, π project, ∪, ∩, −, ×, ⋈ join, ÷ division, ρ rename.
-
----
-
-## 1.9 Converting ER and EER Model to Relational Model ⭐⭐⭐
-**Asked in:** 2082 (Q11), 2079 (Q1)
-
-### Part 1 — ER → Relational (7 steps)
-| Step | ER construct | Relational mapping |
-|---|---|---|
-| 1 | **Strong entity** | Relation with all simple attributes (composite → its simple parts); choose **PK** |
-| 2 | **Weak entity** | Relation with own attributes + **FK = PK of owner**; PK = **owner PK + partial key** |
-| 3 | **1:1 relationship** | Add **FK** in one side (prefer total participation side) *(or merge / cross-reference)* |
-| 4 | **1:N relationship** | Add **FK on the N side** (referencing the 1 side) + relationship attributes |
-| 5 | **M:N relationship** | **New relation** with FKs of both; PK = combination; + relationship attrs |
-| 6 | **Multivalued attribute** | **New relation** (attribute + FK to owner); PK = (FK, attribute) |
-| 7 | **n-ary relationship (n>2)** | **New relation** with FKs for all participants |
-
-### Part 2 — EER → Relational (specialization / generalization)
-Superclass **C** with attributes {k, a1…an} (k = PK); subclasses S1…Sm.
-
-| Option | Method | Best for | Drawback |
-|---|---|---|---|
-| **8A — Multiple relations: superclass & subclasses** | Relation **L** for C (k, a1…an); relation **Li** for each Si with {k} ∪ attrs(Si); **PK(Li) = k (also FK → L)** | **Any** specialization: disjoint/overlap, total/partial | Joins needed to get full info |
-| **8B — Multiple relations: subclass relations only** | Relation **Li** for each Si with **all** attributes of C + attrs(Si); PK = k | **Total + disjoint** (every entity in a subclass; else would lose entities) | Overlap ⇒ duplication; no superclass relation |
-| **8C — Single relation with one type attribute** | One relation with {k, a1…an} ∪ attrs of all subclasses ∪ **type attribute t** | **Disjoint** only | Many **NULLs** |
-| **8D — Single relation with multiple type attributes** | Single relation + **Boolean flag per subclass** | **Overlapping** (also works for disjoint) | Many NULLs |
-
-**Union type (category) → option 9:** create a relation for the category (e.g., OWNER) with a **surrogate key** (Owner_id) and map to each superclass with the surrogate key as FK in each (since superclasses have different keys).
-
-### Worked example (EER → tables)
-EER: **PERSON**(Pid, Name, DOB) specialized into **STUDENT**(Major) and **TEACHER**(Salary); constraint: **overlapping, partial**.
-
-Option **8A** (works for any):
-```
-PERSON(Pid PK, Name, DOB)
-STUDENT(Pid PK/FK → PERSON, Major)
-TEACHER(Pid PK/FK → PERSON, Salary)
-```
-Option **8D** (overlapping):
-```
-PERSON(Pid PK, Name, DOB, IsStudent, Major, IsTeacher, Salary)
-```
-Option 8B is **not** suitable here: partial ⇒ persons who are neither would be lost; overlap ⇒ duplicates.
-
-### Worked example — Library Management EER (asked 2079 Q1)
-**Design (assumptions):**
-- **MEMBER**(Member_id, Name, Address, Phone) — specialized into **STUDENT**(Roll_no, Program) and **FACULTY**(Dept, Designation): **disjoint**, **partial**.
-- **ITEM**(Item_id, Title, Publisher, Year) — generalization of **BOOK**(ISBN, Edition), **JOURNAL**(Volume, Issue), **DVD**(Duration): **overlapping** (a *kit* item may be both book + DVD), **total** (every item is at least one type).
-- **BORROWS**: MEMBER M:N ITEM (Issue_date, Due_date, Return_date). A **LOAN** has **total participation** from ITEM? Choose: ITEM total participation in ITEM_SPECIALIZATION.
-- **AUTHOR**–**BOOK** M:N *writes*; **PUBLISHER** 1:N ITEM; **LIBRARIAN** 1:N *issues* to BORROWS.
-
-```mermaid
-flowchart TD
-    M["MEMBER<br/>Member_id, Name, Address, Phone"] --- D(("d")) 
-    D --> ST["STUDENT<br/>Roll_no, Program"]
-    D --> FA["FACULTY<br/>Dept, Designation"]
-    I["ITEM<br/>Item_id, Title, Publisher, Year"] === O(("o"))
-    O --> B["BOOK<br/>ISBN, Edition"]
-    O --> J["JOURNAL<br/>Volume, Issue"]
-    O --> DV["DVD<br/>Duration"]
-    M --- BR{"BORROWS<br/>Issue_date, Due_date, Return_date"} --- I
-    B --- WR{"WRITES"} --- AU["AUTHOR<br/>Author_id, Name"]
-```
-**Relational conversion:**
-```
-MEMBER(Member_id PK, Name, Address, Phone)                       -- 8A
-STUDENT(Member_id PK/FK→MEMBER, Roll_no, Program)
-FACULTY(Member_id PK/FK→MEMBER, Dept, Designation)
-
-ITEM(Item_id PK, Title, Publisher_id FK, Year)                    -- 8A (overlapping+total)
-BOOK(Item_id PK/FK→ITEM, ISBN, Edition)
-JOURNAL(Item_id PK/FK→ITEM, Volume, Issue)
-DVD(Item_id PK/FK→ITEM, Duration)
-
-AUTHOR(Author_id PK, Name)
-WRITES(Item_id FK→BOOK, Author_id FK→AUTHOR)  PK(Item_id, Author_id)
-BORROWS(Member_id FK, Item_id FK, Issue_date, Due_date, Return_date) PK(Member_id, Item_id, Issue_date)
-```
-> Total participation of ITEM in specialization: enforce by requiring every ITEM to have a row in at least one of BOOK/JOURNAL/DVD (via application logic/trigger). 
-
----
-
-## 1.10 SQL and Advanced Features ⭐
-**Quick recap with examples:**
-```sql
--- DDL
-CREATE TABLE employee(ssn CHAR(9) PRIMARY KEY, name VARCHAR(30) NOT NULL,
-                      salary DECIMAL(9,2) CHECK (salary > 0),
-                      dno INT REFERENCES department(dno));
--- Joins, nested query, aggregation
-SELECT d.dname, COUNT(*), AVG(e.salary)
-FROM employee e JOIN department d ON e.dno = d.dno
-GROUP BY d.dname HAVING COUNT(*) > 5 ORDER BY 3 DESC;
-
-SELECT name FROM employee WHERE salary > (SELECT AVG(salary) FROM employee);
-```
-**Advanced features:**
-- **Views:** `CREATE VIEW dept_avg AS SELECT dno, AVG(salary) a FROM employee GROUP BY dno;` (virtual table; security/simplicity)
-- **Assertions / CHECK constraints**
-- **Triggers** (Unit 5), **stored procedures & functions**, **cursors**
-- **Embedded SQL / dynamic SQL / JDBC / ODBC**
-- **Outer joins** (LEFT/RIGHT/FULL), **set operations** (UNION, INTERSECT, EXCEPT), **recursive queries** (`WITH RECURSIVE`), **window functions** (`RANK() OVER`)
-- **Transactions** (COMMIT/ROLLBACK), **authorization** (GRANT/REVOKE)
-- **Object-relational features** (Unit 2): UDTs, arrays, REF.
-
----
-
-## 1.11 File Structures — Primary File Organization ⭐⭐
-**Asked in:** 2080 (Q4)
-
-**Concept:** Data is stored on disk in **files of records**, which are stored in fixed-size **blocks (pages)**. **Primary file organization** determines **how the file records are physically placed on disk** — and hence how they can be accessed.
-
-| Organization | How records are placed | Search | Insert | Best for |
-|---|---|---|---|---|
-| **Heap (unordered)** | Appended at end | Linear: **b/2** avg | **Fast** | Bulk loading, small files |
-| **Sorted (sequential / ordered)** | Ordered on **ordering field** | Binary: **⌈log₂ b⌉** | Slow (reorder) | Range queries, sorted output |
-| **Hashed** | Address computed by **hash function** on **hash field** | **~1 access** (equality) | Fast | Equality search |
-| **Clustered / B-tree (index-organized)** | By tree structure | **log** | Moderate | Range + equality |
-
-**Secondary file organization** = auxiliary access structure (**indexes**) on top of the primary organization.
-**Blocking factor** **bfr = ⌊B / R⌋** records per block (B block size, R record size); **blocks b = ⌈r / bfr⌉**.
-
----
-
-## 1.12 Hashing ⭐⭐⭐
-**Asked in:** 2081 (Q5), 2080 (Q4)
-
-**Simple idea:** Instead of searching, **calculate** where the record is. A **hash function** converts the key (e.g., roll number) directly into a **bucket (disk block) address**.
-
-**Definition:** **Hashing** is a technique to provide **very fast access** to records on the basis of a **search (hash) key** by computing the record's address with a **hash function h(K)**.
+> [!KEY]
+> Data is stored in **relations (tables)**; rows are **tuples**, columns are **attributes**.
 
 ```mermaid
 flowchart LR
-    K["Hash key K<br/>(e.g., 23)"] --> H["Hash function<br/>h(K) = K mod M"] --> B["Bucket / block address"] --> R[("Record(s) on disk")]
+  R["Relation STUDENT"] --> A["Attribute = column"]
+  R --> T["Tuple = row"]
+  A --> D["Domain = allowed values"]
+  R --> Dg["Degree = number of columns"]
+  R --> C["Cardinality = number of rows"]
 ```
-**Static hashing:** fixed number of buckets **M**; bucket = a block (or cluster of blocks) holding several records.
-**Common hash function:** **h(K) = K mod M** (M often prime).
 
-### Collision & resolution
-**Collision:** two keys hash to the **same bucket address**.
-1. **Open addressing (linear probing):** place in next free slot.
-2. **Chaining:** each bucket has a **linked list/overflow chain**.
-3. **Multiple hashing:** apply a **second hash function**.
+| Key | Meaning |
+|---|---|
+| **Superkey** | Any set of attributes that identifies a tuple |
+| **Candidate key** | A **minimal** superkey |
+| **Primary key** | The chosen candidate key; cannot be NULL |
+| **Alternate key** | Candidate keys not chosen |
+| **Foreign key** | References the primary key of another relation |
 
-**Worked example (chaining), M = 7, h(K) = K mod 7, insert 23, 14, 31, 42, 9, 17:**
-| K | K mod 7 | Bucket |
+| Integrity constraint | Rule |
+|---|---|
+| Domain | Values come from the attribute's domain |
+| Key | No two tuples have the same key |
+| **Entity integrity** | Primary key is never NULL |
+| **Referential integrity** | A foreign key matches an existing key or is NULL |
+
+| Algebra symbol | Operation |
+|---|---|
+| σ | Select rows |
+| π | Project columns |
+| ⋈ | Join |
+| × | Cartesian product |
+| ∪ ∩ − | Union, intersection, difference |
+| ÷ ρ | Division, rename |
+
+## Mapping ER and EER to relations | must | 2082, 2079
+
+> [!KEY]
+> ER part: **7 steps**. EER part: ==options 8A, 8B, 8C, 8D== for specialization and **step 9** for union types.
+
+### Steps 1 to 7 (ER)
+
+| Step | ER construct | Becomes |
 |---|---|---|
-| 23 | 2 | 2 |
-| 14 | 0 | 0 |
-| 31 | 3 | 3 |
-| 42 | 0 | 0 (collision with 14 → chain) |
-| 9 | 2 | 2 (collision with 23 → chain) |
-| 17 | 3 | 3 (collision with 31 → chain) |
-
-Final: B0: 14 → 42 | B1: – | B2: 23 → 9 | B3: 31 → 17 | B4–B6: –.
-
-**Linear probing** result (same keys): 23→2, 14→0, 31→3, 42→0 taken → try 1 → **slot 1**, 9→2 taken →3 taken →4 → **slot 4**, 17→3 taken →4 taken →5 → **slot 5**. Table: [14, 42, 23, 31, 9, 17, –].
-
-### Dynamic hashing (file grows/shrinks)
-- **Extendible hashing:** a **directory** of 2^d pointers indexed by first **d bits** of hash value (global depth); each bucket has a **local depth**; on overflow bucket **splits** and directory may **double**. No overflow chains; 2 disk accesses.
-- **Linear hashing:** grows one bucket at a time in round-robin (**split pointer**), no directory.
-
-### How hashing improves database efficiency (asked 2081)
-- **Direct computation of address** → **O(1)** ≈ **1 disk access** for equality search (vs. log n for index / n for heap).
-- **No index structure** to traverse/maintain → less storage & I/O.
-- **Fast insertion and deletion**.
-- Supports **dynamic file growth** (extendible/linear).
-- Used in **hash join**, **hash indexes**, partitioning in **distributed/NoSQL** (sharding) systems.
-- ❌ Not good for **range queries** or ordered access.
-
-> 🔥 **IMPORTANT:** Write both **why important** (speed O(1), direct access) AND **limitation** (collisions, range queries).
-
----
-
-## 1.13 Indexing ⭐⭐⭐
-**Asked in:** 2079 (Q4)
-
-**Simple idea:** An **index** is like the **index at the back of a book** — find the page without reading the entire book.
-
-**Definition:** An **index** is an **auxiliary file/structure** with **(search-key value, pointer)** entries that speeds up **retrieval** of records on the **indexing field**, without scanning the whole data file.
-
-**Why important:** faster **search** (log n vs n); speeds up **range queries/sorting/joins**; **reduces disk I/O**; supports **ordered access**. Cost: extra **storage**, **slower insert/update/delete** (index must be maintained).
-
-### Types
-| Type | Indexing field | Entries |
-|---|---|---|
-| **Primary index** | **Ordering key** field of ordered file | **Sparse** — one entry per **block** (anchor record) |
-| **Clustering index** | Ordering **non-key** field | One entry per **distinct value** |
-| **Secondary index** | **Non-ordering** field (key or non-key) | **Dense** — one entry per record (or value) |
-| **Dense** vs **Sparse** | Dense: entry for **every** record; Sparse: entries for **some** (per block) | |
-
-### Multilevel index (asked 2079)
-**Problem:** a single-level index can itself be large (many blocks) → binary search over it still costs log₂ b₁.
-**Idea:** treat the first-level index as an **ordered file** and **build another (sparse) index on it**; repeat until the top level fits in **one block**. Search cost = **number of levels t + 1** block accesses.
+| 1 | Strong entity | A table; composite → simple parts; choose PK |
+| 2 | Weak entity | A table; PK = **owner PK + partial key** |
+| 3 | 1:1 relationship | **FK** in one side (prefer the total side), or merge, or cross-reference table |
+| 4 | 1:N relationship | FK on the **N side** |
+| 5 | M:N relationship | **New table**; PK = both FKs |
+| 6 | Multivalued attribute | **New table**; PK = (owner FK, value) |
+| 7 | n-ary relationship (n > 2) | **New table** with an FK per participant |
 
 ```mermaid
 flowchart TD
-    T["Top (2nd) level index<br/>1 block"] --> F1["First-level index block 1"]
-    T --> F2["First-level index block 2"]
-    T --> F3["First-level index block 3"]
-    F1 --> D1[("Data block")]
-    F1 --> D2[("Data block")]
-    F2 --> D3[("Data block")]
-    F3 --> D4[("Data block")]
+  Q{"What are you mapping?"} -->|entity| E["Own table"]
+  Q -->|"1:1 or 1:N"| F["Foreign key"]
+  Q -->|"M:N, multivalued, n-ary"| N["New table"]
+  Q -->|specialization| S{"Constraint?"}
+  S -->|any| A["8A"]
+  S -->|"total + disjoint"| B["8B"]
+  S -->|"disjoint"| C["8C"]
+  S -->|"overlapping"| D["8D"]
 ```
-**fan-out (fo)** = entries per index block (= bfri). Number of levels **t = ⌈log_fo (b₁)⌉ + ...**
 
-**Worked numeric example.** r = 30,000 records, block size B = 1024 B, record size R = 100 B, index entry = 15 B (key 9 + pointer 6), primary index.
-1. bfr = ⌊1024/100⌋ = **10** → data blocks b = ⌈30,000/10⌉ = **3000**
-2. bfri = ⌊1024/15⌋ = **68** (fan-out)
-3. 1st-level (sparse: 1 entry/block): entries = 3000 → blocks = ⌈3000/68⌉ = **45**
-4. 2nd level: entries = 45 → blocks = ⌈45/68⌉ = **1** → stop. **t = 2 levels**
-- **Without index (binary search on data):** ⌈log₂ 3000⌉ = **12** block accesses
-- **Single-level index (binary search on index):** ⌈log₂ 45⌉ + 1 = 6 + 1 = **7**
-- **Multilevel index:** t + 1 = 2 + 1 = **3** accesses  ✔
+### Step 8: specialization (superclass C, subclasses S1…Sm)
 
-**B-tree & B⁺-tree (practical multilevel indexes):** balanced, self-adjusting trees (nodes ≥ half full); **B⁺-tree**: data pointers **only in leaves**; leaves **linked** (fast range scan); internal nodes hold only keys → higher fan-out → shallower tree. Most DBMS indexes are B⁺-trees.
+| Option | Tables | Use when | Cost |
+|---|---|---|---|
+| **8A** | One for C **and** one per subclass (PK = FK to C) | **Any** case | Needs joins |
+| **8B** | Only subclass tables, each with all C's attributes | **Total** (disjoint recommended) | Duplicates if overlapping |
+| **8C** | One table + **one type attribute** | **Disjoint** | Many NULLs |
+| **8D** | One table + **one Boolean flag per subclass** | **Overlapping** (also disjoint) | Many NULLs |
 
-| B-tree | B⁺-tree |
+### Step 9: union type
+
+Create a table for the category with a **surrogate key** (Owner_id), and add Owner_id as a foreign key in each superclass table, because the superclasses have different keys.
+
+> [!EXAMPLE]
+> PERSON(Pid, Name) specialized into STUDENT(Major) and TEACHER(Salary), **overlapping, partial**.
+> - **8A:** `PERSON(Pid, Name)`, `STUDENT(Pid→PERSON, Major)`, `TEACHER(Pid→PERSON, Salary)`
+> - **8D:** `PERSON(Pid, Name, IsStudent, Major, IsTeacher, Salary)`
+> - **8B is wrong here:** a person who is neither would be lost.
+
+> [!REMEMBER]
+> **A = All cases. B = only if Both total (and disjoint). C = one tyPe Column. D = many Digital flags.**
+
+## SQL and advanced features | basic
+
+> [!KEY]
+> SQL has DDL (define), DML (query and change), DCL (grant) and TCL (commit), plus advanced features such as views, triggers and recursion.
+
+```mermaid
+flowchart LR
+  SQL --> DDL["DDL: CREATE, ALTER, DROP"]
+  SQL --> DML["DML: SELECT, INSERT, UPDATE, DELETE"]
+  SQL --> DCL["DCL: GRANT, REVOKE"]
+  SQL --> TCL["TCL: COMMIT, ROLLBACK"]
+```
+
+```sql
+CREATE TABLE employee(
+  ssn CHAR(9) PRIMARY KEY, name VARCHAR(30) NOT NULL,
+  salary DECIMAL(9,2) CHECK (salary > 0),
+  dno INT REFERENCES department(dno));
+
+SELECT d.dname, COUNT(*), AVG(e.salary)
+FROM employee e JOIN department d ON e.dno = d.dno
+GROUP BY d.dname HAVING COUNT(*) > 5;
+```
+
+| Advanced feature | What it does | Tiny example |
+|---|---|---|
+| **View** | Virtual table | `CREATE VIEW rich AS SELECT * FROM employee WHERE salary > 90000` |
+| **Assertion / CHECK** | Declarative rule | `CHECK (salary > 0)` |
+| **Trigger** | Runs on an event (Unit 5) | `AFTER UPDATE ON employee` |
+| **Stored procedure / function** | Code kept in the database | `CREATE PROCEDURE raise_pay(...)` |
+| **Outer join** | Keeps unmatched rows | `LEFT JOIN` |
+| **Recursive query** | Walks hierarchies | `WITH RECURSIVE` |
+| **Window function** | Ranking without grouping | `RANK() OVER (ORDER BY salary)` |
+| **Embedded / dynamic SQL, JDBC** | SQL from a program | `PreparedStatement` |
+| **Object-relational** | Types, REF, arrays (Unit 2) | `CREATE TYPE` |
+
+## File structures: primary file organization | imp | 2080
+
+> [!KEY]
+> ==Primary file organization decides how records are physically placed in disk blocks==, and so how they can be found.
+
+```mermaid
+flowchart LR
+  F["File"] --> B["Blocks (pages)"] --> R["Records"]
+```
+
+| Organization | Placement | Equality search cost | Good for | Weak at |
+|---|---|---|---|---|
+| **Heap** (unordered) | Added at the end | Linear, about b/2 | Fast insert, bulk load | Searching |
+| **Sorted** (sequential) | Ordered by a field | Binary, ⌈log₂ b⌉ | Range queries | Inserting |
+| **Hashed** | Address = h(key) | About 1 | Exact-match search | Ranges |
+| **B-tree organized** | In a tree | Tree height | Both | Extra upkeep |
+
+**Secondary organization** = indexes added on top, without moving the records.
+
+> [!EXAMPLE]
+> Block size B = 1024 bytes, record size R = 100 bytes, r = 30,000 records.
+> Blocking factor **bfr = ⌊B/R⌋ = 10**; blocks **b = ⌈r/bfr⌉ = 3000**.
+
+## Hashing | must | 2081, 2080
+
+> [!KEY]
+> ==Hashing computes the block address directly from the key==, so an equality search needs about **one disk access**.
+
+```mermaid
+flowchart LR
+  K["Key K = 23"] --> H["h(K) = K mod 7"] --> B["Bucket 2"] --> R[("Record on disk")]
+```
+
+### Collision resolution
+
+A **collision** is when two keys get the same bucket.
+
+| Method | What happens |
 |---|---|
-| Keys + data pointers in all nodes | Data pointers **only in leaves** |
-| No leaf linking | **Leaves linked** (range queries) |
-| Lower fan-out | Higher fan-out |
+| **Open addressing** (linear probing) | Use the next free slot |
+| **Chaining** | Link an overflow record or block to the bucket |
+| **Multiple hashing** | Apply a second hash function |
 
----
+> [!EXAMPLE]
+> M = 7, insert **23, 14, 31, 42, 9, 17**. Home buckets are 2, 0, 3, 0, 2, 3.
 
-## Common mistakes & memory aids (Unit 1)
-- ⚠️ Writing "disjoint = total". They are **different** axes: d/o is *overlap*, total/partial is *completeness*.
-- ⚠️ Using 8B for overlapping/partial specializations.
-- ⚠️ Forgetting FK = PK in subclass tables in 8A.
-- 💡 **"d/o = Duplication; total/partial = Totality."** *Disjoint/Overlap* asks **how many** subclasses; *Total/Partial* asks **whether at least one**.
-- 💡 **Spec = Split (top-down); Gen = Gather (bottom-up).**
-- 💡 **Mapping memory:** *8A All cases; 8B Both total&disjoint; 8C single table, one type attribute; 8D single table, Digital flags (overlap).*
+| Bucket | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|---|
+| **Chaining** | 14 → 42 | – | 23 → 9 | 31 → 17 | – | – | – |
+| **Linear probing** | 14 | 42 | 23 | 31 | 9 | 17 | – |
+
+### Static vs dynamic hashing
+
+| | Static | Extendible | Linear |
+|---|---|---|---|
+| Number of buckets | Fixed | Grows | Grows one at a time |
+| Extra structure | Overflow chains | **Directory** (2^d entries) | **Split pointer**, no directory |
+| On overflow | Chain grows | Split bucket; directory may double | Split the next bucket in order |
+
+```mermaid
+flowchart LR
+  subgraph Dir["Directory, global depth 2"]
+    a["00"]
+    b["01"]
+    c["10"]
+    d["11"]
+  end
+  a --> A["Bucket A, local depth 2"]
+  b --> B["Bucket B, local depth 2"]
+  c --> C["Bucket C, local depth 1"]
+  d --> C
+```
+
+### Why hashing improves efficiency
+
+| Benefit | Limitation |
+|---|---|
+| Direct address, **O(1)** access | Bad for **range** and ordered queries |
+| No index to read or keep up to date | **Collisions** and overflow |
+| Fast insert and delete | Static hashing wastes space or overflows |
+| Used in hash joins and sharding | Only helps searches on the **hash key** |
+
+## Indexing | must | 2079
+
+> [!KEY]
+> An index is a small ordered file of ==(key value, pointer)== entries, like the index at the back of a book.
+
+**Gain:** fewer disk accesses, faster search, range, sort and join. **Cost:** extra storage and slower insert, update, delete.
+
+| Index type | Built on | Dense or sparse | Entries |
+|---|---|---|---|
+| **Primary** | **Ordering key** field | Sparse | One per **block** |
+| **Clustering** | Ordering **non-key** field | Sparse | One per **distinct value** |
+| **Secondary** | **Non-ordering** field | Dense (for keys) | One per record or value |
+
+```mermaid
+flowchart LR
+  subgraph I["Sparse primary index"]
+    i1["1 → block 1"]
+    i2["21 → block 2"]
+  end
+  subgraph D["Data file, sorted"]
+    b1[("1, 5, 9, 15")]
+    b2[("21, 25, 30, 34")]
+  end
+  i1 --> b1
+  i2 --> b2
+```
+
+> [!REMEMBER]
+> **Dense** = an entry for **every** record. **Sparse** = an entry for **some** (usually one per block). A file can have only one primary or clustering index, but many secondary ones.
+
+## Multilevel index, B-tree and B+ tree | imp | 2079
+
+> [!KEY]
+> A multilevel index is ==an index on the index==, repeated until the top level fits in **one block**. Search cost = **t + 1** block accesses (t levels).
+
+```mermaid
+flowchart TD
+  T["Level 2: 1 block"] --> A["Level 1: block 1"]
+  T --> B["Level 1: block 2 ... 45"]
+  A --> D1[("Data blocks")]
+  B --> D2[("Data blocks")]
+```
+
+> [!EXAMPLE]
+> 30,000 records, B = 1024, R = 100, index entry = 15 bytes.
+> 1. bfr = 10, data blocks = 3000.
+> 2. Fan-out = ⌊1024/15⌋ = 68.
+> 3. Level 1: ⌈3000/68⌉ = 45 blocks. Level 2: ⌈45/68⌉ = 1 block. So t = 2.
+
+| Method | Block accesses |
+|---|---|
+| Binary search on the data file | ⌈log₂ 3000⌉ = **12** |
+| Single-level index | ⌈log₂ 45⌉ + 1 = **7** |
+| Multilevel index | t + 1 = **3** |
+
+```mermaid
+flowchart TD
+  R["30 | 60"] --> L1["10 | 20"]
+  R --> L2["40 | 50"]
+  R --> L3["70 | 80"]
+  L1 -.leaf link.-> L2
+  L2 -.leaf link.-> L3
+```
+
+| B-tree | B+ tree |
+|---|---|
+| Data pointers in **all** nodes | Data pointers **only in leaves** |
+| Leaves not linked | **Leaves linked**: fast range scan |
+| Lower fan-out, deeper | Higher fan-out, shallower |

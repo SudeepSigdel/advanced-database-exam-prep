@@ -1,168 +1,322 @@
 #!/usr/bin/env python3
-"""Build index.html, pages/*.html and assets/qa.js. Needs pandoc and node. Run: python build_site.py"""
-import re, subprocess, html, json, pathlib
+"""Build the study site from the markdown sources. Needs pandoc and node. Run: python build_site.py
+
+Markdown conventions
+  notes/*.md      ## Section title | must|imp|basic | years asked (optional)
+  questions/*.md  ## Question | marks | 2082:7 2081:4   (or: predicted)
+                  Keywords: term; term; term
+  anywhere        ==highlight==   > [!KEY] / [!EXAMPLE] / [!EXAM] / [!TRAP] / [!REMEMBER]
+  diagrams        ```mermaid   or   ```eer (see eer_svg)
+"""
+import re, subprocess, html, json, math, pathlib
 
 ROOT = pathlib.Path(__file__).parent
 (ROOT / "pages").mkdir(exist_ok=True)
 
-GROUPS = [
- ("Start here", "What to study, and in what order", [
-  ("00_analysis.md", "Analysis", "Syllabus, exam pattern, question frequency, priorities, predicted questions"),
-  ("03_study_plan.md", "Study plan", "Hour-by-hour plan for tonight and tomorrow morning"),
-  ("01_how_to_score_more.md", "How to score more", "Answer structure, time allocation, recovering partial marks")]),
- ("Study notes", "One page per unit, covering every syllabus topic", [
-  ("notes/unit_01_eer_relational.md", "Unit 1 · EER and Relational Model", "EER constraints, aggregation, ER/EER mapping, SQL, hashing, indexing"),
-  ("notes/unit_02_object_db.md", "Unit 2 · Object and Object-Relational DB", "Object concepts, type constructors, ODMG, ODL, OQL, language bindings"),
-  ("notes/unit_03_query_processing.md", "Unit 3 · Query Processing and Optimization", "Query trees, heuristic rules, execution plans, cost-based optimization"),
-  ("notes/unit_04_distributed_nosql_bigdata.md", "Unit 4 · Distributed DB, NoSQL, Big Data", "Fragmentation, replication, architectures, CAP, MapReduce, Hadoop"),
-  ("notes/unit_05_advanced_models.md", "Unit 5 · Advanced Models", "Triggers, temporal, spatial, multimedia, deductive, information retrieval")]),
- ("Model answers", "Past and predicted questions, written to the marks allotted", [
-  ("answers/answers_unit_01_eer_relational.md", "Answers · Unit 1", "EER, mapping, hashing, indexing"),
-  ("answers/answers_unit_02_object_db.md", "Answers · Unit 2", "Object DB, ODMG, OODB versus ORDB"),
-  ("answers/answers_unit_03_query_processing.md", "Answers · Unit 3", "Heuristic optimization, query processing steps, cost"),
-  ("answers/answers_unit_04_distributed_nosql_bigdata.md", "Answers · Unit 4", "Distributed DB, fragmentation, CAP, NoSQL, MapReduce"),
-  ("answers/answers_unit_05_advanced_models.md", "Answers · Unit 5", "Triggers, spatial, deductive, temporal, IR")]),
- ("Revision", "For the final hours", [
-  ("02_cheat_sheet.md", "Cheat sheet", "Condensed summary of every must-know topic"),
-  ("quiz/short_questions.md", "Short questions", "Rapid-fire questions with hidden answers"),
-  ("quiz/flashcards.md", "Flashcards", "Key terms and definitions")]),
+UNITS = [  # no, file stem, short title, syllabus title, hours, papers, what to focus on
+ (1, "unit_01_eer_relational", "EER & Relational Model", "Enhanced Entity Relationship Model and Relational Model", 8, "4/4",
+  "EER constraints, aggregation, EER mapping, hashing, indexing"),
+ (2, "unit_02_object_db", "Object & Object-Relational", "Object and Object Relational Databases", 10, "4/4",
+  "ODMG model, object concepts, type constructors, OODB vs ORDB"),
+ (3, "unit_03_query_processing", "Query Processing", "Query Processing and Optimization", 7, "4/4",
+  "Heuristic optimization, query trees, cost-based optimization"),
+ (4, "unit_04_distributed_nosql_bigdata", "Distributed, NoSQL, Big Data", "Distributed Databases, NoSQL Systems, and BigData", 12, "4/4",
+  "Fragmentation, transparency, architectures, CAP, NoSQL"),
+ (5, "unit_05_advanced_models", "Advanced Models", "Advanced Database Models, Systems, and Applications", 8, "4/4",
+  "Triggers, spatial, deductive, temporal, information retrieval"),
 ]
-flat = [(p, t) for _, _, items in GROUPS for p, t, _ in items]
-def slug(p): return pathlib.Path(p).stem + ".html"
+EXTRA = [  # source, output name, title
+ ("02_cheat_sheet.md", "02_cheat_sheet", "Last-day revision sheet"),
+ ("quiz/short_questions.md", "short_questions", "Short questions"),
+ ("00_analysis.md", "00_analysis", "Paper analysis"),
+ ("03_study_plan.md", "03_study_plan", "Study plan"),
+ ("01_how_to_score_more.md", "01_how_to_score_more", "How to score more"),
+]
 
-# ---------- random-question data ----------
+# ---------------- diagrams: tiny EER drawing language ----------------
+def eer_svg(src):
+    """canvas W H | rect|wrect id x y Label / attr line | circ id x y d | dia id x y Label
+       line|dbl|sub a b [label] | area x y w h Label | text x y Label      (x,y = centre)"""
+    W, H, nodes, edges, areas, texts = 600, 300, {}, [], [], []
+    for ln in src.strip().splitlines():
+        p = ln.split()
+        if not p: continue
+        k = p[0]
+        if k == "canvas": W, H = int(p[1]), int(p[2])
+        elif k in ("rect", "wrect", "circ", "dia"):
+            nodes[p[1]] = (k, int(p[2]), int(p[3]), " ".join(p[4:]))
+        elif k in ("line", "dbl", "sub"): edges.append((k, p[1], p[2], " ".join(p[3:])))
+        elif k == "area": areas.append((int(p[1]), int(p[2]), int(p[3]), int(p[4]), " ".join(p[5:])))
+        elif k == "text": texts.append((int(p[1]), int(p[2]), " ".join(p[3:])))
+    def pt(n):
+        if n in nodes: return nodes[n][1], nodes[n][2]
+        x, y = n.split(",")          # raw coordinate, e.g. the edge of an area
+        return int(x), int(y)
+    e = html.escape
+    def T(x, y, s, cls=""):
+        return f'<text x="{x}" y="{y}" class="{cls}">{e(s)}</text>'
+    out = [f'<svg class="eer" viewBox="0 0 {W} {H}" width="{W}" role="img" aria-label="EER diagram">']
+    for x, y, w, h, lab in areas:
+        out.append(f'<rect class="area" x="{x}" y="{y}" width="{w}" height="{h}" rx="8"/>' + T(x + w / 2, y + 15, lab, "sm"))
+    for kind, a, b, lab in edges:
+        (x1, y1), (x2, y2) = pt(a), pt(b)
+        d = math.hypot(x2 - x1, y2 - y1) or 1
+        ux, uy = (x2 - x1) / d, (y2 - y1) / d
+        nx, ny = -uy, ux
+        if kind == "dbl":
+            for o in (-3, 3):
+                out.append(f'<line x1="{x1+nx*o:.1f}" y1="{y1+ny*o:.1f}" x2="{x2+nx*o:.1f}" y2="{y2+ny*o:.1f}"/>')
+        else:
+            out.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}"/>')
+        mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+        if kind == "sub":            # subset symbol, open side towards the superclass / circle
+            def q(along, across): return f"{mx+ux*along+nx*across:.1f},{my+uy*along+ny*across:.1f}"
+            out.append(f'<path class="subset" d="M{q(-8,-9)} L{q(0,-9)} C{q(12,-9)} {q(12,9)} {q(0,9)} L{q(-8,9)}"/>')
+        if lab: out.append(T(mx + 12, my - 4, lab, "sm"))
+    for kind, x, y, label in nodes.values():
+        parts = [s.strip() for s in label.split("/")]
+        w = max(90, max(len(s) for s in parts) * 7.6 + 22)
+        h = 24 + 17 * len(parts)
+        if kind in ("rect", "wrect"):
+            out.append(f'<rect class="ent" x="{x-w/2:.0f}" y="{y-h/2:.0f}" width="{w:.0f}" height="{h}" rx="3"/>')
+            if kind == "wrect":
+                out.append(f'<rect class="ent" x="{x-w/2+4:.0f}" y="{y-h/2+4:.0f}" width="{w-8:.0f}" height="{h-8}"/>')
+        elif kind == "circ":
+            out.append(f'<circle class="op" cx="{x}" cy="{y}" r="15"/>')
+        else:
+            hw, hh = max(56, len(parts[0]) * 4.8 + 24), 26
+            out.append(f'<path class="rel" d="M{x-hw},{y} L{x},{y-hh} L{x+hw},{y} L{x},{y+hh}Z"/>')
+        top = y - (len(parts) - 1) * 8.5 + 4.5
+        for i, s in enumerate(parts):
+            out.append(T(x, top + i * 17, s, "b" if i == 0 else "sm"))
+    for x, y, s in texts: out.append(T(x, y, s, "sm"))
+    return "".join(out) + "</svg>"
+
+# ---------------- markdown -> html ----------------
+CALL = {"KEY": "In one line", "EXAMPLE": "Example", "EXAM": "Write this in the exam", "TRAP": "Common mistake", "REMEMBER": "Remember"}
+
+def preprocess(src):
+    lines, out, i, fence = src.splitlines(), [], 0, False
+    while i < len(lines):
+        ln = lines[i]
+        m = re.match(r"^> \[!(\w+)\]\s*(.*)$", ln)
+        if m and not fence and m.group(1) in CALL:
+            kind, body = m.group(1), [m.group(2)]
+            i += 1
+            while i < len(lines) and lines[i].startswith(">"):
+                body.append(re.sub(r"^> ?", "", lines[i])); i += 1
+            out += ["", f'<div class="callout {kind.lower()}"><span class="cl">{CALL[kind]}</span>', "",
+                    *preprocess("\n".join(body)).splitlines(), "", "</div>", ""]
+            continue
+        if ln.lstrip().startswith("```"):
+            tag = ln.strip()[3:]
+            if not fence and tag in ("eer", "mermaid"):
+                body = []; i += 1
+                while not lines[i].strip().startswith("```"): body.append(lines[i]); i += 1
+                i += 1
+                inner = eer_svg("\n".join(body)) if tag == "eer" else \
+                    '<pre class="mermaid">' + html.escape("\n".join(body), quote=False).replace("\n", "&#10;") + "</pre>"
+                out += ["", f'<figure class="fig">{inner}</figure>', ""]
+                continue
+            fence = not fence
+        if not fence:
+            if ln.startswith("|") and out and out[-1].strip() and not out[-1].startswith("|"): out.append("")
+            parts = re.split(r"(`[^`]*`)", ln)
+            ln = "".join(p if p.startswith("`") else re.sub(r"==(?=\S)(.+?)(?<=\S)==", r"<mark>\1</mark>", p) for p in parts)
+        out.append(ln); i += 1
+    return "\n".join(out)
+
+def md(src):
+    h = subprocess.run(["pandoc", "-f", "gfm", "-t", "html5", "--no-highlight"], input=preprocess(src),
+                       capture_output=True, text=True, encoding="utf-8", check=True).stdout
+    return re.sub(r"<table>(.*?)</table>", r'<div class="tw"><table>\1</table></div>', h, flags=re.S)
+
 def inline(s):
-    s = html.escape(s.strip())
+    s = html.escape(s.strip(), quote=False)
     s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
     return re.sub(r"`(.+?)`", r"<code>\1</code>", s)
 
-qa, unit = [], 1
-for blk in (ROOT / "quiz/short_questions.md").read_text(encoding="utf-8").split("\n## ")[1:]:
-    m = re.match(r"Unit (\d)", blk)
-    unit = int(m.group(1)) if m else unit
-    for q, a in re.findall(r"<summary>\s*\d+\.\s*(.*?)</summary>\s*(.*?)</details>", blk, flags=re.S):
-        qa.append({"u": unit, "t": "Short question", "q": inline(q), "a": inline(re.sub(r"\s*\n\s*", " ", a))})
-node = ("const s=require('fs').readFileSync('quiz/quiz.html','utf8');"
-        "const a=s.indexOf('const Q = [')+10,b=s.indexOf('\\n];',a)+3;"
-        "console.log(JSON.stringify(eval(s.slice(a,b-1))))")
-mcq = json.loads(subprocess.run(["node", "-e", node], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True).stdout)
-for u, q, opts, ci, exp in mcq:
-    qa.append({"u": u, "t": "Multiple choice", "q": inline(q), "o": [html.escape(o) for o in opts], "c": ci, "a": inline(exp)})
-(ROOT / "assets" / "qa.js").write_text("window.QA=" + json.dumps(qa, ensure_ascii=False) + ";", encoding="utf-8")
+def slugify(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:60]
 
-# ---------- content clean-up ----------
-EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-⛿⭐⬆️‍]")
-def clean_md(src):
-    out, fence = [], False
-    for ln in src.splitlines():
-        if ln.lstrip().startswith("```"): fence = not fence
-        if not fence and ln.startswith("|") and out and out[-1].strip() and not out[-1].startswith("|"):
-            out.append("")  # GFM tables need a blank line before them
-        out.append(ln)
-    s = chr(10).join(out)
-    s = re.sub(r"(?:⭐\s*)+(MUST-KNOW|Must-know|IMPORTANT|Important|GOOD TO KNOW|Good to know)", r"\1", s)
-    return s
+def split_h2(src):
+    parts = re.split(r"(?m)^## +", src)
+    return parts[0], [(p.split("\n", 1)[0], p.split("\n", 1)[1] if "\n" in p else "") for p in parts[1:]]
 
-def clean_html(b):
-    b = re.sub(r'<pre class="mermaid"><code>(.*?)</code></pre>', r'<pre class="mermaid">\1</pre>', b, flags=re.S)
-    for emo, cls in (("🔥", "imp"), ("💡", "tip"), ("⚠", "warn")):
-        b = re.sub(r"<blockquote>(\s*<p>)\s*" + emo, rf'<blockquote class="{cls}">\1', b)
-    b = b.replace("✅", "✓").replace("❌", "✗")
-    b = b.replace("⭐⭐⭐", '<span class="pri p3">Must-know</span>').replace("⭐⭐", '<span class="pri p2">Important</span>')
-    b = b.replace("⭐", '<span class="pri p1">Good to know</span>')
-    b = EMOJI.sub("", b)
-    b = re.sub(r"<table>(.*?)</table>", r'<div class="tw"><table>\1</table></div>', b, flags=re.S)
-    return b
+PRI = {"must": ("p3", "Must know"), "imp": ("p2", "Important"), "basic": ("p1", "Basics")}
 
-# ---------- shell ----------
-THEME = """<script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
-window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
-function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
-addEventListener('DOMContentLoaded',lab)})();</script>"""
+# ---------------- page shell ----------------
+THEME = """<script>(function(){var d=document.documentElement;d.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+d.style.setProperty('--fs',(localStorage.getItem('adb:fs')||17)+'px');})();</script>"""
 
 def sidebar(pre, cur):
-    s = f'<a href="{pre}index.html" class="{"on" if cur == "home" else ""}">Overview</a>'
-    for g, _, items in GROUPS:
-        s += f"<h4>{g}</h4>" + "".join(
-            f'<a href="{pre}pages/{slug(p)}" class="{"on" if p == cur else ""}">{html.escape(t)}</a>' for p, t, _ in items)
-    s += f'<h4>Practice</h4><a href="{pre}quiz/quiz.html" class="{"on" if cur == "quiz" else ""}">Multiple-choice quiz</a>'
-    s += f'<a href="{pre}STUDY_GUIDE.html">Complete guide (single page)</a><a href="{pre}STUDY_GUIDE.pdf">Complete guide (PDF)</a>'
+    def a(href, label, key, extra=""):
+        return f'<a href="{pre}{href}" class="{"on" if key == cur else ""}">{extra}{html.escape(label)}</a>'
+    s = a("index.html", "Home", "home") + "<h4>Learn</h4>"
+    s += "".join(a(f"pages/{f}.html", t, f, f'<i class="dot u{n}">{n}</i>') for n, f, t, *_ in UNITS)
+    s += "<h4>Important questions</h4>"
+    s += "".join(a(f"pages/answers_{f}.html", t, "answers_" + f, f'<i class="dot u{n}">{n}</i>') for n, f, t, *_ in UNITS)
+    s += "<h4>Revise &amp; test</h4>" + a("pages/02_cheat_sheet.html", "Last-day revision sheet", "02_cheat_sheet")
+    s += a("pages/flashcards.html", "Flashcards", "flashcards") + a("pages/short_questions.html", "Short questions", "short_questions")
+    s += a("quiz/quiz.html", "MCQ quiz", "quiz") + a("pages/my_notes.html", "My highlights & notes", "my_notes")
+    s += "<h4>Exam</h4>" + a("pages/00_analysis.html", "Paper analysis", "00_analysis")
+    s += a("pages/03_study_plan.html", "Study plan", "03_study_plan") + a("pages/01_how_to_score_more.html", "How to score more", "01_how_to_score_more")
+    s += a("STUDY_GUIDE.html", "Everything on one page", "guide")
     return s
 
-def shell(pre, cur, title, inner, head="", tail="", cls=""):
+def shell(pre, cur, title, inner, unit=0, scripts="", toc=False):
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)}</title><link rel="stylesheet" href="{pre}assets/site.css">{THEME}{head}</head><body>
-<header class="top"><button class="ibtn menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-<a class="brand" href="{pre}index.html">Advanced Database<small>CSC475 · Exam preparation</small></a><span class="sp"></span>
-<button class="ibtn" id="tbtn" onclick="toggleTheme()">Dark mode</button></header>
+<title>{html.escape(title)}</title>{THEME}<link rel="stylesheet" href="{pre}assets/site.css"></head>
+<body class="app u{unit}" data-page="{cur}" data-root="{pre}" data-title="{html.escape(title.split(' · ')[0])}">
+<header class="top"><button class="ibtn menu" data-act="menu">Menu</button>
+<a class="brand" href="{pre}index.html">Advanced Database<small>CSC475 · TU CSIT VIII</small></a><span class="sp"></span>
+<div class="search"><input id="q" type="search" placeholder="Search notes  ( / )" autocomplete="off" aria-label="Search"><div id="qr" hidden></div></div>
+<button class="ibtn" data-act="smaller" title="Smaller text">A−</button><button class="ibtn" data-act="bigger" title="Bigger text">A+</button>
+<button class="ibtn" data-act="theme" title="Light or dark">◐</button></header>
 <nav class="side">{sidebar(pre, cur)}</nav>
-<main class="{cls}">{inner}</main>{tail}</body></html>"""
+<main class="{'has-toc' if toc else ''}"><div class="doc"><article>{inner}</article>{'<aside class="toc" id="toc"></aside>' if toc else ''}</div></main>
+<script src="{pre}assets/search.js"></script>{scripts}<script src="{pre}assets/app.js"></script></body></html>"""
 
-PAGE_JS = """<script src="../assets/mermaid.min.js"></script><script>
-mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral',fontFamily:'Segoe UI, system-ui, sans-serif'});
-(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
-for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
-document.body.setAttribute('data-done','1')})();
-(function(){const hs=[...document.querySelectorAll('article h1,article h2')],box=document.getElementById('toc');if(!box)return;
-if(hs.length<3){box.remove();document.querySelector('main').classList.remove('has-toc');return}
-box.innerHTML='<b>On this page</b>';
-hs.forEach((h,i)=>{if(!h.id)h.id='h'+i;const c=h.cloneNode(true);c.querySelectorAll('.pri').forEach(x=>x.remove());
-const a=document.createElement('a');a.href='#'+h.id;a.textContent=c.textContent.trim().slice(0,56);if(h.tagName==='H2')a.className='l2';box.appendChild(a)});
-const links=[...box.querySelectorAll('a')];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-70px 0px -72% 0px'});
-hs.forEach(h=>io.observe(h));
-document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
-})();
-</script>"""
+MERMAID = '<script src="../assets/mermaid.min.js"></script>'
+search = []
 
-for i, (p, t) in enumerate(flat):
-    body = subprocess.run(["pandoc", "-f", "gfm", "-t", "html5", "--no-highlight"], input=clean_md((ROOT / p).read_text(encoding="utf-8")),
-                          capture_output=True, text=True, encoding="utf-8", check=True).stdout
-    body = clean_html(body)
-    prev = f'<a href="{slug(flat[i-1][0])}"><small>Previous</small>{html.escape(flat[i-1][1])}</a>' if i else "<span></span>"
-    nxt = f'<a href="{slug(flat[i+1][0])}" style="text-align:right"><small>Next</small>{html.escape(flat[i+1][1])}</a>' if i < len(flat) - 1 else "<span></span>"
-    inner = f'<div class="doc"><article>{body}<div class="pager">{prev}{nxt}</div></article><aside class="toc" id="toc"></aside></div>'
-    (ROOT / "pages" / slug(p)).write_text(
-        shell("../", p, f"{t} — Advanced Database", inner, tail=PAGE_JS, cls="has-toc"), encoding="utf-8")
+def index_entry(url, where, title, body_html):
+    text = re.sub(r"<(svg|pre class=\"mermaid\").*?</(svg|pre)>", " ", body_html, flags=re.S)
+    text = html.unescape(re.sub(r"<[^>]+>", " ", text))
+    search.append({"u": url, "w": where, "t": title, "x": re.sub(r"\s+", " ", text)[:2500]})
 
-# ---------- home ----------
-idx = ""
-for g, sub, items in GROUPS:
-    idx += f'<h2>{g}</h2><p class="sub">{sub}</p>'
-    idx += "".join(f'<a class="row" href="pages/{slug(p)}"><span class="t">{html.escape(t)}</span><span class="d">{html.escape(d)}</span></a>' for p, t, d in items)
-idx += '<h2>Practice</h2><p class="sub">Test yourself, or read everything in one place</p>'
-idx += '<a class="row" href="quiz/quiz.html"><span class="t">Multiple-choice quiz</span><span class="d">101 questions, filterable by unit, with explanations and a final score</span></a>'
-idx += '<a class="row" href="STUDY_GUIDE.html"><span class="t">Complete guide</span><span class="d">All notes, answers and the cheat sheet on one page, with a table of contents</span></a>'
-idx += '<a class="row" href="STUDY_GUIDE.pdf"><span class="t">Complete guide (PDF)</span><span class="d">Print-ready version</span></a>'
+def pager(prev, nxt):
+    l = f'<a href="{prev[0]}"><small>Previous</small>{html.escape(prev[1])}</a>' if prev else "<span></span>"
+    r = f'<a class="r" href="{nxt[0]}"><small>Next</small>{html.escape(nxt[1])}</a>' if nxt else "<span></span>"
+    return f'<div class="pager">{l}{r}</div>'
 
-units = "".join(f'<option value="{k}">Unit {k}</option>' for k in range(1, 6))
-inner = f"""<div class="doc"><article>
-<h1>Advanced Database</h1>
-<p class="lede">Study material for CSC475 (TU BSc CSIT, Semester VIII), organised by how often each topic has appeared in past papers.</p>
-<div class="facts"><span><b>4</b>past papers analysed</span><span><b>5</b>units</span><span><b>59</b>diagrams</span><span><b>{len(qa)}</b>practice questions</span><span><b>60</b>marks, 3 hours</span></div>
+print_parts = []
 
-<section class="practice" id="rq"><div class="ph"><span class="lbl">Practice question</span>
-<select id="unitSel" aria-label="Filter by unit"><option value="0">All units</option>{units}</select></div>
-<div class="pbody"><div class="meta" id="meta"></div><p class="pq" id="qt"></p><div id="opts"></div><div class="reveal" id="ans" hidden></div></div>
-<div class="pf"><button class="btn primary" id="show">Show answer</button><button class="btn" id="next">Next question<kbd>N</kbd></button></div></section>
+# ---------------- unit note pages ----------------
+for n, f, short, full, hrs, papers, focus in UNITS:
+    intro, secs = split_h2((ROOT / "notes" / f"{f}.md").read_text(encoding="utf-8"))
+    body, counts = [], {"must": 0, "imp": 0, "basic": 0}
+    for head, src in secs:
+        bits = [b.strip() for b in head.split("|")]
+        title, pri, years = bits[0], (bits[1] if len(bits) > 1 else ""), (bits[2] if len(bits) > 2 else "")
+        sid, h = slugify(title), md(src)
+        tags = ""
+        if pri in PRI:
+            counts[pri] += 1
+            tags += f'<span class="pri {PRI[pri][0]}">{PRI[pri][1]}</span>'
+        if years: tags += f'<span class="yr">Asked {html.escape(years)}</span>'
+        body.append(f'<section class="topic {pri}" id="{sid}" data-sec="{sid}"><div class="tags">{tags}</div><h2>{inline(title)}</h2>{h}</section>')
+        index_entry(f"pages/{f}.html#{sid}", f"Unit {n}", title, h)
+    hero = f"""<div class="hero"><span class="kicker">Unit {n} · {hrs} hours · asked in {papers} papers</span><h1>{html.escape(full)}</h1>
+<p>Focus on: {html.escape(focus)}.</p>
+<div class="modes"><div class="seg" role="group" aria-label="Reading mode">
+<button data-mode="learn">Learn</button><button data-mode="revise">Revise</button><button data-mode="recall">Recall test</button></div>
+<label class="chk"><input type="checkbox" id="onlymust"> Must-know only</label>
+<a class="btn" href="answers_{f}.html">Important questions →</a></div>
+<div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div></div>
+<p class="help"><b>Learn</b> shows everything. <b>Revise</b> keeps the one-line summaries, tables, diagrams and memory hooks. <b>Recall test</b> hides key terms until you click them. Select any text to highlight it or attach a note.</p>"""
+    i = n - 1
+    nav = pager((f"{UNITS[i-1][1]}.html", "Unit %d · %s" % (n-1, UNITS[i-1][2])) if i else None,
+                (f"answers_{f}.html", f"Unit {n} important questions"))
+    (ROOT / "pages" / f"{f}.html").write_text(
+        shell("../", f, f"Unit {n} {short} · Advanced Database", hero + md(intro) + "".join(body) + nav, n, MERMAID, True), encoding="utf-8")
+    print_parts.append((f"Unit {n}: {short}", hero.split('<div class="modes">')[0] + "</div>" + md(intro) + "".join(body)))
 
-<div class="idx">{idx}</div>
-<footer class="site">Paper pattern: Section A, two of three questions at 10 marks; Section B, eight of nine at 5 marks. Suggested order of study: Unit 3, 4, 5, 1, 2.</footer>
-</article></div>"""
+# ---------------- important-question pages ----------------
+asked = {}
+qa_total = 0
+for n, f, short, full, *_ in UNITS:
+    intro, secs = split_h2((ROOT / "questions" / f"{f}.md").read_text(encoding="utf-8"))
+    cards = []
+    for k, (head, src) in enumerate(secs, 1):
+        title, marks, years = [b.strip() for b in head.rsplit("|", 2)]
+        src = src.strip()
+        m = re.match(r"Keywords:\s*(.+)", src)
+        keys = [x.strip() for x in m.group(1).split(";")] if m else []
+        h = md(src[m.end():] if m else src)
+        sid = f"q{n}-{k}"
+        refs = re.findall(r"(20\d\d):(\d+)", years)
+        for y, q in refs: asked.setdefault((y, int(q)), []).append(sid)
+        tag = "".join(f'<span class="yr">{y} Q{q}</span>' for y, q in refs) or '<span class="yr pred">Predicted</span>'
+        rep = len({y for y, _ in refs})
+        if rep >= 2: tag = f'<span class="pri p3">Repeated {rep} years</span>' + tag
+        kw = "".join(f"<li>{inline(x)}</li>" for x in keys)
+        cards.append(f"""<section class="qa" id="{sid}" data-sec="{sid}" data-rep="{rep}"><button class="qh" aria-expanded="false">
+<span class="mk">{marks}<small>marks</small></span><span class="qt">{inline(title)}</span></button><div class="tags">{tag}</div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul>{kw}</ul></div>{h}</div></section>""")
+        index_entry(f"pages/answers_{f}.html#{sid}", f"Unit {n} question", title, h)
+        qa_total += 1
+    hero = f"""<div class="hero"><span class="kicker">Unit {n} · {len(secs)} questions with full answers</span><h1>{html.escape(short)}: important questions</h1>
+<p>Answer each one aloud or on paper first, then open it and check your keywords.</p>
+<div class="modes"><button class="btn primary" data-act="openall">Open all answers</button><button class="btn" data-act="closeall">Close all</button>
+<label class="chk"><input type="checkbox" id="onlypast"> Past-paper questions only</label>
+<a class="btn" href="{f}.html">← Unit notes</a></div>
+<div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div></div>"""
+    nav = pager((f"{f}.html", f"Unit {n} notes"),
+                (f"{UNITS[n][1]}.html", "Unit %d · %s" % (n+1, UNITS[n][2])) if n < 5 else ("02_cheat_sheet.html", "Last-day revision sheet"))
+    (ROOT / "pages" / f"answers_{f}.html").write_text(
+        shell("../", "answers_" + f, f"Unit {n} questions · Advanced Database", hero + md(intro) + "".join(cards) + nav, n, MERMAID, False), encoding="utf-8")
+    print_parts.append((f"Unit {n} questions", f"<h1>Unit {n}: important questions</h1>" + "".join(cards)))
 
-HOME_JS = r"""<script src="assets/qa.js"></script><script>
-(function(){const $=id=>document.getElementById(id);let unit=0,cur=null,last=-1;
-$('unitSel').onchange=e=>{unit=+e.target.value;next()};
-function next(){const pool=QA.map((q,i)=>i).filter(i=>!unit||QA[i].u===unit);let i;do{i=pool[Math.floor(Math.random()*pool.length)]}while(pool.length>1&&i===last);last=i;cur=QA[i];draw()}
-function draw(){$('meta').textContent='Unit '+cur.u+'  ·  '+cur.t;$('qt').innerHTML=cur.q;$('ans').hidden=true;$('ans').className='reveal';
- const o=$('opts');o.innerHTML='';const mc=!!cur.o;$('show').hidden=mc;
- if(mc)cur.o.forEach((t,k)=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<b>'+String.fromCharCode(65+k)+'</b><span>'+t+'</span>';b.onclick=()=>pick(k);o.appendChild(b)})}
-function pick(k){const bs=[...$('opts').children];bs.forEach((b,i)=>{b.disabled=true;if(i===cur.c)b.classList.add('ok')});if(k!==cur.c)bs[k].classList.add('bad');
- $('ans').className='reveal '+(k===cur.c?'ok':'bad');$('ans').innerHTML='<span class="lbl">'+(k===cur.c?'Correct':'Incorrect')+'</span>'+cur.a;$('ans').hidden=false}
-$('show').onclick=()=>{$('ans').innerHTML='<span class="lbl">Answer</span>'+cur.a;$('ans').hidden=false;$('show').hidden=true};
-$('next').onclick=next;document.addEventListener('keydown',e=>{if((e.key==='n'||e.key==='N')&&!/SELECT|INPUT/.test(document.activeElement.tagName))next()});
-document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
-next()})();
-</script>"""
-(ROOT / "index.html").write_text(shell("", "home", "Advanced Database — Exam preparation", inner, tail=HOME_JS), encoding="utf-8")
-print("built index.html +", len(flat), "pages;", len(qa), "practice questions")
+missing = [f"{y} Q{q}" for y in ("2079", "2080", "2081", "2082") for q in range(1, 13) if (y, q) not in asked]
+if missing: print("WARNING: past-paper questions without an answer:", ", ".join(missing))
+
+# ---------------- extra pages ----------------
+for path, name, title in EXTRA:
+    h = md((ROOT / path).read_text(encoding="utf-8"))
+    (ROOT / "pages" / f"{name}.html").write_text(
+        shell("../", name, f"{title} · Advanced Database", f'<section class="plain" data-sec="{name}">{h}</section>', 0, MERMAID, True), encoding="utf-8")
+    index_entry(f"pages/{name}.html", "Page", title, h)
+    if name == "02_cheat_sheet": print_parts.append((title, h))
+
+# flashcards from the markdown tables
+cards, unit = [], 1
+for ln in (ROOT / "quiz/flashcards.md").read_text(encoding="utf-8").splitlines():
+    m = re.match(r"## Unit (\d)", ln)
+    if m: unit = int(m.group(1)); continue
+    m = re.match(r"\|(.+?)\|(.+)\|\s*$", ln)
+    if m and m.group(1).strip() not in ("Term",) and not set(m.group(1).strip()) <= set("-: "):
+        cards.append({"u": unit, "t": inline(m.group(1).replace("**", "")), "d": inline(m.group(2))})
+opts = "".join(f'<option value="{u[0]}">Unit {u[0]}</option>' for u in UNITS)
+fc = f"""<div class="hero"><span class="kicker">{len(cards)} cards</span><h1>Flashcards</h1><p>Say the definition, then flip. Cards you miss come back until you know them.</p>
+<div class="modes"><select id="fcu" aria-label="Unit"><option value="0">All units</option>{opts}</select><label class="chk"><input type="checkbox" id="fcr"> Definition first</label></div></div>
+<button class="card3" id="card"></button><div class="fcbtns"><button class="btn" id="again">Again <kbd>1</kbd></button><button class="btn primary" id="got">Got it <kbd>2</kbd></button></div>
+<p class="muted" id="fcs"></p><script>window.CARDS={json.dumps(cards, ensure_ascii=False).replace("</", "<\\/")}</script>"""
+(ROOT / "pages" / "flashcards.html").write_text(shell("../", "flashcards", "Flashcards · Advanced Database", fc), encoding="utf-8")
+
+mine = """<div class="hero"><span class="kicker">Saved in this browser</span><h1>My highlights &amp; notes</h1><p>Everything you highlighted, noted or marked for later, in one place.</p>
+<div class="modes"><button class="btn primary" data-act="export">Download as text</button><button class="btn" data-act="backup">Backup file</button>
+<label class="btn">Restore backup<input type="file" id="restore" accept=".json" hidden></label><button class="btn" data-act="print">Print</button></div></div><div id="mine"></div>"""
+(ROOT / "pages" / "my_notes.html").write_text(shell("../", "my_notes", "My notes · Advanced Database", mine), encoding="utf-8")
+
+# ---------------- home ----------------
+ucards = ""
+for n, f, short, full, hrs, papers, focus in UNITS:
+    nq = len(split_h2((ROOT / "questions" / f"{f}.md").read_text(encoding="utf-8"))[1])
+    nt = len(split_h2((ROOT / "notes" / f"{f}.md").read_text(encoding="utf-8"))[1])
+    ucards += f"""<div class="ucard u{n}" data-unit="{f}" data-total="{nt}"><span class="kicker">Unit {n} · {hrs} h</span><h3>{html.escape(short)}</h3><p>{html.escape(focus)}</p>
+<div class="bar"><i></i></div><small class="pt">0 of {nt} topics done</small>
+<div class="ua"><a class="btn primary" href="pages/{f}.html">Learn</a><a class="btn" href="pages/answers_{f}.html">{nq} questions</a></div></div>"""
+home = f"""<div class="hero home"><span class="kicker">CSC475 · 60 theory marks · 3 hours</span><h1>Advanced Database</h1>
+<p>Read each unit once, test yourself with the important questions, then come back only for what you flagged.</p></div>
+<ol class="steps"><li><b>Learn</b><span>Read a unit. Highlight what is new to you. Press “Done” on each topic.</span></li>
+<li><b>Practise</b><span>Answer the unit's questions from memory, then check the keywords.</span></li>
+<li><b>Revise</b><span>Switch a unit to Revise or Recall mode, and clear your review list.</span></li></ol>
+<h2 class="sh">Units <small>suggested order: 3 → 4 → 5 → 1 → 2</small></h2><div class="ugrid">{ucards}</div>
+<h2 class="sh">Your review list</h2><div id="review" class="review"><p class="muted">Nothing yet. Press “Review later” on any topic or question and it appears here.</p></div>
+<h2 class="sh">Paper pattern</h2>
+<div class="tw"><table><thead><tr><th>Section</th><th>You answer</th><th>Marks</th><th>Time to spend</th></tr></thead><tbody>
+<tr><td><b>A</b> (long)</td><td>any 2 of 3</td><td>2 × 10 = 20</td><td>about 28 min each</td></tr>
+<tr><td><b>B</b> (short)</td><td>any 8 of 9</td><td>8 × 5 = 40</td><td>about 9 min each</td></tr></tbody></table></div>
+<h2 class="sh">More</h2><div class="more"><a href="pages/02_cheat_sheet.html">Last-day revision sheet</a><a href="pages/flashcards.html">Flashcards</a><a href="quiz/quiz.html">MCQ quiz</a>
+<a href="pages/short_questions.html">Short questions</a><a href="pages/00_analysis.html">Paper analysis</a><a href="STUDY_GUIDE.pdf">PDF of everything</a></div>"""
+(ROOT / "index.html").write_text(shell("", "home", "Advanced Database · Exam preparation", home), encoding="utf-8")
+
+# ---------------- single printable guide ----------------
+toc = "".join(f'<li><a href="#p{i}">{html.escape(t)}</a></li>' for i, (t, _) in enumerate(print_parts))
+allh = f'<div class="hero"><span class="kicker">CSC475</span><h1>Advanced Database: complete guide</h1></div><ol class="printtoc">{toc}</ol>'
+allh += "".join(f'<div class="part" id="p{i}">{b}</div>' for i, (_, b) in enumerate(print_parts))
+(ROOT / "STUDY_GUIDE.html").write_text(shell("", "guide", "Complete guide · Advanced Database", allh, 0,
+    '<script src="assets/mermaid.min.js"></script>'), encoding="utf-8")
+
+(ROOT / "assets" / "search.js").write_text("window.IDX=" + json.dumps(search, ensure_ascii=False) + ";", encoding="utf-8")
+print(f"built: 5 unit pages, {qa_total} questions, {len(cards)} flashcards; past-paper coverage {48 - len(missing)}/48")

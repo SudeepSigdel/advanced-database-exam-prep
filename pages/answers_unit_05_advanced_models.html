@@ -1,301 +1,389 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Answers · Unit 5 — Advanced Database</title><link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
-window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
-function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
-addEventListener('DOMContentLoaded',lab)})();</script></head><body>
-<header class="top"><button class="ibtn menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-<a class="brand" href="../index.html">Advanced Database<small>CSC475 · Exam preparation</small></a><span class="sp"></span>
-<button class="ibtn" id="tbtn" onclick="toggleTheme()">Dark mode</button></header>
-<nav class="side"><a href="../index.html" class="">Overview</a><h4>Start here</h4><a href="../pages/00_analysis.html" class="">Analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><h4>Study notes</h4><a href="../pages/unit_01_eer_relational.html" class="">Unit 1 · EER and Relational Model</a><a href="../pages/unit_02_object_db.html" class="">Unit 2 · Object and Object-Relational DB</a><a href="../pages/unit_03_query_processing.html" class="">Unit 3 · Query Processing and Optimization</a><a href="../pages/unit_04_distributed_nosql_bigdata.html" class="">Unit 4 · Distributed DB, NoSQL, Big Data</a><a href="../pages/unit_05_advanced_models.html" class="">Unit 5 · Advanced Models</a><h4>Model answers</h4><a href="../pages/answers_unit_01_eer_relational.html" class="">Answers · Unit 1</a><a href="../pages/answers_unit_02_object_db.html" class="">Answers · Unit 2</a><a href="../pages/answers_unit_03_query_processing.html" class="">Answers · Unit 3</a><a href="../pages/answers_unit_04_distributed_nosql_bigdata.html" class="">Answers · Unit 4</a><a href="../pages/answers_unit_05_advanced_models.html" class="on">Answers · Unit 5</a><h4>Revision</h4><a href="../pages/02_cheat_sheet.html" class="">Cheat sheet</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../pages/flashcards.html" class="">Flashcards</a><h4>Practice</h4><a href="../quiz/quiz.html" class="">Multiple-choice quiz</a><a href="../STUDY_GUIDE.html">Complete guide (single page)</a><a href="../STUDY_GUIDE.pdf">Complete guide (PDF)</a></nav>
-<main class="has-toc"><div class="doc"><article><h1
-id="model-answers--unit-5-advanced-database-models-starstarstar">Model
-Answers — Unit 5: Advanced Database Models <span class="pri p3">Must-know</span></h1>
-<hr />
-<h2
-id="a51-5-what-are-triggers-what-are-the-uses-of-triggers--what-is-the-concept-of-active-database-what-are-triggers">A5.1
-[5] What are triggers? What are the uses of triggers? / What is the
-concept of active database? What are triggers?</h2>
-<p><strong>Asked: 2081 Q10, 2080 Q11</strong> (also 2079 Q11 part, 2082
-Q3 part)</p>
-<p><strong>Active database:</strong> a DBMS that supports <strong>active
-rules</strong> which <strong>automatically react to events</strong>
-(insert/update/delete/time) by executing actions — without user
-intervention. Rules follow the <strong>ECA model</strong>:
-<strong>Event</strong> (what happens) → <strong>Condition</strong> (is
-it true?) → <strong>Action</strong> (what to do).</p>
-<pre class="mermaid">flowchart LR
-    E[&quot;Event: INSERT/UPDATE/DELETE&quot;] --&gt; C{&quot;Condition?&quot;}
-    C -- true --&gt; A[&quot;Action: SQL / procedure&quot;]
-    C -- false --&gt; X[&quot;Nothing&quot;]</pre>
-<p><strong>Trigger:</strong> a <strong>stored rule/database object that
-fires automatically</strong> when a specified event occurs on a
-table.</p>
+<title>Unit 5 questions · Advanced Database</title><script>(function(){var d=document.documentElement;d.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+d.style.setProperty('--fs',(localStorage.getItem('adb:fs')||17)+'px');})();</script><link rel="stylesheet" href="../assets/site.css"></head>
+<body class="app u5" data-page="answers_unit_05_advanced_models" data-root="../" data-title="Unit 5 questions">
+<header class="top"><button class="ibtn menu" data-act="menu">Menu</button>
+<a class="brand" href="../index.html">Advanced Database<small>CSC475 · TU CSIT VIII</small></a><span class="sp"></span>
+<div class="search"><input id="q" type="search" placeholder="Search notes  ( / )" autocomplete="off" aria-label="Search"><div id="qr" hidden></div></div>
+<button class="ibtn" data-act="smaller" title="Smaller text">A−</button><button class="ibtn" data-act="bigger" title="Bigger text">A+</button>
+<button class="ibtn" data-act="theme" title="Light or dark">◐</button></header>
+<nav class="side"><a href="../index.html" class="">Home</a><h4>Learn</h4><a href="../pages/unit_01_eer_relational.html" class=""><i class="dot u1">1</i>EER &amp; Relational Model</a><a href="../pages/unit_02_object_db.html" class=""><i class="dot u2">2</i>Object &amp; Object-Relational</a><a href="../pages/unit_03_query_processing.html" class=""><i class="dot u3">3</i>Query Processing</a><a href="../pages/unit_04_distributed_nosql_bigdata.html" class=""><i class="dot u4">4</i>Distributed, NoSQL, Big Data</a><a href="../pages/unit_05_advanced_models.html" class=""><i class="dot u5">5</i>Advanced Models</a><h4>Important questions</h4><a href="../pages/answers_unit_01_eer_relational.html" class=""><i class="dot u1">1</i>EER &amp; Relational Model</a><a href="../pages/answers_unit_02_object_db.html" class=""><i class="dot u2">2</i>Object &amp; Object-Relational</a><a href="../pages/answers_unit_03_query_processing.html" class=""><i class="dot u3">3</i>Query Processing</a><a href="../pages/answers_unit_04_distributed_nosql_bigdata.html" class=""><i class="dot u4">4</i>Distributed, NoSQL, Big Data</a><a href="../pages/answers_unit_05_advanced_models.html" class="on"><i class="dot u5">5</i>Advanced Models</a><h4>Revise &amp; test</h4><a href="../pages/02_cheat_sheet.html" class="">Last-day revision sheet</a><a href="../pages/flashcards.html" class="">Flashcards</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../quiz/quiz.html" class="">MCQ quiz</a><a href="../pages/my_notes.html" class="">My highlights &amp; notes</a><h4>Exam</h4><a href="../pages/00_analysis.html" class="">Paper analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><a href="../STUDY_GUIDE.html" class="">Everything on one page</a></nav>
+<main class=""><div class="doc"><article><div class="hero"><span class="kicker">Unit 5 · 11 questions with full answers</span><h1>Advanced Models: important questions</h1>
+<p>Answer each one aloud or on paper first, then open it and check your keywords.</p>
+<div class="modes"><button class="btn primary" data-act="openall">Open all answers</button><button class="btn" data-act="closeall">Close all</button>
+<label class="chk"><input type="checkbox" id="onlypast"> Past-paper questions only</label>
+<a class="btn" href="unit_05_advanced_models.html">← Unit notes</a></div>
+<div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div></div>
+<section class="qa" id="q5-1" data-sec="q5-1" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">10<small>marks</small></span><span class="qt">How do spatial databases differ from regular databases? What are deductive databases? How do you apply a trigger in an active database? Illustrate with an example.</span></button><div class="tags"><span class="yr">2082 Q3</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>geometry</li><li>spatial operators</li><li>R-tree</li><li>facts, rules, inference engine</li><li>ECA</li><li>CREATE TRIGGER</li><li>BEFORE/AFTER</li><li>FOR EACH ROW</li></ul></div><p><strong>(a) Spatial vs regular databases</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Regular</th>
+<th>Spatial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data</td>
+<td>Alphanumeric</td>
+<td>Points, lines, polygons, raster</td>
+</tr>
+<tr>
+<td>Operators</td>
+<td>=, &lt;, &gt;</td>
+<td>Topological, directional, metric</td>
+</tr>
+<tr>
+<td>Index</td>
+<td>B+ tree, hash</td>
+<td>R-tree, quadtree</td>
+</tr>
+<tr>
+<td>Query</td>
+<td>Salary &gt; 5000</td>
+<td>Hospitals within 5 km</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>(b) Deductive databases</strong> store <strong>facts</strong>
+and <strong>rules</strong> and use an <strong>inference engine</strong>
+to derive new facts.</p>
+<pre class="prolog"><code>parent(ram, shyam).   parent(shyam, hari).
+ancestor(X,Y) :- parent(X,Y).
+ancestor(X,Y) :- parent(X,Z), ancestor(Z,Y).
+?- ancestor(ram, hari).     % yes, although never stored</code></pre>
+<p><strong>(c) Applying a trigger</strong> (Event, Condition,
+Action)</p>
+<ol type="1">
+<li>Choose the <strong>event</strong> and table.</li>
+<li>Choose timing (<strong>BEFORE/AFTER</strong>) and granularity
+(<strong>row or statement</strong>).</li>
+<li>Write the <strong>condition</strong>.</li>
+<li>Write the <strong>action</strong>.</li>
+<li>Create it; it then fires automatically.</li>
+</ol>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  E["UPDATE salary"] --&gt; C{"new &lt; old?"} --&gt;|yes| A["reject"]</pre></figure>
+
+<pre class="sql"><code>CREATE TRIGGER no_pay_cut
+BEFORE UPDATE ON employee
+FOR EACH ROW
+BEGIN
+  IF NEW.salary &lt; OLD.salary THEN
+    SIGNAL SQLSTATE &#39;45000&#39; SET MESSAGE_TEXT = &#39;Salary cannot decrease&#39;;
+  END IF;
+END;</code></pre>
+<p><code>UPDATE employee SET salary = salary - 100;</code> is now
+rejected.</p>
+</div></section><section class="qa" id="q5-2" data-sec="q5-2" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">What are triggers? What are the uses of triggers?</span></button><div class="tags"><span class="yr">2081 Q10</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>stored rule</li><li>fires automatically</li><li>event, condition, action</li><li>integrity</li><li>auditing</li><li>derived data</li><li>notification</li></ul></div><p>A <strong>trigger</strong> is a stored rule that the DBMS
+<strong>executes automatically</strong> when a specified
+<strong>event</strong> occurs on a table, if its
+<strong>condition</strong> holds, performing an
+<strong>action</strong>.</p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  E["Event"] --&gt; C{"Condition"} --&gt;|true| A["Action"]</pre></figure>
+
+<p><strong>Uses</strong></p>
+<ol type="1">
+<li>Enforce complex integrity constraints and business rules.</li>
+<li>Audit and log changes.</li>
+<li>Maintain derived data (totals, stock).</li>
+<li>Send alerts and notifications.</li>
+<li>Enforce security.</li>
+<li>Replicate or synchronize tables.</li>
+</ol>
+<p><strong>Example</strong></p>
+<pre class="sql"><code>CREATE TRIGGER log_salary
+AFTER UPDATE ON employee
+FOR EACH ROW
+BEGIN
+  IF NEW.salary &lt;&gt; OLD.salary THEN
+    INSERT INTO salary_audit VALUES (OLD.emp_id, OLD.salary, NEW.salary, NOW());
+  END IF;
+END;</code></pre>
+<p><strong>Event:</strong> update of employee.
+<strong>Condition:</strong> salary changed. <strong>Action:</strong>
+write an audit row.</p>
+</div></section><section class="qa" id="q5-3" data-sec="q5-3" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">What is the concept of an active database? What are triggers?</span></button><div class="tags"><span class="yr">2080 Q11</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>active rules</li><li>ECA model</li><li>automatic</li><li>row level</li><li>statement level</li><li>immediate, deferred</li></ul></div><p>An <strong>active database</strong> supports <strong>active
+rules</strong> that react <strong>automatically</strong> to events, so
+logic lives in the database instead of in every application.</p>
+<p><strong>ECA model:</strong> <strong>Event</strong> (change that
+activates), <strong>Condition</strong> (test), <strong>Action</strong>
+(what to do).</p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  APP["Application: INSERT"] --&gt; DB["Database"]&#10;  DB --&gt; R["Rule fires"] --&gt; C{"Condition?"} --&gt;|yes| ACT["Action"]</pre></figure>
+
+<p>A <strong>trigger</strong> is how SQL writes such a rule.</p>
 <pre class="sql"><code>CREATE TRIGGER low_stock
 AFTER UPDATE OF qty ON product
 FOR EACH ROW
 WHEN (NEW.qty &lt; 10)
 BEGIN
-   INSERT INTO reorder_log VALUES (:NEW.pid, :NEW.qty, SYSDATE);
+  INSERT INTO reorder(pid, qty) VALUES (:NEW.pid, :NEW.qty);
 END;</code></pre>
-<p><strong>Uses:</strong></p>
-<ol type="1">
-<li>Enforce <strong>complex integrity constraints / business
-rules</strong></li>
-<li><strong>Auditing / logging</strong></li>
-<li>Maintain <strong>derived/summary data</strong></li>
-<li><strong>Alerts / notifications</strong></li>
-<li><strong>Security</strong> (prevent invalid changes)</li>
-<li><strong>Replication / synchronization</strong></li>
-<li><strong>Cascading actions</strong> automatically</li>
-</ol>
-<blockquote>
-<p><em>Full marks:</em> definition of both terms, ECA diagram, example
-with E/C/A labelled, ≥5 uses.</p>
-</blockquote>
-<hr />
-<h2
-id="a52-10-part-how-do-you-apply-trigger-in-active-database-illustrate-with-an-example">A5.2
-[10 part] How do you apply trigger in active database? Illustrate with
-an example.</h2>
-<p><strong>Asked: 2082 Q3 (part c), 2079 Q11 (concept of trigger with
-example)</strong></p>
-<p><strong>Steps to apply a trigger</strong></p>
-<ol type="1">
-<li>Decide the <strong>event</strong> (INSERT/UPDATE/DELETE on which
-table).</li>
-<li>Choose <strong>timing</strong>: BEFORE / AFTER / INSTEAD OF.</li>
-<li>Choose <strong>granularity</strong>: row-level
-(<code>FOR EACH ROW</code>) or statement-level.</li>
-<li>Write the <strong>condition</strong>
-(<code>WHEN</code>/<code>IF</code>).</li>
-<li>Write the <strong>action</strong> (SQL block/procedure).</li>
-<li>Create with <code>CREATE TRIGGER</code>; the DBMS
-<strong>fires</strong> it automatically on matching events.</li>
-</ol>
-<p><strong>Example (company DB):</strong> Notify supervisor when an
-employee's salary exceeds the supervisor's.</p>
-<pre class="sql"><code>CREATE TRIGGER SALARY_VIOLATION
-BEFORE INSERT OR UPDATE OF SALARY, SUPERVISOR_SSN ON EMPLOYEE
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Row-level</th>
+<th>Statement-level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fires once per affected row</td>
+<td>Fires once per statement</td>
+</tr>
+<tr>
+<td>Can use OLD and NEW</td>
+<td>Sees the statement as a whole</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section class="qa" id="q5-4" data-sec="q5-4" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">What is a spatial database? Explain the concept of a trigger with an example.</span></button><div class="tags"><span class="yr">2079 Q11</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>spatial data types</li><li>spatial operators</li><li>R-tree</li><li>GIS</li><li>trigger</li><li>ECA</li><li>automatic execution</li></ul></div><p><strong>Spatial database:</strong> a database that stores and queries
+data about <strong>objects in space</strong> (points, lines, polygons)
+with spatial data types, operators and indexes. Used in
+<strong>GIS</strong> and navigation.</p>
+<pre class="sql"><code>SELECT name FROM hospital
+WHERE ST_Distance(location, ST_Point(85.32, 27.70)) &lt; 5000;   -- metres, projected data</code></pre>
+<p><strong>Trigger:</strong> a rule that runs automatically on an
+<strong>event</strong>, when a <strong>condition</strong> is true,
+performing an <strong>action</strong>.</p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  E["INSERT order"] --&gt; C{"stock enough?"} --&gt;|yes| A["reduce stock"]</pre></figure>
+
+<pre class="sql"><code>CREATE TRIGGER take_stock
+AFTER INSERT ON order_item
 FOR EACH ROW
-WHEN (NEW.SALARY &gt; (SELECT SALARY FROM EMPLOYEE WHERE SSN = NEW.SUPERVISOR_SSN))
-    INFORM_SUPERVISOR(NEW.SUPERVISOR_SSN, NEW.SSN);</code></pre>
-<ul>
-<li><strong>Event:</strong> insert/update of SALARY or SUPERVISOR_SSN ·
-<strong>Condition:</strong> employee salary &gt; supervisor salary ·
-<strong>Action:</strong> call INFORM_SUPERVISOR.</li>
-</ul>
-<p><strong>Audit example (MySQL)</strong> — see notes §5.1
-(trg_salary_update). <strong>Execution walk-through:</strong>
-<code>UPDATE employee SET salary=90000 WHERE ssn='111'</code> → event
-fires → condition evaluated using <code>NEW</code>/<code>OLD</code>
-values → if true action executes in same transaction.</p>
-<hr />
-<h2
-id="a53-10-part-how-do-spatial-databases-differ-from-regular-databases--why-do-we-need-spatial-databases-common-types-of-analysis--what-is-spatial-database">A5.3
-[10 part] How do spatial databases differ from regular databases? / Why
-do we need spatial databases? Common types of analysis? / What is
-spatial database?</h2>
-<p><strong>Asked: 2082 Q3(a), 2081 Q11, 2079 Q11</strong></p>
-<p><strong>Spatial database:</strong> a DB that <strong>stores and
-queries data defined in geometric space</strong> (points, lines,
-polygons) with <strong>spatial data types, operators and
-indexes</strong>.</p>
+BEGIN
+  UPDATE product SET qty = qty - NEW.qty WHERE pid = NEW.pid;
+END;</code></pre>
+<p>Inserting an order of 3 units automatically lowers that product's
+quantity by 3.</p>
+</div></section><section class="qa" id="q5-5" data-sec="q5-5" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Why do we need spatial databases? What are the common types of analysis for spatial data?</span></button><div class="tags"><span class="yr">2081 Q11</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>geometry</li><li>spatial index</li><li>GIS</li><li>measurement</li><li>spatial analysis</li><li>flow</li><li>location</li><li>terrain</li><li>search</li></ul></div><p><strong>Need:</strong> ordinary databases cannot represent shapes or
+answer "near", "inside" or "crosses" efficiently. Spatial databases add
+<strong>geometry types, operators and indexes</strong> for GIS,
+navigation, planning, disaster management and telecom.</p>
 <div class="tw"><table>
 <thead>
 <tr>
-<th>Regular DB</th>
-<th>Spatial DB</th>
+<th>Analysis</th>
+<th>Finds</th>
+<th>Example</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Alphanumeric data</td>
-<td><strong>Geometric</strong> data (point/line/polygon, raster)</td>
+<td><strong>Measurement</strong></td>
+<td>Distance, area, perimeter</td>
+<td>Area of a district</td>
 </tr>
 <tr>
-<td>=, &lt;, &gt; comparisons</td>
-<td><strong>Topological</strong> (intersects, within),
-<strong>directional</strong>, <strong>metric</strong> (distance)
-operators</td>
+<td><strong>Spatial analysis and statistics</strong></td>
+<td>Patterns, correlation</td>
+<td>Disease clusters</td>
 </tr>
 <tr>
-<td>B-tree / hash index</td>
-<td><strong>R-tree, quadtree, grid</strong></td>
+<td><strong>Flow analysis</strong></td>
+<td>Connectivity, shortest path</td>
+<td>Ambulance route</td>
 </tr>
 <tr>
-<td>Tabular output</td>
-<td><strong>Map</strong> visualization</td>
+<td><strong>Location analysis</strong></td>
+<td>Inside or within a buffer</td>
+<td>Schools within 500 m of a road</td>
 </tr>
 <tr>
-<td>Banking, HR</td>
-<td><strong>GIS, navigation, planning</strong></td>
+<td><strong>Terrain analysis</strong></td>
+<td>Slope, watershed</td>
+<td>Flood-prone land</td>
+</tr>
+<tr>
+<td><strong>Search</strong></td>
+<td>By theme or region</td>
+<td>All lakes in Pokhara</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Need:</strong> conventional DBs can't represent/query
-geometry efficiently; needed for <strong>GIS, GPS navigation,
-location-based services, urban planning, disaster mgmt, telecom,
-environment, defense</strong>.</p>
-<p><strong>Spatial queries:</strong> range, nearest neighbour, spatial
-join, containment. <strong>Analysis types:</strong>
-<strong>Measurements</strong> (distance, area, perimeter),
-<strong>spatial analysis/statistics</strong> (patterns,
-autocorrelation), <strong>flow analysis</strong> (shortest path,
-connectivity), <strong>location analysis</strong> (inside/outside,
-buffers), <strong>terrain analysis</strong> (slope, watershed),
-<strong>search</strong> (thematic, region).</p>
-<pre class="mermaid">flowchart TD
-    R[&quot;R-tree root MBR&quot;] --&gt; A[&quot;MBR A&quot;]
-    R --&gt; B[&quot;MBR B&quot;]
-    A --&gt; a1[&quot;Object 1&quot;]
-    A --&gt; a2[&quot;Object 2&quot;]
-    B --&gt; b1[&quot;Object 3&quot;]</pre>
-<hr />
-<h2
-id="a54-5-part-what-are-deductive-databases-short-note-deductive-database">A5.4
-[5 part] What are deductive databases? Short note: Deductive
-database.</h2>
-<p><strong>Asked: 2082 Q3(b), 2079 Q12b</strong></p>
-<p><strong>Deductive DB:</strong> a DB with <strong>facts + rules +
-inference engine</strong> that <strong>deduces new facts</strong> from
-stored facts. Based on <strong>logic programming
-(Prolog/Datalog)</strong>.</p>
+<figure class="fig"><pre class="mermaid">flowchart TD&#10;  S["Spatial analysis"] --&gt; M["Measure"]&#10;  S --&gt; F["Flow"]&#10;  S --&gt; L["Location"]&#10;  S --&gt; T["Terrain"]&#10;  S --&gt; Q["Search"]</pre></figure>
+</div></section><section class="qa" id="q5-6" data-sec="q5-6" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Write short notes on: multimedia database.</span></button><div class="tags"><span class="yr">2081 Q12</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>text, image, audio, video</li><li>BLOB</li><li>metadata</li><li>content-based retrieval</li><li>feature extraction</li><li>compression</li><li>synchronization</li></ul></div><p><em>(2081 Q12 part a, MapReduce, is in Unit 4.)</em></p>
+<p>A <strong>multimedia database</strong> stores and manages
+<strong>text, images, audio, video and graphics</strong> with ordinary
+data.</p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  Q["Sample image"] --&gt; F["Extract features"] --&gt; M["Match by similarity"] --&gt; R["Ranked images"]&#10;  DB[("Media + features")] --&gt; M</pre></figure>
+
 <ul>
-<li><strong>Facts (extensional):</strong>
-<code>parent(ram, shyam). parent(shyam, hari).</code></li>
-<li><strong>Rules (intensional):</strong>
-<code>ancestor(X,Y) :- parent(X,Y).</code>
-<code>ancestor(X,Y) :- parent(X,Z), ancestor(Z,Y).</code></li>
-<li><strong>Query:</strong> <code>?- ancestor(ram, W).</code> → W =
-shyam, hari.</li>
-<li><code>:-</code> = IF; <code>,</code> = AND; <strong>supports
-recursion</strong>.</li>
-<li><strong>Inference:</strong> <strong>bottom-up</strong> (evaluate
-facts forward) / <strong>top-down</strong> (goal-directed, Prolog).</li>
+<li><strong>Retrieval:</strong> by metadata or by
+<strong>content</strong> (colour, texture, shape, pitch).</li>
+<li><strong>Storage:</strong> BLOB/CLOB or file pointers, with
+<strong>compression</strong> (JPEG, MPEG, MP3).</li>
+<li><strong>Challenges:</strong> huge size, similarity rather than exact
+matching, synchronization, real-time delivery, copyright.</li>
+<li><strong>Applications:</strong> medical imaging, digital libraries,
+video on demand, face recognition.</li>
 </ul>
+<p><strong>Example:</strong> upload a photo of a shoe and get visually
+similar products.</p>
+</div></section><section class="qa" id="q5-7" data-sec="q5-7" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Write short notes on: information retrieval.</span></button><div class="tags"><span class="yr">2080 Q12</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>unstructured text</li><li>keyword query</li><li>inverted index</li><li>stop words</li><li>stemming</li><li>TF-IDF</li><li>ranking</li><li>precision</li><li>recall</li></ul></div><p><em>(2080 Q12 part a, Big Data, is in Unit 4.)</em></p>
+<p><strong>Information retrieval</strong> finds documents relevant to a
+user's <strong>information need</strong>, mainly in <strong>unstructured
+text</strong>, using keyword queries and <strong>ranking</strong>.</p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  D["Documents"] --&gt; P["Tokenize, stop words, stemming"] --&gt; I["Inverted index"] --&gt; M["Match and rank"]&#10;  Q["Query"] --&gt; M</pre></figure>
+
+<p><strong>Models:</strong> Boolean, vector space
+(<strong>TF-IDF</strong>), probabilistic.</p>
+<p><strong>Inverted index:</strong> <code>database → D1, D2</code>;
+<code>system → D1</code>.</p>
+<p><strong>Measures:</strong> <strong>Precision</strong> = relevant
+retrieved / retrieved; <strong>Recall</strong> = relevant retrieved /
+all relevant.</p>
+<p><strong>Example:</strong> 80 retrieved, 60 relevant, 100 relevant in
+all: P = 0.75, R = 0.60.</p>
+<p><strong>IR vs DBMS:</strong> ranked and approximate against exact
+answers. <strong>Web search</strong> adds crawling and link analysis
+(PageRank).</p>
+</div></section><section class="qa" id="q5-8" data-sec="q5-8" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Write short notes on: deductive database.</span></button><div class="tags"><span class="yr">2079 Q12</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>facts (EDB)</li><li>rules (IDB)</li><li>inference engine</li><li>Datalog</li><li>Prolog</li><li>recursion</li><li>bottom-up</li><li>top-down</li></ul></div><p><em>(2079 Q12 part a, CAP theorem, is in Unit 4.)</em></p>
+<p>A <strong>deductive database</strong> adds <strong>rules</strong> to
+stored <strong>facts</strong> and uses an <strong>inference
+engine</strong> to deduce new information. It is based on logic
+(<strong>Datalog</strong>, a subset of Prolog).</p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  F["Facts"] --&gt; I["Inference engine"]&#10;  R["Rules"] --&gt; I --&gt; N["New facts"]</pre></figure>
+
+<pre class="prolog"><code>supervise(james, franklin).   supervise(franklin, john).
+superior(X,Y) :- supervise(X,Y).
+superior(X,Y) :- supervise(X,Z), superior(Z,Y).
+?- superior(james, john).     % true</code></pre>
+<ul>
+<li><code>:-</code> means <strong>if</strong>; <code>,</code> means
+<strong>and</strong>.</li>
+<li>Evaluation: <strong>bottom-up</strong> or
+<strong>top-down</strong>.</li>
+<li>Strength: <strong>recursion</strong>.</li>
+<li>Uses: expert systems, bill of materials, access control.</li>
+</ul>
+</div></section><section class="qa" id="q5-9" data-sec="q5-9" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Explain temporal database concepts.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>valid time</li><li>transaction time</li><li>bitemporal</li><li>history</li><li>Vst, Vet</li><li>tuple versioning</li><li>coalescing</li></ul></div><p>A <strong>temporal database</strong> records <strong>how data changes
+over time</strong>.</p>
 <div class="tw"><table>
 <thead>
 <tr>
-<th>Relational</th>
-<th>Deductive</th>
+<th>Time</th>
+<th>Meaning</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Facts only</td>
-<td>Facts + rules</td>
+<td><strong>Valid time</strong></td>
+<td>When the fact is true in reality</td>
 </tr>
 <tr>
-<td>No recursion (basic SQL)</td>
-<td><strong>Recursion</strong></td>
+<td><strong>Transaction time</strong></td>
+<td>When the database held it</td>
 </tr>
 <tr>
-<td>Views</td>
-<td>General inference</td>
+<td><strong>Bitemporal</strong></td>
+<td>Both</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Applications:</strong> expert systems, knowledge bases,
-genealogy, bill-of-materials.</p>
-<hr />
-<h2 id="a55-5-short-note-multimedia-database">A5.5 [5] Short note:
-Multimedia database</h2>
-<p><strong>Asked: 2081 Q12b</strong></p>
-<p><strong>MMDB</strong> stores/manages <strong>text, images, audio,
-video, graphics</strong> along with conventional data.
-<strong>Features:</strong> BLOB/CLOB storage; <strong>content-based
-retrieval</strong> (colour, texture, shape, pitch); <strong>feature
-extraction &amp; similarity indexing</strong>;
-<strong>compression</strong> (JPEG, MPEG); <strong>synchronization &amp;
-QoS</strong> (audio+video); streaming. <strong>Issues:</strong> huge
-size, similarity (not exact) queries, real-time delivery, indexing,
-copyright. <strong>Applications:</strong> digital libraries,
-video-on-demand, medical imaging, e-commerce, face recognition. Include
-<strong>query-by-example flow diagram</strong> (notes §5.4).</p>
-<hr />
-<h2 id="a56-5-short-note-information-retrieval">A5.6 [5] Short note:
-Information retrieval</h2>
-<p><strong>Asked: 2080 Q12b</strong></p>
-<p><strong>IR</strong> = finding <strong>relevant documents</strong>
-(unstructured text) for a user's <strong>information need</strong> using
-<strong>keyword queries</strong>. <strong>Process:</strong> documents →
-<strong>preprocessing</strong> (tokenize, stop-word removal, stemming) →
-<strong>indexing (inverted index)</strong> → query → <strong>matching
-&amp; ranking</strong> → results. <strong>Models:</strong> Boolean,
-<strong>vector space (TF-IDF)</strong>, probabilistic.
-<strong>Metrics:</strong> <strong>Precision</strong> = relevant
-retrieved ÷ retrieved; <strong>Recall</strong> = relevant retrieved ÷
-total relevant. <em>Example:</em> 100 relevant docs, 80 retrieved, 60
-correct → P = 0.75, R = 0.60. <strong>IR vs DBMS:</strong> unstructured
-vs structured; ranked/approximate vs exact. <strong>Web search:</strong>
-crawler → indexer → ranking (PageRank).</p>
-<hr />
-<h2 id="a57-5-predicted-temporal-database-concepts">A5.7 [5]
-<em>(PREDICTED)</em> Temporal database concepts</h2>
-<p><strong>Temporal DB</strong> stores <strong>time-varying
-data</strong> — past, present, future — not just the current state.</p>
-<ul>
-<li><strong>Valid time:</strong> when a fact is <strong>true in
-reality</strong>. <strong>Transaction time:</strong> when it is
-<strong>recorded in the DB</strong> (system-maintained).
-<strong>Bitemporal:</strong> both.</li>
-<li>Relations: <strong>EMP_VT</strong> (Vst, Vet),
-<strong>EMP_TT</strong> (Tst, Tet), <strong>EMP_BT</strong> (all
-four).</li>
-<li><strong>Example:</strong> Ram: (40000, 2018-01-01 → 2021-12-31),
-(50000, 2022-01-01 → now). Query "salary on 2020-05-01" → 40000. Updates
-<strong>close</strong> old interval, <strong>insert</strong> new tuple
-(no overwriting).</li>
-<li>Concepts: time point/interval, calendar,
-<strong>coalescing</strong>, temporal operators (before/after/overlaps),
-TSQL2, SQL:2011.</li>
-<li><strong>Uses:</strong> HR, banking, healthcare, insurance,
-audit.</li>
-</ul>
 <div class="tw"><table>
 <thead>
 <tr>
-<th>Valid time</th>
-<th>Transaction time</th>
+<th>Name</th>
+<th>Salary</th>
+<th>Vst</th>
+<th>Vet</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Real-world truth</td>
-<td>DB recording time</td>
+<td>Ram</td>
+<td>40000</td>
+<td>2018-01-01</td>
+<td>2021-12-31</td>
 </tr>
 <tr>
-<td>User-supplied, editable</td>
-<td>System-supplied, immutable</td>
-</tr>
-<tr>
-<td>Corrections possible</td>
-<td>Gives audit trail</td>
+<td>Ram</td>
+<td>50000</td>
+<td>2022-01-01</td>
+<td>now</td>
 </tr>
 </tbody>
 </table></div>
-<hr />
-<h2 id="a58-5-predicted-active-database--features--issues">A5.8 [5]
-<em>(PREDICTED)</em> Active database — features &amp; issues</h2>
-<p>Active DB = ECA rules; <strong>Features:</strong> automatic reaction,
-integrity enforcement, derived data. <strong>Issues:</strong>
-cascading/recursive triggers, <strong>termination</strong>,
-<strong>confluence</strong>, debugging, performance.
-<strong>Design:</strong> row vs statement, before/after,
-immediate/deferred.</p>
-<div class="pager"><a href="answers_unit_04_distributed_nosql_bigdata.html"><small>Previous</small>Answers · Unit 4</a><a href="02_cheat_sheet.html" style="text-align:right"><small>Next</small>Cheat sheet</a></div></article><aside class="toc" id="toc"></aside></div></main><script src="../assets/mermaid.min.js"></script><script>
-mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral',fontFamily:'Segoe UI, system-ui, sans-serif'});
-(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
-for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
-document.body.setAttribute('data-done','1')})();
-(function(){const hs=[...document.querySelectorAll('article h1,article h2')],box=document.getElementById('toc');if(!box)return;
-if(hs.length<3){box.remove();document.querySelector('main').classList.remove('has-toc');return}
-box.innerHTML='<b>On this page</b>';
-hs.forEach((h,i)=>{if(!h.id)h.id='h'+i;const c=h.cloneNode(true);c.querySelectorAll('.pri').forEach(x=>x.remove());
-const a=document.createElement('a');a.href='#'+h.id;a.textContent=c.textContent.trim().slice(0,56);if(h.tagName==='H2')a.className='l2';box.appendChild(a)});
-const links=[...box.querySelectorAll('a')];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-70px 0px -72% 0px'});
-hs.forEach(h=>io.observe(h));
-document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
-})();
-</script></body></html>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["40000: 2018 to 2021"] --&gt; B["50000: 2022 to now"]</pre></figure>
+
+<pre class="sql"><code>SELECT salary FROM emp_vt
+WHERE name = &#39;Ram&#39; AND DATE &#39;2020-05-01&#39; BETWEEN vst AND vet;   -- 40000</code></pre>
+<p>An update <strong>closes</strong> the old row and
+<strong>inserts</strong> a new one. <strong>Uses:</strong> HR, banking,
+medical history, audit.</p>
+</div></section><section class="qa" id="q5-10" data-sec="q5-10" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">What are the design and implementation issues of active databases?</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>activate, deactivate, drop</li><li>immediate, deferred, detached</li><li>termination</li><li>confluence</li><li>cascading triggers</li></ul></div><p><strong>Rule management:</strong> rules can be <strong>activated,
+deactivated and dropped</strong>.</p>
+<p><strong>Consideration and execution</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>When the condition is checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Immediate</td>
+<td>Right away, before or after the event</td>
+</tr>
+<tr>
+<td>Deferred</td>
+<td>At the end of the transaction</td>
+</tr>
+<tr>
+<td>Detached</td>
+<td>In a separate transaction</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Issues</strong></p>
+<ul>
+<li><strong>Termination:</strong> rules that trigger each other may
+never stop.</li>
+<li><strong>Confluence:</strong> different firing orders may give
+different results.</li>
+<li>Hard debugging and runtime overhead.</li>
+</ul>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["Trigger on T1 updates T2"] --&gt; B["Trigger on T2 updates T1"] --&gt; A</pre></figure>
+
+<p><strong>Example:</strong> the loop above never terminates unless a
+condition stops it.</p>
+</div></section><section class="qa" id="q5-11" data-sec="q5-11" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Explain how web search works and how results are ranked.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>crawler</li><li>indexer</li><li>inverted index</li><li>query processor</li><li>TF-IDF</li><li>PageRank</li><li>hubs and authorities</li></ul></div><figure class="fig"><pre class="mermaid">flowchart LR&#10;  W["Web"] --&gt; C["Crawler"] --&gt; I["Indexer"] --&gt; X[("Index")]&#10;  U["Query"] --&gt; Q["Query processor"] --&gt; R["Ranker"] --&gt; P["Results"]&#10;  X --&gt; R</pre></figure>
+
+<ol type="1">
+<li>A <strong>crawler</strong> follows links and downloads pages.</li>
+<li>The <strong>indexer</strong> builds an inverted index.</li>
+<li>The <strong>query processor</strong> finds matching pages.</li>
+<li>The <strong>ranker</strong> orders them.</li>
+</ol>
+<p><strong>Ranking:</strong> text relevance (<strong>TF-IDF</strong>)
+plus <strong>link analysis</strong>: <strong>PageRank</strong>
+(important pages are linked by important pages) and
+<strong>HITS</strong> (hubs and authorities).</p>
+<p><strong>Example:</strong> a page linked from many respected
+university sites outranks an identical page with no links.</p>
+</div></section><div class="pager"><a href="unit_05_advanced_models.html"><small>Previous</small>Unit 5 notes</a><a class="r" href="02_cheat_sheet.html"><small>Next</small>Last-day revision sheet</a></div></article></div></main>
+<script src="../assets/search.js"></script><script src="../assets/mermaid.min.js"></script><script src="../assets/app.js"></script></body></html>

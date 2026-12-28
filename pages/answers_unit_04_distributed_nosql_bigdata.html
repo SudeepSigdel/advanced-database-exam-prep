@@ -1,486 +1,504 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Answers · Unit 4 — Advanced Database</title><link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
-window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
-function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
-addEventListener('DOMContentLoaded',lab)})();</script></head><body>
-<header class="top"><button class="ibtn menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-<a class="brand" href="../index.html">Advanced Database<small>CSC475 · Exam preparation</small></a><span class="sp"></span>
-<button class="ibtn" id="tbtn" onclick="toggleTheme()">Dark mode</button></header>
-<nav class="side"><a href="../index.html" class="">Overview</a><h4>Start here</h4><a href="../pages/00_analysis.html" class="">Analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><h4>Study notes</h4><a href="../pages/unit_01_eer_relational.html" class="">Unit 1 · EER and Relational Model</a><a href="../pages/unit_02_object_db.html" class="">Unit 2 · Object and Object-Relational DB</a><a href="../pages/unit_03_query_processing.html" class="">Unit 3 · Query Processing and Optimization</a><a href="../pages/unit_04_distributed_nosql_bigdata.html" class="">Unit 4 · Distributed DB, NoSQL, Big Data</a><a href="../pages/unit_05_advanced_models.html" class="">Unit 5 · Advanced Models</a><h4>Model answers</h4><a href="../pages/answers_unit_01_eer_relational.html" class="">Answers · Unit 1</a><a href="../pages/answers_unit_02_object_db.html" class="">Answers · Unit 2</a><a href="../pages/answers_unit_03_query_processing.html" class="">Answers · Unit 3</a><a href="../pages/answers_unit_04_distributed_nosql_bigdata.html" class="on">Answers · Unit 4</a><a href="../pages/answers_unit_05_advanced_models.html" class="">Answers · Unit 5</a><h4>Revision</h4><a href="../pages/02_cheat_sheet.html" class="">Cheat sheet</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../pages/flashcards.html" class="">Flashcards</a><h4>Practice</h4><a href="../quiz/quiz.html" class="">Multiple-choice quiz</a><a href="../STUDY_GUIDE.html">Complete guide (single page)</a><a href="../STUDY_GUIDE.pdf">Complete guide (PDF)</a></nav>
-<main class="has-toc"><div class="doc"><article><h1
-id="model-answers--unit-4-distributed-db-nosql-big-data-starstarstar">Model
-Answers — Unit 4: Distributed DB, NoSQL, Big Data <span class="pri p3">Must-know</span></h1>
-<hr />
-<h2
-id="a41-10-define-distributed-database-what-are-the-benefits-over-centralized-database-explain-availability-reliability-and-scalability">A4.1
-[10] Define distributed database. What are the benefits over centralized
-database? Explain availability, reliability and scalability.</h2>
-<p><strong>Asked: 2079 Q3</strong> · also 2080 Q3 (why DDB is
-important)</p>
-<h3 id="definition">Definition</h3>
-<p>A <strong>distributed database (DDB)</strong> is a <strong>collection
-of multiple logically interrelated databases distributed over a computer
-network</strong>. A <strong>DDBMS</strong> manages the DDB and makes
-distribution <strong>transparent</strong> to users.</p>
-<pre class="mermaid">flowchart TB
-    subgraph NET[&quot;Computer network&quot;]
-    S1[&quot;Site 1 - DB1&quot;]
-    S2[&quot;Site 2 - DB2&quot;]
-    S3[&quot;Site 3 - DB3&quot;]
-    end
-    S1 &lt;--&gt; S2
-    S2 &lt;--&gt; S3
-    S1 &lt;--&gt; S3
-    U[&quot;Users / applications&quot;] --&gt; S1
-    U --&gt; S3</pre>
-<h3 id="benefits-over-a-centralized-database">Benefits over a
-centralized database</h3>
+<title>Unit 4 questions · Advanced Database</title><script>(function(){var d=document.documentElement;d.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+d.style.setProperty('--fs',(localStorage.getItem('adb:fs')||17)+'px');})();</script><link rel="stylesheet" href="../assets/site.css"></head>
+<body class="app u4" data-page="answers_unit_04_distributed_nosql_bigdata" data-root="../" data-title="Unit 4 questions">
+<header class="top"><button class="ibtn menu" data-act="menu">Menu</button>
+<a class="brand" href="../index.html">Advanced Database<small>CSC475 · TU CSIT VIII</small></a><span class="sp"></span>
+<div class="search"><input id="q" type="search" placeholder="Search notes  ( / )" autocomplete="off" aria-label="Search"><div id="qr" hidden></div></div>
+<button class="ibtn" data-act="smaller" title="Smaller text">A−</button><button class="ibtn" data-act="bigger" title="Bigger text">A+</button>
+<button class="ibtn" data-act="theme" title="Light or dark">◐</button></header>
+<nav class="side"><a href="../index.html" class="">Home</a><h4>Learn</h4><a href="../pages/unit_01_eer_relational.html" class=""><i class="dot u1">1</i>EER &amp; Relational Model</a><a href="../pages/unit_02_object_db.html" class=""><i class="dot u2">2</i>Object &amp; Object-Relational</a><a href="../pages/unit_03_query_processing.html" class=""><i class="dot u3">3</i>Query Processing</a><a href="../pages/unit_04_distributed_nosql_bigdata.html" class=""><i class="dot u4">4</i>Distributed, NoSQL, Big Data</a><a href="../pages/unit_05_advanced_models.html" class=""><i class="dot u5">5</i>Advanced Models</a><h4>Important questions</h4><a href="../pages/answers_unit_01_eer_relational.html" class=""><i class="dot u1">1</i>EER &amp; Relational Model</a><a href="../pages/answers_unit_02_object_db.html" class=""><i class="dot u2">2</i>Object &amp; Object-Relational</a><a href="../pages/answers_unit_03_query_processing.html" class=""><i class="dot u3">3</i>Query Processing</a><a href="../pages/answers_unit_04_distributed_nosql_bigdata.html" class="on"><i class="dot u4">4</i>Distributed, NoSQL, Big Data</a><a href="../pages/answers_unit_05_advanced_models.html" class=""><i class="dot u5">5</i>Advanced Models</a><h4>Revise &amp; test</h4><a href="../pages/02_cheat_sheet.html" class="">Last-day revision sheet</a><a href="../pages/flashcards.html" class="">Flashcards</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../quiz/quiz.html" class="">MCQ quiz</a><a href="../pages/my_notes.html" class="">My highlights &amp; notes</a><h4>Exam</h4><a href="../pages/00_analysis.html" class="">Paper analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><a href="../STUDY_GUIDE.html" class="">Everything on one page</a></nav>
+<main class=""><div class="doc"><article><div class="hero"><span class="kicker">Unit 4 · 19 questions with full answers</span><h1>Distributed, NoSQL, Big Data: important questions</h1>
+<p>Answer each one aloud or on paper first, then open it and check your keywords.</p>
+<div class="modes"><button class="btn primary" data-act="openall">Open all answers</button><button class="btn" data-act="closeall">Close all</button>
+<label class="chk"><input type="checkbox" id="onlypast"> Past-paper questions only</label>
+<a class="btn" href="unit_04_distributed_nosql_bigdata.html">← Unit notes</a></div>
+<div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div></div>
+<section class="qa" id="q4-1" data-sec="q4-1" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">10<small>marks</small></span><span class="qt">List the types of transparency in distributed databases. Explain the distributed database architecture.</span></button><div class="tags"><span class="yr">2082 Q2</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>location</li><li>naming</li><li>replication</li><li>fragmentation</li><li>design</li><li>execution</li><li>parallel (shared-nothing)</li><li>client-server</li><li>peer-to-peer</li><li>global conceptual schema</li><li>federated</li></ul></div><p><strong>Transparency</strong> means hiding the details of
+distribution so users see one database.</p>
 <div class="tw"><table>
 <thead>
 <tr>
-<th>Benefit</th>
-<th>Explanation</th>
+<th>Type</th>
+<th>Hides</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Local autonomy</strong></td>
-<td>Each site manages its own data</td>
+<td>Location</td>
+<td>Where data is</td>
 </tr>
 <tr>
-<td><strong>Improved performance</strong></td>
-<td>Data kept near users → faster, less network traffic;
-<strong>parallel processing</strong></td>
+<td>Naming</td>
+<td>Site-dependent names</td>
 </tr>
 <tr>
-<td><strong>Higher availability</strong></td>
-<td>Replicas keep data accessible even if a site fails</td>
+<td>Replication</td>
+<td>Multiple copies</td>
 </tr>
 <tr>
-<td><strong>Higher reliability</strong></td>
-<td>No single point of failure; system continues with remaining
-sites</td>
+<td>Fragmentation</td>
+<td>Horizontal or vertical splitting</td>
 </tr>
 <tr>
-<td><strong>Easier expansion (scalability)</strong></td>
-<td>Add new sites without redesign</td>
+<td>Design</td>
+<td>How data was fragmented and allocated</td>
 </tr>
 <tr>
-<td><strong>Data sharing with transparency</strong></td>
-<td>Users see one logical DB</td>
+<td>Execution</td>
+<td>Where the query runs</td>
 </tr>
 <tr>
-<td><strong>Lower communication/ cost</strong> (local access)</td>
-<td></td>
+<td>Concurrency</td>
+<td>Other simultaneous transactions</td>
 </tr>
 <tr>
-<td><strong>Reflects organization</strong> structure</td>
-<td></td>
+<td>Failure</td>
+<td>Site and link failures</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="availability-reliability-scalability">Availability, Reliability,
-Scalability</h3>
-<ul>
-<li><strong>Availability:</strong> probability the system is
-<strong>continuously available</strong> during a time interval. DDB uses
-<strong>replication</strong> — if one site is down, another copy serves
-the request → higher availability than a single central server.</li>
-<li><strong>Reliability:</strong> probability that the system is
-<strong>up (functioning correctly) at a particular moment</strong>; DDB
-has <strong>no single point of failure</strong> → failure of one
-site/link affects only part of the system; <strong>recovery</strong> by
-replicas/logs.</li>
-<li><strong>Scalability:</strong> ability to <strong>grow</strong> —
-<strong>add nodes, data, users</strong> (horizontal expansion) with
-little disruption and <strong>linear performance gain</strong>.</li>
-</ul>
-<h3 id="disadvantages-briefly">Disadvantages (briefly)</h3>
-<p>Complex design, higher cost, security, harder concurrency control
-&amp; recovery.</p>
-<blockquote>
-<p><strong>Why full marks:</strong> definition + diagram + table of
-benefits + each of the 3 named features defined separately.</p>
-</blockquote>
-<hr />
-<h2
-id="a42-10-list-the-types-of-transparency-in-distributed-database-explain-the-distributed-database-architecture">A4.2
-[10] List the types of transparency in distributed database. Explain the
-distributed database architecture.</h2>
-<p><strong>Asked: 2082 Q2</strong> · also 2080 Q3 (why important, what
-is transparency, types)</p>
-<h3 id="transparency">Transparency</h3>
-<p><strong>Definition:</strong> hiding the details of the distributed
-implementation from the user, so the DDB appears as a <strong>single
-centralized DB</strong>.</p>
-<p><strong>Types</strong></p>
-<ol type="1">
-<li><strong>Distribution (network) transparency</strong> —
-<strong>location</strong> + <strong>naming</strong> transparency.</li>
-<li><strong>Replication transparency</strong> — hides copies.</li>
-<li><strong>Fragmentation transparency</strong> — hides that relations
-are fragmented.</li>
-<li><strong>Concurrency transparency</strong> — concurrent transactions
-don't interfere.</li>
-<li><strong>Failure transparency</strong> — continues after site/link
-failure.</li>
-<li><strong>Migration transparency</strong> — data can move without app
-changes.</li>
-<li><strong>Performance transparency</strong> — optimizer chooses best
-strategy.</li>
-<li><strong>Design/execution transparency</strong> — user unaware of
-design &amp; where it runs.</li>
-</ol>
-<p><em>(One-line example each; e.g., fragmentation: user writes
-<code>SELECT * FROM EMP</code> though EMP is split.)</em></p>
-<h3 id="distributed-database-architecture">Distributed database
-architecture</h3>
-<p>Give: <strong>Parallel (shared-memory/disk/nothing)</strong> →
-<strong>Client-server</strong> → <strong>Peer-to-peer (GCS,
-fragmentation, allocation, local mapping schemas)</strong> →
-<strong>Federated</strong>. Include the <strong>peer-to-peer schema
-diagram</strong> and <strong>federated 5-level</strong> diagram from
-notes §4.6 and the comparison table.</p>
-<pre class="mermaid">flowchart TD
-    EXT[&quot;External schemas (user views)&quot;] --&gt; GCS[&quot;Global Conceptual Schema&quot;]
-    GCS --&gt; FS[&quot;Fragmentation schema&quot;]
-    FS --&gt; AL[&quot;Allocation schema&quot;]
-    AL --&gt; L1[&quot;Local conceptual schema - Site 1&quot;]
-    AL --&gt; L2[&quot;Local conceptual schema - Site 2&quot;]
-    L1 --&gt; D1[(&quot;Local DB 1&quot;)]
-    L2 --&gt; D2[(&quot;Local DB 2&quot;)]</pre>
-<pre class="mermaid">flowchart LR
-    C1[&quot;Client 1&quot;] --&gt; AS[&quot;Application server&quot;]
-    C2[&quot;Client 2&quot;] --&gt; AS
-    AS --&gt; DB1[(&quot;DB server 1&quot;)]
-    AS --&gt; DB2[(&quot;DB server 2&quot;)]</pre>
-<blockquote>
-<p><strong>Why full marks:</strong> 8 types each with meaning;
-architecture described with ≥2 labelled diagrams and a table.</p>
-</blockquote>
-<hr />
-<h2
-id="a43-10-explain-different-distributed-database-architectures-what-is-data-fragmentation">A4.3
-[10] Explain different distributed database architectures. What is data
-fragmentation?</h2>
-<p><strong>Asked: 2081 Q3</strong></p>
-<h3 id="introduction">Introduction</h3>
-<p>A DDB spreads data over several sites on a network; its
-<strong>architecture</strong> describes how the software components,
-data and processing are organised across those sites.</p>
-<h3
-id="1-parallel-db-architectures-tightly-coupled-one-location-for-speed">1.
-Parallel DB architectures (tightly coupled, one location, for
-speed)</h3>
-<ul>
-<li><strong>Shared-memory:</strong> all CPUs share one memory and disks
-(fast communication, limited scalability).</li>
-<li><strong>Shared-disk:</strong> each CPU has private memory, disks are
-shared (fault-tolerant, disk contention).</li>
-<li><strong>Shared-nothing:</strong> each node has own CPU+memory+disk,
-talks over network (<strong>most scalable</strong>; basis of
-distributed/NoSQL systems).</li>
-</ul>
-<h3 id="2-clientserver-architecture">2. Client–server architecture</h3>
-<p>Work is split: <strong>client</strong> = user interface + application
-logic; <strong>server</strong> = data storage, query processing,
-transactions.</p>
-<ul>
-<li><strong>2-tier:</strong> client ⇄ DB server.
-<strong>3-tier:</strong> client ⇄ application/web server ⇄ DB server
-(better security, scalability).</li>
-</ul>
-<pre class="mermaid">flowchart LR
-    C1[&quot;Client 1&quot;] --&gt; AS[&quot;Application server&quot;]
-    C2[&quot;Client 2&quot;] --&gt; AS
-    AS --&gt; D1[(&quot;DB server 1&quot;)]
-    AS --&gt; D2[(&quot;DB server 2&quot;)]</pre>
-<h3 id="3-peer-to-peer-general-ddb-architecture">3. Peer-to-peer
-(general DDB) architecture</h3>
-<p>All sites are equal (each is client and server). Schemas:
-<strong>External schemas → Global conceptual schema (GCS) →
-Fragmentation schema → Allocation schema → Local conceptual/internal
-schemas at each site.</strong></p>
-<pre class="mermaid">flowchart TD
-    EXT[&quot;External schemas&quot;] --&gt; GCS[&quot;Global conceptual schema&quot;]
-    GCS --&gt; FS[&quot;Fragmentation schema&quot;]
-    FS --&gt; AL[&quot;Allocation schema&quot;]
-    AL --&gt; L1[&quot;Local schema Site 1&quot;]
-    AL --&gt; L2[&quot;Local schema Site 2&quot;]</pre>
-<h3 id="4-federated-multidatabase-architecture">4. Federated
-(multidatabase) architecture</h3>
-<p>Autonomous, possibly heterogeneous DBs combined through a
-<strong>five-level schema architecture:</strong> Local schema →
-Component schema → Export schema → Federated schema → External
-schema.</p>
-<pre class="mermaid">flowchart BT
-    A[&quot;Local schema A&quot;] --&gt; CA[&quot;Component schema A&quot;] --&gt; EA[&quot;Export schema A&quot;] --&gt; F[&quot;Federated schema&quot;]
-    B[&quot;Local schema B&quot;] --&gt; CB[&quot;Component schema B&quot;] --&gt; EB[&quot;Export schema B&quot;] --&gt; F
-    F --&gt; X[&quot;External schemas&quot;]</pre>
+<p><strong>Example:</strong> <code>SELECT * FROM EMP;</code> works
+although EMP is split across Kathmandu and Pokhara.</p>
+<p><strong>Architectures</strong></p>
+<p><em>1. Parallel</em> (tightly coupled): shared memory, shared disk,
+<strong>shared nothing</strong> (most scalable).</p>
+<p><em>2. Client-server (three-tier):</em></p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  C["Client: UI"] &lt;--&gt; A["Application server"] &lt;--&gt; D[("Database servers")]</pre></figure>
+
+<p><em>3. Peer-to-peer:</em> all sites are equal, described by these
+schemas:</p>
+<figure class="fig"><pre class="mermaid">flowchart TD&#10;  X["External schemas"] --&gt; G["Global conceptual schema"]&#10;  G --&gt; F["Fragmentation and allocation schema"]&#10;  F --&gt; L1["Local conceptual schema 1"] --&gt; I1["Local internal schema 1"]&#10;  F --&gt; L2["Local conceptual schema 2"] --&gt; I2["Local internal schema 2"]</pre></figure>
+
+<p><em>4. Federated:</em> autonomous databases joined by five schema
+levels: local → component → export → federated → external.</p>
 <div class="tw"><table>
 <thead>
 <tr>
 <th>Architecture</th>
-<th>Key idea</th>
 <th>Autonomy</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Client-server</td>
-<td>specialised clients and servers</td>
 <td>Low</td>
 </tr>
 <tr>
 <td>Peer-to-peer</td>
-<td>equal sites + global conceptual schema</td>
 <td>Medium</td>
 </tr>
 <tr>
 <td>Federated</td>
-<td>independent DBs + export/federated schema</td>
 <td>High</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="data-fragmentation">Data fragmentation</h3>
-<p><strong>Fragmentation</strong> = dividing a relation into smaller
-units (<strong>fragments</strong>) stored at different sites, for
-locality, performance and parallelism.</p>
-<ul>
-<li><strong>Horizontal</strong> (subset of rows, σ, rebuilt by
-<strong>UNION</strong>), e.g. <code>σ Dno=5 (EMPLOYEE)</code>.</li>
-<li><strong>Vertical</strong> (subset of columns incl. PK, π, rebuilt by
-<strong>JOIN</strong>), e.g. <code>π Ssn,Name (EMPLOYEE)</code>.</li>
-<li><strong>Mixed</strong> = both.</li>
-<li>Correct fragmentation = <strong>complete, reconstructable,
-disjoint</strong>.</li>
-</ul>
-<blockquote>
-<p><strong>Why this scores full marks:</strong> all architecture kinds
-with 4 diagrams + table, then fragmentation with types and rules.</p>
-</blockquote>
-<hr />
-<h2
-id="a44-5-discuss-the-replication-and-allocation-techniques-for-distributed-database-design">A4.4
-[5] Discuss the replication and allocation techniques for distributed
-database design.</h2>
-<p><strong>Asked: 2082 Q4</strong></p>
-<p><strong>Replication</strong> = storing copies of data
-(relations/fragments) at multiple sites.</p>
-<ul>
-<li><strong>No replication</strong> — each fragment at only one site:
-easy updates, <strong>poor availability</strong>.</li>
-<li><strong>Full replication</strong> — whole DB at
-<strong>every</strong> site: <strong>max availability &amp; fast
-reads</strong>, <strong>slow/complex updates</strong>, high
-storage.</li>
-<li><strong>Partial replication</strong> — some fragments replicated,
-others not: <strong>compromise</strong>. <strong>Replication
-schema</strong> = description of which fragments are replicated
-where.</li>
-</ul>
-<p><strong>Allocation</strong> = assigning <strong>each fragment/replica
-to a site</strong>. Techniques:</p>
+</div></section><section class="qa" id="q4-2" data-sec="q4-2" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">10<small>marks</small></span><span class="qt">Explain the different distributed database architectures. What is data fragmentation?</span></button><div class="tags"><span class="yr">2081 Q3</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>shared memory, shared disk, shared nothing</li><li>three-tier</li><li>peer-to-peer</li><li>federated</li><li>horizontal</li><li>vertical</li><li>mixed</li><li>reconstruction</li></ul></div><p><strong>Architectures</strong> describe how software, data and
+processing are organized over sites.</p>
+<p><strong>1. Parallel:</strong> processors at one place. <em>Shared
+memory</em> (fast, poor scaling), <em>shared disk</em>, <em>shared
+nothing</em> (each node has CPU, memory, disk; scales best).</p>
+<p><strong>2. Client-server:</strong> client handles interface and
+logic, server handles data. Two-tier or three-tier.</p>
+<p><strong>3. Peer-to-peer:</strong> external schemas over a
+<strong>global conceptual schema</strong>, then fragmentation and
+allocation schemas, then local schemas at every site.</p>
+<p><strong>4. Federated (multidatabase):</strong> existing autonomous,
+possibly different databases, integrated through local, component,
+export, federated and external schemas.</p>
+<figure class="fig"><pre class="mermaid">flowchart BT&#10;  L1["Local A"] --&gt; C1["Component"] --&gt; E1["Export"] --&gt; F["Federated schema"]&#10;  L2["Local B"] --&gt; C2["Component"] --&gt; E2["Export"] --&gt; F&#10;  F --&gt; X["External schemas"]</pre></figure>
+
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  C["Clients"] --&gt; S["Application server"] --&gt; D1[("DB site 1")]&#10;  S --&gt; D2[("DB site 2")]</pre></figure>
+
+<p><strong>Data fragmentation</strong> divides a relation into smaller
+units (<strong>fragments</strong>) stored at different sites.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Operator</th>
+<th>Rebuild</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Horizontal</td>
+<td>σ</td>
+<td>∪</td>
+<td><code>σ Dno=5 (EMPLOYEE)</code></td>
+</tr>
+<tr>
+<td>Vertical</td>
+<td>π (with key)</td>
+<td>⋈</td>
+<td><code>π Ssn, Name (EMPLOYEE)</code></td>
+</tr>
+<tr>
+<td>Mixed</td>
+<td>σ and π</td>
+<td>both</td>
+<td><code>π Ssn, Name (σ Dno=5 (EMPLOYEE))</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A correct fragmentation is <strong>complete, reconstructable and
+disjoint</strong>.</p>
+</div></section><section class="qa" id="q4-3" data-sec="q4-3" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">10<small>marks</small></span><span class="qt">Why is a distributed database important? What is transparency? Explain the types.</span></button><div class="tags"><span class="yr">2080 Q3</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>geographically spread</li><li>availability</li><li>reliability</li><li>performance</li><li>expansion</li><li>local autonomy</li><li>location</li><li>replication</li><li>fragmentation</li></ul></div><p><strong>Importance</strong></p>
 <ol type="1">
-<li><strong>Centralized</strong> — whole DB at one site.</li>
-<li><strong>Partitioned (fragmented)</strong> — fragments at different
-sites, no replicas.</li>
-<li><strong>Partial replication</strong> — some replicated.</li>
-<li><strong>Full replication</strong> — everything everywhere.</li>
+<li>Organizations are <strong>geographically spread</strong> (branches
+in several cities).</li>
+<li><strong>Availability and reliability:</strong> failure of one site
+does not stop all.</li>
+<li><strong>Performance:</strong> data is near its users.</li>
+<li><strong>Easy expansion:</strong> add sites as needed.</li>
+<li><strong>Local autonomy</strong> with global sharing.</li>
 </ol>
-<p><strong>Design decisions depend on:</strong> read vs update
-frequency, availability needs, site storage, network cost, locality of
-access. <strong>Read-heavy → replicate more; update-heavy → replicate
-less.</strong></p>
+<figure class="fig"><pre class="mermaid">flowchart TD&#10;  K["Kathmandu branch"] &lt;--&gt; N(("Network"))&#10;  P["Pokhara branch"] &lt;--&gt; N&#10;  B["Biratnagar branch"] &lt;--&gt; N</pre></figure>
+
+<p><strong>Transparency:</strong> hiding implementation details of
+distribution from users and applications.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning and example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Location</strong></td>
+<td>Query does not name the site</td>
+</tr>
+<tr>
+<td><strong>Naming</strong></td>
+<td>An object keeps one name everywhere</td>
+</tr>
+<tr>
+<td><strong>Replication</strong></td>
+<td>Update one logical copy; system updates all</td>
+</tr>
+<tr>
+<td><strong>Fragmentation</strong></td>
+<td>Query the whole table, not its pieces</td>
+</tr>
+<tr>
+<td><strong>Design</strong></td>
+<td>Fragment and allocation design is invisible</td>
+</tr>
+<tr>
+<td><strong>Execution</strong></td>
+<td>User need not know where it runs</td>
+</tr>
+<tr>
+<td><strong>Concurrency</strong></td>
+<td>Parallel transactions stay consistent</td>
+</tr>
+<tr>
+<td><strong>Failure</strong></td>
+<td>Replica takes over if a site fails</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example</strong></p>
+<pre class="sql"><code>-- with transparency
+SELECT * FROM EMPLOYEE WHERE Ssn = 3;
+-- without it, the user would have to write something like
+SELECT * FROM EMPLOYEE_D5@siteA WHERE Ssn = 3;</code></pre>
+<p><strong>Conclusion.</strong> Transparency gives the benefits of
+distribution with the simplicity of one database, at the cost of a more
+complex DDBMS.</p>
+</div></section><section class="qa" id="q4-4" data-sec="q4-4" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">10<small>marks</small></span><span class="qt">Define distributed database. What are its benefits over a centralized database? Explain availability, reliability and scalability.</span></button><div class="tags"><span class="yr">2079 Q3</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>logically interrelated</li><li>computer network</li><li>DDBMS</li><li>availability over an interval</li><li>reliability at a point in time</li><li>horizontal and vertical scalability</li><li>partition tolerance</li></ul></div><p><strong>Definition.</strong> A <strong>distributed database</strong>
+is a collection of <strong>multiple logically interrelated databases
+distributed over a computer network</strong>, managed by a
+<strong>DDBMS</strong> that makes distribution transparent.</p>
+<figure class="fig"><pre class="mermaid">flowchart TD&#10;  U["Users"] --&gt; S1["Site 1: DB1"]&#10;  S1 &lt;--&gt; S2["Site 2: DB2"]&#10;  S2 &lt;--&gt; S3["Site 3: DB3"]&#10;  S1 &lt;--&gt; S3</pre></figure>
+
+<p><strong>Benefits over centralized</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Centralized</th>
+<th>Distributed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Failure</td>
+<td>Whole system stops</td>
+<td>Others continue</td>
+</tr>
+<tr>
+<td>Access</td>
+<td>All traffic to one place</td>
+<td>Mostly local</td>
+</tr>
+<tr>
+<td>Growth</td>
+<td>Replace with bigger machine</td>
+<td>Add sites</td>
+</tr>
+<tr>
+<td>Control</td>
+<td>Central</td>
+<td>Local autonomy</td>
+</tr>
+<tr>
+<td>Parallelism</td>
+<td>Limited</td>
+<td>Sites work in parallel</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Availability:</strong> probability that the system is
+<strong>continuously available during a time interval</strong>.
+Replication raises it. <em>Example:</em> if each of two copies is down
+1% of the time independently, both are down only 0.01%.</p>
+<p><strong>Reliability:</strong> probability that the system is
+<strong>running correctly at a given moment</strong>. No single point of
+failure, plus recovery protocols, raise it.</p>
+<p><strong>Scalability:</strong> ability to <strong>grow</strong>
+without interrupting service.</p>
+<ul>
+<li><strong>Horizontal:</strong> add more nodes (typical for DDBs).</li>
+<li><strong>Vertical:</strong> add capacity to a node.</li>
+</ul>
+<p><strong>Disadvantages:</strong> complexity, cost, security,
+distributed concurrency control and recovery.</p>
+</div></section><section class="qa" id="q4-5" data-sec="q4-5" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Discuss the replication and allocation techniques for distributed database design.</span></button><div class="tags"><span class="yr">2082 Q4</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>full replication</li><li>partial</li><li>no replication</li><li>replication schema</li><li>allocation</li><li>read vs update frequency</li></ul></div><p><strong>Replication</strong> stores copies of data at several sites.
+<strong>Allocation</strong> assigns each fragment or copy to a site.</p>
 <div class="tw"><table>
 <thead>
 <tr>
 <th>Technique</th>
+<th>Description</th>
 <th>Availability</th>
 <th>Update cost</th>
-<th>Storage</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>No replication</td>
-<td>Low</td>
+<td><strong>No replication</strong></td>
+<td>Each fragment at one site</td>
 <td>Low</td>
 <td>Low</td>
 </tr>
 <tr>
-<td>Partial</td>
-<td>Medium</td>
+<td><strong>Partial</strong></td>
+<td>Selected fragments copied</td>
 <td>Medium</td>
 <td>Medium</td>
 </tr>
 <tr>
-<td>Full</td>
-<td>High</td>
+<td><strong>Full</strong></td>
+<td>Whole database everywhere</td>
 <td>High</td>
 <td>High</td>
 </tr>
 </tbody>
 </table></div>
-<hr />
-<h2
-id="a45-5-define-fragmentation-explain-horizontal-fragmentation-with-an-example--why-fragmentation-is-carried-out-difference-between-horizontal-and-vertical">A4.5
-[5] Define fragmentation. Explain horizontal fragmentation with an
-example. / Why fragmentation is carried out? Difference between
-horizontal and vertical.</h2>
-<p><strong>Asked: 2080 Q9, 2079 Q9</strong> (also 2081 Q3 part)</p>
-<p><strong>Definition:</strong> Fragmentation is <strong>dividing a
-relation into smaller logical units (fragments)</strong> that can be
-stored at different sites. <strong>Why:</strong> locality of access,
-better performance (smaller data, parallel execution), reduced data
-transfer, security, storage efficiency.</p>
-<p><strong>Horizontal fragmentation:</strong> subset of
-<strong>tuples</strong>, defined by <strong>selection σ</strong>;
-reconstruct by <strong>UNION</strong>. EMPLOYEE(Ssn, Name, Salary,
-Dno):</p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  F["Fragments A, B, C"] --&gt; S1["Site 1: A, B"]&#10;  F --&gt; S2["Site 2: B, C"]&#10;  F --&gt; S3["Site 3: A, C"]</pre></figure>
+
+<p><strong>Allocation depends on:</strong> where queries originate, read
+and update frequency, availability needs, storage and network cost.</p>
+<p><strong>Example.</strong> A branch's employees are stored at that
+branch (allocation). The small, rarely changed DEPARTMENT table is
+copied to every branch (replication).</p>
+<p><strong>Rule:</strong> read-heavy data → replicate more; update-heavy
+data → replicate less.</p>
+</div></section><section class="qa" id="q4-6" data-sec="q4-6" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">State the CAP theorem.</span></button><div class="tags"><span class="yr">2082 Q5</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>Brewer</li><li>consistency</li><li>availability</li><li>partition tolerance</li><li>only two of three</li><li>CP</li><li>AP</li></ul></div><p><strong>Statement (Brewer):</strong> a distributed data system with
+replication <strong>cannot guarantee all three</strong> of consistency,
+availability and partition tolerance <strong>at the same time</strong>;
+at most two.</p>
 <ul>
-<li><strong>EMP_5 = σ Dno=5 (EMPLOYEE)</strong> → Site A; <strong>EMP_4
-= σ Dno=4 (EMPLOYEE)</strong> → Site B; <strong>EMPLOYEE = EMP_5 ∪
-EMP_4</strong>.</li>
+<li><strong>C:</strong> every node sees the same, latest data.</li>
+<li><strong>A:</strong> every request receives a response.</li>
+<li><strong>P:</strong> the system continues despite network
+partitions.</li>
 </ul>
+<figure class="fig"><svg class="eer" viewBox="0 0 620 290" width="620" role="img" aria-label="EER diagram"><line x1="310" y1="40" x2="90" y2="250"/><line x1="310" y1="40" x2="530" y2="250"/><line x1="90" y1="250" x2="530" y2="250"/><rect class="ent" x="257" y="20" width="106" height="41" rx="3"/><text x="310" y="44.5" class="b">Consistency</text><rect class="ent" x="33" y="230" width="113" height="41" rx="3"/><text x="90" y="254.5" class="b">Availability</text><rect class="ent" x="447" y="230" width="166" height="41" rx="3"/><text x="530" y="254.5" class="b">Partition tolerance</text><text x="135" y="140" class="sm">CA</text><text x="485" y="140" class="sm">CP</text><text x="310" y="275" class="sm">AP</text></svg></figure>
+
+<p><strong>Example.</strong> Two replicas lose their link. A node either
+<strong>refuses</strong> the request (keeps C, loses A: CP, as in HBase)
+or <strong>answers with old data</strong> (keeps A, loses C: AP, as in
+Cassandra).</p>
+<p><em>(The second part of 2082 Q5, cost-based optimization, is in Unit
+3.)</em></p>
+</div></section><section class="qa" id="q4-7" data-sec="q4-7" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">What is the CAP theorem? Explain.</span></button><div class="tags"><span class="yr">2081 Q8</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>consistency</li><li>availability</li><li>partition tolerance</li><li>trade-off</li><li>eventual consistency</li><li>BASE</li></ul></div><p><strong>CAP theorem:</strong> of <strong>Consistency, Availability
+and Partition tolerance</strong>, a distributed system can guarantee
+only <strong>two</strong> at once.</p>
 <div class="tw"><table>
 <thead>
 <tr>
-<th>Ssn</th>
-<th>Name</th>
-<th>Dno</th>
-<th>→ fragment</th>
+<th>Property</th>
+<th>Meaning</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1</td>
-<td>Ram</td>
-<td>5</td>
-<td>EMP_5 (Site A)</td>
+<td>Consistency</td>
+<td>A read returns the most recent write</td>
 </tr>
 <tr>
-<td>2</td>
-<td>Sita</td>
-<td>4</td>
-<td>EMP_4 (Site B)</td>
+<td>Availability</td>
+<td>Every request gets a response</td>
 </tr>
 <tr>
-<td>3</td>
-<td>Hari</td>
-<td>5</td>
-<td>EMP_5</td>
-</tr>
-<tr>
-<td>4</td>
-<td>Gita</td>
-<td>4</td>
-<td>EMP_4</td>
+<td>Partition tolerance</td>
+<td>Works although messages between nodes are lost</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Vertical fragmentation:</strong> subset of
-<strong>attributes</strong> by <strong>projection π</strong> (each
-includes <strong>PK</strong>); reconstruct by <strong>JOIN</strong>.
-e.g., π Ssn,Name and π Ssn,Salary,Dno.</p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  W["write x=2"] --&gt; N1["N1: x=2"]&#10;  N1 -.-x N2["N2: x=1"]&#10;  R["read x"] --&gt; N2</pre></figure>
+
+<p>In the picture N2 must either return <strong>1</strong> (available,
+inconsistent) or return nothing until the link is back (consistent,
+unavailable).</p>
 <div class="tw"><table>
 <thead>
 <tr>
-<th>Horizontal</th>
-<th>Vertical</th>
+<th>Choice</th>
+<th>Examples</th>
+<th>Suits</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Rows (σ)</td>
-<td>Columns (π)</td>
+<td>CP</td>
+<td>HBase, MongoDB (default settings)</td>
+<td>Banking</td>
 </tr>
 <tr>
-<td>Reconstruct with <strong>UNION</strong></td>
-<td>Reconstruct with <strong>JOIN</strong></td>
+<td>AP</td>
+<td>Cassandra, DynamoDB</td>
+<td>Social media, carts</td>
 </tr>
 <tr>
-<td>Same schema in each fragment</td>
-<td>Different attributes + common PK</td>
-</tr>
-<tr>
-<td>Split by region/department</td>
-<td>Split by application needs/security</td>
+<td>CA</td>
+<td>Single-server RDBMS</td>
+<td>No partitions</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Correctness:</strong> completeness, reconstruction,
-disjointness. <strong>Mixed</strong> = both.</p>
-<pre class="mermaid">flowchart LR
-    T[&quot;EMPLOYEE table&quot;] --&gt;|&quot;horizontal: σ Dno=5 / σ Dno=4&quot;| H1[&quot;Fragment rows 1,3&quot;]
-    T --&gt; H2[&quot;Fragment rows 2,4&quot;]
-    T --&gt;|&quot;vertical: π Ssn,Name / π Ssn,Salary,Dno&quot;| V1[&quot;Fragment cols Ssn,Name&quot;]
-    T --&gt; V2[&quot;Fragment cols Ssn,Salary,Dno&quot;]</pre>
-<hr />
-<h2
-id="a46-5-state-cap-theorem--what-is-the-cap-theorem-explain--short-note-cap-theorem">A4.6
-[5] State CAP theorem. / What is the CAP theorem? Explain. / Short note:
-CAP theorem</h2>
-<p><strong>Asked: 2082 Q5, 2081 Q8, 2079 Q12a</strong></p>
-<p><strong>Statement:</strong> In a <strong>distributed data
-store</strong>, it is <strong>impossible to simultaneously guarantee all
-three</strong> — <strong>Consistency, Availability, Partition
-tolerance</strong>; at most <strong>two</strong> can be satisfied.</p>
-<ul>
-<li><strong>C</strong> — all nodes see the <strong>same, latest
-data</strong>; every read returns the most recent write.</li>
-<li><strong>A</strong> — every request gets a <strong>non-error
-response</strong> (even if some nodes are down).</li>
-<li><strong>P</strong> — the system <strong>continues operating</strong>
-despite <strong>network partitions/message loss</strong>.</li>
-</ul>
-<pre class="mermaid">flowchart TD
-    C((&quot;C Consistency&quot;))
-    A((&quot;A Availability&quot;))
-    P((&quot;P Partition tolerance&quot;))
-    C --- A
-    A --- P
-    P --- C</pre>
-<p><strong>Triangle sides:</strong> <strong>CA</strong> (side C–A):
-RDBMS single-node (MySQL, PostgreSQL) — no partition tolerance.
-<strong>CP</strong> (C–P): MongoDB, HBase, Redis — sacrifice
-availability. <strong>AP</strong> (A–P): Cassandra, DynamoDB, CouchDB —
-sacrifice strong consistency → <strong>eventual consistency
-(BASE)</strong>.</p>
-<p><strong>Why:</strong> during a partition a node must either
-<strong>reject/wait (lose A)</strong> or <strong>return possibly stale
-data (lose C)</strong>. <strong>Conclusion:</strong> since partitions
-are unavoidable in networks, designers choose <strong>CP or AP</strong>
-according to application needs (banking → CP; social feed → AP).</p>
-<hr />
-<h2
-id="a47-5-explain-the-features--characteristics-of-nosql-systems-why-is-nosql-essential">A4.7
-[5] Explain the features / characteristics of NoSQL systems. Why is
-NoSQL essential?</h2>
-<p><strong>Asked: 2082 Q6, 2080 Q10, 2079 Q10</strong></p>
-<p><strong>NoSQL ("Not Only SQL")</strong>: non-relational, distributed,
-horizontally scalable DBs for large, varied data.</p>
-<p><strong>Why essential:</strong> Big Data (volume, velocity, variety);
-<strong>horizontal scaling</strong> on cheap hardware; <strong>flexible
-schema</strong>; <strong>high availability</strong>; low latency
-web-scale apps; fits JSON/object data.</p>
-<p><strong>Characteristics:</strong></p>
+<p>Since partitions do happen, designers pick <strong>C or A</strong>.
+NoSQL systems often choose availability with <strong>eventual
+consistency (BASE)</strong>.</p>
+</div></section><section class="qa" id="q4-8" data-sec="q4-8" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Explain the features of NoSQL systems.</span></button><div class="tags"><span class="yr">2082 Q6</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>non-relational</li><li>horizontal scalability</li><li>sharding</li><li>replication</li><li>eventual consistency</li><li>schema-less</li><li>CRUD</li><li>versioning</li></ul></div><p><strong>NoSQL (Not Only SQL)</strong> systems are distributed,
+non-relational databases for very large and varied data.</p>
+<p><strong>Features</strong></p>
 <ol type="1">
-<li><strong>Scalability</strong> — horizontal,
-<strong>sharding</strong>.</li>
-<li><strong>Availability, replication, eventual consistency</strong>
-(BASE).</li>
-<li><strong>Schema-less / flexible</strong>, self-describing
-(JSON).</li>
-<li><strong>Less powerful query languages</strong> — often no joins /
-SQL-like only.</li>
-<li><strong>Versioning</strong> — multiple versions with
-timestamps.</li>
-<li><strong>High performance access</strong> via hashing/key
-lookups.</li>
-<li><strong>Distributed, open-source, commodity hardware</strong>.</li>
+<li><strong>Horizontal scalability</strong> by adding nodes.</li>
+<li><strong>Sharding</strong> (partitioning) of data.</li>
+<li><strong>Replication</strong> for availability (master-slave,
+master-master).</li>
+<li><strong>Eventual consistency</strong> (BASE).</li>
+<li><strong>Schema-less</strong>, self-describing data (JSON).</li>
+<li><strong>High performance</strong> access by key (hashing or range
+partitioning).</li>
+<li><strong>Simple query interfaces</strong> (CRUD), usually without
+joins.</li>
+<li><strong>Versioning</strong> with timestamps.</li>
 </ol>
+<figure class="fig"><pre class="mermaid">flowchart TD&#10;  C["Client"] --&gt; R["Router"]&#10;  R --&gt; S1["Shard 1 + replicas"]&#10;  R --&gt; S2["Shard 2 + replicas"]&#10;  R --&gt; S3["Shard 3 + replicas"]</pre></figure>
+
+<p><strong>Example</strong> (MongoDB):</p>
+<pre class="text"><code>db.users.insertOne({ name: &quot;Ram&quot;, skills: [&quot;SQL&quot;] })
+db.users.find({ name: &quot;Ram&quot; })</code></pre>
+<p><strong>Types:</strong> document, key-value, column-based, graph.</p>
+</div></section><section class="qa" id="q4-9" data-sec="q4-9" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">What are the characteristics of NoSQL systems?</span></button><div class="tags"><span class="yr">2080 Q10</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>distribution</li><li>scalability</li><li>availability</li><li>replication</li><li>sharding</li><li>flexible schema</li><li>BASE</li><li>query API</li></ul></div><p><strong>Characteristics related to distribution</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Characteristic</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scalability</td>
+<td>Horizontal, while running</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Replicated copies; eventual consistency</td>
+</tr>
+<tr>
+<td>Replication models</td>
+<td>Master-slave or master-master</td>
+</tr>
+<tr>
+<td>Sharding</td>
+<td>Records spread across nodes</td>
+</tr>
+<tr>
+<td>Fast access</td>
+<td>Hash or range partitioning on keys</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Characteristics related to data and queries</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Characteristic</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No required schema</td>
+<td>Semi-structured, self-describing</td>
+</tr>
+<tr>
+<td>Less powerful query language</td>
+<td>CRUD API, limited joins</td>
+</tr>
+<tr>
+<td>Versioning</td>
+<td>Old values kept with timestamps</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["Big web data"] --&gt; B["Shard"] --&gt; C["Replicate"] --&gt; D["Serve by key"]</pre></figure>
+
+<p><strong>Example:</strong> a shopping cart in DynamoDB is stored under
+the user id, replicated, and read with one <code>get</code>.</p>
+</div></section><section class="qa" id="q4-10" data-sec="q4-10" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Why are NoSQL systems essential? What are their characteristics?</span></button><div class="tags"><span class="yr">2079 Q10</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>big data</li><li>volume, velocity, variety</li><li>horizontal scaling</li><li>flexible schema</li><li>high availability</li><li>low latency</li></ul></div><p><strong>Why essential</strong></p>
+<ul>
+<li>Relational systems are expensive to scale to <strong>huge
+volumes</strong>.</li>
+<li>Data arrives <strong>fast</strong> and in <strong>varied</strong>
+forms.</li>
+<li>Applications need <strong>24×7 availability</strong> and low
+latency.</li>
+<li>Schemas change frequently.</li>
+<li>Strict ACID guarantees are not always needed.</li>
+</ul>
+<p><strong>Characteristics:</strong> horizontal scalability, sharding,
+replication, eventual consistency, flexible schema, simple APIs,
+versioning.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -491,159 +509,329 @@ lookups.</li>
 <tbody>
 <tr>
 <td>Fixed schema</td>
-<td>Flexible</td>
+<td>Dynamic schema</td>
 </tr>
 <tr>
-<td>Vertical scale</td>
-<td>Horizontal</td>
+<td>Vertical scaling</td>
+<td>Horizontal scaling</td>
 </tr>
 <tr>
 <td>ACID</td>
 <td>BASE</td>
 </tr>
-<tr>
-<td>Joins</td>
-<td>Few/no joins</td>
-</tr>
 </tbody>
 </table></div>
-<blockquote>
-<p><em>Full marks tip:</em> mention <strong>BASE vs ACID</strong> and
-<strong>4 categories</strong> in one line.</p>
-</blockquote>
-<hr />
-<h2 id="a48-5-big-data-3-vs">A4.8 [5] Big Data? 3 V's?</h2>
-<p><strong>Asked: 2081 Q9, 2080 Q12a</strong></p>
-<p><strong>Big Data</strong> = datasets so <strong>large, fast, and
-varied</strong> that traditional DBMS can't store/process them
-efficiently. <strong>3 V's:</strong> <strong>Volume</strong> (TB–PB
-size), <strong>Velocity</strong> (speed of generation/processing:
-streams, IoT), <strong>Variety</strong> (structured, semi-,
-unstructured: text, images, video). Extra: <strong>Veracity,
-Value</strong>. <strong>Technologies:</strong> Hadoop, MapReduce, Spark,
-NoSQL. <strong>Applications:</strong> recommendations, fraud detection,
-healthcare, smart cities. <strong>Challenges:</strong> storage,
-processing speed, quality, privacy, integration.</p>
-<hr />
-<h2 id="a49-5-short-note-mapreduce">A4.9 [5] Short note: MapReduce</h2>
-<p><strong>Asked: 2081 Q12a</strong></p>
-<p><strong>MapReduce</strong> is a <strong>programming model and
-framework for parallel processing of huge datasets on a
-cluster</strong>; user writes <strong>map</strong> and
-<strong>reduce</strong> functions, framework handles distribution,
-scheduling, <strong>fault tolerance</strong>.</p>
-<ul>
-<li><strong>map(k1,v1) → list(k2,v2)</strong>; <strong>shuffle &amp;
-sort</strong>; <strong>reduce(k2, list(v2)) → list(v3)</strong>.</li>
-</ul>
-<pre class="mermaid">flowchart LR
-    I[&quot;Input splits&quot;] --&gt; M1[&quot;Map&quot;]
-    I --&gt; M2[&quot;Map&quot;]
-    M1 --&gt; SH[&quot;Shuffle and sort&quot;]
-    M2 --&gt; SH
-    SH --&gt; R1[&quot;Reduce&quot;]
-    SH --&gt; R2[&quot;Reduce&quot;]
-    R1 --&gt; O[&quot;Output&quot;]
-    R2 --&gt; O</pre>
-<p><strong>Word count:</strong> input "deer bear river / car car river /
-deer car bear" → map emits (word,1) → shuffle groups → reduce sums →
-<strong>bear 2, car 3, deer 2, river 2</strong>.
-<strong>Advantages:</strong> scalable, fault tolerant, data locality,
-simple. <strong>Limitations:</strong> batch, disk-heavy, poor for
-iterative work.</p>
-<hr />
-<h2
-id="a410-5-predicted-explain-the-types-categories-of-nosql-document-key-value-column-graph">A4.10
-[5] <em>(PREDICTED)</em> Explain the types (categories) of NoSQL:
-document, key-value, column, graph.</h2>
-<pre class="mermaid">flowchart TD
-    N[&quot;NoSQL&quot;] --&gt; D[&quot;Document: MongoDB&quot;]
-    N --&gt; K[&quot;Key-value: Redis, DynamoDB&quot;]
-    N --&gt; C[&quot;Column: Cassandra, HBase&quot;]
-    N --&gt; G[&quot;Graph: Neo4j&quot;]</pre>
-<ol type="1">
-<li><strong>Document-based:</strong> data as self-describing
-<strong>JSON/BSON documents</strong> in collections, no fixed schema,
-nested.
-<code>{ "_id":"E1", "name":"Ram", "projects":[{"pname":"X","hrs":10}] }</code>.
-Query: <code>db.employee.find({name:"Ram"})</code>. <em>Use:</em> CMS,
-catalogs, profiles. <em>Products:</em> MongoDB, CouchDB.</li>
-<li><strong>Key-value:</strong> <strong>key → opaque value</strong>;
-operations get/put/delete; like a distributed hash table; fastest,
-simplest. <em>Use:</em> caching, sessions, carts. <em>Products:</em>
-Redis, DynamoDB, Riak.</li>
-<li><strong>Column-based (wide-column):</strong> data grouped in
-<strong>column families</strong> by row key; rows can have different
-columns; efficient for aggregates over huge data. <em>Use:</em>
-analytics, logs, time series. <em>Products:</em> Cassandra, HBase,
-BigTable.</li>
-<li><strong>Graph-based:</strong> <strong>nodes (entities) + edges
-(relationships)</strong> with properties; fast traversals (Cypher).
-<code>(Ram)-[:FRIEND]-&gt;(Sita)</code>. <em>Use:</em> social networks,
-recommendation, fraud. <em>Product:</em> Neo4j.</li>
-</ol>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  G["Data growth"] --&gt; V["One server cannot cope"] --&gt; H["Scale out: NoSQL"]</pre></figure>
+
+<p><strong>Examples:</strong> Google Bigtable, Amazon DynamoDB,
+Facebook's Cassandra.</p>
+</div></section><section class="qa" id="q4-11" data-sec="q4-11" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Why is fragmentation carried out? Differentiate horizontal and vertical fragmentation.</span></button><div class="tags"><span class="yr">2079 Q9</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>locality</li><li>performance</li><li>parallelism</li><li>σ and π</li><li>union and join</li><li>primary key</li></ul></div><p><strong>Why fragment:</strong> applications use only part of a table;
+storing that part <strong>near its users</strong> reduces traffic,
+speeds queries, allows parallelism and improves security.</p>
 <div class="tw"><table>
 <thead>
 <tr>
-<th>Type</th>
-<th>Model</th>
-<th>Best for</th>
+<th>Basis</th>
+<th>Horizontal</th>
+<th>Vertical</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Divides</td>
+<td>Rows</td>
+<td>Columns</td>
+</tr>
+<tr>
+<td>Operation</td>
+<td>Selection σ</td>
+<td>Projection π</td>
+</tr>
+<tr>
+<td>Rebuild</td>
+<td>UNION</td>
+<td>JOIN</td>
+</tr>
+<tr>
+<td>Fragment content</td>
+<td>All attributes</td>
+<td>Subset + primary key</td>
+</tr>
+<tr>
+<td>Use</td>
+<td>By branch or region</td>
+<td>By application need</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><pre class="mermaid">flowchart TD&#10;  E["EMPLOYEE(Ssn, Name, Salary, Dno)"] --&gt;|σ Dno=5| H1["Rows of dept 5"]&#10;  E --&gt;|σ Dno=4| H2["Rows of dept 4"]&#10;  E --&gt;|π Ssn, Name| V1["Personal columns"]&#10;  E --&gt;|π Ssn, Salary, Dno| V2["Pay columns"]</pre></figure>
+
+<p><strong>Example:</strong> <code>EMPLOYEE = σ Dno=5 ∪ σ Dno=4</code>
+and <code>EMPLOYEE = V1 ⋈ V2</code>.</p>
+</div></section><section class="qa" id="q4-12" data-sec="q4-12" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Define fragmentation. Explain horizontal fragmentation with an example.</span></button><div class="tags"><span class="yr">2080 Q9</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>fragment</li><li>subset of tuples</li><li>selection condition</li><li>union</li><li>completeness</li><li>disjointness</li></ul></div><p><strong>Fragmentation</strong> is dividing a relation into smaller
+logical units called <strong>fragments</strong>, which can be stored at
+different sites.</p>
+<p><strong>Horizontal fragmentation</strong> puts a <strong>subset of
+the tuples</strong> in each fragment, chosen by a <strong>selection
+condition</strong>. All fragments have the same attributes.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ssn</th>
+<th>Name</th>
+<th>Dno</th>
+<th>Goes to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Ram</td>
+<td>5</td>
+<td>EMP5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Sita</td>
+<td>4</td>
+<td>EMP4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Hari</td>
+<td>5</td>
+<td>EMP5</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  E["EMPLOYEE"] --&gt;|σ Dno=5| A[("EMP5 at Site A")]&#10;  E --&gt;|σ Dno=4| B[("EMP4 at Site B")]</pre></figure>
+
+<p><strong>Reconstruction:</strong>
+<code>EMPLOYEE = EMP5 ∪ EMP4</code>.</p>
+<p><strong>Conditions:</strong> complete (every row fits one condition)
+and disjoint (no row fits two).</p>
+<p><strong>Derived horizontal fragmentation:</strong> DEPENDENT is split
+the same way as its owner EMPLOYEE.</p>
+</div></section><section class="qa" id="q4-13" data-sec="q4-13" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">What is Big Data? What are its 3 V's?</span></button><div class="tags"><span class="yr">2081 Q9</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>too large for traditional tools</li><li>volume</li><li>velocity</li><li>variety</li><li>veracity</li><li>value</li><li>Hadoop</li></ul></div><p><strong>Big Data</strong> means datasets whose <strong>size, speed
+and diversity</strong> exceed what traditional database tools can
+capture, store, manage and analyze.</p>
+<figure class="fig"><pre class="mermaid">flowchart TD&#10;  B["Big Data"] --&gt; A["Volume"]&#10;  B --&gt; C["Velocity"]&#10;  B --&gt; D["Variety"]</pre></figure>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>V</th>
+<th>Meaning</th>
 <th>Example</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Document</td>
-<td>JSON docs</td>
-<td>varied objects</td>
-<td>MongoDB</td>
+<td><strong>Volume</strong></td>
+<td>Huge amount (TB, PB, ZB)</td>
+<td>Years of e-commerce logs</td>
 </tr>
 <tr>
-<td>Key-value</td>
-<td>key→value</td>
-<td>cache/session</td>
-<td>Redis</td>
+<td><strong>Velocity</strong></td>
+<td>Rapid generation and processing</td>
+<td>Live sensor streams</td>
 </tr>
 <tr>
-<td>Column</td>
-<td>column families</td>
-<td>analytics</td>
-<td>Cassandra</td>
-</tr>
-<tr>
-<td>Graph</td>
-<td>nodes+edges</td>
-<td>relationships</td>
-<td>Neo4j</td>
+<td><strong>Variety</strong></td>
+<td>Structured, semi-structured, unstructured</td>
+<td>Tables, JSON, images</td>
 </tr>
 </tbody>
 </table></div>
-<blockquote>
-<p><strong>Why this scores full marks:</strong> all four named in the
-syllabus, each with model + example + use case.</p>
-</blockquote>
-<h2 id="a411-5-predicted-hadoop-and-hdfs">A4.11 [5] <em>(PREDICTED)</em>
-Hadoop and HDFS</h2>
-<p>Answer = notes §4.12 (components table, HDFS NameNode/DataNode
-diagram, ecosystem, why Hadoop).</p>
-<h2
-id="a412-5-predicted-types-of-distributed-database-systems-homogeneous--heterogeneous--federated">A4.12
-[5] <em>(PREDICTED)</em> Types of distributed database systems
-(homogeneous / heterogeneous / federated)</h2>
-<p>Answer = notes §4.2 table.</p>
-<div class="pager"><a href="answers_unit_03_query_processing.html"><small>Previous</small>Answers · Unit 3</a><a href="answers_unit_05_advanced_models.html" style="text-align:right"><small>Next</small>Answers · Unit 5</a></div></article><aside class="toc" id="toc"></aside></div></main><script src="../assets/mermaid.min.js"></script><script>
-mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral',fontFamily:'Segoe UI, system-ui, sans-serif'});
-(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
-for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
-document.body.setAttribute('data-done','1')})();
-(function(){const hs=[...document.querySelectorAll('article h1,article h2')],box=document.getElementById('toc');if(!box)return;
-if(hs.length<3){box.remove();document.querySelector('main').classList.remove('has-toc');return}
-box.innerHTML='<b>On this page</b>';
-hs.forEach((h,i)=>{if(!h.id)h.id='h'+i;const c=h.cloneNode(true);c.querySelectorAll('.pri').forEach(x=>x.remove());
-const a=document.createElement('a');a.href='#'+h.id;a.textContent=c.textContent.trim().slice(0,56);if(h.tagName==='H2')a.className='l2';box.appendChild(a)});
-const links=[...box.querySelectorAll('a')];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-70px 0px -72% 0px'});
-hs.forEach(h=>io.observe(h));
-document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
-})();
-</script></body></html>
+<p>Additional: <strong>Veracity</strong> (accuracy) and
+<strong>Value</strong>.</p>
+<p><strong>Technologies:</strong> Hadoop, HDFS, MapReduce, Spark, NoSQL.
+<strong>Applications:</strong> recommendations, fraud detection,
+healthcare.</p>
+</div></section><section class="qa" id="q4-14" data-sec="q4-14" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Write short notes on: Big Data.</span></button><div class="tags"><span class="yr">2080 Q12</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>3 V's</li><li>sources</li><li>challenges</li><li>Hadoop</li><li>analytics</li></ul></div><p><em>(2080 Q12 has two parts; part b, information retrieval, is in
+Unit 5.)</em></p>
+<p><strong>Big Data:</strong> data too <strong>large, fast and
+varied</strong> for conventional DBMSs.</p>
+<ul>
+<li><strong>3 V's:</strong> Volume, Velocity, Variety.</li>
+<li><strong>Sources:</strong> social media, IoT, transactions,
+logs.</li>
+<li><strong>Challenges:</strong> storage, processing time, data quality,
+privacy.</li>
+<li><strong>Solutions:</strong> distributed storage (HDFS), parallel
+processing (MapReduce, Spark), NoSQL.</li>
+<li><strong>Uses:</strong> recommendation, fraud detection, smart
+cities.</li>
+</ul>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  S["Sources"] --&gt; H["Store: HDFS"] --&gt; P["Process: MapReduce"] --&gt; I["Insights"]</pre></figure>
+
+<p><strong>Example:</strong> a telecom analyses billions of call records
+to predict which customers may leave.</p>
+</div></section><section class="qa" id="q4-15" data-sec="q4-15" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Write short notes on: MapReduce.</span></button><div class="tags"><span class="yr">2081 Q12</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>programming model</li><li>map</li><li>shuffle and sort</li><li>reduce</li><li>key-value pairs</li><li>fault tolerance</li><li>data locality</li><li>word count</li></ul></div><p><em>(2081 Q12 has two parts; part b, multimedia database, is in Unit
+5.)</em></p>
+<p><strong>MapReduce</strong> is a programming model and framework for
+<strong>parallel processing of very large data on a
+cluster</strong>.</p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  I["Input"] --&gt; M1["Map"]&#10;  I --&gt; M2["Map"]&#10;  M1 --&gt; S["Shuffle and sort"]&#10;  M2 --&gt; S&#10;  S --&gt; R["Reduce"] --&gt; O["Output"]</pre></figure>
+
+<ul>
+<li><strong>map(k1, v1) → list(k2, v2)</strong></li>
+<li><strong>reduce(k2, list(v2)) → list(k3, v3)</strong></li>
+</ul>
+<p><strong>Word count</strong> for "deer bear river / car car river /
+deer car bear":</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Map</td>
+<td>(deer,1), (bear,1), (river,1), ...</td>
+</tr>
+<tr>
+<td>Shuffle</td>
+<td>car → [1,1,1]</td>
+</tr>
+<tr>
+<td>Reduce</td>
+<td>bear 2, car 3, deer 2, river 2</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Advantages:</strong> scalable, fault tolerant (failed tasks
+are re-run), <strong>data locality</strong>.
+<strong>Limitations:</strong> batch processing, heavy disk I/O.</p>
+</div></section><section class="qa" id="q4-16" data-sec="q4-16" data-rep="1"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Write short notes on: CAP theorem.</span></button><div class="tags"><span class="yr">2079 Q12</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>consistency</li><li>availability</li><li>partition tolerance</li><li>two of three</li><li>CP</li><li>AP</li><li>eventual consistency</li></ul></div><p><em>(2079 Q12 has two parts; part b, deductive database, is in Unit
+5.)</em></p>
+<p>In a distributed system with replicated data, <strong>at most
+two</strong> of <strong>Consistency</strong>,
+<strong>Availability</strong> and <strong>Partition tolerance</strong>
+can be guaranteed (Brewer).</p>
+<figure class="fig"><pre class="mermaid">flowchart TD&#10;  CAP --&gt; C["C: same latest data"]&#10;  CAP --&gt; A["A: every request answered"]&#10;  CAP --&gt; P["P: survives network split"]</pre></figure>
+
+<ul>
+<li><strong>CP:</strong> reject requests to stay consistent
+(HBase).</li>
+<li><strong>AP:</strong> answer with possibly stale data
+(Cassandra).</li>
+<li>Partitions are unavoidable, so the choice is <strong>C or
+A</strong>.</li>
+</ul>
+<p><strong>Example:</strong> a bank prefers CP; a "like" counter prefers
+AP.</p>
+</div></section><section class="qa" id="q4-17" data-sec="q4-17" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Explain the four types of NoSQL systems.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>document</li><li>key-value</li><li>column family</li><li>graph</li><li>MongoDB</li><li>DynamoDB</li><li>HBase</li><li>Neo4j</li></ul></div><div class="tw"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Data model</th>
+<th>Example system</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Document</strong></td>
+<td>JSON documents in collections</td>
+<td>MongoDB, CouchDB</td>
+<td>Catalogs, profiles</td>
+</tr>
+<tr>
+<td><strong>Key-value</strong></td>
+<td>key → opaque value</td>
+<td>DynamoDB, Redis</td>
+<td>Sessions, caching</td>
+</tr>
+<tr>
+<td><strong>Column</strong></td>
+<td>row key, column families, versions</td>
+<td>Bigtable, HBase, Cassandra</td>
+<td>Logs, analytics</td>
+</tr>
+<tr>
+<td><strong>Graph</strong></td>
+<td>nodes and edges</td>
+<td>Neo4j</td>
+<td>Social networks</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><pre class="mermaid">flowchart TD&#10;  N["NoSQL"] --&gt; D["Document"]&#10;  N --&gt; K["Key-value"]&#10;  N --&gt; C["Column"]&#10;  N --&gt; G["Graph"]</pre></figure>
+
+<pre class="json"><code>{ &quot;_id&quot;: &quot;E1&quot;, &quot;name&quot;: &quot;Ram&quot;, &quot;projects&quot;: [ { &quot;pname&quot;: &quot;X&quot; } ] }</code></pre>
+<pre class="text"><code>Key-value : put(&quot;session:42&quot;, &quot;...&quot;)      get(&quot;session:42&quot;)
+Column    : row &#39;E1&#39;, info:name = &#39;Ram&#39;, job:title = &#39;DBA&#39;
+Graph     : MATCH (a {name:&#39;Ram&#39;})-[:FRIEND]-&gt;(b) RETURN b.name</code></pre>
+</div></section><section class="qa" id="q4-18" data-sec="q4-18" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Explain Hadoop and the HDFS architecture.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>open source</li><li>commodity hardware</li><li>HDFS</li><li>NameNode</li><li>DataNode</li><li>block 128 MB</li><li>replication 3</li><li>YARN</li><li>MapReduce</li></ul></div><p><strong>Hadoop</strong> is an open-source framework for
+<strong>distributed storage and processing</strong> of big data on
+commodity machines.</p>
+<figure class="fig"><pre class="mermaid">flowchart TD&#10;  C["Client"] --&gt; NN["NameNode: metadata"]&#10;  C --&gt; D1["DataNode 1"]&#10;  C --&gt; D2["DataNode 2"]&#10;  C --&gt; D3["DataNode 3"]&#10;  D1 -.heartbeat.-&gt; NN&#10;  D2 -.heartbeat.-&gt; NN&#10;  D3 -.heartbeat.-&gt; NN</pre></figure>
+
+<p><strong>Core:</strong> HDFS (storage), YARN (resources), MapReduce
+(processing), Common (libraries).</p>
+<p><strong>HDFS:</strong> files are split into <strong>128 MB
+blocks</strong>, each <strong>replicated 3 times</strong>. The
+<strong>NameNode</strong> holds metadata; <strong>DataNodes</strong>
+hold blocks.</p>
+<p><strong>Example:</strong> a 1 GB file = 8 blocks = 24 stored block
+copies.</p>
+<p><strong>Why Hadoop:</strong> scalable, cheap, fault tolerant, handles
+any data format.</p>
+</div></section><section class="qa" id="q4-19" data-sec="q4-19" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Explain the types of distributed database systems.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>homogeneous</li><li>heterogeneous</li><li>federated</li><li>multidatabase</li><li>autonomy</li><li>global schema</li></ul></div><p>Classified by <strong>distribution, autonomy and
+heterogeneity</strong>.</p>
+<figure class="fig"><pre class="mermaid">flowchart TD&#10;  D["DDBS"] --&gt; H["Homogeneous"]&#10;  D --&gt; X["Heterogeneous"]&#10;  X --&gt; F["Federated"]&#10;  X --&gt; M["Multidatabase"]</pre></figure>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Features</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Homogeneous</td>
+<td>Same DBMS at all sites, one global schema</td>
+<td>Oracle at every branch</td>
+</tr>
+<tr>
+<td>Heterogeneous</td>
+<td>Different DBMSs or models</td>
+<td>MySQL + Oracle + hierarchical</td>
+</tr>
+<tr>
+<td>Federated</td>
+<td>Autonomous sites share a federated schema</td>
+<td>Two universities sharing course data</td>
+</tr>
+<tr>
+<td>Multidatabase</td>
+<td>No global schema; built by the query when needed</td>
+<td>Ad hoc access to independent systems</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><div class="pager"><a href="unit_04_distributed_nosql_bigdata.html"><small>Previous</small>Unit 4 notes</a><a class="r" href="unit_05_advanced_models.html"><small>Next</small>Unit 5 · Advanced Models</a></div></article></div></main>
+<script src="../assets/search.js"></script><script src="../assets/mermaid.min.js"></script><script src="../assets/app.js"></script></body></html>
