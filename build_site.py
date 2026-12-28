@@ -145,7 +145,7 @@ def split_h2(src):
 PRI = {"must": ("p3", "Must know"), "imp": ("p2", "Important"), "basic": ("p1", "Basics")}
 
 # ---------------- page shell ----------------
-THEME = """<script>(function(){var d=document.documentElement;d.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+THEME = """<script>(function(){var d=document.documentElement;d.dataset.theme=localStorage.getItem('theme')||'dark';
 d.style.setProperty('--fs',(localStorage.getItem('adb:fs')||17)+'px');})();</script>"""
 
 def sidebar(pre, cur):

@@ -1,30 +1,21 @@
 /* Advanced Database study site */
 :root{
   --fs:17px;
-  --bg:#f5f4f0; --surface:#fff; --subtle:#f3f2ee; --ink:#1d2330; --muted:#566074; --faint:#838c9d;
-  --line:#e5e2da; --line-strong:#d2cec3;
-  --accent:#3a5bc7; --accent-bg:#edf1fc;
-  --ok:#17704a; --ok-bg:#e8f6ee; --ok-line:#a5d5bb; --bad:#a32f3b; --bad-bg:#fcedee; --bad-line:#e9b6bb;
-  --amber:#8a5b00; --amber-bg:#fff6df; --violet:#6b3fb0; --violet-bg:#f4effc;
-  --mark:#fff0a8;
+  --bg:#faf7f1;--surface:#fffdf9;--subtle:#f1ede4;--ink:#2a2723;--muted:#625c51;--faint:#8d867a;
+  --line:#e7e1d5;--line-strong:#d3cbbb;--accent:#8a5a12;--accent-bg:#f4ead7;
+  --ok:#2f6b47;--ok-bg:#e9f2e9;--ok-line:#b4d0ba;--bad:#9c3a34;--bad-bg:#f8e9e6;--bad-line:#e2bbb5;
+  --amber:#8a5a12;--amber-bg:#f7eedb;--violet:#625c51;--violet-bg:#f1ede4;--mark:#f6e3a1;
   --sans:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,-apple-system,Arial,sans-serif;
   --display:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;
   --mono:"Cascadia Code",Consolas,Menlo,monospace;
-  --nav-w:262px; --top-h:58px; --shadow:0 1px 2px rgba(30,30,50,.05),0 4px 16px rgba(30,30,50,.05);
+  --nav-w:262px; --top-h:58px; --shadow:none;
 }
 [data-theme=dark]{
-  --bg:#111319; --surface:#191c25; --subtle:#222631; --ink:#e6e8ee; --muted:#aab1c0; --faint:#7d8597;
-  --line:#2b303d; --line-strong:#3b4151;
-  --accent:#8aa6ff; --accent-bg:#1e2642;
-  --ok:#70d3a3; --ok-bg:#14291f; --ok-line:#2c5c45; --bad:#f29aa3; --bad-bg:#2e181b; --bad-line:#64333a;
-  --amber:#e8bd63; --amber-bg:#2b2414; --violet:#c3a4f5; --violet-bg:#251d38;
-  --mark:#6b5a12; --shadow:0 1px 2px rgba(0,0,0,.35);
+  --bg:#1b1a18;--surface:#232220;--subtle:#2a2926;--ink:#e4e0d8;--muted:#aba598;--faint:#8a8478;
+  --line:#34322e;--line-strong:#46433d;--accent:#d9a55b;--accent-bg:#2e2a22;
+  --ok:#8fc7a1;--ok-bg:#212b23;--ok-line:#3d5a46;--bad:#e3988f;--bad-bg:#302220;--bad-line:#62403b;
+  --amber:#d9a55b;--amber-bg:#2e2a22;--violet:#aba598;--violet-bg:#2a2926;--mark:#5c4a1f;
 }
-/* one accent colour per unit */
-.u1{--accent:#3a5bc7;--accent-bg:#edf1fc}.u2{--accent:#7a48b8;--accent-bg:#f4eefb}.u3{--accent:#0c7a70;--accent-bg:#e5f5f2}
-.u4{--accent:#b4541a;--accent-bg:#fcf0e6}.u5{--accent:#a93361;--accent-bg:#fbecf2}
-[data-theme=dark] .u1,[data-theme=dark].u1{--accent:#8aa6ff;--accent-bg:#1e2642}[data-theme=dark] .u2{--accent:#c6a1f5;--accent-bg:#2a2040}
-[data-theme=dark] .u3{--accent:#5fd0c2;--accent-bg:#132e2c}[data-theme=dark] .u4{--accent:#f2a36b;--accent-bg:#33221a}[data-theme=dark] .u5{--accent:#f28cb3;--accent-bg:#331b26}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -263,15 +254,37 @@ body:not(.app) main{margin-left:0}
 .printtoc{columns:2;font-size:.9rem}
 .part{margin-top:40px}
 
+/* quiet, flat look */
+.side,.top{background:var(--bg)}
+.hero{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0 24px}
+section.topic,section.topic.must{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:34px 0 26px;margin:0}
+section.plain{background:none;border:0;padding:8px 0}
+.callout,.callout.key,.callout.example,.callout.exam,.callout.trap,.callout.remember{background:none;border-radius:0;border-left:2px solid var(--line-strong);padding:2px 0 2px 18px}
+.callout.key{border-left-color:var(--accent)}
+.callout .cl{color:var(--faint)!important}
+th{background:none;border-bottom:2px solid var(--line-strong)}
+tbody tr:nth-child(even){background:none}
+.tw{border:0;border-radius:0;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong)}
+td+td,th+th{border-left:0}
+.dot{background:none;color:var(--faint)}
+.pri.p3{background:none;color:var(--accent);padding-left:0}
+.pri.p2,.pri.p1{background:none;color:var(--faint);padding-left:0}
+.yr{border:0}
+article h3{color:var(--ink)}
+.ucard{border-top:1px solid var(--line)}
+.kw li{background:var(--accent-bg)}
+/* diagrams are drawn light; in the dark theme they are flipped to sit on the page */
+[data-theme=dark] .fig{background:#fbf7ee;border-color:#46433d;filter:invert(.9) hue-rotate(180deg) sepia(.15)}
+
 @media(max-width:900px){
   .menu{display:inline-block}
-  .side{transform:translateX(-100%);transition:transform .2s;z-index:40;box-shadow:0 0 40px rgba(0,0,0,.25)}
-  body.nav-open .side{transform:none}
+  .side{transform:translateX(-100%);transition:transform .2s;z-index:40}
+  body.nav-open .side{transform:none;box-shadow:0 0 40px rgba(0,0,0,.25)}
   main{margin-left:0;padding:calc(var(--top-h) + 16px) 12px 70px}
   .brand small{display:none}
   .top{padding:0 10px;gap:6px}
   .hero{padding:18px}.hero h1{font-size:1.45rem}
-  section.topic,section.plain{padding:18px 16px}
+  section.topic{padding:26px 4px 20px}
   .qa .ans{padding:6px 16px 16px}.qa>.tags{padding-left:16px}.qh{padding:14px 14px 8px;gap:10px}
 }
 @media(max-width:600px){.brand{display:none}.search{flex:1;width:auto}.top .sp{display:none}}
@@ -279,12 +292,8 @@ body:not(.app) main{margin-left:0}
   @page{margin:14mm}
   :root{--fs:13px}
   /* always print in the light palette */
-  :root[data-theme=dark]{   --bg:#f5f4f0; --surface:#fff; --subtle:#f3f2ee; --ink:#1d2330; --muted:#566074; --faint:#838c9d;   --line:#e5e2da; --line-strong:#d2cec3;   --accent:#3a5bc7; --accent-bg:#edf1fc;   --ok:#17704a; --ok-bg:#e8f6ee; --ok-line:#a5d5bb; --bad:#a32f3b; --bad-bg:#fcedee; --bad-line:#e9b6bb;   --amber:#8a5b00; --amber-bg:#fff6df; --violet:#6b3fb0; --violet-bg:#f4effc;   --mark:#fff0a8;}
-  [data-theme=dark] body.u1,body .u1{--accent:#3a5bc7;--accent-bg:#edf1fc}
-  [data-theme=dark] body.u2,body .u2{--accent:#7a48b8;--accent-bg:#f4eefb}
-  [data-theme=dark] body.u3,body .u3{--accent:#0c7a70;--accent-bg:#e5f5f2}
-  [data-theme=dark] body.u4,body .u4{--accent:#b4541a;--accent-bg:#fcf0e6}
-  [data-theme=dark] body.u5,body .u5{--accent:#a93361;--accent-bg:#fbecf2}
+  :root[data-theme=dark]{--bg:#faf7f1;--surface:#fffdf9;--subtle:#f1ede4;--ink:#2a2723;--muted:#625c51;--faint:#8d867a;   --line:#e7e1d5;--line-strong:#d3cbbb;--accent:#8a5a12;--accent-bg:#f4ead7;   --ok:#2f6b47;--ok-bg:#e9f2e9;--ok-line:#b4d0ba;--bad:#9c3a34;--bad-bg:#f8e9e6;--bad-line:#e2bbb5;   --amber:#8a5a12;--amber-bg:#f7eedb;--violet:#625c51;--violet-bg:#f1ede4;--mark:#f6e3a1;}
+  [data-theme=dark] .fig{filter:none;background:#fff}
   .top,.side,.toc,.pager,.tools,.modes,.prog,.help,.pop{display:none!important}
   body,[data-theme=dark]{background:#fff;color:#000}
   main{margin:0;padding:0}.has-toc .doc{display:block;max-width:none}
