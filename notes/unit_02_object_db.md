@@ -64,6 +64,32 @@ flowchart TD
 > [!REMEMBER]
 > **"I-E-I-P-P"**: Identity, Encapsulation, Inheritance, Polymorphism, Persistence are the five words an examiner looks for.
 
+```eer
+canvas 640 200
+rect P 160 55 Object-oriented programming / objects, classes, inheritance
+rect D 160 150 Database features / persistence, queries, transactions
+rect O 500 100 Object-oriented database
+arrow P O
+arrow D O
+```
+
+**OODBMS and RDBMS compared**
+
+| Basis | OODBMS | RDBMS |
+|---|---|---|
+| Data is stored as | Objects | Tables |
+| Kind of data | Complex, nested, multimedia | Mainly simple values |
+| Methods | Stored with the data in the class | Kept in programs or stored procedures |
+| Identity | OID | Primary key |
+| Relationships | References | Foreign keys and joins |
+| Query language | OQL | SQL |
+
+| Persistent object | Transient object |
+|---|---|
+| Lives after the program ends | Lives only while the program runs |
+| Its state is stored in the database | Its state is only in memory |
+| Example: an Employee record | Example: a temporary total |
+
 > [!POINTS]
 > - **Object:** a unit with a *state* (its values) and *behaviour* (the operations it can perform).
 > - **Object identity (OID):** a unique number given by the system, which never changes even if all values change. Two objects with the same values are still two different objects.
@@ -75,6 +101,16 @@ flowchart TD
 > - **Complex object:** an object made of other objects, sets or lists.
 > - **Persistence:** the object stays stored after the program ends.
 > - **Versioning:** several versions of the same object are kept, which is useful when designs change.
+> - **State of an object:** the values of all its attributes at a given moment, like a snapshot. Changing the state does not change the object's identity.
+> - **Overriding:** a subclass gives its own version of a method it inherited.
+> - **Extensibility:** new data types, with their operations, can be added to the system.
+> - **Long-duration transactions:** design work may last hours or days, and object databases provide support for it, such as by versions.
+>
+> **Disadvantages explained:**
+> - **No universally agreed model:** products differ, though ODMG tried to give a standard.
+> - **Difficult for ordinary users:** one must understand classes and references.
+> - **Less mature security and tools:** many products offered weaker access control than relational systems.
+> - **Complex implementation:** storing nested objects and their methods makes the DBMS itself complicated.
 
 ## Type constructors | must | 2081
 
@@ -221,6 +257,17 @@ classDiagram
   PersonType <|-- StudentType : UNDER
 ```
 
+**Object ideas and their SQL form**
+
+```mermaid
+flowchart LR
+  A["Tuple or struct constructor"] --> A1["ROW type"]
+  B["Set, list, bag"] --> B1["ARRAY, MULTISET"]
+  C["Object identifier"] --> C1["REF type"]
+  D["Encapsulation"] --> D1["User-defined type with METHOD"]
+  E["Inheritance"] --> E1["UNDER"]
+```
+
 > [!POINTS]
 > - **User-defined type (UDT):** a new type that you create, so one column can hold a structured value such as an address. It can be reused in many tables.
 > - **Typed table:** a table whose rows are all objects of one type.
@@ -257,6 +304,14 @@ classDiagram
 > [!REMEMBER]
 > OODB = **revolution**. ORDB = **evolution**.
 
+```mermaid
+flowchart LR
+  R["Relational DB: tables + SQL"] -->|"add objects"| ORDB["ORDB: tables with object features"]
+  P["OO programming: classes + methods"] -->|"add persistence and queries"| OODB["OODB: stored objects"]
+  ORDB --- X["Goal of both: store complex data"]
+  OODB --- X
+```
+
 > [!POINTS]
 > - **OODB, definition:** a database that directly stores and manages objects, closely joined to an object-oriented language.
 > - **ORDB, definition:** a relational database extended with object features such as user-defined types, inheritance and collections.
@@ -265,6 +320,8 @@ classDiagram
 > - **Maturity:** ORDBs inherit years of work on optimization, security and recovery. OODB products were less mature.
 > - **Market:** ORDB became common because old applications and SQL skills could still be used; OODB remained in special fields.
 > - **When to choose:** OODB for CAD, simulation and similar work; ORDB for business systems with some complex data.
+> - **Object-relational model, definition:** a data model that combines relational tables with object ideas such as user-defined types, inheritance, collections and methods.
+> - **Do not confuse with ORM:** in programming, ORM means *object-relational mapping*, a tool such as Hibernate that copies objects into ordinary tables. For the data model write **ORDBMS**.
 
 ## ODMG object model | must | 2081, 2080, 2079
 
@@ -325,6 +382,12 @@ flowchart BT
 > - **Extent:** the collection of all present objects of a class, like a table's rows. Queries usually start here.
 > - **Key:** one or more properties whose values are unique within the extent.
 > - **Factory object:** an object used to create other objects.
+> **Advantages of the ODMG model:**
+> - **Speed of navigation:** a related object is reached directly by its identifier.
+> - **Fits the programming language:** the same classes are used in the program and the database, so there is no impedance mismatch.
+> - **Extensible:** any structure can be defined as a new type.
+> - **Handles varied data:** pictures, sound and other non-text data can be objects.
+> - **Portability:** a program following the standard can, in principle, move between products.
 
 ## Object Definition Language (ODL) | must | 2080
 
@@ -370,6 +433,46 @@ class Manager extends Employee ( extent all_managers )
 | `relationship … inverse` | Two-way link, kept consistent automatically |
 | `set<>`, `list<>` | The "many" side |
 | `extends` | Class inheritance |
+
+**From diagram to ODL.** One manager supervises many employees, and each employee has one manager.
+
+```mermaid
+classDiagram
+  class Manager {
+    id
+    name
+    phone
+  }
+  class Employee {
+    id
+    name
+    start_date
+  }
+  Manager "1" --> "*" Employee : employees
+  Employee "*" --> "1" Manager : manager
+```
+
+```cpp
+class Manager  ( extent managers  key id )
+{
+    attribute long   id;
+    attribute string name;
+    attribute string phone;
+    relationship set<Employee> employees  inverse Employee::manager;
+};
+class Employee ( extent staff  key id )
+{
+    attribute long   id;
+    attribute string name;
+    attribute date   start_date;
+    relationship Manager manager  inverse Manager::employees;
+};
+```
+
+General form: `attribute <type> <name>;` and `relationship <type> <name> inverse <Class>::<name>;`
+
+> [!FIX]
+> The handwritten example declares Manager and Employee as `interface`. In ODMG 3.0 an interface describes behaviour only and cannot have objects, so use **`class`**. The inverse names must also match exactly: `Employee::manager` and `Manager::employees`.
 
 > [!POINTS]
 > - **ODL, definition:** the language of the ODMG standard for specifying object types, meaning their attributes, relationships and operations.
@@ -484,6 +587,33 @@ COUNT(research_staff);
 | Can call methods | Limited functions |
 | Returns objects or literals | Returns tables |
 
+**How a path expression travels.** `cs_department.chair.rank` starts at a named object and follows one link after another.
+
+```mermaid
+flowchart LR
+  N["Entry point: cs_department"] -->|".chair"| P["Faculty object"] -->|".rank"| V["'Professor'"]
+  N -->|".has_faculty"| S["set of Faculty: an iterator is needed to go further"]
+```
+
+| Query | Result |
+|---|---|
+| `departments;` | The whole collection: `set<Department>` |
+| `cs_department;` | One named Department object |
+| `cs_department.chair;` | The Faculty object that is the chair |
+| `cs_department.chair.rank;` | A literal: the rank |
+| `cs_department.has_faculty;` | `set<Faculty>` |
+| `cs_department.has_faculty.rank;` | **Not allowed:** has_faculty is a collection |
+
+```sql
+-- the correct way to go through a collection
+SELECT f.rank FROM f IN cs_department.has_faculty;
+
+-- departments in the college of Engineering
+SELECT d.dname FROM d IN departments WHERE d.college = "Engineering";
+```
+
+So the simplest OQL query need not contain SELECT at all: a **name alone** is a complete query.
+
 > [!POINTS]
 > - **OQL, definition:** the declarative query language of the ODMG standard, similar to SQL but working on objects.
 > - **Entry point:** a named persistent object or an extent, where each query must begin.
@@ -522,6 +652,12 @@ flowchart LR
 | **Transactions** | Begin, commit, abort | `d_Transaction` |
 
 Java binding uses ordinary Java classes with persistence by reachability, plus `Database.open`, `bind`, `lookup`.
+
+| Binding | How it makes objects persistent | Special point |
+|---|---|---|
+| **C++** | Classes become *persistence-capable* by inheriting from a library class (`d_Object`) | Facilities to create, name, change and delete objects, and for transactions |
+| **Java** | By reachability from a named object | Follows normal Java style; the language itself is not changed |
+| **Smalltalk** | By reachability | Maps to Smalltalk's own collection classes, and can call OQL |
 
 > [!POINTS]
 > - **Language binding, definition:** the rules that map ODMG concepts (objects, relationships, collections, queries) to a particular programming language.
@@ -567,6 +703,27 @@ Java binding uses ordinary Java classes with persistence by reachability, plus `
 flowchart LR
   A["1 Identify classes"] --> B["2 Attributes"] --> C["3 Relationships + inverses"] --> D["4 Inheritance"] --> E["5 Operations"] --> F["6 Extents and keys"]
 ```
+
+**Conceptual design as a process**
+
+Conceptual design is the first stage of database design. Its aim is a model that is ==independent of the DBMS software and of physical details==.
+
+```mermaid
+flowchart TD
+  A["1. Data analysis and requirements"] --> B["2. Modelling and normalization"]
+  B --> C["3. Data model verification"]
+  C -->|"problems found"| B
+  C --> D["4. Distributed design, if needed"]
+```
+
+| Step | What is done | Questions or tasks |
+|---|---|---|
+| **1. Requirements** | Find out what information is needed | *Needs:* what information? *Users:* who? *Sources:* from where? *Constitution:* from which data elements? |
+| **2. Modelling** | Turn business rules into entities or classes | Identify entities, relationships, attributes and keys; remove repetition; complete the diagram |
+| **3. Verification** | Test the model against real needs | Can it answer all user views? Can it support every insert, update, delete and select? Are security and constraints covered? |
+| **4. Distributed design** | Decide whether parts are stored at several sites | Which fragments go where? (Unit 4) |
+
+For an **object** database, step 2 also asks which **operations** each class needs.
 
 > [!POINTS]
 > - **Relationships by reference:** objects store the OIDs of related objects, usually in both directions, where a table stores a foreign key.

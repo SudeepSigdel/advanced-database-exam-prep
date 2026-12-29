@@ -18,7 +18,7 @@ d.style.setProperty('--fs',(localStorage.getItem('adb:fs')||17)+'px');})();</scr
 <p class="help"><b>Learn</b> shows everything. <b>Revise</b> keeps the one-line summaries, tables, diagrams and memory hooks. <b>Recall test</b> hides key terms until you click them. Select any text to highlight it or attach a note.</p><p><strong>Unit map:</strong> SQL comes in → parsed → turned into
 relational algebra → optimized (rules, then costs) → executed.</p>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["SQL"] --&gt; B["Parse"] --&gt; C["Query tree"] --&gt; D["Optimize"] --&gt; E["Plan"] --&gt; F["Run"]</pre></figure>
-<details class="map" open><summary>What is in this unit</summary><div class="tw"><table><thead><tr><th>Topic</th><th>What it is about</th><th>Priority</th></tr></thead><tbody><tr><td><a href="#query-processing-and-its-steps">Query processing and its steps</a></td><td>What happens between pressing Enter on a query and seeing the rows.</td><td>Must know</td></tr><tr><td><a href="#sql-to-relational-algebra">SQL to relational algebra</a></td><td>Turn the wish (SQL) into a list of steps the computer can rearrange and run.</td><td>Must know</td></tr><tr><td><a href="#why-optimize-a-query">Why optimize a query</a></td><td>Two routes give the same answer, but one can be a thousand times slower.</td><td>Must know</td></tr><tr><td><a href="#query-trees-and-query-graphs">Query trees and query graphs</a></td><td>A drawing of the steps: tables at the bottom, the answer at the top.</td><td>Must know</td></tr><tr><td><a href="#heuristic-optimization">Heuristic optimization</a></td><td>Rules of thumb: throw away unneeded rows and columns first, combine tables last.</td><td>Must know</td></tr><tr><td><a href="#transformation-rules">Transformation rules</a></td><td>The moves you are allowed to make on the tree without changing the answer.</td><td>Important</td></tr><tr><td><a href="#choice-of-query-execution-plans">Choice of query execution plans</a></td><td>Picking the actual method: use an index or not, which join, in what order.</td><td>Important</td></tr><tr><td><a href="#cost-based-optimization">Cost-based optimization</a></td><td>Estimate the price of each plan from statistics, then take the cheapest.</td><td>Must know</td></tr></tbody></table></div></details><section class="topic must" id="query-processing-and-its-steps" data-sec="query-processing-and-its-steps"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>Query processing and its steps</h2><div class="callout plain"><span class="cl">In plain words</span>
+<details class="map" open><summary>What is in this unit</summary><div class="tw"><table><thead><tr><th>Topic</th><th>What it is about</th><th>Priority</th></tr></thead><tbody><tr><td><a href="#query-processing-and-its-steps">Query processing and its steps</a></td><td>What happens between pressing Enter on a query and seeing the rows.</td><td>Must know</td></tr><tr><td><a href="#sql-to-relational-algebra">SQL to relational algebra</a></td><td>Turn the wish (SQL) into a list of steps the computer can rearrange and run.</td><td>Must know</td></tr><tr><td><a href="#why-optimize-a-query">Why optimize a query</a></td><td>Two routes give the same answer, but one can be a thousand times slower.</td><td>Must know</td></tr><tr><td><a href="#query-trees-and-query-graphs">Query trees and query graphs</a></td><td>A drawing of the steps: tables at the bottom, the answer at the top.</td><td>Must know</td></tr><tr><td><a href="#heuristic-optimization">Heuristic optimization</a></td><td>Rules of thumb: throw away unneeded rows and columns first, combine tables last.</td><td>Must know</td></tr><tr><td><a href="#transformation-rules">Transformation rules</a></td><td>The moves you are allowed to make on the tree without changing the answer.</td><td>Important</td></tr><tr><td><a href="#query-optimization-strategies-cost-heuristic-semantic">Query optimization strategies: cost, heuristic, semantic</a></td><td>Three ways to make a query cheaper: count the cost, follow good habits, or use what you know about the data.</td><td>Must know</td></tr><tr><td><a href="#choice-of-query-execution-plans">Choice of query execution plans</a></td><td>Picking the actual method: use an index or not, which join, in what order.</td><td>Important</td></tr><tr><td><a href="#cost-based-optimization">Cost-based optimization</a></td><td>Estimate the price of each plan from statistics, then take the cheapest.</td><td>Must know</td></tr></tbody></table></div></details><section class="topic must" id="query-processing-and-its-steps" data-sec="query-processing-and-its-steps"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>Query processing and its steps</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>What happens between pressing Enter on a query and seeing the
 rows.</p>
@@ -113,6 +113,43 @@ the route</strong> is query optimization.</p>
 Optimize, Code, Run.</p>
 </div>
 
+<p><strong>The same steps under other names.</strong> Some books list
+six steps. They describe the same journey.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Parsing and validation</strong></td>
+<td>Grammar is checked</td>
+</tr>
+<tr>
+<td><strong>2. Semantic analysis</strong></td>
+<td>Do these tables and columns exist? Do the types fit?</td>
+</tr>
+<tr>
+<td><strong>3. Query optimization</strong></td>
+<td>Several plans are compared, using indexes, statistics and join
+methods</td>
+</tr>
+<tr>
+<td><strong>4. Plan generation</strong></td>
+<td>The order of operations is fixed</td>
+</tr>
+<tr>
+<td><strong>5. Plan execution</strong></td>
+<td>Disk, memory and CPU are used to run the plan</td>
+</tr>
+<tr>
+<td><strong>6. Result retrieval</strong></td>
+<td>The rows are returned to the application</td>
+</tr>
+</tbody>
+</table></div>
 <div class="callout points"><span class="cl">Points to write, explained</span>
 
 <ul>
@@ -228,6 +265,11 @@ constant <strong>c</strong></li>
 </tr>
 </tbody>
 </table></div>
+<p><strong>Which clause becomes which operator</strong></p>
+<figure class="fig"><pre class="mermaid">flowchart BT&#10;  F["FROM employee, works_on, project"] --&gt; X["× Cartesian products"]&#10;  X --&gt; S["σ all conditions, from WHERE"]&#10;  S --&gt; P["π columns, from SELECT"]&#10;  P --&gt; R["Result"]</pre></figure>
+
+<p>Read it from the bottom: <strong>FROM first, WHERE next, SELECT
+last</strong>, although SELECT is written first in SQL.</p>
 <div class="callout points"><span class="cl">Points to write, explained</span>
 
 <ul>
@@ -305,6 +347,8 @@ know about indexes and disk blocks, so the DBMS must choose.</p>
 </tr>
 </tbody>
 </table></div>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  Q["Same query"] --&gt; A["Plan A: product first"] --&gt; A1["1,000,000 rows built"] --&gt; R["Same answer"]&#10;  Q --&gt; B["Plan B: select first"] --&gt; B1["10,000 employees checked against 1 department"] --&gt; R</pre></figure>
+
 <div class="callout points"><span class="cl">Points to write, explained</span>
 
 <ul>
@@ -325,6 +369,14 @@ optimizer knows which exist and when they help.</li>
 <li><strong>Independence for the user:</strong> a query need not be
 written in a clever way, and it can improve by itself when an index is
 added.</li>
+<li><strong>Better use of resources:</strong> CPU, disk and network are
+used only for work that is necessary.</li>
+<li><strong>Lower cost:</strong> less work means smaller hardware or
+lower cloud bills.</li>
+<li><strong>Scalability:</strong> a good plan stays usable when the data
+grows, while a bad one becomes hopeless.</li>
+<li><strong>Support for complex queries:</strong> with many joins, the
+number of possible orders is too large for a person to compare.</li>
 </ul>
 </div>
 </section><section class="topic must" id="query-trees-and-query-graphs" data-sec="query-trees-and-query-graphs"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081</span></div><h2>Query trees and query graphs</h2><div class="callout plain"><span class="cl">In plain words</span>
@@ -419,7 +471,17 @@ optimization starts.</li>
 <li><strong>Query graph, definition:</strong> a graph with relations and
 constants as nodes, and selection and join conditions as edges.</li>
 <li><strong>Why the tree is preferred:</strong> an optimizer must decide
-the order of operations, and a graph cannot show it.</li>
+the order of operations, and a graph cannot show it. <strong>Why query
+trees are needed:</strong></li>
+<li><strong>Easy to understand:</strong> the steps and the flow of data
+can be seen.</li>
+<li><strong>Basis for optimization:</strong> the optimizer produces
+alternatives by moving nodes of the tree.</li>
+<li><strong>Fixes order and data flow:</strong> each operation knows
+where its input comes from.</li>
+<li><strong>Plan caching:</strong> a finished plan can be saved and used
+again for the same query with other values, so optimization is not
+repeated.</li>
 </ul>
 </div>
 </section><section class="topic must" id="heuristic-optimization" data-sec="heuristic-optimization"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081, 2080</span></div><h2>Heuristic optimization</h2><div class="callout plain"><span class="cl">In plain words</span>
@@ -518,6 +580,34 @@ tree is cheaper.</p>
 
 <p>Saying heuristic optimization uses cost estimates. It uses
 <strong>rules only</strong>.</p>
+</div>
+
+<h3 id="a-short-worked-example">A short worked example</h3>
+<p>Find the name and marks of student 10 in subject 20.</p>
+<pre class="sql"><code>SELECT stu_name, marks_obtained
+FROM student, marks
+WHERE student.stu_id = marks.stu_id
+  AND student.stu_id = 10 AND sub_id = 20;</code></pre>
+<p><strong>Before:</strong> join everything, then filter.</p>
+<figure class="fig"><pre class="mermaid">flowchart BT&#10;  S[("STUDENT")] --&gt; J["⋈ stu_id = stu_id"]&#10;  M[("MARKS")] --&gt; J&#10;  J --&gt; A["σ sub_id = 20"] --&gt; B["σ stu_id = 10"] --&gt; P["π stu_name, marks_obtained"]</pre></figure>
+
+<p><strong>After:</strong> filter and trim each table first, then
+join.</p>
+<figure class="fig"><pre class="mermaid">flowchart BT&#10;  S[("STUDENT")] --&gt; S1["σ stu_id = 10"] --&gt; S2["π stu_id, stu_name"] --&gt; J["⋈ stu_id = stu_id"]&#10;  M[("MARKS")] --&gt; M1["σ sub_id = 20"] --&gt; M2["π stu_id, marks_obtained"] --&gt; J&#10;  J --&gt; P["π stu_name, marks_obtained"]</pre></figure>
+
+<p><strong>Why it is better:</strong> the join now receives
+<strong>one</strong> student and only the marks of one subject, not both
+complete tables.</p>
+<div class="callout fix"><span class="cl">Correct this in the handwritten notes</span>
+
+<ul>
+<li>The final handwritten tree joins on "stu_id = sub_id". A student
+number must never be compared with a subject number: write
+<strong>student.stu_id = marks.stu_id</strong>.</li>
+<li>The SQL there has no join condition, so it would pair the student
+with everybody's marks. Include
+<code>student.stu_id = marks.stu_id</code> in WHERE.</li>
+</ul>
 </div>
 
 <div class="callout points"><span class="cl">Points to write, explained</span>
@@ -619,6 +709,21 @@ is <em>useful</em>; these rules say which is <em>legal</em>.</p>
 </tr>
 </tbody>
 </table></div>
+<p><strong>The most useful rule, drawn.</strong> If the condition uses
+only R, move σ below the join.</p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  subgraph B["Before: σ c (R ⋈ S)"]&#10;    direction BT&#10;    R1[("R: 10,000 rows")] --&gt; J1["⋈"]&#10;    S1[("S")] --&gt; J1&#10;    J1 --&gt; C1["σ c"]&#10;  end&#10;  subgraph A["After: σ c (R) ⋈ S"]&#10;    direction BT&#10;    R2[("R: 10,000 rows")] --&gt; C2["σ c: 50 rows left"] --&gt; J2["⋈"]&#10;    S2[("S")] --&gt; J2&#10;  end&#10;  B --&gt;|"same result, less work"| A</pre></figure>
+
+<p><strong>Rules for ∪, ∩ and −:</strong> R ∪ S ≡ S ∪ R and R ∩ S ≡ S ∩
+R, but R − S <strong>≢</strong> S − R. <em>Example:</em> {1,2} − {2,3} =
+{1}, while {2,3} − {1,2} = {3}.</p>
+<div class="callout fix"><span class="cl">Correct this in the handwritten notes</span>
+
+<p>The rule that exchanges σ and π is true <strong>only if the condition
+uses the projected columns</strong>. For π name (σ salary &gt; 100 (R))
+you cannot project first, because salary would already be gone. Add this
+condition whenever you write the rule.</p>
+</div>
+
 <div class="callout points"><span class="cl">Points to write, explained</span>
 
 <ul>
@@ -642,6 +747,108 @@ grouping, so the smallest result can be made first.</li>
 condition is a join.</li>
 <li><strong>Set difference:</strong> R − S is not the same as S − R, so
 it cannot be exchanged.</li>
+</ul>
+</div>
+</section><section class="topic must" id="query-optimization-strategies-cost-heuristic-semantic" data-sec="query-optimization-strategies-cost-heuristic-semantic"><div class="tags"><span class="pri p3">Must know</span></div><h2>Query optimization strategies: cost, heuristic, semantic</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Three ways to make a query cheaper: count the cost, follow good
+habits, or use what you know about the data.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>The three strategies are <mark>cost-based</mark> (compare estimated
+costs), <mark>heuristic</mark> (apply general rules) and
+<mark>semantic</mark> (use the constraints of the database).</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Think of buying a phone. You may compare the exact price in five
+shops (<strong>cost-based</strong>). You may follow a habit such as "the
+big market is usually cheaper" (<strong>heuristic</strong>). Or you may
+remember that you already have a warranty and need not buy at all
+(<strong>semantic</strong>). The first is careful but slow, the second
+quick but not always right, and the third uses a <strong>fact</strong>
+to avoid the work.</p>
+</div>
+
+<figure class="fig"><pre class="mermaid">flowchart TD&#10;  Q["Query optimization"] --&gt; C["Cost-based: which plan has the lowest estimate?"]&#10;  Q --&gt; H["Heuristic: which rules shrink the data early?"]&#10;  Q --&gt; S["Semantic: does a constraint make the query simpler?"]&#10;  C --&gt; C1["Needs statistics"]&#10;  H --&gt; H1["Needs transformation rules"]&#10;  S --&gt; S1["Needs integrity constraints"]</pre></figure>
+
+<p><strong>Semantic optimization by example</strong></p>
+<pre class="sql"><code>SELECT e.lname, m.lname
+FROM employee e, employee m
+WHERE e.super_ssn = m.ssn AND e.salary &gt; m.salary;</code></pre>
+<p>This asks for employees who earn more than their supervisor. Suppose
+the database has the constraint "no employee earns more than the direct
+supervisor". Then the answer <strong>must be empty</strong>, and the
+DBMS can return it <mark>without reading the table at all</mark>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Heuristic</th>
+<th>Cost-based</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Approach</td>
+<td>Predefined rules</td>
+<td>Estimated cost of each plan</td>
+</tr>
+<tr>
+<td>Decision based on</td>
+<td>General experience</td>
+<td>Statistics</td>
+</tr>
+<tr>
+<td>Complexity</td>
+<td>Simple to implement</td>
+<td>More complex to implement and maintain</td>
+</tr>
+<tr>
+<td>Adapts to changed data</td>
+<td>No</td>
+<td>Yes, once statistics are updated</td>
+</tr>
+<tr>
+<td>Needs accurate statistics</td>
+<td>No</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td>Overhead</td>
+<td>Low</td>
+<td>Higher</td>
+</tr>
+<tr>
+<td>Plans explored</td>
+<td>Few</td>
+<td>Many plans and join orders</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Cost-based optimization:</strong> generates several plans,
+estimates each from statistics (number of records and blocks, distinct
+values, indexes) and takes the cheapest.</li>
+<li><strong>Heuristic optimization:</strong> changes the query tree by
+rules that usually help: select early, project early, and do the most
+restrictive operations first.</li>
+<li><strong>Semantic optimization:</strong> uses the constraints in the
+schema, such as unique keys and CHECK rules, to rewrite a query into a
+simpler one with the same answer.</li>
+<li><strong>What semantic optimization can do:</strong> remove a join
+that is not needed, remove a condition that is always true, or find that
+the result is empty.</li>
+<li><strong>Limit of semantic optimization:</strong> searching many
+constraints takes time, so it is worth doing only when they are few or
+easy to check.</li>
+<li><strong>In practice:</strong> a DBMS combines them. Heuristics
+reduce the possibilities, and costs decide among those that remain.</li>
 </ul>
 </div>
 </section><section class="topic imp" id="choice-of-query-execution-plans" data-sec="choice-of-query-execution-plans"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2079</span></div><h2>Choice of query execution plans</h2><div class="callout plain"><span class="cl">In plain words</span>
@@ -734,6 +941,11 @@ Kalanki".</p>
 </tr>
 </tbody>
 </table></div>
+<p><strong>How the choice is made</strong></p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["Query"] --&gt; B["Generate equivalent plans"] --&gt; C["Plan 1: cost 2010"]&#10;  B --&gt; D["Plan 2: cost 4000"]&#10;  B --&gt; E["Plan 3: cost 22000"]&#10;  C --&gt; F["Choose the lowest: Plan 1"]&#10;  D --&gt; F&#10;  E --&gt; F</pre></figure>
+
+<p>"Evaluation plan" and "execution plan" mean the same thing, so this
+answer also fits "How do you choose an evaluation plan?"</p>
 <div class="callout points"><span class="cl">Points to write, explained</span>
 
 <ul>
@@ -762,6 +974,9 @@ always a stored table, so its index can be used and results can be
 pipelined.</li>
 <li><strong>Bushy tree:</strong> both inputs may be results of joins.
 There are more possible plans, so it costs more to search them.</li>
+<li><strong>Factors that influence the choice:</strong> table sizes and
+index statistics, the join conditions, the memory available, system
+settings, and whether the result must be sorted.</li>
 </ul>
 </div>
 </section><section class="topic must" id="cost-based-optimization" data-sec="cost-based-optimization"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082</span></div><h2>Cost-based optimization</h2><div class="callout plain"><span class="cl">In plain words</span>
@@ -958,6 +1173,59 @@ outer loop.</p>
 <strong>both</strong>.</p>
 </div>
 
+<h3 id="measuring-cost-in-time-seeks-and-transfers">Measuring cost in
+time: seeks and transfers</h3>
+<p>Reading from a disk has two parts: moving to the right place
+(<strong>seek</strong>, with rotational delay) and reading the block
+(<strong>transfer</strong>).</p>
+<p><mark>Query cost = b × tT + S × tS</mark></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+<th>Typical value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>b</td>
+<td>Number of blocks transferred</td>
+<td></td>
+</tr>
+<tr>
+<td>S</td>
+<td>Number of seeks</td>
+<td></td>
+</tr>
+<tr>
+<td>tT</td>
+<td>Time to transfer one block</td>
+<td>0.1 ms (4 KB block at 40 MB per second)</td>
+</tr>
+<tr>
+<td>tS</td>
+<td>Time for one seek</td>
+<td>4 ms</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout example"><span class="cl">Example</span>
+
+<p>A table has 400 blocks. Find one record by its key.</p>
+<ul>
+<li><strong>Full scan:</strong> 1 seek + 400 transfers = 4 + 40 =
+<strong>44 ms</strong>.</li>
+<li><strong>Index with 3 levels:</strong> 3 index blocks + 1 data block
+= 4 seeks + 4 transfers = 16 + 0.4 = <strong>16.4 ms</strong>.</li>
+</ul>
+<p>A seek costs as much as 40 transfers. This is why reading a
+<strong>large part</strong> of a table through an index, with one seek
+per record, can be slower than a full scan.</p>
+</div>
+
+<p>CPU time is usually ignored in this formula because it is small
+compared with disk time.</p>
 <div class="callout points"><span class="cl">Points to write, explained</span>
 
 <ul>

@@ -43,6 +43,54 @@ text 530 125 entity
 > [!REMEMBER]
 > Plain ER **cannot** show "is-a" hierarchies, categories, or a relationship connected to another relationship. That is why **EER** exists.
 
+**All the symbols in one figure.** An author writes books; an edition cannot exist without its book.
+
+```eer
+canvas 680 330
+keyoval a1 60 40 Aid
+oval a2 150 25 Aname
+multoval a3 45 180 Email
+dashoval a4 165 185 Age
+rect A 105 105 AUTHOR
+dia W 270 105 writes
+rect B 430 105 BOOK
+keyoval b1 380 35 ISBN
+oval b2 490 35 Title
+wdia H 430 205 has
+wrect E 430 290 EDITION
+partoval e1 575 260 Edition_no
+oval e2 575 310 Type
+line a1 A
+line a2 A
+line a3 A
+line a4 A
+line A W M
+line W B N
+line b1 B
+line b2 B
+line B H 1
+dbl H E N
+line e1 E
+line e2 E
+text 105 235 double oval: many values
+text 105 252 dashed oval: calculated
+text 230 290 double box: weak entity
+```
+
+| Term | Meaning | Example |
+|---|---|---|
+| **Entity** | One particular thing | the customer Maya |
+| **Entity type** | The description shared by similar entities | CUSTOMER(id, name) |
+| **Entity set** | All the entities of that type stored at this moment | all present customers of the bank |
+
+| Strong entity | Weak entity |
+|---|---|
+| Has its own primary key | Has only a **partial key** (dashed underline) |
+| Exists independently | Depends on an owner (identifying) entity |
+| Single rectangle | Double rectangle |
+| Joined by an ordinary diamond | Joined by an **identifying relationship** (double diamond), with total participation |
+| Example: BOOK | Example: EDITION of a book |
+
 > [!POINTS]
 > - **Entity:** a real thing or concept that we store data about, such as the student Ram. An **entity type** is the whole group, STUDENT.
 > - **Attribute:** a property that describes an entity, such as Name or Age.
@@ -54,6 +102,8 @@ text 530 125 entity
 > - **Cardinality ratio:** how many entities can be linked on each side: 1:1, 1:N or M:N.
 > - **Participation:** *total* means every entity must take part in the relationship; *partial* means some may not.
 > - **Weak entity:** has no full key of its own and is identified through its owner. *Example:* a DEPENDENT (child) of an EMPLOYEE.
+> - **Associative entity:** a relationship that is also treated as an entity because it has attributes of its own. It is drawn as a diamond inside a rectangle. *Example:* ENROLLMENT with a grade.
+> - **Identifying relationship:** the relationship that connects a weak entity to its owner and so gives it an identity.
 
 ## EER model and its features | must | 2080, 2079
 
@@ -92,6 +142,32 @@ mindmap
 
 > [!REMEMBER]
 > **S-I-S-G-C-H-U-A**: "Some Indian Students Get Coaching; Hari Uses Apps" → Subclass, Inheritance, Specialization, Generalization, Constraints, Hierarchy, Union, Aggregation.
+
+**Why plain ER was not enough:** newer applications such as engineering design (CAD/CAM), telecommunications and GIS have complex objects with many special kinds. EER keeps every ER concept and adds the ones above.
+
+**Two drawing styles, both accepted.** Books draw specialization either with a circle (Elmasri and Navathe) or with an **ISA triangle** (Korth). Choose one and use it throughout the answer.
+
+```eer
+canvas 660 260
+rect S 150 40 SHAPE
+circ d 150 120 d
+rect Q 50 215 SQUARE
+rect C 150 215 CIRCLE
+rect T 260 215 TRIANGLE
+line S d
+sub d Q
+sub d C
+sub d T
+rect E 500 40 EMPLOYEE
+isa i 500 125
+rect D 420 215 DEVELOPER
+rect X 580 215 TESTER
+line E i
+line i D
+line i X
+text 155 252 circle style
+text 500 252 ISA triangle style
+```
 
 > [!POINTS]
 > - **Superclass and subclass:** the superclass is the general group (EMPLOYEE) and a subclass is a special group inside it (ENGINEER).
@@ -141,6 +217,9 @@ sub d G
 | Inheritance | Single | Multiple (**shared subclass**) |
 | Example | SECRETARY under EMPLOYEE | ENGINEERING_MANAGER under ENGINEER and MANAGER |
 
+> [!FIX]
+> The handwritten sentence "an entity can't exist in database by being member of any super class" should read: an entity cannot exist in the database **merely by being a member of a subclass; it must also be a member of the superclass**.
+
 > [!POINTS]
 > - **Superclass:** the general entity type that holds the common attributes and relationships.
 > - **Subclass:** a meaningful subgroup of the superclass, with its own additional (local) attributes or relationships.
@@ -182,6 +261,37 @@ flowchart TB
 | Result | New subclasses with extra attributes | New superclass with shared attributes |
 | Thinking | Refinement | Abstraction |
 | Example | EMPLOYEE → SECRETARY, ENGINEER | CAR, TRUCK → VEHICLE |
+
+```eer
+canvas 660 250
+rect E 160 35 EMPLOYEE
+isa i 160 115
+rect D 85 205 DEVELOPER
+rect T 235 205 TESTER
+line E i
+line i D
+line i T
+text 160 243 Specialization: read from top to bottom
+rect A 490 35 ANIMAL
+isa j 490 115
+rect G 390 205 TIGER
+rect L 490 205 LION
+rect P 595 205 ELEPHANT
+line A j
+line j G
+line j L
+line j P
+text 490 243 Generalization: read from bottom to top
+```
+
+| More differences | Specialization | Generalization |
+|---|---|---|
+| Applied to | A **single** entity set | **Several** entity sets |
+| Effect on the schema | Number of entity sets **increases** | Repeated attributes are removed, so the schema becomes **smaller** |
+| What it creates | Subgroups inside one entity set | One group from several entity sets |
+
+> [!FIX]
+> The last row of the handwritten table says "Generalization: no inheritance". That is wrong. Whichever way the diagram was made, the subclasses **inherit** from the superclass in both. Leave that row out.
 
 > [!POINTS]
 > - **Specialization, definition:** the process of defining a set of subclasses of one entity type, based on some distinguishing feature. *Example:* EMPLOYEE split by job type into SECRETARY and ENGINEER.
@@ -256,6 +366,39 @@ text 480 265 overlapping + total
 
 > [!TRAP]
 > Writing "disjoint means total". They are **independent**: d/o is about **overlap**; total/partial is about **completeness**.
+
+### 5. The same constraints in curly-bracket notation
+
+Some books (Connolly and Begg) call completeness the **participation constraint** and write the rules in brackets beside the triangle.
+
+| Notation | Meaning | Same as |
+|---|---|---|
+| **{Mandatory}** | Every superclass member must be in a subclass | Total |
+| **{Optional}** | A member need not be in any subclass | Partial |
+| **{Or}** | A member can be in only one subclass | Disjoint |
+| **{And}** | A member can be in several subclasses | Overlapping |
+
+```eer
+canvas 660 250
+rect S 160 35 STUDENT
+isa i 160 115
+rect G 80 205 GRADUATE
+rect U 245 205 UNDERGRADUATE
+line S i
+line i G
+line i U
+text 255 110 {Mandatory, Or}
+rect M 490 35 UNIVERSITY_MEMBER
+isa j 490 115
+rect F 410 205 STAFF
+rect T 575 205 STUDENT
+line M j
+line j F
+line j T
+text 585 110 {Optional, And}
+```
+
+A student must be one of the two and never both: **{Mandatory, Or}**. A university member may be neither (a visitor), or a staff member who also studies: **{Optional, And}**.
 
 > [!POINTS]
 > - **Disjointness constraint:** states whether an entity may belong to more than one subclass of the specialization.
@@ -358,6 +501,33 @@ line M G
 > [!TRAP]
 > Drawing a ternary relationship instead. A ternary means all three join **in one fact**; aggregation means one relationship happens first and another relates **to it**.
 
+**A second example you can draw.** A college offers a course. A student enquires about **that offer**, not about the college alone or the course alone.
+
+```eer
+canvas 640 300
+area 40 20 560 100 OFFER (treated as one entity)
+rect C 130 75 COLLEGE
+dia O 320 75 offers
+rect K 510 75 COURSE
+dia E 320 180 enquires
+rect S 320 265 STUDENT
+line C O
+line O K
+line 320,120 E
+line E S
+```
+
+| Table | Columns (key in bold) |
+|---|---|
+| COLLEGE | **Cid**, Cname, Address |
+| COURSE | **CoId**, CoName |
+| OFFER | **Cid, CoId** |
+| STUDENT | **Sid**, Sname |
+| ENQUIRY | **Sid, Cid, CoId** |
+
+> [!FIX]
+> The handwritten mapping puts Sname inside ENQUIRY with only Sid as the key. Then a student could enquire only once. Keep STUDENT as its own table and make the key of ENQUIRY **(Sid, Cid, CoId)**.
+
 > [!POINTS]
 > - **Aggregation, definition:** an abstraction in which a relationship and its participating entities are treated as one higher-level entity.
 > - **Purpose:** to show a relationship between a relationship and an entity, which plain ER cannot express.
@@ -410,6 +580,25 @@ flowchart LR
 | ∪ ∩ − | Union, intersection, difference |
 | ÷ ρ | Division, rename |
 
+**A relation, labelled:**
+
+| **Stu_id** (primary key) | Stu_name | Stu_address | Dept_id (foreign key) |
+|---|---|---|---|
+| 10 | Maya | Palpa | 1 |
+| 11 | Abin | Kathmandu | 2 |
+| 12 | Aarav | Kathmandu | 1 |
+
+This relation has **degree 4** (columns) and **cardinality 3** (rows).
+
+```eer
+canvas 640 190
+area 30 15 580 160 Superkeys: anything that identifies a row
+area 70 50 400 110 Candidate keys: minimal superkeys
+rect P 175 110 Primary key / the chosen one
+rect A 365 110 Alternate keys / the others
+text 540 110 {Stu_id, Name}
+```
+
 > [!POINTS]
 > - **Relation:** a table with a name, columns and rows. No two rows are identical, and row order has no meaning.
 > - **Tuple:** one row; the facts about one entity.
@@ -422,6 +611,115 @@ flowchart LR
 > - **Entity integrity:** a primary key cannot be NULL, because an unidentified row could not be found.
 > - **Referential integrity:** a foreign key must match an existing row or be NULL. It prevents a student from belonging to a department that does not exist.
 > - **Relational algebra:** a set of operations (select, project, join and others) that take tables and give a new table. Queries are translated into it.
+> - **Composite key:** a key made of two or more attributes together. *Example:* (Stu_id, Subject_id) in a MARKS table.
+> - **Alternate (secondary) key:** a candidate key that was not chosen as the primary key.
+>
+> > [!FIX]
+> > "A super key which does not have any proper subset" is incomplete. Write: a candidate key is a superkey of which **no proper subset is itself a superkey**.
+
+## Types of joins | imp
+
+> [!PLAIN] Putting two tables side by side by matching a column they share.
+
+> [!KEY]
+> A join is ==a Cartesian product followed by a selection==: it combines related tuples of two relations, keeping only the pairs that satisfy the join condition.
+
+> [!WHY]
+> The staff table says Mohan is in department 1. The department table says 1 is Computer. To print "Mohan, Computer" you must bring the two rows together. A Cartesian product would pair **every** staff member with **every** department; a join keeps only the pairs that make sense.
+>
+> The one question that separates the types is: **what happens to rows without a partner?** An inner join throws them away. An outer join keeps them and writes NULL on the empty side.
+
+```eer
+canvas 680 150
+venn inner 90 60 Inner join
+venn left 255 60 Left outer join
+venn right 420 60 Right outer join
+venn full 585 60 Full outer join
+```
+
+```mermaid
+flowchart TD
+  J["Join"] --> I["Inner join: only matching rows"]
+  J --> O["Outer join: also unmatched rows"]
+  I --> T["Theta join: any comparison"]
+  I --> E["Equi join: only ="]
+  I --> N["Natural join: = on common columns, shown once"]
+  O --> L["Left"]
+  O --> R["Right"]
+  O --> F["Full"]
+```
+
+**Tables used below**
+
+| Dept_id | Dept_name |
+|---|---|
+| 1 | Computer |
+| 2 | Mathematics |
+| 3 | Economics |
+
+| Staff_id | Staff_name | Dept_id |
+|---|---|---|
+| 11 | Mohan | 1 |
+| 22 | Pratima | 2 |
+| 33 | Madan | 1 |
+| 44 | Sita | NULL |
+
+**1. Equi join** (D.Dept_id = S.Dept_id): the common column appears twice.
+
+| D.Dept_id | Dept_name | Staff_id | Staff_name | S.Dept_id |
+|---|---|---|---|---|
+| 1 | Computer | 11 | Mohan | 1 |
+| 1 | Computer | 33 | Madan | 1 |
+| 2 | Mathematics | 22 | Pratima | 2 |
+
+**2. Natural join**: the same rows, but Dept_id appears **once**.
+
+| Dept_id | Dept_name | Staff_id | Staff_name |
+|---|---|---|---|
+| 1 | Computer | 11 | Mohan |
+| 1 | Computer | 33 | Madan |
+| 2 | Mathematics | 22 | Pratima |
+
+**3. Theta join** (D.Dept_id > S.Dept_id):
+
+| D.Dept_id | Dept_name | Staff_name | S.Dept_id |
+|---|---|---|---|
+| 2 | Mathematics | Mohan | 1 |
+| 2 | Mathematics | Madan | 1 |
+| 3 | Economics | Mohan | 1 |
+| 3 | Economics | Pratima | 2 |
+| 3 | Economics | Madan | 1 |
+
+**4. Full outer join**: every row of both tables appears.
+
+| Dept_id | Dept_name | Staff_name | In left join? | In right join? |
+|---|---|---|---|---|
+| 1 | Computer | Mohan | Yes | Yes |
+| 1 | Computer | Madan | Yes | Yes |
+| 2 | Mathematics | Pratima | Yes | Yes |
+| 3 | Economics | NULL | **Yes** | No |
+| NULL | NULL | Sita | No | **Yes** |
+
+```sql
+SELECT d.dept_name, s.staff_name
+FROM department d LEFT JOIN staff s ON d.dept_id = s.dept_id;
+```
+
+> [!FIX]
+> The handwritten natural join table has a row "Economics, NULL, NULL" and repeats S.Dept_id. A natural join is an **inner** join, so the unmatched Economics row must **not** appear, and the common column is shown **once**.
+
+> [!POINTS]
+> - **Join, definition:** an operation that combines related tuples from two relations into single tuples. Its symbol is ⋈.
+> - **Difference from Cartesian product:** a product gives all possible pairs; a join gives only the pairs satisfying a condition.
+> - **Inner join:** keeps only the tuples that have a match in the other relation.
+> - **Theta join:** an inner join whose condition may use any comparison: =, <, <=, >, >= or <>.
+> - **Equi join:** a theta join that uses only equality.
+> - **Natural join:** an equi join on all columns with the same name, with the duplicate column removed.
+> - **Outer join:** keeps the matching tuples and also those without a match.
+> - **Left outer join (⟕):** keeps every tuple of the left relation. Missing right-side values become NULL.
+> - **Right outer join (⟖):** keeps every tuple of the right relation. Missing left-side values become NULL.
+> - **Full outer join (⟗):** keeps every tuple of both relations.
+> - **When an outer join is useful:** to find what is missing, such as departments with no staff.
 
 ## Mapping ER and EER to relations | must | 2082, 2079
 
@@ -457,6 +755,124 @@ flowchart TD
   S -->|"overlapping"| D["8D"]
 ```
 
+### Each ER step with a figure
+
+**Step 1, strong entity.** Each simple attribute becomes a column.
+
+```eer
+canvas 640 170
+keyoval a 60 40 ISBN
+oval b 160 30 Title
+oval c 255 40 Price
+rect B 160 120 BOOK
+line a B
+line b B
+line c B
+arrow 230,120 390,120
+rect T 500 120 BOOK / ISBN (PK), Title, Price
+```
+
+**Step 2, weak entity.** The key is owner key + partial key.
+
+```eer
+canvas 660 210
+rect B 70 60 BOOK
+wdia H 215 60 has
+wrect E 365 60 EDITION
+partoval e 320 140 Edition_no
+oval t 425 140 Type
+line B H 1
+dbl H E N
+line e E
+line t E
+arrow 440,60 500,60
+text 575 50 EDITION(
+text 575 68 ISBN, Edition_no, Type)
+text 330 195 Primary key = (ISBN, Edition_no); ISBN is also a foreign key to BOOK
+```
+
+**Step 3, 1:1 relationship.** Put the foreign key on the side with **total** participation.
+
+```eer
+canvas 640 140
+rect U 90 45 UNIVERSITY
+dia H 300 45 has
+rect R 510 45 RECTOR
+line U H 1
+dbl H R 1
+text 120 100 UNIVERSITY(Uname, Estd, Location)
+text 500 100 RECTOR(Rname, Age, Uname)
+text 320 128 Every rector has a university, so Uname in RECTOR is never NULL
+```
+
+**Step 4, 1:N relationship.** Put the foreign key on the **N side**.
+
+```eer
+canvas 640 140
+rect P 90 45 PUBLISHER
+dia H 300 45 publishes
+rect B 510 45 BOOK
+line P H 1
+line H B N
+text 90 100 PUBLISHER(Pid, Pname, City)
+text 500 100 BOOK(ISBN, Title, Price, Pid)
+text 320 128 One book has one publisher, so Pid fits in the BOOK row
+```
+
+**Step 5, M:N relationship.** Make a new table, and put the relationship's own attributes in it.
+
+```eer
+canvas 660 190
+rect A 90 90 AUTHOR
+dia R 310 90 reviews
+rect B 530 90 BOOK
+oval g 310 25 Rating
+line A R M
+line R B N
+line g R
+text 90 145 AUTHOR(Aid, Aname)
+text 530 145 BOOK(ISBN, Title)
+text 310 145 REVIEWS(Aid, ISBN, Rating)
+text 310 178 Primary key of REVIEWS = (Aid, ISBN)
+```
+
+**Step 6, multivalued attribute** (and composite attribute). Only the parts of a composite attribute become columns; a multivalued attribute gets its own table.
+
+```eer
+canvas 660 200
+rect A 160 110 AUTHOR
+keyoval i 50 50 Aid
+oval ad 170 45 Address
+oval d 290 25 District
+oval h 300 70 Home_town
+multoval e 60 170 Email
+line i A
+line ad A
+line ad d
+line ad h
+line e A
+arrow 240,115 370,115
+rect T1 510 60 AUTHOR / Aid (PK), District, Home_town
+rect T2 510 150 AUTHOR_EMAIL / Aid (FK), Email (PK = both)
+```
+
+**Step 7, n-ary relationship.** A new table holds the key of every participant.
+
+```eer
+canvas 660 220
+rect S 90 50 STUDENT
+dia E 320 50 enrolls
+rect U 550 50 UNIVERSITY
+rect C 320 140 COURSE
+line S E
+line E U
+line E C
+text 320 200 ENROLLS(Sid, Uname, Cid): a foreign key to each of the three tables
+```
+
+> [!FIX]
+> In the handwritten figure for composite and multivalued attributes the box is labelled "Book", but its attributes (Aid, Aname, Address, Email) belong to **AUTHOR**. Also, Aname is an ordinary attribute, so it needs no dashed underline.
+
 ### Step 8: specialization (superclass C, subclasses S1…Sm)
 
 | Option | Tables | Use when | Cost |
@@ -465,6 +881,19 @@ flowchart TD
 | **8B** | Only subclass tables, each with all C's attributes | **Total** (disjoint recommended) | Duplicates if overlapping |
 | **8C** | One table + **one type attribute** | **Disjoint** | Many NULLs |
 | **8D** | One table + **one Boolean flag per subclass** | **Overlapping** (also disjoint) | Many NULLs |
+
+**The three usual methods in one example.** STUDENT(Sid, Dept) has subclasses GRADUATE(Age) and UNDERGRADUATE(Class).
+
+| Method | Tables | Same as |
+|---|---|---|
+| **1. A table for every class** | STUDENT(Sid, Dept), GRADUATE(Sid, Age), UNDERGRADUATE(Sid, Class) | 8A |
+| **2. Subclass tables only** | GRADUATE(Sid, Dept, Age), UNDERGRADUATE(Sid, Dept, Class) | 8B |
+| **3. Superclass table only** | STUDENT(Sid, Dept, Age, Class, Type) | 8C |
+
+**Aggregation** is mapped by making a table for the outer relationship. It holds the key of the entity and the key of the inner relationship. See the ENQUIRY table in the Aggregation topic.
+
+> [!EXAM]
+> If the question says "EER to relational", first write the seven ER steps **in short**, then explain step 8 (specialization) and aggregation or union in detail.
 
 ### Step 9: union type
 
@@ -522,6 +951,37 @@ FROM employee e JOIN department d ON e.dno = d.dno
 GROUP BY d.dname HAVING COUNT(*) > 5;
 ```
 
+**Basic commands with syntax**
+
+| Command | Use | Syntax |
+|---|---|---|
+| CREATE | Make a table | `CREATE TABLE student(id INT PRIMARY KEY, name VARCHAR(30));` |
+| ALTER | Change its structure | `ALTER TABLE student ADD phone VARCHAR(15);` |
+| DROP | Delete the table with its data | `DROP TABLE student;` |
+| RENAME | Change its name | `ALTER TABLE student RENAME TO learner;` |
+| INSERT | Add a row | `INSERT INTO student VALUES (10, 'Maya', NULL);` |
+| UPDATE | Change rows | `UPDATE student SET name = 'Mina' WHERE id = 10;` |
+| DELETE | Remove rows | `DELETE FROM student WHERE id = 10;` |
+
+**Set operations and LIMIT.** Query A gives {Ram, Sita, Hari}; query B gives {Sita, Gita}. Both queries must return the same number of columns, of matching types.
+
+| Command | Result | Meaning |
+|---|---|---|
+| `A UNION B` | Ram, Sita, Hari, Gita | In either, **duplicates removed** |
+| `A UNION ALL B` | Ram, Sita, Hari, Sita, Gita | In either, **duplicates kept** |
+| `A INTERSECT B` | Sita | In both |
+| `A EXCEPT B` (Oracle: `MINUS`) | Ram, Hari | In A but not in B |
+| `A LIMIT 2` | the first two rows | Restricts the number of rows |
+
+```sql
+SELECT name FROM club_a
+UNION
+SELECT name FROM club_b;
+```
+
+> [!FIX]
+> UPDATE sets a **column** to a value: `UPDATE table SET column = value WHERE condition;`. The handwritten syntax writes "tuplename = attributename" and leaves out WHERE, which would change every row.
+
 | Advanced feature | What it does | Tiny example |
 |---|---|---|
 | **View** | Virtual table | `CREATE VIEW rich AS SELECT * FROM employee WHERE salary > 90000` |
@@ -576,6 +1036,29 @@ flowchart LR
 > Block size B = 1024 bytes, record size R = 100 bytes, r = 30,000 records.
 > Blocking factor **bfr = ⌊B/R⌋ = 10**; blocks **b = ⌈r/bfr⌉ = 3000**.
 
+```eer
+canvas 680 190
+area 15 15 150 150 Heap: any order
+text 90 60 42 | 7 | 31
+text 90 90 15 | 60 | 3
+text 90 120 28 | 11 | ...
+area 180 15 150 150 Sequential: sorted
+text 255 60 3 | 7 | 11
+text 255 90 15 | 28 | 31
+text 255 120 42 | 60 | ...
+area 345 15 150 150 Hash: h(k) = k mod 3
+text 420 60 0: 42, 15, 60, 3
+text 420 90 1: 7, 31, 28
+text 420 120 2: 11
+area 510 15 155 150 Clustered: related together
+text 588 60 Dept 1 Computer
+text 588 85 Mohan, Madan
+text 588 115 Dept 2 Maths
+text 588 140 Pratima
+```
+
+**Goal of every file structure:** to get the needed information with ==as few trips to the disk as possible==.
+
 > [!POINTS]
 > - **Block (page):** the smallest amount that is moved between disk and memory in one read.
 > - **Blocking factor (bfr):** how many records fit in one block.
@@ -584,6 +1067,7 @@ flowchart LR
 > - **Hashed file:** a function applied to the key gives the block address, so one record is found in about one access. It cannot help with ranges, because neighbouring keys go to unrelated blocks.
 > - **B-tree file:** records are kept in a balanced tree. Both single searches and ranges are good, but the tree must be maintained.
 > - **Primary and secondary organization:** *primary* decides where the records physically are, so a file has only one. *Secondary* is an additional index, and there can be many.
+> - **Clustered file organization:** related records of two or more tables are kept in the same block. *Example:* each department followed by its staff. It makes joins of those tables fast, but reading one table alone becomes slower, so it is used only for tables that are often joined.
 
 ## Hashing | must | 2081, 2080
 
@@ -651,6 +1135,25 @@ flowchart LR
 | Fast insert and delete | Static hashing wastes space or overflows |
 | Used in hash joins and sharding | Only helps searches on the **hash key** |
 
+**When a bucket overflows**
+
+```eer
+canvas 660 230
+text 160 20 Static hashing: the chain grows
+rect B0 80 70 Bucket 2 / 23, 9
+rect O1 230 70 Overflow / 16, 30
+rect O2 230 150 Overflow / 37
+arrow B0 O1
+arrow O1 O2
+text 490 20 Dynamic hashing: the bucket splits
+rect D0 410 110 Full bucket / 4, 12, 16
+rect N1 575 60 New bucket / 4, 12
+rect N2 575 160 New bucket / 16
+arrow D0 N1
+arrow D0 N2
+text 330 215 Static: address of a key never changes. Dynamic: buckets are added or removed with the data.
+```
+
 > [!POINTS]
 > - **Hash function:** a calculation that converts a key into a bucket number. A good one is quick and spreads keys evenly.
 > - **Bucket:** a place holding one or more records, usually one disk block or a few.
@@ -696,6 +1199,23 @@ flowchart LR
 
 > [!REMEMBER]
 > **Dense** = an entry for **every** record. **Sparse** = an entry for **some** (usually one per block). A file can have only one primary or clustering index, but many secondary ones.
+
+**Indexing and hashing compared**
+
+| Basis | Indexing | Hashing |
+|---|---|---|
+| How a record is found | Search a sorted index, then follow a pointer | **Calculate** the address with a hash function |
+| Extra structure | An index file is stored | No index needed for the hash key |
+| Exact-match search | A few block reads | About **one** block read |
+| Range search (10 to 50) | **Good** | Poor: every bucket must be checked |
+| Sorted output | Yes | No |
+| Growth of the file | B+ tree adjusts itself | Static hashing overflows; dynamic hashing adjusts |
+| Types | Primary, clustering, secondary, multilevel | Static, dynamic (extendible, linear) |
+
+> [!FIX]
+> - "Indexing does not work well for large databases" is wrong: indexes exist **because** databases are large. The real cost is extra space and slower updates.
+> - A **secondary index** is an index on a field by which the file is **not** sorted. An index over another index is a *multilevel* index.
+> - A **clustering index** is built on the non-key field by which the file **is** sorted. It is not defined by "two or more columns"; that is a *composite* index.
 
 > [!POINTS]
 > - **Primary index:** built on the key by which the file is physically sorted. One entry for each data block is enough, since the order tells you which block to open.

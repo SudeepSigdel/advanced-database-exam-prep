@@ -46,6 +46,17 @@ flowchart TD
 > [!REMEMBER]
 > **S-P-V-T-O-C-R**: Scan, Parse, Validate, Translate, Optimize, Code, Run.
 
+**The same steps under other names.** Some books list six steps. They describe the same journey.
+
+| Step | What happens |
+|---|---|
+| **1. Parsing and validation** | Grammar is checked |
+| **2. Semantic analysis** | Do these tables and columns exist? Do the types fit? |
+| **3. Query optimization** | Several plans are compared, using indexes, statistics and join methods |
+| **4. Plan generation** | The order of operations is fixed |
+| **5. Plan execution** | Disk, memory and CPU are used to run the plan |
+| **6. Result retrieval** | The rows are returned to the application |
+
 > [!POINTS]
 > - **Scanning:** the query text is divided into *tokens*: keywords, names, operators and constants.
 > - **Parsing:** the tokens are checked against SQL grammar. Writing `SELEC` fails here.
@@ -89,6 +100,18 @@ A query is split into **query blocks**, one per SELECT-FROM-WHERE (with GROUP BY
 | `FROM` two tables | × or ⋈ |
 | `GROUP BY` + aggregates | ℱ (aggregate) |
 
+**Which clause becomes which operator**
+
+```mermaid
+flowchart BT
+  F["FROM employee, works_on, project"] --> X["× Cartesian products"]
+  X --> S["σ all conditions, from WHERE"]
+  S --> P["π columns, from SELECT"]
+  P --> R["Result"]
+```
+
+Read it from the bottom: **FROM first, WHERE next, SELECT last**, although SELECT is written first in SQL.
+
 > [!POINTS]
 > - **Declarative language:** states the wanted result and leaves the method to the system (SQL).
 > - **Procedural expression:** gives operations in an order (relational algebra).
@@ -121,6 +144,12 @@ A query is split into **query blocks**, one per SELECT-FROM-WHERE (with GROUP BY
 | Product first, then select | σ(EMPLOYEE × DEPARTMENT) | **1,000,000** |
 | Select first, then join | EMPLOYEE ⋈ σ(DEPARTMENT) | 1 department joined with 10,000 employees |
 
+```mermaid
+flowchart LR
+  Q["Same query"] --> A["Plan A: product first"] --> A1["1,000,000 rows built"] --> R["Same answer"]
+  Q --> B["Plan B: select first"] --> B1["10,000 employees checked against 1 department"] --> R
+```
+
 > [!POINTS]
 > - **Query optimization, definition:** the process of choosing the most efficient execution plan among many equivalent ones. In practice the aim is a *reasonably good* plan, since checking all of them would take too long.
 > - **Less disk I/O:** reading blocks from disk is the slowest part, so reducing it gives the largest gain.
@@ -129,6 +158,10 @@ A query is split into **query blocks**, one per SELECT-FROM-WHERE (with GROUP BY
 > - **Higher throughput:** each query uses fewer resources, so the system serves more users.
 > - **Proper use of indexes and join methods:** the optimizer knows which exist and when they help.
 > - **Independence for the user:** a query need not be written in a clever way, and it can improve by itself when an index is added.
+> - **Better use of resources:** CPU, disk and network are used only for work that is necessary.
+> - **Lower cost:** less work means smaller hardware or lower cloud bills.
+> - **Scalability:** a good plan stays usable when the data grows, while a bad one becomes hopeless.
+> - **Support for complex queries:** with many joins, the number of possible orders is too large for a person to compare.
 
 ## Query trees and query graphs | must | 2081
 
@@ -174,6 +207,11 @@ flowchart LR
 > - **Canonical (initial) tree:** the first, unoptimized tree made straight from SQL: Cartesian products, then all selections, then the projection. It is correct but very slow, and it is where optimization starts.
 > - **Query graph, definition:** a graph with relations and constants as nodes, and selection and join conditions as edges.
 > - **Why the tree is preferred:** an optimizer must decide the order of operations, and a graph cannot show it.
+> **Why query trees are needed:**
+> - **Easy to understand:** the steps and the flow of data can be seen.
+> - **Basis for optimization:** the optimizer produces alternatives by moving nodes of the tree.
+> - **Fixes order and data flow:** each operation knows where its input comes from.
+> - **Plan caching:** a finished plan can be saved and used again for the same query with other values, so optimization is not repeated.
 
 ## Heuristic optimization | must | 2082, 2081, 2080
 
@@ -251,6 +289,41 @@ flowchart BT
 > [!TRAP]
 > Saying heuristic optimization uses cost estimates. It uses **rules only**.
 
+### A short worked example
+
+Find the name and marks of student 10 in subject 20.
+
+```sql
+SELECT stu_name, marks_obtained
+FROM student, marks
+WHERE student.stu_id = marks.stu_id
+  AND student.stu_id = 10 AND sub_id = 20;
+```
+
+**Before:** join everything, then filter.
+
+```mermaid
+flowchart BT
+  S[("STUDENT")] --> J["⋈ stu_id = stu_id"]
+  M[("MARKS")] --> J
+  J --> A["σ sub_id = 20"] --> B["σ stu_id = 10"] --> P["π stu_name, marks_obtained"]
+```
+
+**After:** filter and trim each table first, then join.
+
+```mermaid
+flowchart BT
+  S[("STUDENT")] --> S1["σ stu_id = 10"] --> S2["π stu_id, stu_name"] --> J["⋈ stu_id = stu_id"]
+  M[("MARKS")] --> M1["σ sub_id = 20"] --> M2["π stu_id, marks_obtained"] --> J
+  J --> P["π stu_name, marks_obtained"]
+```
+
+**Why it is better:** the join now receives **one** student and only the marks of one subject, not both complete tables.
+
+> [!FIX]
+> - The final handwritten tree joins on "stu_id = sub_id". A student number must never be compared with a subject number: write **student.stu_id = marks.stu_id**.
+> - The SQL there has no join condition, so it would pair the student with everybody's marks. Include `student.stu_id = marks.stu_id` in WHERE.
+
 > [!POINTS]
 > - **Heuristic optimization, definition:** improving a query tree by applying general rules that usually reduce the size of intermediate results.
 > - **Break up selections:** `σ a AND b` becomes two selections, so each can move to the table it concerns.
@@ -285,6 +358,29 @@ flowchart BT
 | Set operations | ∪ and ∩ are commutative and associative; − is **not** |
 | Product to join | σ c (R × S) ≡ R ⋈c S |
 
+**The most useful rule, drawn.** If the condition uses only R, move σ below the join.
+
+```mermaid
+flowchart LR
+  subgraph B["Before: σ c (R ⋈ S)"]
+    direction BT
+    R1[("R: 10,000 rows")] --> J1["⋈"]
+    S1[("S")] --> J1
+    J1 --> C1["σ c"]
+  end
+  subgraph A["After: σ c (R) ⋈ S"]
+    direction BT
+    R2[("R: 10,000 rows")] --> C2["σ c: 50 rows left"] --> J2["⋈"]
+    S2[("S")] --> J2
+  end
+  B -->|"same result, less work"| A
+```
+
+**Rules for ∪, ∩ and −:** R ∪ S ≡ S ∪ R and R ∩ S ≡ S ∩ R, but R − S **≢** S − R. *Example:* {1,2} − {2,3} = {1}, while {2,3} − {1,2} = {3}.
+
+> [!FIX]
+> The rule that exchanges σ and π is true **only if the condition uses the projected columns**. For π name (σ salary > 100 (R)) you cannot project first, because salary would already be gone. Add this condition whenever you write the rule.
+
 > [!POINTS]
 > - **Cascade of selections:** one selection with several AND conditions equals several selections in sequence. *Use:* splits a condition so that its parts can be pushed down.
 > - **Commuting selections:** the order of two filters does not matter, so the stronger can go first.
@@ -295,6 +391,54 @@ flowchart BT
 > - **Associative join:** three tables can be joined in any grouping, so the smallest result can be made first.
 > - **Product to join:** a product followed by a matching condition is a join.
 > - **Set difference:** R − S is not the same as S − R, so it cannot be exchanged.
+
+## Query optimization strategies: cost, heuristic, semantic | must
+
+> [!PLAIN] Three ways to make a query cheaper: count the cost, follow good habits, or use what you know about the data.
+
+> [!KEY]
+> The three strategies are ==cost-based== (compare estimated costs), ==heuristic== (apply general rules) and ==semantic== (use the constraints of the database).
+
+> [!WHY]
+> Think of buying a phone. You may compare the exact price in five shops (**cost-based**). You may follow a habit such as "the big market is usually cheaper" (**heuristic**). Or you may remember that you already have a warranty and need not buy at all (**semantic**). The first is careful but slow, the second quick but not always right, and the third uses a **fact** to avoid the work.
+
+```mermaid
+flowchart TD
+  Q["Query optimization"] --> C["Cost-based: which plan has the lowest estimate?"]
+  Q --> H["Heuristic: which rules shrink the data early?"]
+  Q --> S["Semantic: does a constraint make the query simpler?"]
+  C --> C1["Needs statistics"]
+  H --> H1["Needs transformation rules"]
+  S --> S1["Needs integrity constraints"]
+```
+
+**Semantic optimization by example**
+
+```sql
+SELECT e.lname, m.lname
+FROM employee e, employee m
+WHERE e.super_ssn = m.ssn AND e.salary > m.salary;
+```
+
+This asks for employees who earn more than their supervisor. Suppose the database has the constraint "no employee earns more than the direct supervisor". Then the answer **must be empty**, and the DBMS can return it ==without reading the table at all==.
+
+| Aspect | Heuristic | Cost-based |
+|---|---|---|
+| Approach | Predefined rules | Estimated cost of each plan |
+| Decision based on | General experience | Statistics |
+| Complexity | Simple to implement | More complex to implement and maintain |
+| Adapts to changed data | No | Yes, once statistics are updated |
+| Needs accurate statistics | No | **Yes** |
+| Overhead | Low | Higher |
+| Plans explored | Few | Many plans and join orders |
+
+> [!POINTS]
+> - **Cost-based optimization:** generates several plans, estimates each from statistics (number of records and blocks, distinct values, indexes) and takes the cheapest.
+> - **Heuristic optimization:** changes the query tree by rules that usually help: select early, project early, and do the most restrictive operations first.
+> - **Semantic optimization:** uses the constraints in the schema, such as unique keys and CHECK rules, to rewrite a query into a simpler one with the same answer.
+> - **What semantic optimization can do:** remove a join that is not needed, remove a condition that is always true, or find that the result is empty.
+> - **Limit of semantic optimization:** searching many constraints takes time, so it is worth doing only when they are few or easy to check.
+> - **In practice:** a DBMS combines them. Heuristics reduce the possibilities, and costs decide among those that remain.
 
 ## Choice of query execution plans | imp | 2079
 
@@ -332,6 +476,20 @@ flowchart TD
 | Right input is always a base table | Both inputs can be joins |
 | Good for pipelining and index joins | More options, more search effort |
 
+**How the choice is made**
+
+```mermaid
+flowchart LR
+  A["Query"] --> B["Generate equivalent plans"] --> C["Plan 1: cost 2010"]
+  B --> D["Plan 2: cost 4000"]
+  B --> E["Plan 3: cost 22000"]
+  C --> F["Choose the lowest: Plan 1"]
+  D --> F
+  E --> F
+```
+
+"Evaluation plan" and "execution plan" mean the same thing, so this answer also fits "How do you choose an evaluation plan?"
+
 > [!POINTS]
 > - **Execution plan, definition:** a query tree together with the access path for each table and the algorithm for each operation.
 > - **Access path:** how a table's rows are reached: by *full scan* (read everything) or by an *index*. An index is good for few rows; for most of the table a scan is quicker.
@@ -343,6 +501,7 @@ flowchart TD
 > - **Pipelining:** each row passes to the next operation as soon as it is produced, which saves disk writing.
 > - **Left-deep tree:** the right input of each join is always a stored table, so its index can be used and results can be pipelined.
 > - **Bushy tree:** both inputs may be results of joins. There are more possible plans, so it costs more to search them.
+> - **Factors that influence the choice:** table sizes and index statistics, the join conditions, the memory available, system settings, and whether the result must be sorted.
 
 ## Cost-based optimization | must | 2082
 
@@ -417,6 +576,28 @@ flowchart LR
 
 > [!REMEMBER]
 > Heuristic = "always wash vegetables before cutting". Cost-based = "check the traffic numbers before choosing a road". Real DBMSs use **both**.
+
+### Measuring cost in time: seeks and transfers
+
+Reading from a disk has two parts: moving to the right place (**seek**, with rotational delay) and reading the block (**transfer**).
+
+==Query cost = b × tT + S × tS==
+
+| Symbol | Meaning | Typical value |
+|---|---|---|
+| b | Number of blocks transferred | |
+| S | Number of seeks | |
+| tT | Time to transfer one block | 0.1 ms (4 KB block at 40 MB per second) |
+| tS | Time for one seek | 4 ms |
+
+> [!EXAMPLE]
+> A table has 400 blocks. Find one record by its key.
+> - **Full scan:** 1 seek + 400 transfers = 4 + 40 = **44 ms**.
+> - **Index with 3 levels:** 3 index blocks + 1 data block = 4 seeks + 4 transfers = 16 + 0.4 = **16.4 ms**.
+>
+> A seek costs as much as 40 transfers. This is why reading a **large part** of a table through an index, with one seek per record, can be slower than a full scan.
+
+CPU time is usually ignored in this formula because it is small compared with disk time.
 
 > [!POINTS]
 > - **Cost-based optimization, definition:** estimating the cost of different execution strategies with cost functions and choosing the one with the lowest estimate.

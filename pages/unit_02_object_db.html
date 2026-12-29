@@ -163,6 +163,72 @@ binding</strong></td>
 Polymorphism, Persistence are the five words an examiner looks for.</p>
 </div>
 
+<figure class="fig"><svg class="eer" viewBox="0 0 640 200" width="640" role="img" aria-label="EER diagram"><line x1="160" y1="55" x2="500" y2="100"/><path class="head" d="M336.9,78.4 L324.4,81.8 L325.7,71.9Z"/><line x1="160" y1="150" x2="500" y2="100"/><path class="head" d="M336.9,124.0 L325.8,130.7 L324.3,120.8Z"/><rect class="ent" x="39" y="26" width="242" height="58" rx="3"/><text x="160" y="51.0" class="b">Object-oriented programming</text><text x="160" y="68.0" class="sm">objects, classes, inheritance</text><rect class="ent" x="20" y="121" width="280" height="58" rx="3"/><text x="160" y="146.0" class="b">Database features</text><text x="160" y="163.0" class="sm">persistence, queries, transactions</text><rect class="ent" x="398" y="80" width="204" height="41" rx="3"/><text x="500" y="104.5" class="b">Object-oriented database</text></svg></figure>
+
+<p><strong>OODBMS and RDBMS compared</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>OODBMS</th>
+<th>RDBMS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data is stored as</td>
+<td>Objects</td>
+<td>Tables</td>
+</tr>
+<tr>
+<td>Kind of data</td>
+<td>Complex, nested, multimedia</td>
+<td>Mainly simple values</td>
+</tr>
+<tr>
+<td>Methods</td>
+<td>Stored with the data in the class</td>
+<td>Kept in programs or stored procedures</td>
+</tr>
+<tr>
+<td>Identity</td>
+<td>OID</td>
+<td>Primary key</td>
+</tr>
+<tr>
+<td>Relationships</td>
+<td>References</td>
+<td>Foreign keys and joins</td>
+</tr>
+<tr>
+<td>Query language</td>
+<td>OQL</td>
+<td>SQL</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Persistent object</th>
+<th>Transient object</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lives after the program ends</td>
+<td>Lives only while the program runs</td>
+</tr>
+<tr>
+<td>Its state is stored in the database</td>
+<td>Its state is only in memory</td>
+</tr>
+<tr>
+<td>Example: an Employee record</td>
+<td>Example: a temporary total</td>
+</tr>
+</tbody>
+</table></div>
 <div class="callout points"><span class="cl">Points to write, explained</span>
 
 <ul>
@@ -190,6 +256,27 @@ sets or lists.</li>
 program ends.</li>
 <li><strong>Versioning:</strong> several versions of the same object are
 kept, which is useful when designs change.</li>
+<li><strong>State of an object:</strong> the values of all its
+attributes at a given moment, like a snapshot. Changing the state does
+not change the object's identity.</li>
+<li><strong>Overriding:</strong> a subclass gives its own version of a
+method it inherited.</li>
+<li><strong>Extensibility:</strong> new data types, with their
+operations, can be added to the system.</li>
+<li><strong>Long-duration transactions:</strong> design work may last
+hours or days, and object databases provide support for it, such as by
+versions.</li>
+</ul>
+<p><strong>Disadvantages explained:</strong></p>
+<ul>
+<li><strong>No universally agreed model:</strong> products differ,
+though ODMG tried to give a standard.</li>
+<li><strong>Difficult for ordinary users:</strong> one must understand
+classes and references.</li>
+<li><strong>Less mature security and tools:</strong> many products
+offered weaker access control than relational systems.</li>
+<li><strong>Complex implementation:</strong> storing nested objects and
+their methods makes the DBMS itself complicated.</li>
 </ul>
 </div>
 </section><section class="topic must" id="type-constructors" data-sec="type-constructors"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081</span></div><h2>Type constructors</h2><div class="callout plain"><span class="cl">In plain words</span>
@@ -485,6 +572,9 @@ CREATE TABLE student OF StudentType UNDER person;
 SELECT p.name, p.address.city FROM person p WHERE p.address.city = &#39;Pokhara&#39;;</code></pre>
 <figure class="fig"><pre class="mermaid">classDiagram&#10;  class PersonType {&#10;    name&#10;    address&#10;  }&#10;  class StudentType {&#10;    major&#10;    marks&#10;  }&#10;  PersonType &lt;|-- StudentType : UNDER</pre></figure>
 
+<p><strong>Object ideas and their SQL form</strong></p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["Tuple or struct constructor"] --&gt; A1["ROW type"]&#10;  B["Set, list, bag"] --&gt; B1["ARRAY, MULTISET"]&#10;  C["Object identifier"] --&gt; C1["REF type"]&#10;  D["Encapsulation"] --&gt; D1["User-defined type with METHOD"]&#10;  E["Inheritance"] --&gt; E1["UNDER"]</pre></figure>
+
 <div class="callout points"><span class="cl">Points to write, explained</span>
 
 <ul>
@@ -598,6 +688,8 @@ business that needs SQL and reports, with some complex data.</p>
 <strong>evolution</strong>.</p>
 </div>
 
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  R["Relational DB: tables + SQL"] --&gt;|"add objects"| ORDB["ORDB: tables with object features"]&#10;  P["OO programming: classes + methods"] --&gt;|"add persistence and queries"| OODB["OODB: stored objects"]&#10;  ORDB --- X["Goal of both: store complex data"]&#10;  OODB --- X</pre></figure>
+
 <div class="callout points"><span class="cl">Points to write, explained</span>
 
 <ul>
@@ -619,6 +711,13 @@ and SQL skills could still be used; OODB remained in special
 fields.</li>
 <li><strong>When to choose:</strong> OODB for CAD, simulation and
 similar work; ORDB for business systems with some complex data.</li>
+<li><strong>Object-relational model, definition:</strong> a data model
+that combines relational tables with object ideas such as user-defined
+types, inheritance, collections and methods.</li>
+<li><strong>Do not confuse with ORM:</strong> in programming, ORM means
+<em>object-relational mapping</em>, a tool such as Hibernate that copies
+objects into ordinary tables. For the data model write
+<strong>ORDBMS</strong>.</li>
 </ul>
 </div>
 </section><section class="topic must" id="odmg-object-model" data-sec="odmg-object-model"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080, 2079</span></div><h2>ODMG object model</h2><div class="callout plain"><span class="cl">In plain words</span>
@@ -769,7 +868,18 @@ class, like a table's rows. Queries usually start here.</li>
 <li><strong>Key:</strong> one or more properties whose values are unique
 within the extent.</li>
 <li><strong>Factory object:</strong> an object used to create other
-objects.</li>
+objects. <strong>Advantages of the ODMG model:</strong></li>
+<li><strong>Speed of navigation:</strong> a related object is reached
+directly by its identifier.</li>
+<li><strong>Fits the programming language:</strong> the same classes are
+used in the program and the database, so there is no impedance
+mismatch.</li>
+<li><strong>Extensible:</strong> any structure can be defined as a new
+type.</li>
+<li><strong>Handles varied data:</strong> pictures, sound and other
+non-text data can be objects.</li>
+<li><strong>Portability:</strong> a program following the standard can,
+in principle, move between products.</li>
 </ul>
 </div>
 </section><section class="topic must" id="object-definition-language-odl" data-sec="object-definition-language-odl"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080</span></div><h2>Object Definition Language (ODL)</h2><div class="callout plain"><span class="cl">In plain words</span>
@@ -852,6 +962,36 @@ class Manager extends Employee ( extent all_managers )
 </tr>
 </tbody>
 </table></div>
+<p><strong>From diagram to ODL.</strong> One manager supervises many
+employees, and each employee has one manager.</p>
+<figure class="fig"><pre class="mermaid">classDiagram&#10;  class Manager {&#10;    id&#10;    name&#10;    phone&#10;  }&#10;  class Employee {&#10;    id&#10;    name&#10;    start_date&#10;  }&#10;  Manager "1" --&gt; "*" Employee : employees&#10;  Employee "*" --&gt; "1" Manager : manager</pre></figure>
+
+<pre class="cpp"><code>class Manager  ( extent managers  key id )
+{
+    attribute long   id;
+    attribute string name;
+    attribute string phone;
+    relationship set&lt;Employee&gt; employees  inverse Employee::manager;
+};
+class Employee ( extent staff  key id )
+{
+    attribute long   id;
+    attribute string name;
+    attribute date   start_date;
+    relationship Manager manager  inverse Manager::employees;
+};</code></pre>
+<p>General form: <code>attribute &lt;type&gt; &lt;name&gt;;</code> and
+<code>relationship &lt;type&gt; &lt;name&gt; inverse &lt;Class&gt;::&lt;name&gt;;</code></p>
+<div class="callout fix"><span class="cl">Correct this in the handwritten notes</span>
+
+<p>The handwritten example declares Manager and Employee as
+<code>interface</code>. In ODMG 3.0 an interface describes behaviour
+only and cannot have objects, so use
+<strong><code>class</code></strong>. The inverse names must also match
+exactly: <code>Employee::manager</code> and
+<code>Manager::employees</code>.</p>
+</div>
+
 <div class="callout points"><span class="cl">Points to write, explained</span>
 
 <ul>
@@ -1075,6 +1215,52 @@ COUNT(research_staff);</code></pre>
 </tr>
 </tbody>
 </table></div>
+<p><strong>How a path expression travels.</strong>
+<code>cs_department.chair.rank</code> starts at a named object and
+follows one link after another.</p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  N["Entry point: cs_department"] --&gt;|".chair"| P["Faculty object"] --&gt;|".rank"| V["'Professor'"]&#10;  N --&gt;|".has_faculty"| S["set of Faculty: an iterator is needed to go further"]</pre></figure>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>departments;</code></td>
+<td>The whole collection: <code>set&lt;Department&gt;</code></td>
+</tr>
+<tr>
+<td><code>cs_department;</code></td>
+<td>One named Department object</td>
+</tr>
+<tr>
+<td><code>cs_department.chair;</code></td>
+<td>The Faculty object that is the chair</td>
+</tr>
+<tr>
+<td><code>cs_department.chair.rank;</code></td>
+<td>A literal: the rank</td>
+</tr>
+<tr>
+<td><code>cs_department.has_faculty;</code></td>
+<td><code>set&lt;Faculty&gt;</code></td>
+</tr>
+<tr>
+<td><code>cs_department.has_faculty.rank;</code></td>
+<td><strong>Not allowed:</strong> has_faculty is a collection</td>
+</tr>
+</tbody>
+</table></div>
+<pre class="sql"><code>-- the correct way to go through a collection
+SELECT f.rank FROM f IN cs_department.has_faculty;
+
+-- departments in the college of Engineering
+SELECT d.dname FROM d IN departments WHERE d.college = &quot;Engineering&quot;;</code></pre>
+<p>So the simplest OQL query need not contain SELECT at all: a
+<strong>name alone</strong> is a complete query.</p>
 <div class="callout points"><span class="cl">Points to write, explained</span>
 
 <ul>
@@ -1170,6 +1356,34 @@ and queries database objects almost like ordinary ones.</p>
 <p>Java binding uses ordinary Java classes with persistence by
 reachability, plus <code>Database.open</code>, <code>bind</code>,
 <code>lookup</code>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Binding</th>
+<th>How it makes objects persistent</th>
+<th>Special point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C++</strong></td>
+<td>Classes become <em>persistence-capable</em> by inheriting from a
+library class (<code>d_Object</code>)</td>
+<td>Facilities to create, name, change and delete objects, and for
+transactions</td>
+</tr>
+<tr>
+<td><strong>Java</strong></td>
+<td>By reachability from a named object</td>
+<td>Follows normal Java style; the language itself is not changed</td>
+</tr>
+<tr>
+<td><strong>Smalltalk</strong></td>
+<td>By reachability</td>
+<td>Maps to Smalltalk's own collection classes, and can call OQL</td>
+</tr>
+</tbody>
+</table></div>
 <div class="callout points"><span class="cl">Points to write, explained</span>
 
 <ul>
@@ -1298,6 +1512,49 @@ an object can hold a set of values or references directly.</p>
 </table></div>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["1 Identify classes"] --&gt; B["2 Attributes"] --&gt; C["3 Relationships + inverses"] --&gt; D["4 Inheritance"] --&gt; E["5 Operations"] --&gt; F["6 Extents and keys"]</pre></figure>
 
+<p><strong>Conceptual design as a process</strong></p>
+<p>Conceptual design is the first stage of database design. Its aim is a
+model that is <mark>independent of the DBMS software and of physical
+details</mark>.</p>
+<figure class="fig"><pre class="mermaid">flowchart TD&#10;  A["1. Data analysis and requirements"] --&gt; B["2. Modelling and normalization"]&#10;  B --&gt; C["3. Data model verification"]&#10;  C --&gt;|"problems found"| B&#10;  C --&gt; D["4. Distributed design, if needed"]</pre></figure>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What is done</th>
+<th>Questions or tasks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Requirements</strong></td>
+<td>Find out what information is needed</td>
+<td><em>Needs:</em> what information? <em>Users:</em> who?
+<em>Sources:</em> from where? <em>Constitution:</em> from which data
+elements?</td>
+</tr>
+<tr>
+<td><strong>2. Modelling</strong></td>
+<td>Turn business rules into entities or classes</td>
+<td>Identify entities, relationships, attributes and keys; remove
+repetition; complete the diagram</td>
+</tr>
+<tr>
+<td><strong>3. Verification</strong></td>
+<td>Test the model against real needs</td>
+<td>Can it answer all user views? Can it support every insert, update,
+delete and select? Are security and constraints covered?</td>
+</tr>
+<tr>
+<td><strong>4. Distributed design</strong></td>
+<td>Decide whether parts are stored at several sites</td>
+<td>Which fragments go where? (Unit 4)</td>
+</tr>
+</tbody>
+</table></div>
+<p>For an <strong>object</strong> database, step 2 also asks which
+<strong>operations</strong> each class needs.</p>
 <div class="callout points"><span class="cl">Points to write, explained</span>
 
 <ul>

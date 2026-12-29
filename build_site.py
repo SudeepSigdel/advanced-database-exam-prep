@@ -36,16 +36,19 @@ EXTRA = [  # source, output name, title
 # ---------------- diagrams: tiny EER drawing language ----------------
 def eer_svg(src):
     """canvas W H | rect|wrect id x y Label / attr line | circ id x y d | dia id x y Label
-       line|dbl|sub a b [label] | area x y w h Label | text x y Label      (x,y = centre)"""
-    W, H, nodes, edges, areas, texts = 600, 300, {}, [], [], []
+       line|dbl|sub|arrow a b [label] | area x y w h Label | text x y Label      (x,y = centre)
+       oval|keyoval|partoval|multoval|dashoval id x y Label (attributes) | wdia (identifying) | isa id x y
+       venn inner|left|right|full x y Label | grid x y w h cols rows hlcols hlrows Label  (* = all, 1-based)"""
+    W, H, nodes, edges, areas, texts, extra = 600, 300, {}, [], [], [], []
     for ln in src.strip().splitlines():
         p = ln.split()
         if not p: continue
         k = p[0]
         if k == "canvas": W, H = int(p[1]), int(p[2])
-        elif k in ("rect", "wrect", "circ", "dia"):
+        elif k in ("rect", "wrect", "circ", "dia", "wdia", "isa") or k.endswith("oval"):
             nodes[p[1]] = (k, int(p[2]), int(p[3]), " ".join(p[4:]))
-        elif k in ("line", "dbl", "sub"): edges.append((k, p[1], p[2], " ".join(p[3:])))
+        elif k in ("venn", "grid"): extra.append(p)
+        elif k in ("line", "dbl", "sub", "arrow"): edges.append((k, p[1], p[2], " ".join(p[3:])))
         elif k == "area": areas.append((int(p[1]), int(p[2]), int(p[3]), int(p[4]), " ".join(p[5:])))
         elif k == "text": texts.append((int(p[1]), int(p[2]), " ".join(p[3:])))
     def pt(n):
@@ -69,6 +72,8 @@ def eer_svg(src):
         else:
             out.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}"/>')
         mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+        if kind == "arrow":          # arrow head in the middle, pointing from a to b
+            out.append(f'<path class="head" d="M{mx+ux*7:.1f},{my+uy*7:.1f} L{mx-ux*5+nx*5:.1f},{my-uy*5+ny*5:.1f} L{mx-ux*5-nx*5:.1f},{my-uy*5-ny*5:.1f}Z"/>')
         if kind == "sub":            # subset symbol, open side towards the superclass / circle
             def q(along, across): return f"{mx+ux*along+nx*across:.1f},{my+uy*along+ny*across:.1f}"
             out.append(f'<path class="subset" d="M{q(-8,-9)} L{q(0,-9)} C{q(12,-9)} {q(12,9)} {q(0,9)} L{q(-8,9)}"/>')
@@ -81,19 +86,44 @@ def eer_svg(src):
             out.append(f'<rect class="ent" x="{x-w/2:.0f}" y="{y-h/2:.0f}" width="{w:.0f}" height="{h}" rx="3"/>')
             if kind == "wrect":
                 out.append(f'<rect class="ent" x="{x-w/2+4:.0f}" y="{y-h/2+4:.0f}" width="{w-8:.0f}" height="{h-8}"/>')
+        elif kind.endswith("oval"):
+            rx, ry = max(30, len(label) * 3.9 + 13), 16
+            out.append(f'<ellipse class="attr{" dash" if kind == "dashoval" else ""}" cx="{x}" cy="{y}" rx="{rx:.0f}" ry="{ry}"/>')
+            if kind == "multoval": out.append(f'<ellipse class="attr" cx="{x}" cy="{y}" rx="{rx-5:.0f}" ry="{ry-4}"/>')
+            if kind in ("keyoval", "partoval"):
+                hw = len(label) * 3.4
+                out.append(f'<line x1="{x-hw:.0f}" y1="{y+8}" x2="{x+hw:.0f}" y2="{y+8}"{' stroke-dasharray="4 3"' if kind == "partoval" else ""}/>')
+            out.append(T(x, y + 4, label)); continue
+        elif kind == "isa":
+            out.append(f'<path class="op" d="M{x-34},{y-17} L{x+34},{y-17} L{x},{y+23}Z"/>'); out.append(T(x, y - 1, "ISA", "b")); continue
         elif kind == "circ":
             out.append(f'<circle class="op" cx="{x}" cy="{y}" r="15"/>')
         else:
             hw, hh = max(56, len(parts[0]) * 4.8 + 24), 26
             out.append(f'<path class="rel" d="M{x-hw},{y} L{x},{y-hh} L{x+hw},{y} L{x},{y+hh}Z"/>')
+            if kind == "wdia": out.append(f'<path class="rel" d="M{x-hw+11},{y} L{x},{y-hh+5} L{x+hw-11},{y} L{x},{y+hh-5}Z"/>')
         top = y - (len(parts) - 1) * 8.5 + 4.5
         for i, s in enumerate(parts):
             out.append(T(x, top + i * 17, s, "b" if i == 0 else "sm"))
+    for g in extra:
+        if g[0] == "venn":
+            m, x, y, lab = g[1], int(g[2]), int(g[3]), " ".join(g[4:])
+            for cx, on in ((x - 22, m in ("left", "full")), (x + 22, m in ("right", "full"))):
+                out.append(f'<circle class="{"vf" if on else "vo"}" cx="{cx}" cy="{y}" r="38"/>')
+            out.append(f'<path class="vf" d="M{x},{y-31} A38 38 0 0 1 {x},{y+31} A38 38 0 0 1 {x},{y-31}Z"/>')
+            out.append(f'<circle class="vl" cx="{x-22}" cy="{y}" r="38"/><circle class="vl" cx="{x+22}" cy="{y}" r="38"/>')
+            out.append(T(x - 40, y + 4, "R", "b") + T(x + 40, y + 4, "S", "b") + T(x, y + 58, lab, "sm"))
+        else:
+            x, y, w, h, c, n = map(int, g[1:7]); hit = lambda spec, i: spec == "*" or str(i) in spec.split(",")
+            for i in range(c):
+                for j in range(n):
+                    out.append(f'<rect class="{"vf" if hit(g[7], i+1) and hit(g[8], j+1) else "vo"} vl" x="{x+i*w/c:.1f}" y="{y+j*h/n:.1f}" width="{w/c:.1f}" height="{h/n:.1f}"/>')
+            out.append(T(x + w / 2, y + h + 17, " ".join(g[9:]), "sm"))
     for x, y, s in texts: out.append(T(x, y, s, "sm"))
     return "".join(out) + "</svg>"
 
 # ---------------- markdown -> html ----------------
-CALL = {"PLAIN": "In plain words", "WHY": "Understand it", "POINTS": "Points to write, explained", "KEY": "Exam definition", "EXAMPLE": "Example", "EXAM": "Exam tip", "TRAP": "Common mistake", "REMEMBER": "Remember"}
+CALL = {"PLAIN": "In plain words", "WHY": "Understand it", "POINTS": "Points to write, explained", "KEY": "Exam definition", "EXAMPLE": "Example", "EXAM": "Exam tip", "TRAP": "Common mistake", "FIX": "Correct this in the handwritten notes", "REMEMBER": "Remember"}
 
 def preprocess(src):
     lines, out, i, fence = src.splitlines(), [], 0, False

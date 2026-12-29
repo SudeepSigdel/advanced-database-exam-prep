@@ -77,6 +77,39 @@ FOR EACH ROW
 > [!TRAP]
 > Forgetting `NEW` and `OLD`, or using `OLD` in an INSERT trigger.
 
+**Example: fraud detection in a bank**
+
+```mermaid
+flowchart LR
+  E["Event: a withdrawal is inserted"] --> C{"Condition: amount > 1,000,000?"}
+  C -->|yes| A["Action: write an alert"]
+  A --> T["Fraud team blocks the account or calls the customer"]
+  C -->|no| N["Continue normally"]
+```
+
+```sql
+CREATE TRIGGER fraud_check
+AFTER INSERT ON transactions
+FOR EACH ROW
+WHEN (NEW.amount > 1000000)
+  INSERT INTO alerts(acc_no, amount, noted_at)
+  VALUES (NEW.acc_no, NEW.amount, CURRENT_TIMESTAMP);
+```
+
+(General SQL form. The exact syntax differs a little between products.)
+
+**Row-level and statement-level compared**
+
+| Aspect | Row level | Statement level |
+|---|---|---|
+| Written with | `FOR EACH ROW` | `FOR EACH STATEMENT`, or left out |
+| Runs | Once for **every affected row** | Once for the **whole statement** |
+| An UPDATE of 50 rows | 50 times | 1 time |
+| An UPDATE of 0 rows | Not at all | Still once |
+| Can see | OLD and NEW values of that row | The set of changed rows (transition tables) |
+| Suits | Checking or logging each row | Totals, security checks |
+| Speed | Slower for large changes | Faster |
+
 > [!POINTS]
 > - **Active database, definition:** a database that contains rules which run automatically when certain events occur.
 > - **Trigger:** the usual SQL form of an active rule.
@@ -90,6 +123,13 @@ FOR EACH ROW
 > - **OLD and NEW:** the row's values before and after the change.
 > - **Immediate, deferred and detached:** the condition is checked at once, at the end of the transaction, or in a separate transaction.
 > - **Termination problem:** triggers may activate each other for ever. *Example:* A updates table B, whose trigger updates A.
+> **Applications:** power-plant and production control, stock (inventory) control, share trading, network management, air traffic control, and medical or financial decision support.
+>
+> **Weaknesses:**
+> - **No good design method:** it is difficult to plan and analyse many rules together.
+> - **Lack of standard:** trigger syntax differs between products.
+> - **Few tools:** finding which trigger caused a change is hard.
+> - **Performance:** each change may start more work.
 
 ## Temporal databases | imp
 
@@ -140,6 +180,50 @@ flowchart LR
 
 **Uses:** HR, banking, medical and insurance records, audit. **Standards:** TSQL2, SQL:2011 temporal tables.
 
+**The three kinds of table, side by side**
+
+*Valid-time table:* when was it true in life?
+
+| Eno | Name | Salary | Valid start | Valid end |
+|---|---|---|---|---|
+| E1 | Rajesh | 12000 | 2079-03-28 | 2080-06-28 |
+| E2 | Dinesh | 15000 | 2079-02-20 | 2080-03-20 |
+| E2 | Dinesh | 20000 | 2080-03-21 | now |
+
+*Transaction-time table:* when did the database hold it?
+
+| Eno | Salary | Transaction start | Transaction end |
+|---|---|---|---|
+| E1 | 12000 | 2079-03-28 10:02:33 | until changed |
+
+*Bitemporal table:* both.
+
+| Eno | Salary | Valid start | Valid end | Trans. start | Trans. end |
+|---|---|---|---|---|---|
+| E2 | 15000 | 2078-12-15 | now | 2079-01-05 11:00 | 2080-04-02 09:30 |
+| E2 | 15000 | 2078-12-15 | 2080-03-20 | 2080-04-02 09:30 | until changed |
+| E2 | 20000 | 2080-03-21 | now | 2080-04-02 09:30 | until changed |
+
+**Read it like a story.** Dinesh's raise was valid from 2080-03-21 but was typed in on 2080-04-02. The first row is not deleted: it shows what the database **believed** until then.
+
+```eer
+canvas 660 150
+line 60,50 620,50
+line 380,42 380,58
+text 220 35 15000 is true
+text 380 80 2080-03-21: raise begins (valid time)
+text 480 35 20000 is true
+line 60,120 620,120
+line 440,112 440,128
+text 250 110 database still says 15000
+text 540 110 database says 20000
+text 440 145 2080-04-02: raise is entered (transaction time)
+```
+
+> [!FIX]
+> - In the handwritten valid-time table, Dinesh is E2 in one row and E3 in the next. The **same person keeps the same Employee_no**; only the salary and dates change.
+> - A bitemporal row needs a transaction **start and end** time, not a single transaction time.
+
 > [!POINTS]
 > - **Temporal database, definition:** a database that stores time-related information and supports queries about past, present and future states.
 > - **Valid time:** the period when a fact is true in the real world. A user gives it, and may correct it.
@@ -153,6 +237,13 @@ flowchart LR
 > - **Chronon:** the smallest time unit the system uses, such as a day or a second (its *granularity*).
 > - **Coalescing:** joining neighbouring rows with equal values into one longer period.
 > - **Time series:** values recorded at particular regular times, such as daily share prices.
+> - **Rollback of a transaction-time database:** you can ask to see the database exactly as it was at a past moment. Valid time alone cannot do this, because its history may have been corrected.
+>
+> **Applications explained:**
+> - **Finance:** history of share prices.
+> - **Reservation systems:** when a room or seat is occupied.
+> - **Personnel:** history of salary and position.
+> - **Banking:** history of debits, credits and loans.
 
 ## Spatial databases | must | 2082, 2081, 2079
 
@@ -219,6 +310,23 @@ flowchart TD
   B --> b2["obj 4"]
 ```
 
+**An R-tree on the map**
+
+```eer
+canvas 640 230
+area 20 20 280 190 MBR A
+area 340 20 280 190 MBR B
+rect h1 90 80 Hospital 1
+rect h2 215 160 Hospital 2
+rect h3 420 85 Hospital 3
+rect h4 540 165 Hospital 4
+text 320 222 A query about the left side checks only A and skips B completely
+```
+
+| Spatial data | Non-spatial data |
+|---|---|
+| Position and shape of rivers, farms, roads; weather maps; medical images | Names, phone numbers, emails |
+
 > [!POINTS]
 > - **Spatial database, definition:** a database optimised to store and query data about objects in space.
 > - **Point, line and polygon:** a location with no size, a path with length, and an area with a boundary.
@@ -233,6 +341,11 @@ flowchart TD
 > - **Minimum bounding rectangle (MBR):** the smallest upright rectangle that contains a shape. It is quick to compare, and the exact shape is checked only for those that remain.
 > - **Quadtree:** divides an area into four equal parts, again and again where there are many objects.
 > - **Applications:** maps and navigation, city planning, disaster management, delivery services.
+> **Why it is better than separate map files:**
+> - **Large data in linked tables:** maps and facts are stored together and stay consistent.
+> - **Rules on data entry:** wrong or inconsistent shapes can be refused.
+> - **Growth and copies:** it can grow, and can be backed up or replicated like any other database.
+> - **3D objects:** some systems also store solids such as buildings.
 
 ## Multimedia databases | imp | 2081
 
@@ -269,6 +382,21 @@ flowchart LR
 **Two ways to retrieve:** by **metadata** (tags, date) or by **content** (content-based retrieval).
 **Uses:** medical imaging, digital libraries, video on demand, surveillance, e-commerce.
 
+**What is stored for each media item**
+
+```eer
+canvas 660 230
+rect M 330 115 Song: folk.mp3
+rect A 110 50 Media data / the sound itself
+rect B 550 50 Media format data / MP3, 44.1 kHz, 128 kbps
+rect C 110 180 Media keyword data / Pokhara, 2079, singer
+rect D 550 180 Media feature data / tempo, pitch, loudness
+line A M
+line B M
+line C M
+line D M
+```
+
 > [!POINTS]
 > - **Multimedia database, definition:** a database that stores, manages and retrieves different media, such as text, images, audio and video.
 > - **Metadata-based retrieval:** searching by descriptions added to the media, such as title, date or tags. Simple, but somebody must write them, and people describe things differently.
@@ -280,6 +408,17 @@ flowchart LR
 > - **Synchronization:** keeping sound and picture together while playing.
 > - **Quality of service:** delivering data steadily enough for smooth playing.
 > - **Applications:** medical images, news archives, video on demand, security cameras and online teaching.
+> **Four kinds of content:**
+> - **Media data:** the actual image, sound or video.
+> - **Media format data:** how it was made and stored, such as resolution, sampling rate and encoding.
+> - **Media keyword data:** descriptions about its making, such as place, date and person.
+> - **Media feature data:** facts taken from the content itself, such as colours, textures and shapes. Content-based search uses this.
+>
+> **Challenges:**
+> - **Design:** there is no complete method for conceptual, logical and physical design of media.
+> - **Storage:** files are huge, so compression and special layouts are needed.
+> - **Performance:** playing and searching need much processing power and bandwidth.
+> - **Queries and retrieval:** it is hard to say in words what a picture should look like, and matches are only approximate.
 
 ## Deductive databases | must | 2082, 2079
 
@@ -336,6 +475,39 @@ flowchart LR
 | Classic SQL has no recursion | **Recursion** is natural |
 
 **Uses:** expert systems, bill of materials, access control, family trees.
+
+**Second example: supervisors.** This one is easy to draw in the exam.
+
+```mermaid
+flowchart TD
+  James --> Franklin
+  James --> Jenny
+  Franklin --> Rajesh
+  Franklin --> Roshan
+  Jenny --> Dinesh
+```
+
+```prolog
+supervise(franklin, rajesh).    supervise(franklin, roshan).
+supervise(james, franklin).     supervise(james, jenny).
+supervise(jenny, dinesh).
+
+superior(X, Y)    :- supervise(X, Y).
+superior(X, Y)    :- supervise(X, Z), superior(Z, Y).
+subordinate(X, Y) :- superior(Y, X).
+
+?- superior(james, rajesh).      % yes
+?- subordinate(X, james).        % franklin, jenny, rajesh, roshan, dinesh
+```
+
+> [!EXAMPLE]
+> **How `superior(james, rajesh)` is proved:**
+> 1. Rule 1 needs supervise(james, rajesh). There is no such fact.
+> 2. Rule 2 needs supervise(james, Z) and superior(Z, rajesh). Take Z = franklin, because supervise(james, franklin) is a fact.
+> 3. Now superior(franklin, rajesh) is needed. Rule 1 gives it, because supervise(franklin, rajesh) is a fact.
+> 4. So the answer is **yes**.
+
+**Formula to remember:** ==database + inference = deductive database==. A fact looks like a row without column names, and a rule is like a view: a *virtual relation*.
 
 > [!POINTS]
 > - **Deductive database, definition:** a database system that can derive new facts from stored facts by means of rules. It joins logic programming with databases.
@@ -399,6 +571,16 @@ flowchart LR
 
 > [!EXAMPLE]
 > 100 relevant documents exist, 80 are retrieved, 60 of those are relevant. P = 60/80 = **0.75**, R = 60/100 = **0.60**, F = **0.67**.
+
+| More differences | Information retrieval | Data retrieval |
+|---|---|---|
+| Works on | Documents, mainly text | Records in a DBMS |
+| Finds | Information **about a subject** | Data that **satisfies the query** |
+| Structure and meaning | Loose; words can be ambiguous | Well defined |
+| Matching | Approximate, best match | Exact match |
+| Order of results | By **relevance** | None, unless ORDER BY is used |
+| Nature of the model | Mostly probabilistic | Deterministic |
+| A small error | Is tolerated | Makes the answer wrong |
 
 > [!POINTS]
 > - **Information retrieval, definition:** finding documents in a large collection of unstructured text that satisfy a user's information need.

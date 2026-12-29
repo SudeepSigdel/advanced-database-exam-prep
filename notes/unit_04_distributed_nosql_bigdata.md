@@ -45,6 +45,26 @@ flowchart TD
 > [!REMEMBER]
 > Benefits = **"RAPS-L"**: Reliability, Availability, Performance, Scalability, Local autonomy.
 
+**Centralized and distributed compared**
+
+```mermaid
+flowchart LR
+  subgraph C["Centralized"]
+    U1["User"] --> D[("One database")]
+    U2["User"] --> D
+  end
+  subgraph T["Distributed"]
+    V1["User"] --> E1[("Site 1")]
+    V2["User"] --> E2[("Site 2")]
+    E1 <-->|"network"| E2
+  end
+```
+
+| Two mechanisms | What it does | Gives |
+|---|---|---|
+| **Data distribution** | Divides the data among sites (horizontal or vertical partitions) | Performance, scalability |
+| **Data replication** | Keeps copies at several sites | Availability, fault tolerance |
+
 > [!POINTS]
 > - **Distributed database (DDB):** several logically related databases placed at different sites of a network. "Logically related" matters: unconnected files on many computers are not a DDB.
 > - **Distributed DBMS:** the software that manages them and makes them appear as one database.
@@ -61,6 +81,10 @@ flowchart TD
 > - **Two-phase commit:** a transaction over several sites must commit everywhere or nowhere. First all sites are asked whether they are ready (*prepare*), then all are told to commit or abort.
 > - **Security:** more sites and network links must be protected.
 > - **Cost:** more equipment, software and skilled staff.
+> - **Fits the organization (advantage):** a company with branches is already distributed, so its data can be too.
+> - **Modular growth (advantage):** a new site is added without disturbing the others.
+> - **Lack of standards (disadvantage):** there are no complete common tools for converting a centralized database into a distributed one.
+> - **Lack of experience (disadvantage):** fewer people know how to design and run such systems.
 
 ## Types of distributed database systems | basic
 
@@ -94,6 +118,10 @@ flowchart TD
 > - **Federated database:** independent databases that agree on a global view of the part they share. Local users continue as before.
 > - **Multidatabase system:** has no permanent global schema; the application builds a combined view when needed.
 > - **Why heterogeneity is difficult:** systems differ in data model, query language, constraints and **semantics**. *Example:* "salary" may be monthly in one and yearly in another.
+> - **Autonomous homogeneous system:** all sites use the same DBMS, but each works independently, and they exchange updates by messages.
+> - **Non-autonomous homogeneous system:** a central (master) DBMS coordinates access and updates at all sites.
+> - **Middleware:** software between different DBMSs that translates queries and data. Heterogeneous systems need it.
+> - **Un-federated system:** the databases are reached only through one central coordinating module, so they are not independent.
 
 ## Transparency | must | 2082, 2080
 
@@ -201,6 +229,27 @@ flowchart TD
 > [!TRAP]
 > Leaving the **primary key** out of a vertical fragment. Then the table cannot be rebuilt.
 
+**The three kinds as pictures.** The coloured part is one fragment.
+
+```eer
+canvas 660 180
+grid 20 20 180 110 4 4 * 1,2 Horizontal: some rows
+grid 240 20 180 110 4 4 1,2 * Vertical: some columns
+grid 460 20 180 110 4 4 1,2 1,2 Hybrid: some of both
+text 330 170 Column 1 is the primary key; it is repeated in every vertical fragment
+```
+
+**Another example of each**
+
+| Kind | Table | Fragments |
+|---|---|---|
+| Horizontal | EMPLOYEE(Eid, Name, Dept, Salary) | F1: Eid 1 to 100; F2: Eid 101 to 200 |
+| Vertical | PRODUCT(Pid, Pname, Category, Price, Stock) | F1: **Pid**, Pname; F2: **Pid**, Category, Price, Stock |
+| Hybrid | SALES(Sid, Pid, Cid, Date, Qty, Total) | First by rows: Sid 1 to 500 and 501 to 1000. Then each by columns: (**Sid**, Pid, Cid) and (**Sid**, Date, Qty, Total) |
+
+> [!FIX]
+> In the handwritten vertical and hybrid examples, Fragment 2 has **no primary key** ("Category, Price, Stock" and "Sale Date, Quantity, Total Amount"). Those rows could never be matched with Fragment 1 again. Always repeat the key: **Product ID** and **Sale ID**.
+
 > [!POINTS]
 > - **Fragmentation, definition:** dividing a relation into smaller logical units, called fragments, which can be stored at different sites.
 > - **Horizontal fragmentation:** each fragment is a group of rows chosen by a condition. *Example:* employees of department 5.
@@ -259,6 +308,31 @@ The **replication schema** describes which fragments are copied; the **allocatio
 > [!REMEMBER]
 > **Read-heavy → replicate more. Update-heavy → replicate less.**
 
+**Four strategies for placing data**
+
+```eer
+canvas 680 230
+area 10 15 155 180 Centralized
+rect a 88 110 Site 1 / A B C
+area 180 15 155 180 Fragmented
+rect b 258 75 Site 1 / A
+rect c 258 150 Site 2 / B C
+area 350 15 155 180 Complete replication
+rect d 428 75 Site 1 / A B C
+rect e 428 150 Site 2 / A B C
+area 520 15 150 180 Selective replication
+rect f 595 75 Site 1 / A B
+rect g 595 150 Site 2 / B C
+text 340 218 A, B and C are fragments of the database
+```
+
+| Strategy | Meaning | Reliability | Storage | Update cost |
+|---|---|---|---|---|
+| **Centralized** | One database at one site; users connect over the network | Lowest | Lowest | Low |
+| **Fragmented (partitioned)** | Separate fragments, each at one site | Low for each fragment | Lowest | Low |
+| **Complete replication** | A full copy at every site | Highest | Highest | Highest |
+| **Selective replication** | A mixture: some fragments copied, some not | High where needed | Medium | Medium |
+
 > [!POINTS]
 > - **Replication, definition:** storing copies of the same fragment at more than one site.
 > - **Full replication:** the whole database is at every site. Reading is fastest and the system survives most failures, but each update must reach every site.
@@ -269,6 +343,19 @@ The **replication schema** describes which fragments are copied; the **allocatio
 > - **Allocation, definition:** assigning each fragment, or each copy, to a site.
 > - **Aim of allocation:** the lowest total cost of access and communication, with the needed performance and availability.
 > - **How to decide:** put data where it is used most, copy what is mainly read, and keep few copies of what often changes.
+> **Purpose of replication:** system availability, better performance and scalability.
+>
+> **Advantages of replication:**
+> - **Reliability:** if one copy is lost, another is used.
+> - **Quick response:** each user reads the nearest copy.
+> - **Less network traffic:** reads are done locally.
+> - **Simpler read transactions:** a query need not collect data from many sites.
+>
+> **Disadvantages and challenges:**
+> - **More storage:** each copy takes space.
+> - **Update propagation:** every change must be sent to every copy.
+> - **Risk of inconsistency:** copies may differ until the update arrives.
+> - **Placement:** deciding where the copies should be is itself a difficult problem.
 
 ## Distributed database architectures | must | 2082, 2081
 
@@ -344,6 +431,18 @@ flowchart BT
 | Peer-to-peer | Equal sites, one global schema | Medium |
 | Federated | Independent databases share part | High |
 
+**Three dimensions used to classify architectures**
+
+| Dimension | Question it answers | Range |
+|---|---|---|
+| **Distribution** | How is the data spread? | One site → client-server → peer-to-peer |
+| **Autonomy** | How independent is each DBMS? | Tightly controlled → independent |
+| **Heterogeneity** | How different are the systems? | Identical → different models and languages |
+
+**What the short names mean:** EV or ES = external view (what a user sees); **GCS** = global conceptual schema (the whole logical database); **LCS** = local conceptual schema (logical data at one site); **LIS** = local internal schema (how it is physically stored there).
+
+**Connections in the three-tier figure:** client and application server talk by **HTTP**; application server and database server talk by **ODBC, JDBC or SQL/CLI**.
+
 > [!POINTS]
 > - **Shared memory:** all processors use the same memory and disks. Communication is quick, but the shared memory becomes crowded, so few processors can be added.
 > - **Shared disk:** each processor has its own memory, but all use the same disks. If one processor fails, another can take over.
@@ -402,6 +501,26 @@ flowchart LR
 
 > [!TRAP]
 > "NoSQL means no SQL." It means **Not Only SQL**.
+
+**How data is scaled and copied**
+
+```mermaid
+flowchart TD
+  A["Application"] --> R{"Which shard? hash of the key"}
+  R --> S1["Shard 1: keys A to H"]
+  R --> S2["Shard 2: keys I to Z"]
+  S1 --> C1["Replica of shard 1"]
+  S2 --> C2["Replica of shard 2"]
+```
+
+| More differences | RDBMS | NoSQL |
+|---|---|---|
+| Data format | Structured, in tables | Structured, semi-structured or unstructured |
+| Tools and experience | Mature, many tools | Newer, fewer common tools |
+| Examples | Oracle, MySQL, SQL Server, PostgreSQL | MongoDB, Redis, HBase, Neo4j |
+
+> [!FIX]
+> "Multiple tables cannot be joined in NoSQL" and "documents cannot be stored in an RDBMS" are too strong today. Write: NoSQL systems **usually avoid** joins, and documents **do not fit naturally** in tables, although many RDBMSs now have a JSON type.
 
 > [!POINTS]
 > - **NoSQL, definition:** a family of non-relational databases for large, distributed data with flexible structure.
@@ -463,6 +582,9 @@ flowchart LR
 > [!EXAM]
 > Add one line: ==since network partitions cannot be avoided, the real choice is C or A during a partition==. Also note that CAP's "consistency" means replica consistency, not ACID's C.
 
+> [!FIX]
+> The handwritten notes give Apache Cassandra as a **CP** example. Cassandra is normally classified as **AP** (like DynamoDB and Riak), though its consistency can be tuned. For CP write **MongoDB or HBase**.
+
 > [!POINTS]
 > - **CAP theorem, definition:** a distributed system with replicated data cannot guarantee consistency, availability and partition tolerance at the same time. Proposed by Eric Brewer.
 > - **Consistency:** all nodes give the same, most recent value.
@@ -515,6 +637,39 @@ flowchart LR
 | row key `E1` | name=Ram, city=KTM | title=DBA |
 | row key `E2` | name=Sita | title=Dev, grade=7 |
 
+**The same employee in four models**
+
+```eer
+canvas 680 200
+area 10 15 155 165 Document
+text 88 60 { name: Ram,
+text 88 82 city: KTM,
+text 88 104 skills: [SQL, C] }
+area 180 15 155 165 Key-value
+text 258 60 E1
+text 258 82 points to
+text 258 104 one unread value
+area 350 15 155 165 Column family
+text 428 60 row key E1
+text 428 85 info: name, city
+text 428 110 job: title, grade
+area 520 15 150 165 Graph
+oval r 565 70 Ram
+oval s 628 145 Sita
+line r s
+text 570 118 FRIEND
+```
+
+| Type | Products and what they are known for |
+|---|---|
+| **Document** | **MongoDB:** stores BSON (binary JSON). **CouchDB:** JSON over HTTP. **Couchbase:** joins key-value and document ideas |
+| **Key-value** | **Redis:** in memory, very fast. **Riak:** high availability. **DynamoDB:** managed service of AWS |
+| **Column family** | **Bigtable, HBase, Cassandra:** huge, write-heavy data |
+| **Graph** | **Neo4j:** the best known. **Amazon Neptune:** managed by AWS. **JanusGraph:** distributed. **OrientDB:** several models in one |
+
+> [!FIX]
+> ClickHouse, Druid and Vertica are **columnar analytics databases**: they store each column together to make reports fast. The syllabus type "column-based NoSQL" means **column-family** stores, so give **HBase, Cassandra or Bigtable** as examples.
+
 > [!POINTS]
 > - **Document store:** each item is a self-describing document, usually JSON, that may contain nested lists and objects. Documents in a *collection* may differ. You can search by any field. *Example:* MongoDB, for product catalogues.
 > - **Key-value store:** each value is found by its unique key, like a locker number. The system usually does not look inside the value. It is the simplest and fastest. *Examples:* Redis and DynamoDB, for sessions and carts.
@@ -559,6 +714,8 @@ flowchart TD
 > - **Value:** the useful result. Without it, storing the data is only a cost.
 > - **Applications:** recommendations, fraud detection, health research, traffic control and marketing.
 > - **Challenges:** storage, processing time, cleaning, privacy and a shortage of skilled people.
+> - **Benefits:** decisions based on data, better processes, discovery of unusual events (*anomalies*) and an advantage over competitors.
+> - **Special tools:** Hadoop for batch work, Spark for fast in-memory work, and NoSQL databases for storage.
 
 ## MapReduce | must | 2081
 
@@ -665,6 +822,18 @@ flowchart TD
 
 > [!REMEMBER]
 > **Store = HDFS, Manage = YARN, Compute = MapReduce.**
+
+**The three layers**
+
+```mermaid
+flowchart BT
+  H["HDFS: stores blocks on many machines"] --> Y["YARN: shares CPU and memory among jobs"]
+  Y --> M["MapReduce, Spark: process the data"]
+  M --> T["Hive, Pig: easier languages on top"]
+```
+
+> [!TRAP]
+> Older notes name only two core components, HDFS and MapReduce. Since **Hadoop 2**, resource management has been separated into **YARN**, so mention all three.
 
 > [!POINTS]
 > - **Hadoop, definition:** an open-source framework for storing and processing very large data on clusters of ordinary computers.

@@ -119,6 +119,31 @@ security risk, harder concurrency control, recovery and commit
 Performance, Scalability, Local autonomy.</p>
 </div>
 
+<p><strong>Centralized and distributed compared</strong></p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  subgraph C["Centralized"]&#10;    U1["User"] --&gt; D[("One database")]&#10;    U2["User"] --&gt; D&#10;  end&#10;  subgraph T["Distributed"]&#10;    V1["User"] --&gt; E1[("Site 1")]&#10;    V2["User"] --&gt; E2[("Site 2")]&#10;    E1 &lt;--&gt;|"network"| E2&#10;  end</pre></figure>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Two mechanisms</th>
+<th>What it does</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data distribution</strong></td>
+<td>Divides the data among sites (horizontal or vertical
+partitions)</td>
+<td>Performance, scalability</td>
+</tr>
+<tr>
+<td><strong>Data replication</strong></td>
+<td>Keeps copies at several sites</td>
+<td>Availability, fault tolerance</td>
+</tr>
+</tbody>
+</table></div>
 <div class="callout points"><span class="cl">Points to write, explained</span>
 
 <ul>
@@ -155,6 +180,15 @@ abort.</li>
 protected.</li>
 <li><strong>Cost:</strong> more equipment, software and skilled
 staff.</li>
+<li><strong>Fits the organization (advantage):</strong> a company with
+branches is already distributed, so its data can be too.</li>
+<li><strong>Modular growth (advantage):</strong> a new site is added
+without disturbing the others.</li>
+<li><strong>Lack of standards (disadvantage):</strong> there are no
+complete common tools for converting a centralized database into a
+distributed one.</li>
+<li><strong>Lack of experience (disadvantage):</strong> fewer people
+know how to design and run such systems.</li>
 </ul>
 </div>
 </section><section class="topic basic" id="types-of-distributed-database-systems" data-sec="types-of-distributed-database-systems"><div class="tags"><span class="pri p1">Basics</span></div><h2>Types of distributed database systems</h2><div class="callout plain"><span class="cl">In plain words</span>
@@ -237,6 +271,16 @@ schema; the application builds a combined view when needed.</li>
 data model, query language, constraints and <strong>semantics</strong>.
 <em>Example:</em> "salary" may be monthly in one and yearly in
 another.</li>
+<li><strong>Autonomous homogeneous system:</strong> all sites use the
+same DBMS, but each works independently, and they exchange updates by
+messages.</li>
+<li><strong>Non-autonomous homogeneous system:</strong> a central
+(master) DBMS coordinates access and updates at all sites.</li>
+<li><strong>Middleware:</strong> software between different DBMSs that
+translates queries and data. Heterogeneous systems need it.</li>
+<li><strong>Un-federated system:</strong> the databases are reached only
+through one central coordinating module, so they are not
+independent.</li>
 </ul>
 </div>
 </section><section class="topic must" id="transparency" data-sec="transparency"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2080</span></div><h2>Transparency</h2><div class="callout plain"><span class="cl">In plain words</span>
@@ -507,6 +551,49 @@ on Ssn.</p>
 Then the table cannot be rebuilt.</p>
 </div>
 
+<p><strong>The three kinds as pictures.</strong> The coloured part is
+one fragment.</p>
+<figure class="fig"><svg class="eer" viewBox="0 0 660 180" width="660" role="img" aria-label="EER diagram"><rect class="vf vl" x="20.0" y="20.0" width="45.0" height="27.5"/><rect class="vf vl" x="20.0" y="47.5" width="45.0" height="27.5"/><rect class="vo vl" x="20.0" y="75.0" width="45.0" height="27.5"/><rect class="vo vl" x="20.0" y="102.5" width="45.0" height="27.5"/><rect class="vf vl" x="65.0" y="20.0" width="45.0" height="27.5"/><rect class="vf vl" x="65.0" y="47.5" width="45.0" height="27.5"/><rect class="vo vl" x="65.0" y="75.0" width="45.0" height="27.5"/><rect class="vo vl" x="65.0" y="102.5" width="45.0" height="27.5"/><rect class="vf vl" x="110.0" y="20.0" width="45.0" height="27.5"/><rect class="vf vl" x="110.0" y="47.5" width="45.0" height="27.5"/><rect class="vo vl" x="110.0" y="75.0" width="45.0" height="27.5"/><rect class="vo vl" x="110.0" y="102.5" width="45.0" height="27.5"/><rect class="vf vl" x="155.0" y="20.0" width="45.0" height="27.5"/><rect class="vf vl" x="155.0" y="47.5" width="45.0" height="27.5"/><rect class="vo vl" x="155.0" y="75.0" width="45.0" height="27.5"/><rect class="vo vl" x="155.0" y="102.5" width="45.0" height="27.5"/><text x="110.0" y="147" class="sm">Horizontal: some rows</text><rect class="vf vl" x="240.0" y="20.0" width="45.0" height="27.5"/><rect class="vf vl" x="240.0" y="47.5" width="45.0" height="27.5"/><rect class="vf vl" x="240.0" y="75.0" width="45.0" height="27.5"/><rect class="vf vl" x="240.0" y="102.5" width="45.0" height="27.5"/><rect class="vf vl" x="285.0" y="20.0" width="45.0" height="27.5"/><rect class="vf vl" x="285.0" y="47.5" width="45.0" height="27.5"/><rect class="vf vl" x="285.0" y="75.0" width="45.0" height="27.5"/><rect class="vf vl" x="285.0" y="102.5" width="45.0" height="27.5"/><rect class="vo vl" x="330.0" y="20.0" width="45.0" height="27.5"/><rect class="vo vl" x="330.0" y="47.5" width="45.0" height="27.5"/><rect class="vo vl" x="330.0" y="75.0" width="45.0" height="27.5"/><rect class="vo vl" x="330.0" y="102.5" width="45.0" height="27.5"/><rect class="vo vl" x="375.0" y="20.0" width="45.0" height="27.5"/><rect class="vo vl" x="375.0" y="47.5" width="45.0" height="27.5"/><rect class="vo vl" x="375.0" y="75.0" width="45.0" height="27.5"/><rect class="vo vl" x="375.0" y="102.5" width="45.0" height="27.5"/><text x="330.0" y="147" class="sm">Vertical: some columns</text><rect class="vf vl" x="460.0" y="20.0" width="45.0" height="27.5"/><rect class="vf vl" x="460.0" y="47.5" width="45.0" height="27.5"/><rect class="vo vl" x="460.0" y="75.0" width="45.0" height="27.5"/><rect class="vo vl" x="460.0" y="102.5" width="45.0" height="27.5"/><rect class="vf vl" x="505.0" y="20.0" width="45.0" height="27.5"/><rect class="vf vl" x="505.0" y="47.5" width="45.0" height="27.5"/><rect class="vo vl" x="505.0" y="75.0" width="45.0" height="27.5"/><rect class="vo vl" x="505.0" y="102.5" width="45.0" height="27.5"/><rect class="vo vl" x="550.0" y="20.0" width="45.0" height="27.5"/><rect class="vo vl" x="550.0" y="47.5" width="45.0" height="27.5"/><rect class="vo vl" x="550.0" y="75.0" width="45.0" height="27.5"/><rect class="vo vl" x="550.0" y="102.5" width="45.0" height="27.5"/><rect class="vo vl" x="595.0" y="20.0" width="45.0" height="27.5"/><rect class="vo vl" x="595.0" y="47.5" width="45.0" height="27.5"/><rect class="vo vl" x="595.0" y="75.0" width="45.0" height="27.5"/><rect class="vo vl" x="595.0" y="102.5" width="45.0" height="27.5"/><text x="550.0" y="147" class="sm">Hybrid: some of both</text><text x="330" y="170" class="sm">Column 1 is the primary key; it is repeated in every vertical fragment</text></svg></figure>
+
+<p><strong>Another example of each</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Table</th>
+<th>Fragments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Horizontal</td>
+<td>EMPLOYEE(Eid, Name, Dept, Salary)</td>
+<td>F1: Eid 1 to 100; F2: Eid 101 to 200</td>
+</tr>
+<tr>
+<td>Vertical</td>
+<td>PRODUCT(Pid, Pname, Category, Price, Stock)</td>
+<td>F1: <strong>Pid</strong>, Pname; F2: <strong>Pid</strong>, Category,
+Price, Stock</td>
+</tr>
+<tr>
+<td>Hybrid</td>
+<td>SALES(Sid, Pid, Cid, Date, Qty, Total)</td>
+<td>First by rows: Sid 1 to 500 and 501 to 1000. Then each by columns:
+(<strong>Sid</strong>, Pid, Cid) and (<strong>Sid</strong>, Date, Qty,
+Total)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout fix"><span class="cl">Correct this in the handwritten notes</span>
+
+<p>In the handwritten vertical and hybrid examples, Fragment 2 has
+<strong>no primary key</strong> ("Category, Price, Stock" and "Sale
+Date, Quantity, Total Amount"). Those rows could never be matched with
+Fragment 1 again. Always repeat the key: <strong>Product ID</strong> and
+<strong>Sale ID</strong>.</p>
+</div>
+
 <div class="callout points"><span class="cl">Points to write, explained</span>
 
 <ul>
@@ -636,6 +723,50 @@ is.</p>
 less.</strong></p>
 </div>
 
+<p><strong>Four strategies for placing data</strong></p>
+<figure class="fig"><svg class="eer" viewBox="0 0 680 230" width="680" role="img" aria-label="EER diagram"><rect class="area" x="10" y="15" width="155" height="180" rx="8"/><text x="87.5" y="30" class="sm">Centralized</text><rect class="area" x="180" y="15" width="155" height="180" rx="8"/><text x="257.5" y="30" class="sm">Fragmented</text><rect class="area" x="350" y="15" width="155" height="180" rx="8"/><text x="427.5" y="30" class="sm">Complete replication</text><rect class="area" x="520" y="15" width="150" height="180" rx="8"/><text x="595.0" y="30" class="sm">Selective replication</text><rect class="ent" x="43" y="81" width="90" height="58" rx="3"/><text x="88" y="106.0" class="b">Site 1</text><text x="88" y="123.0" class="sm">A B C</text><rect class="ent" x="213" y="46" width="90" height="58" rx="3"/><text x="258" y="71.0" class="b">Site 1</text><text x="258" y="88.0" class="sm">A</text><rect class="ent" x="213" y="121" width="90" height="58" rx="3"/><text x="258" y="146.0" class="b">Site 2</text><text x="258" y="163.0" class="sm">B C</text><rect class="ent" x="383" y="46" width="90" height="58" rx="3"/><text x="428" y="71.0" class="b">Site 1</text><text x="428" y="88.0" class="sm">A B C</text><rect class="ent" x="383" y="121" width="90" height="58" rx="3"/><text x="428" y="146.0" class="b">Site 2</text><text x="428" y="163.0" class="sm">A B C</text><rect class="ent" x="550" y="46" width="90" height="58" rx="3"/><text x="595" y="71.0" class="b">Site 1</text><text x="595" y="88.0" class="sm">A B</text><rect class="ent" x="550" y="121" width="90" height="58" rx="3"/><text x="595" y="146.0" class="b">Site 2</text><text x="595" y="163.0" class="sm">B C</text><text x="340" y="218" class="sm">A, B and C are fragments of the database</text></svg></figure>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Meaning</th>
+<th>Reliability</th>
+<th>Storage</th>
+<th>Update cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Centralized</strong></td>
+<td>One database at one site; users connect over the network</td>
+<td>Lowest</td>
+<td>Lowest</td>
+<td>Low</td>
+</tr>
+<tr>
+<td><strong>Fragmented (partitioned)</strong></td>
+<td>Separate fragments, each at one site</td>
+<td>Low for each fragment</td>
+<td>Lowest</td>
+<td>Low</td>
+</tr>
+<tr>
+<td><strong>Complete replication</strong></td>
+<td>A full copy at every site</td>
+<td>Highest</td>
+<td>Highest</td>
+<td>Highest</td>
+</tr>
+<tr>
+<td><strong>Selective replication</strong></td>
+<td>A mixture: some fragments copied, some not</td>
+<td>High where needed</td>
+<td>Medium</td>
+<td>Medium</td>
+</tr>
+</tbody>
+</table></div>
 <div class="callout points"><span class="cl">Points to write, explained</span>
 
 <ul>
@@ -658,7 +789,29 @@ each copy, to a site.</li>
 <li><strong>Aim of allocation:</strong> the lowest total cost of access
 and communication, with the needed performance and availability.</li>
 <li><strong>How to decide:</strong> put data where it is used most, copy
-what is mainly read, and keep few copies of what often changes.</li>
+what is mainly read, and keep few copies of what often changes.
+<strong>Purpose of replication:</strong> system availability, better
+performance and scalability.</li>
+</ul>
+<p><strong>Advantages of replication:</strong></p>
+<ul>
+<li><strong>Reliability:</strong> if one copy is lost, another is
+used.</li>
+<li><strong>Quick response:</strong> each user reads the nearest
+copy.</li>
+<li><strong>Less network traffic:</strong> reads are done locally.</li>
+<li><strong>Simpler read transactions:</strong> a query need not collect
+data from many sites.</li>
+</ul>
+<p><strong>Disadvantages and challenges:</strong></p>
+<ul>
+<li><strong>More storage:</strong> each copy takes space.</li>
+<li><strong>Update propagation:</strong> every change must be sent to
+every copy.</li>
+<li><strong>Risk of inconsistency:</strong> copies may differ until the
+update arrives.</li>
+<li><strong>Placement:</strong> deciding where the copies should be is
+itself a difficult problem.</li>
 </ul>
 </div>
 </section><section class="topic must" id="distributed-database-architectures" data-sec="distributed-database-architectures"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081</span></div><h2>Distributed database architectures</h2><div class="callout plain"><span class="cl">In plain words</span>
@@ -785,6 +938,41 @@ five-level schema architecture</h3>
 </tr>
 </tbody>
 </table></div>
+<p><strong>Three dimensions used to classify architectures</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Question it answers</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Distribution</strong></td>
+<td>How is the data spread?</td>
+<td>One site → client-server → peer-to-peer</td>
+</tr>
+<tr>
+<td><strong>Autonomy</strong></td>
+<td>How independent is each DBMS?</td>
+<td>Tightly controlled → independent</td>
+</tr>
+<tr>
+<td><strong>Heterogeneity</strong></td>
+<td>How different are the systems?</td>
+<td>Identical → different models and languages</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What the short names mean:</strong> EV or ES = external view
+(what a user sees); <strong>GCS</strong> = global conceptual schema (the
+whole logical database); <strong>LCS</strong> = local conceptual schema
+(logical data at one site); <strong>LIS</strong> = local internal schema
+(how it is physically stored there).</p>
+<p><strong>Connections in the three-tier figure:</strong> client and
+application server talk by <strong>HTTP</strong>; application server and
+database server talk by <strong>ODBC, JDBC or SQL/CLI</strong>.</p>
 <div class="callout points"><span class="cl">Points to write, explained</span>
 
 <ul>
@@ -958,6 +1146,44 @@ quick change.</p>
 <p>"NoSQL means no SQL." It means <strong>Not Only SQL</strong>.</p>
 </div>
 
+<p><strong>How data is scaled and copied</strong></p>
+<figure class="fig"><pre class="mermaid">flowchart TD&#10;  A["Application"] --&gt; R{"Which shard? hash of the key"}&#10;  R --&gt; S1["Shard 1: keys A to H"]&#10;  R --&gt; S2["Shard 2: keys I to Z"]&#10;  S1 --&gt; C1["Replica of shard 1"]&#10;  S2 --&gt; C2["Replica of shard 2"]</pre></figure>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>More differences</th>
+<th>RDBMS</th>
+<th>NoSQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data format</td>
+<td>Structured, in tables</td>
+<td>Structured, semi-structured or unstructured</td>
+</tr>
+<tr>
+<td>Tools and experience</td>
+<td>Mature, many tools</td>
+<td>Newer, fewer common tools</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>Oracle, MySQL, SQL Server, PostgreSQL</td>
+<td>MongoDB, Redis, HBase, Neo4j</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout fix"><span class="cl">Correct this in the handwritten notes</span>
+
+<p>"Multiple tables cannot be joined in NoSQL" and "documents cannot be
+stored in an RDBMS" are too strong today. Write: NoSQL systems
+<strong>usually avoid</strong> joins, and documents <strong>do not fit
+naturally</strong> in tables, although many RDBMSs now have a JSON
+type.</p>
+</div>
+
 <div class="callout points"><span class="cl">Points to write, explained</span>
 
 <ul>
@@ -1074,6 +1300,14 @@ real choice is C or A during a partition</mark>. Also note that CAP's
 "consistency" means replica consistency, not ACID's C.</p>
 </div>
 
+<div class="callout fix"><span class="cl">Correct this in the handwritten notes</span>
+
+<p>The handwritten notes give Apache Cassandra as a <strong>CP</strong>
+example. Cassandra is normally classified as <strong>AP</strong> (like
+DynamoDB and Riak), though its consistency can be tuned. For CP write
+<strong>MongoDB or HBase</strong>.</p>
+</div>
+
 <div class="callout points"><span class="cl">Points to write, explained</span>
 
 <ul>
@@ -1184,6 +1418,51 @@ example.</p>
 </tr>
 </tbody>
 </table></div>
+<p><strong>The same employee in four models</strong></p>
+<figure class="fig"><svg class="eer" viewBox="0 0 680 200" width="680" role="img" aria-label="EER diagram"><rect class="area" x="10" y="15" width="155" height="165" rx="8"/><text x="87.5" y="30" class="sm">Document</text><rect class="area" x="180" y="15" width="155" height="165" rx="8"/><text x="257.5" y="30" class="sm">Key-value</text><rect class="area" x="350" y="15" width="155" height="165" rx="8"/><text x="427.5" y="30" class="sm">Column family</text><rect class="area" x="520" y="15" width="150" height="165" rx="8"/><text x="595.0" y="30" class="sm">Graph</text><line x1="565" y1="70" x2="628" y2="145"/><ellipse class="attr" cx="565" cy="70" rx="30" ry="16"/><text x="565" y="74" class="">Ram</text><ellipse class="attr" cx="628" cy="145" rx="30" ry="16"/><text x="628" y="149" class="">Sita</text><text x="88" y="60" class="sm">{ name: Ram,</text><text x="88" y="82" class="sm">city: KTM,</text><text x="88" y="104" class="sm">skills: [SQL, C] }</text><text x="258" y="60" class="sm">E1</text><text x="258" y="82" class="sm">points to</text><text x="258" y="104" class="sm">one unread value</text><text x="428" y="60" class="sm">row key E1</text><text x="428" y="85" class="sm">info: name, city</text><text x="428" y="110" class="sm">job: title, grade</text><text x="570" y="118" class="sm">FRIEND</text></svg></figure>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Products and what they are known for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Document</strong></td>
+<td><strong>MongoDB:</strong> stores BSON (binary JSON).
+<strong>CouchDB:</strong> JSON over HTTP. <strong>Couchbase:</strong>
+joins key-value and document ideas</td>
+</tr>
+<tr>
+<td><strong>Key-value</strong></td>
+<td><strong>Redis:</strong> in memory, very fast. <strong>Riak:</strong>
+high availability. <strong>DynamoDB:</strong> managed service of
+AWS</td>
+</tr>
+<tr>
+<td><strong>Column family</strong></td>
+<td><strong>Bigtable, HBase, Cassandra:</strong> huge, write-heavy
+data</td>
+</tr>
+<tr>
+<td><strong>Graph</strong></td>
+<td><strong>Neo4j:</strong> the best known. <strong>Amazon
+Neptune:</strong> managed by AWS. <strong>JanusGraph:</strong>
+distributed. <strong>OrientDB:</strong> several models in one</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout fix"><span class="cl">Correct this in the handwritten notes</span>
+
+<p>ClickHouse, Druid and Vertica are <strong>columnar analytics
+databases</strong>: they store each column together to make reports
+fast. The syllabus type "column-based NoSQL" means
+<strong>column-family</strong> stores, so give <strong>HBase, Cassandra
+or Bigtable</strong> as examples.</p>
+</div>
+
 <div class="callout points"><span class="cl">Points to write, explained</span>
 
 <ul>
@@ -1295,6 +1574,11 @@ data is only a cost.</li>
 health research, traffic control and marketing.</li>
 <li><strong>Challenges:</strong> storage, processing time, cleaning,
 privacy and a shortage of skilled people.</li>
+<li><strong>Benefits:</strong> decisions based on data, better
+processes, discovery of unusual events (<em>anomalies</em>) and an
+advantage over competitors.</li>
+<li><strong>Special tools:</strong> Hadoop for batch work, Spark for
+fast in-memory work, and NoSQL databases for storage.</li>
 </ul>
 </div>
 </section><section class="topic must" id="mapreduce" data-sec="mapreduce"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081</span></div><h2>MapReduce</h2><div class="callout plain"><span class="cl">In plain words</span>
@@ -1534,6 +1818,16 @@ copies by default)</td>
 
 <p><strong>Store = HDFS, Manage = YARN, Compute =
 MapReduce.</strong></p>
+</div>
+
+<p><strong>The three layers</strong></p>
+<figure class="fig"><pre class="mermaid">flowchart BT&#10;  H["HDFS: stores blocks on many machines"] --&gt; Y["YARN: shares CPU and memory among jobs"]&#10;  Y --&gt; M["MapReduce, Spark: process the data"]&#10;  M --&gt; T["Hive, Pig: easier languages on top"]</pre></figure>
+
+<div class="callout trap"><span class="cl">Common mistake</span>
+
+<p>Older notes name only two core components, HDFS and MapReduce. Since
+<strong>Hadoop 2</strong>, resource management has been separated into
+<strong>YARN</strong>, so mention all three.</p>
 </div>
 
 <div class="callout points"><span class="cl">Points to write, explained</span>

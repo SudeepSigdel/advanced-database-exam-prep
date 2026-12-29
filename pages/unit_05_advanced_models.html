@@ -211,6 +211,64 @@ transaction)</td>
 <code>OLD</code> in an INSERT trigger.</p>
 </div>
 
+<p><strong>Example: fraud detection in a bank</strong></p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  E["Event: a withdrawal is inserted"] --&gt; C{"Condition: amount &gt; 1,000,000?"}&#10;  C --&gt;|yes| A["Action: write an alert"]&#10;  A --&gt; T["Fraud team blocks the account or calls the customer"]&#10;  C --&gt;|no| N["Continue normally"]</pre></figure>
+
+<pre class="sql"><code>CREATE TRIGGER fraud_check
+AFTER INSERT ON transactions
+FOR EACH ROW
+WHEN (NEW.amount &gt; 1000000)
+  INSERT INTO alerts(acc_no, amount, noted_at)
+  VALUES (NEW.acc_no, NEW.amount, CURRENT_TIMESTAMP);</code></pre>
+<p>(General SQL form. The exact syntax differs a little between
+products.)</p>
+<p><strong>Row-level and statement-level compared</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Row level</th>
+<th>Statement level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Written with</td>
+<td><code>FOR EACH ROW</code></td>
+<td><code>FOR EACH STATEMENT</code>, or left out</td>
+</tr>
+<tr>
+<td>Runs</td>
+<td>Once for <strong>every affected row</strong></td>
+<td>Once for the <strong>whole statement</strong></td>
+</tr>
+<tr>
+<td>An UPDATE of 50 rows</td>
+<td>50 times</td>
+<td>1 time</td>
+</tr>
+<tr>
+<td>An UPDATE of 0 rows</td>
+<td>Not at all</td>
+<td>Still once</td>
+</tr>
+<tr>
+<td>Can see</td>
+<td>OLD and NEW values of that row</td>
+<td>The set of changed rows (transition tables)</td>
+</tr>
+<tr>
+<td>Suits</td>
+<td>Checking or logging each row</td>
+<td>Totals, security checks</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Slower for large changes</td>
+<td>Faster</td>
+</tr>
+</tbody>
+</table></div>
 <div class="callout points"><span class="cl">Points to write, explained</span>
 
 <ul>
@@ -240,7 +298,19 @@ checked at once, at the end of the transaction, or in a separate
 transaction.</li>
 <li><strong>Termination problem:</strong> triggers may activate each
 other for ever. <em>Example:</em> A updates table B, whose trigger
-updates A.</li>
+updates A. <strong>Applications:</strong> power-plant and production
+control, stock (inventory) control, share trading, network management,
+air traffic control, and medical or financial decision support.</li>
+</ul>
+<p><strong>Weaknesses:</strong></p>
+<ul>
+<li><strong>No good design method:</strong> it is difficult to plan and
+analyse many rules together.</li>
+<li><strong>Lack of standard:</strong> trigger syntax differs between
+products.</li>
+<li><strong>Few tools:</strong> finding which trigger caused a change is
+hard.</li>
+<li><strong>Performance:</strong> each change may start more work.</li>
 </ul>
 </div>
 </section><section class="topic imp" id="temporal-databases" data-sec="temporal-databases"><div class="tags"><span class="pri p2">Important</span></div><h2>Temporal databases</h2><div class="callout plain"><span class="cl">In plain words</span>
@@ -388,6 +458,116 @@ added.</p>
 </table></div>
 <p><strong>Uses:</strong> HR, banking, medical and insurance records,
 audit. <strong>Standards:</strong> TSQL2, SQL:2011 temporal tables.</p>
+<p><strong>The three kinds of table, side by side</strong></p>
+<p><em>Valid-time table:</em> when was it true in life?</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Eno</th>
+<th>Name</th>
+<th>Salary</th>
+<th>Valid start</th>
+<th>Valid end</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>Rajesh</td>
+<td>12000</td>
+<td>2079-03-28</td>
+<td>2080-06-28</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>Dinesh</td>
+<td>15000</td>
+<td>2079-02-20</td>
+<td>2080-03-20</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>Dinesh</td>
+<td>20000</td>
+<td>2080-03-21</td>
+<td>now</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Transaction-time table:</em> when did the database hold it?</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Eno</th>
+<th>Salary</th>
+<th>Transaction start</th>
+<th>Transaction end</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>12000</td>
+<td>2079-03-28 10:02:33</td>
+<td>until changed</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Bitemporal table:</em> both.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Eno</th>
+<th>Salary</th>
+<th>Valid start</th>
+<th>Valid end</th>
+<th>Trans. start</th>
+<th>Trans. end</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E2</td>
+<td>15000</td>
+<td>2078-12-15</td>
+<td>now</td>
+<td>2079-01-05 11:00</td>
+<td>2080-04-02 09:30</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>15000</td>
+<td>2078-12-15</td>
+<td>2080-03-20</td>
+<td>2080-04-02 09:30</td>
+<td>until changed</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>20000</td>
+<td>2080-03-21</td>
+<td>now</td>
+<td>2080-04-02 09:30</td>
+<td>until changed</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Read it like a story.</strong> Dinesh's raise was valid from
+2080-03-21 but was typed in on 2080-04-02. The first row is not deleted:
+it shows what the database <strong>believed</strong> until then.</p>
+<figure class="fig"><svg class="eer" viewBox="0 0 660 150" width="660" role="img" aria-label="EER diagram"><line x1="60" y1="50" x2="620" y2="50"/><line x1="380" y1="42" x2="380" y2="58"/><line x1="60" y1="120" x2="620" y2="120"/><line x1="440" y1="112" x2="440" y2="128"/><text x="220" y="35" class="sm">15000 is true</text><text x="380" y="80" class="sm">2080-03-21: raise begins (valid time)</text><text x="480" y="35" class="sm">20000 is true</text><text x="250" y="110" class="sm">database still says 15000</text><text x="540" y="110" class="sm">database says 20000</text><text x="440" y="145" class="sm">2080-04-02: raise is entered (transaction time)</text></svg></figure>
+
+<div class="callout fix"><span class="cl">Correct this in the handwritten notes</span>
+
+<ul>
+<li>In the handwritten valid-time table, Dinesh is E2 in one row and E3
+in the next. The <strong>same person keeps the same
+Employee_no</strong>; only the salary and dates change.</li>
+<li>A bitemporal row needs a transaction <strong>start and end</strong>
+time, not a single transaction time.</li>
+</ul>
+</div>
+
 <div class="callout points"><span class="cl">Points to write, explained</span>
 
 <ul>
@@ -417,6 +597,17 @@ such as a day or a second (its <em>granularity</em>).</li>
 values into one longer period.</li>
 <li><strong>Time series:</strong> values recorded at particular regular
 times, such as daily share prices.</li>
+<li><strong>Rollback of a transaction-time database:</strong> you can
+ask to see the database exactly as it was at a past moment. Valid time
+alone cannot do this, because its history may have been corrected.</li>
+</ul>
+<p><strong>Applications explained:</strong></p>
+<ul>
+<li><strong>Finance:</strong> history of share prices.</li>
+<li><strong>Reservation systems:</strong> when a room or seat is
+occupied.</li>
+<li><strong>Personnel:</strong> history of salary and position.</li>
+<li><strong>Banking:</strong> history of debits, credits and loans.</li>
 </ul>
 </div>
 </section><section class="topic must" id="spatial-databases" data-sec="spatial-databases"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081, 2079</span></div><h2>Spatial databases</h2><div class="callout plain"><span class="cl">In plain words</span>
@@ -566,6 +757,24 @@ WHERE d.name = &#39;Kaski&#39; AND ST_Within(h.location, d.boundary);</code></pr
 does not touch the query area.</p>
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  R["Root"] --&gt; A["MBR A: north"]&#10;  R --&gt; B["MBR B: south"]&#10;  A --&gt; a1["obj 1"]&#10;  A --&gt; a2["obj 2"]&#10;  B --&gt; b1["obj 3"]&#10;  B --&gt; b2["obj 4"]</pre></figure>
 
+<p><strong>An R-tree on the map</strong></p>
+<figure class="fig"><svg class="eer" viewBox="0 0 640 230" width="640" role="img" aria-label="EER diagram"><rect class="area" x="20" y="20" width="280" height="190" rx="8"/><text x="160.0" y="35" class="sm">MBR A</text><rect class="area" x="340" y="20" width="280" height="190" rx="8"/><text x="480.0" y="35" class="sm">MBR B</text><rect class="ent" x="41" y="60" width="98" height="41" rx="3"/><text x="90" y="84.5" class="b">Hospital 1</text><rect class="ent" x="166" y="140" width="98" height="41" rx="3"/><text x="215" y="164.5" class="b">Hospital 2</text><rect class="ent" x="371" y="64" width="98" height="41" rx="3"/><text x="420" y="89.5" class="b">Hospital 3</text><rect class="ent" x="491" y="144" width="98" height="41" rx="3"/><text x="540" y="169.5" class="b">Hospital 4</text><text x="320" y="222" class="sm">A query about the left side checks only A and skips B completely</text></svg></figure>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Spatial data</th>
+<th>Non-spatial data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Position and shape of rivers, farms, roads; weather maps; medical
+images</td>
+<td>Names, phone numbers, emails</td>
+</tr>
+</tbody>
+</table></div>
 <div class="callout points"><span class="cl">Points to write, explained</span>
 
 <ul>
@@ -596,7 +805,16 @@ exact shape is checked only for those that remain.</li>
 <li><strong>Quadtree:</strong> divides an area into four equal parts,
 again and again where there are many objects.</li>
 <li><strong>Applications:</strong> maps and navigation, city planning,
-disaster management, delivery services.</li>
+disaster management, delivery services. <strong>Why it is better than
+separate map files:</strong></li>
+<li><strong>Large data in linked tables:</strong> maps and facts are
+stored together and stay consistent.</li>
+<li><strong>Rules on data entry:</strong> wrong or inconsistent shapes
+can be refused.</li>
+<li><strong>Growth and copies:</strong> it can grow, and can be backed
+up or replicated like any other database.</li>
+<li><strong>3D objects:</strong> some systems also store solids such as
+buildings.</li>
 </ul>
 </div>
 </section><section class="topic imp" id="multimedia-databases" data-sec="multimedia-databases"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2081</span></div><h2>Multimedia databases</h2><div class="callout plain"><span class="cl">In plain words</span>
@@ -679,6 +897,9 @@ the most similar items.</p>
 (tags, date) or by <strong>content</strong> (content-based retrieval).
 <strong>Uses:</strong> medical imaging, digital libraries, video on
 demand, surveillance, e-commerce.</p>
+<p><strong>What is stored for each media item</strong></p>
+<figure class="fig"><svg class="eer" viewBox="0 0 660 230" width="660" role="img" aria-label="EER diagram"><line x1="110" y1="50" x2="330" y2="115"/><line x1="550" y1="50" x2="330" y2="115"/><line x1="110" y1="180" x2="330" y2="115"/><line x1="550" y1="180" x2="330" y2="115"/><rect class="ent" x="266" y="94" width="128" height="41" rx="3"/><text x="330" y="119.5" class="b">Song: folk.mp3</text><rect class="ent" x="38" y="21" width="144" height="58" rx="3"/><text x="110" y="46.0" class="b">Media data</text><text x="110" y="63.0" class="sm">the sound itself</text><rect class="ent" x="452" y="21" width="197" height="58" rx="3"/><text x="550" y="46.0" class="b">Media format data</text><text x="550" y="63.0" class="sm">MP3, 44.1 kHz, 128 kbps</text><rect class="ent" x="19" y="151" width="182" height="58" rx="3"/><text x="110" y="176.0" class="b">Media keyword data</text><text x="110" y="193.0" class="sm">Pokhara, 2079, singer</text><rect class="ent" x="455" y="151" width="189" height="58" rx="3"/><text x="550" y="176.0" class="b">Media feature data</text><text x="550" y="193.0" class="sm">tempo, pitch, loudness</text></svg></figure>
+
 <div class="callout points"><span class="cl">Points to write, explained</span>
 
 <ul>
@@ -705,7 +926,27 @@ while playing.</li>
 <li><strong>Quality of service:</strong> delivering data steadily enough
 for smooth playing.</li>
 <li><strong>Applications:</strong> medical images, news archives, video
-on demand, security cameras and online teaching.</li>
+on demand, security cameras and online teaching. <strong>Four kinds of
+content:</strong></li>
+<li><strong>Media data:</strong> the actual image, sound or video.</li>
+<li><strong>Media format data:</strong> how it was made and stored, such
+as resolution, sampling rate and encoding.</li>
+<li><strong>Media keyword data:</strong> descriptions about its making,
+such as place, date and person.</li>
+<li><strong>Media feature data:</strong> facts taken from the content
+itself, such as colours, textures and shapes. Content-based search uses
+this.</li>
+</ul>
+<p><strong>Challenges:</strong></p>
+<ul>
+<li><strong>Design:</strong> there is no complete method for conceptual,
+logical and physical design of media.</li>
+<li><strong>Storage:</strong> files are huge, so compression and special
+layouts are needed.</li>
+<li><strong>Performance:</strong> playing and searching need much
+processing power and bandwidth.</li>
+<li><strong>Queries and retrieval:</strong> it is hard to say in words
+what a picture should look like, and matches are only approximate.</li>
 </ul>
 </div>
 </section><section class="topic must" id="deductive-databases" data-sec="deductive-databases"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2079</span></div><h2>Deductive databases</h2><div class="callout plain"><span class="cl">In plain words</span>
@@ -810,6 +1051,37 @@ ancestor(X, Y) :- parent(X, Z), ancestor(Z, Y).      % recursive rule
 </table></div>
 <p><strong>Uses:</strong> expert systems, bill of materials, access
 control, family trees.</p>
+<p><strong>Second example: supervisors.</strong> This one is easy to
+draw in the exam.</p>
+<figure class="fig"><pre class="mermaid">flowchart TD&#10;  James --&gt; Franklin&#10;  James --&gt; Jenny&#10;  Franklin --&gt; Rajesh&#10;  Franklin --&gt; Roshan&#10;  Jenny --&gt; Dinesh</pre></figure>
+
+<pre class="prolog"><code>supervise(franklin, rajesh).    supervise(franklin, roshan).
+supervise(james, franklin).     supervise(james, jenny).
+supervise(jenny, dinesh).
+
+superior(X, Y)    :- supervise(X, Y).
+superior(X, Y)    :- supervise(X, Z), superior(Z, Y).
+subordinate(X, Y) :- superior(Y, X).
+
+?- superior(james, rajesh).      % yes
+?- subordinate(X, james).        % franklin, jenny, rajesh, roshan, dinesh</code></pre>
+<div class="callout example"><span class="cl">Example</span>
+
+<p><strong>How <code>superior(james, rajesh)</code> is
+proved:</strong></p>
+<ol type="1">
+<li>Rule 1 needs supervise(james, rajesh). There is no such fact.</li>
+<li>Rule 2 needs supervise(james, Z) and superior(Z, rajesh). Take Z =
+franklin, because supervise(james, franklin) is a fact.</li>
+<li>Now superior(franklin, rajesh) is needed. Rule 1 gives it, because
+supervise(franklin, rajesh) is a fact.</li>
+<li>So the answer is <strong>yes</strong>.</li>
+</ol>
+</div>
+
+<p><strong>Formula to remember:</strong> <mark>database + inference =
+deductive database</mark>. A fact looks like a row without column names,
+and a rule is like a view: a <em>virtual relation</em>.</p>
 <div class="callout points"><span class="cl">Points to write, explained</span>
 
 <ul>
@@ -968,6 +1240,52 @@ relevant. P = 60/80 = <strong>0.75</strong>, R = 60/100 =
 <strong>0.60</strong>, F = <strong>0.67</strong>.</p>
 </div>
 
+<div class="tw"><table>
+<thead>
+<tr>
+<th>More differences</th>
+<th>Information retrieval</th>
+<th>Data retrieval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Works on</td>
+<td>Documents, mainly text</td>
+<td>Records in a DBMS</td>
+</tr>
+<tr>
+<td>Finds</td>
+<td>Information <strong>about a subject</strong></td>
+<td>Data that <strong>satisfies the query</strong></td>
+</tr>
+<tr>
+<td>Structure and meaning</td>
+<td>Loose; words can be ambiguous</td>
+<td>Well defined</td>
+</tr>
+<tr>
+<td>Matching</td>
+<td>Approximate, best match</td>
+<td>Exact match</td>
+</tr>
+<tr>
+<td>Order of results</td>
+<td>By <strong>relevance</strong></td>
+<td>None, unless ORDER BY is used</td>
+</tr>
+<tr>
+<td>Nature of the model</td>
+<td>Mostly probabilistic</td>
+<td>Deterministic</td>
+</tr>
+<tr>
+<td>A small error</td>
+<td>Is tolerated</td>
+<td>Makes the answer wrong</td>
+</tr>
+</tbody>
+</table></div>
 <div class="callout points"><span class="cl">Points to write, explained</span>
 
 <ul>
