@@ -8,7 +8,7 @@ d.style.setProperty('--fs',(localStorage.getItem('adb:fs')||17)+'px');})();</scr
 <button class="ibtn" data-act="smaller" title="Smaller text">A−</button><button class="ibtn" data-act="bigger" title="Bigger text">A+</button>
 <button class="ibtn" data-act="theme" title="Light or dark">◐</button></header>
 <nav class="side"><a href="../index.html" class="">Home</a><h4>Units (notes and questions)</h4><a href="../pages/unit_01_eer_relational.html" class=""><i class="dot">1</i>EER &amp; Relational Model</a><a href="../pages/unit_02_object_db.html" class=""><i class="dot">2</i>Object &amp; Object-Relational</a><a href="../pages/unit_03_query_processing.html" class=""><i class="dot">3</i>Query Processing</a><a href="../pages/unit_04_distributed_nosql_bigdata.html" class=""><i class="dot">4</i>Distributed, NoSQL, Big Data</a><a href="../pages/unit_05_advanced_models.html" class="on"><i class="dot">5</i>Advanced Models</a><h4>After studying</h4><a href="../pages/02_cheat_sheet.html" class="two ">Revision sheet<small>Everything on one page</small></a><a href="../pages/flashcards.html" class="two ">Flashcards<small>Remember the terms</small></a><a href="../pages/short_questions.html" class="two ">Short questions<small>One-line answers</small></a><a href="../quiz/quiz.html" class="two ">Quiz<small>Multiple choice, scored</small></a><a href="../pages/my_notes.html" class="two ">My highlights<small>What you marked</small></a><h4>About the exam</h4><a href="../pages/00_analysis.html" class="">Paper analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><a href="../STUDY_GUIDE.html" class="">Printable full guide</a></nav>
-<main class=""><div class="doc"><article><nav class="tabs"><a href="unit_05_advanced_models.html" class="">1. Notes<small>Understand it</small></a><a href="answers_unit_05_advanced_models.html" class="on">2. Questions and answers<small>Practise it</small></a></nav><div class="hero"><span class="kicker">Unit 5 · 11 questions with full answers</span><h1>Advanced Models: important questions</h1>
+<main class=""><div class="doc"><article><nav class="tabs"><a href="unit_05_advanced_models.html" class="">1. Notes<small>Understand it</small></a><a href="answers_unit_05_advanced_models.html" class="on">2. Questions and answers<small>Practise it</small></a></nav><div class="hero"><span class="kicker">Unit 5 · 13 questions with full answers</span><h1>Advanced Models: important questions</h1>
 <p>Answer each one aloud or on paper first, then open it and check your keywords.</p>
 <div class="modes"><button class="btn primary" data-act="openall">Open all answers</button><button class="btn" data-act="closeall">Close all</button>
 <label class="chk"><input type="checkbox" id="onlypast"> Past-paper questions only</label>
@@ -48,9 +48,15 @@ d.style.setProperty('--fs',(localStorage.getItem('adb:fs')||17)+'px');})();</scr
 </tr>
 </tbody>
 </table></div>
+<p>A spatial database treats shapes as data. <em>Topological</em>
+operators test relations such as inside and touches; <em>metric</em>
+ones calculate distance and area; <em>directional</em> ones compare
+positions such as north of. An <strong>R-tree</strong> groups nearby
+objects in rectangles, so a search can skip far regions.</p>
 <p><strong>(b) Deductive databases</strong> store <strong>facts</strong>
-and <strong>rules</strong> and use an <strong>inference engine</strong>
-to derive new facts.</p>
+(statements known to be true) and <strong>rules</strong> (how new facts
+follow from them), and use an <strong>inference engine</strong> to
+derive facts that were never stored.</p>
 <pre class="prolog"><code>parent(ram, shyam).   parent(shyam, hari).
 ancestor(X,Y) :- parent(X,Y).
 ancestor(X,Y) :- parent(X,Z), ancestor(Z,Y).
@@ -88,12 +94,18 @@ rejected.</p>
 
 <p><strong>Uses</strong></p>
 <ol type="1">
-<li>Enforce complex integrity constraints and business rules.</li>
-<li>Audit and log changes.</li>
-<li>Maintain derived data (totals, stock).</li>
-<li>Send alerts and notifications.</li>
-<li>Enforce security.</li>
-<li>Replicate or synchronize tables.</li>
+<li><strong>Enforce business rules:</strong> checks that CHECK and
+foreign keys cannot express, such as "salary cannot decrease".</li>
+<li><strong>Audit changes:</strong> who changed what and when is
+recorded automatically.</li>
+<li><strong>Maintain derived data:</strong> totals or stock are
+corrected with every change.</li>
+<li><strong>Send alerts:</strong> for example, when stock falls below
+ten.</li>
+<li><strong>Enforce security:</strong> unusual or forbidden changes are
+blocked.</li>
+<li><strong>Synchronize tables:</strong> a copy is updated whenever the
+original changes.</li>
 </ol>
 <p><strong>Example</strong></p>
 <pre class="sql"><code>CREATE TRIGGER log_salary
@@ -109,12 +121,19 @@ END;</code></pre>
 write an audit row.</p>
 </div></section><section class="qa" id="q5-3" data-sec="q5-3" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">What is the concept of an active database? What are triggers?</span></button><div class="tags"><span class="yr">2080 Q11</span></div>
-<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>active rules</li><li>ECA model</li><li>automatic</li><li>row level</li><li>statement level</li><li>immediate, deferred</li></ul></div><p>An <strong>active database</strong> supports <strong>active
-rules</strong> that react <strong>automatically</strong> to events, so
-logic lives in the database instead of in every application.</p>
-<p><strong>ECA model:</strong> <strong>Event</strong> (change that
-activates), <strong>Condition</strong> (test), <strong>Action</strong>
-(what to do).</p>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>active rules</li><li>ECA model</li><li>automatic</li><li>row level</li><li>statement level</li><li>immediate, deferred</li></ul></div><p>An <strong>active database</strong> contains rules that react
+<strong>automatically</strong> to events. An ordinary (passive) database
+does only what it is told. Because the logic is in the database, it
+works for every application and cannot be forgotten.</p>
+<p><strong>ECA model</strong></p>
+<ul>
+<li><strong>Event:</strong> the change that starts the rule, such as
+INSERT, UPDATE or DELETE.</li>
+<li><strong>Condition:</strong> a test made after the event. If it is
+false, nothing happens.</li>
+<li><strong>Action:</strong> the statements carried out when the
+condition is true.</li>
+</ul>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  APP["Application: INSERT"] --&gt; DB["Database"]&#10;  DB --&gt; R["Rule fires"] --&gt; C{"Condition?"} --&gt;|yes| ACT["Action"]</pre></figure>
 
 <p>A <strong>trigger</strong> is how SQL writes such a rule.</p>
@@ -143,12 +162,20 @@ END;</code></pre>
 </tr>
 </tbody>
 </table></div>
+<p><strong>Applications:</strong> stock control, fraud detection in
+banks, share trading, network and air traffic control.</p>
 </div></section><section class="qa" id="q5-4" data-sec="q5-4" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">What is a spatial database? Explain the concept of a trigger with an example.</span></button><div class="tags"><span class="yr">2079 Q11</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>spatial data types</li><li>spatial operators</li><li>R-tree</li><li>GIS</li><li>trigger</li><li>ECA</li><li>automatic execution</li></ul></div><p><strong>Spatial database:</strong> a database that stores and queries
-data about <strong>objects in space</strong> (points, lines, polygons)
-with spatial data types, operators and indexes. Used in
-<strong>GIS</strong> and navigation.</p>
+data about <strong>objects in space</strong>.</p>
+<ul>
+<li><strong>Data types:</strong> points (hospital), lines (road) and
+polygons (district).</li>
+<li><strong>Operators:</strong> inside, touches, distance and area.</li>
+<li><strong>Index:</strong> an R-tree, which finds nearby objects
+quickly.</li>
+<li><strong>Uses:</strong> GIS, navigation and planning.</li>
+</ul>
 <pre class="sql"><code>SELECT name FROM hospital
 WHERE ST_Distance(location, ST_Point(85.32, 27.70)) &lt; 5000;   -- metres, projected data</code></pre>
 <p><strong>Trigger:</strong> a rule that runs automatically on an
@@ -166,10 +193,17 @@ END;</code></pre>
 quantity by 3.</p>
 </div></section><section class="qa" id="q5-5" data-sec="q5-5" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">Why do we need spatial databases? What are the common types of analysis for spatial data?</span></button><div class="tags"><span class="yr">2081 Q11</span></div>
-<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>geometry</li><li>spatial index</li><li>GIS</li><li>measurement</li><li>spatial analysis</li><li>flow</li><li>location</li><li>terrain</li><li>search</li></ul></div><p><strong>Need:</strong> ordinary databases cannot represent shapes or
-answer "near", "inside" or "crosses" efficiently. Spatial databases add
-<strong>geometry types, operators and indexes</strong> for GIS,
-navigation, planning, disaster management and telecom.</p>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>geometry</li><li>spatial index</li><li>GIS</li><li>measurement</li><li>spatial analysis</li><li>flow</li><li>location</li><li>terrain</li><li>search</li></ul></div><p><strong>Need</strong></p>
+<ul>
+<li><strong>Shapes as data:</strong> ordinary databases have no types
+for points, lines and polygons.</li>
+<li><strong>Questions about space:</strong> they cannot answer "near",
+"inside" or "crosses" directly.</li>
+<li><strong>Two-dimensional search:</strong> a B+ tree sorts in one
+direction only; spatial indexes such as the R-tree work in two.</li>
+<li><strong>Applications:</strong> GIS, navigation, planning, disaster
+management and telecommunications.</li>
+</ul>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -221,14 +255,20 @@ data.</p>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  Q["Sample image"] --&gt; F["Extract features"] --&gt; M["Match by similarity"] --&gt; R["Ranked images"]&#10;  DB[("Media + features")] --&gt; M</pre></figure>
 
 <ul>
-<li><strong>Retrieval:</strong> by metadata or by
-<strong>content</strong> (colour, texture, shape, pitch).</li>
-<li><strong>Storage:</strong> BLOB/CLOB or file pointers, with
-<strong>compression</strong> (JPEG, MPEG, MP3).</li>
-<li><strong>Challenges:</strong> huge size, similarity rather than exact
-matching, synchronization, real-time delivery, copyright.</li>
-<li><strong>Applications:</strong> medical imaging, digital libraries,
-video on demand, face recognition.</li>
+<li><strong>Contents:</strong> <em>media data</em> (the image or sound
+itself), <em>format data</em> (resolution, sampling rate), <em>keyword
+data</em> (place, date, person) and <em>feature data</em> (colour,
+texture, shape).</li>
+<li><strong>Retrieval:</strong> by keywords, or by
+<strong>content</strong>, which compares features and returns the most
+similar items.</li>
+<li><strong>Storage:</strong> BLOBs or file pointers, with
+<strong>compression</strong> such as JPEG and MP3.</li>
+<li><strong>Challenges:</strong> huge size, much processing and
+bandwidth, approximate matching, and keeping sound and picture
+together.</li>
+<li><strong>Applications:</strong> medical images, digital libraries,
+video on demand, education and advertising.</li>
 </ul>
 <p><strong>Example:</strong> upload a photo of a shoe and get visually
 similar products.</p>
@@ -240,8 +280,20 @@ user's <strong>information need</strong>, mainly in <strong>unstructured
 text</strong>, using keyword queries and <strong>ranking</strong>.</p>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  D["Documents"] --&gt; P["Tokenize, stop words, stemming"] --&gt; I["Inverted index"] --&gt; M["Match and rank"]&#10;  Q["Query"] --&gt; M</pre></figure>
 
-<p><strong>Models:</strong> Boolean, vector space
-(<strong>TF-IDF</strong>), probabilistic.</p>
+<p><strong>Steps:</strong> text is divided into words
+(<em>tokenization</em>), common words such as "the" are removed
+(<em>stop words</em>), and words are reduced to their root
+(<em>stemming</em>). An <strong>inverted index</strong> then lists the
+documents containing each term.</p>
+<p><strong>Models</strong></p>
+<ul>
+<li><strong>Boolean:</strong> a document satisfies the AND/OR/NOT
+condition or not; there is no ranking.</li>
+<li><strong>Vector space:</strong> documents and query are vectors of
+<strong>TF-IDF</strong> weights, compared by angle.</li>
+<li><strong>Probabilistic:</strong> ranks by the estimated chance of
+relevance.</li>
+</ul>
 <p><strong>Inverted index:</strong> <code>database → D1, D2</code>;
 <code>system → D1</code>.</p>
 <p><strong>Measures:</strong> <strong>Precision</strong> = relevant
@@ -266,12 +318,19 @@ superior(X,Y) :- supervise(X,Y).
 superior(X,Y) :- supervise(X,Z), superior(Z,Y).
 ?- superior(james, john).     % true</code></pre>
 <ul>
-<li><code>:-</code> means <strong>if</strong>; <code>,</code> means
-<strong>and</strong>.</li>
-<li>Evaluation: <strong>bottom-up</strong> or
-<strong>top-down</strong>.</li>
-<li>Strength: <strong>recursion</strong>.</li>
-<li>Uses: expert systems, bill of materials, access control.</li>
+<li><strong>Syntax:</strong> <code>:-</code> means <strong>if</strong>,
+and <code>,</code> means <strong>and</strong>. Capital letters are
+variables.</li>
+<li><strong>Facts (EDB):</strong> what is really stored. <strong>Rules
+(IDB):</strong> what can be derived, like a view.</li>
+<li><strong>Bottom-up evaluation:</strong> start from the facts and
+derive everything possible.</li>
+<li><strong>Top-down evaluation:</strong> start from the question and
+look for facts that prove it.</li>
+<li><strong>Strength:</strong> <strong>recursion</strong>, so chains of
+any length are handled.</li>
+<li><strong>Uses:</strong> expert systems, bill of materials, access
+control.</li>
 </ul>
 </div></section><section class="qa" id="q5-9" data-sec="q5-9" data-rep="0"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">Explain temporal database concepts.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
@@ -287,15 +346,17 @@ over time</strong>.</p>
 <tbody>
 <tr>
 <td><strong>Valid time</strong></td>
-<td>When the fact is true in reality</td>
+<td>The period when the fact is true in the real world; given by the
+user</td>
 </tr>
 <tr>
 <td><strong>Transaction time</strong></td>
-<td>When the database held it</td>
+<td>The period when the database held the fact as current; set by the
+system</td>
 </tr>
 <tr>
 <td><strong>Bitemporal</strong></td>
-<td>Both</td>
+<td>Both are stored, so past beliefs can also be seen</td>
 </tr>
 </tbody>
 </table></div>
@@ -327,9 +388,14 @@ over time</strong>.</p>
 
 <pre class="sql"><code>SELECT salary FROM emp_vt
 WHERE name = &#39;Ram&#39; AND DATE &#39;2020-05-01&#39; BETWEEN vst AND vet;   -- 40000</code></pre>
-<p>An update <strong>closes</strong> the old row and
-<strong>inserts</strong> a new one. <strong>Uses:</strong> HR, banking,
-medical history, audit.</p>
+<p><strong>How an update works:</strong> the old row is
+<strong>closed</strong> by setting its end time and a new row is
+<strong>inserted</strong>. Nothing is overwritten.</p>
+<p><strong>Difference with an example:</strong> a raise begins on 1
+January but is entered on 10 January. The valid time starts on 1
+January, the transaction time on 10 January.</p>
+<p><strong>Uses:</strong> personnel records, banking, reservations,
+share prices, medical history and audit.</p>
 </div></section><section class="qa" id="q5-10" data-sec="q5-10" data-rep="0"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">What are the design and implementation issues of active databases?</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>activate, deactivate, drop</li><li>immediate, deferred, detached</li><li>termination</li><li>confluence</li><li>cascading triggers</li></ul></div><p><strong>Rule management:</strong> rules can be <strong>activated,
@@ -363,7 +429,12 @@ deactivated and dropped</strong>.</p>
 never stop.</li>
 <li><strong>Confluence:</strong> different firing orders may give
 different results.</li>
-<li>Hard debugging and runtime overhead.</li>
+<li><strong>Hard to debug:</strong> the action runs without being
+called, so its source is not obvious.</li>
+<li><strong>Overhead:</strong> each change may start more work and slow
+the system.</li>
+<li><strong>Lack of standard and tools:</strong> syntax differs between
+products, and few tools help to design many rules together.</li>
 </ul>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["Trigger on T1 updates T2"] --&gt; B["Trigger on T2 updates T1"] --&gt; A</pre></figure>
 
@@ -374,10 +445,13 @@ condition stops it.</p>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>crawler</li><li>indexer</li><li>inverted index</li><li>query processor</li><li>TF-IDF</li><li>PageRank</li><li>hubs and authorities</li></ul></div><figure class="fig"><pre class="mermaid">flowchart LR&#10;  W["Web"] --&gt; C["Crawler"] --&gt; I["Indexer"] --&gt; X[("Index")]&#10;  U["Query"] --&gt; Q["Query processor"] --&gt; R["Ranker"] --&gt; P["Results"]&#10;  X --&gt; R</pre></figure>
 
 <ol type="1">
-<li>A <strong>crawler</strong> follows links and downloads pages.</li>
-<li>The <strong>indexer</strong> builds an inverted index.</li>
-<li>The <strong>query processor</strong> finds matching pages.</li>
-<li>The <strong>ranker</strong> orders them.</li>
+<li><strong>Crawler:</strong> a program that visits pages, saves them
+and follows their links to find more.</li>
+<li><strong>Indexer:</strong> reads the saved pages and builds an
+inverted index (word → pages).</li>
+<li><strong>Query processor:</strong> cleans the user's words and finds
+matching pages in the index, not on the live web.</li>
+<li><strong>Ranker:</strong> puts the pages in order of usefulness.</li>
 </ol>
 <p><strong>Ranking:</strong> text relevance (<strong>TF-IDF</strong>)
 plus <strong>link analysis</strong>: <strong>PageRank</strong>
@@ -385,5 +459,117 @@ plus <strong>link analysis</strong>: <strong>PageRank</strong>
 <strong>HITS</strong> (hubs and authorities).</p>
 <p><strong>Example:</strong> a page linked from many respected
 university sites outranks an identical page with no links.</p>
+</div></section><section class="qa" id="q5-12" data-sec="q5-12" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Differentiate between row-level and statement-level triggers.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>FOR EACH ROW</li><li>once per row</li><li>once per statement</li><li>OLD and NEW</li><li>performance</li></ul></div><p>A trigger's <strong>granularity</strong> says how many times it runs
+for one SQL statement.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Row level</th>
+<th>Statement level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Written with</td>
+<td><code>FOR EACH ROW</code></td>
+<td><code>FOR EACH STATEMENT</code>, or left out</td>
+</tr>
+<tr>
+<td>Runs</td>
+<td>Once for every affected row</td>
+<td>Once for the whole statement</td>
+</tr>
+<tr>
+<td>UPDATE of 50 rows</td>
+<td>50 times</td>
+<td>1 time</td>
+</tr>
+<tr>
+<td>UPDATE of 0 rows</td>
+<td>Does not run</td>
+<td>Still runs once</td>
+</tr>
+<tr>
+<td>Data seen</td>
+<td>OLD and NEW values of the row</td>
+<td>The changed rows as a set</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Slower for large changes</td>
+<td>Faster</td>
+</tr>
+<tr>
+<td>Use</td>
+<td>Checking or logging each row</td>
+<td>Totals, security checks</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  U["UPDATE changes 3 rows"] --&gt; R["Row level: fires 3 times"]&#10;  U --&gt; S["Statement level: fires once"]</pre></figure>
+
+<p><strong>Example.</strong> Recording each employee's old and new
+salary needs a <strong>row-level</strong> trigger. Recording only "the
+salary table was changed by this user" needs a
+<strong>statement-level</strong> one.</p>
+</div></section><section class="qa" id="q5-13" data-sec="q5-13" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Differentiate between information retrieval and data retrieval.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>unstructured</li><li>structured</li><li>relevance</li><li>exact match</li><li>ranked</li><li>approximate</li><li>probabilistic</li><li>deterministic</li></ul></div><p><strong>Information retrieval (IR)</strong> finds documents
+<strong>about a subject</strong> in a large collection of mostly
+unstructured text. <strong>Data retrieval</strong> finds records that
+<strong>exactly satisfy a query</strong> in a database.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Information retrieval</th>
+<th>Data retrieval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data</td>
+<td>Unstructured text</td>
+<td>Structured tables</td>
+</tr>
+<tr>
+<td>Meaning</td>
+<td>Words can be ambiguous</td>
+<td>Well defined</td>
+</tr>
+<tr>
+<td>Query</td>
+<td>Keywords</td>
+<td>SQL</td>
+</tr>
+<tr>
+<td>Matching</td>
+<td>Approximate, best match</td>
+<td>Exact</td>
+</tr>
+<tr>
+<td>Order of results</td>
+<td>By relevance</td>
+<td>None, unless ORDER BY is used</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>Mostly probabilistic</td>
+<td>Deterministic</td>
+</tr>
+<tr>
+<td>Small errors</td>
+<td>Tolerated</td>
+<td>Make the answer wrong</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["'climate farming Nepal'"] --&gt; B["IR system"] --&gt; C["Ranked list of useful documents"]&#10;  D["WHERE roll = 12"] --&gt; E["DBMS"] --&gt; F["Exactly one record"]</pre></figure>
+
+<p><strong>Example.</strong> A web search is information retrieval;
+checking your marks by roll number is data retrieval.</p>
 </div></section><div class="pager"><a href="unit_05_advanced_models.html"><small>Previous</small>Unit 5 notes</a><a class="r" href="02_cheat_sheet.html"><small>Next</small>Last-day revision sheet</a></div></article></div></main>
 <script src="../assets/search.js"></script><script src="../assets/mermaid.min.js"></script><script src="../assets/app.js"></script></body></html>

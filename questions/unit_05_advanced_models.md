@@ -10,7 +10,9 @@ Keywords: geometry; spatial operators; R-tree; facts, rules, inference engine; E
 | Index | B+ tree, hash | R-tree, quadtree |
 | Query | Salary > 5000 | Hospitals within 5 km |
 
-**(b) Deductive databases** store **facts** and **rules** and use an **inference engine** to derive new facts.
+A spatial database treats shapes as data. *Topological* operators test relations such as inside and touches; *metric* ones calculate distance and area; *directional* ones compare positions such as north of. An **R-tree** groups nearby objects in rectangles, so a search can skip far regions.
+
+**(b) Deductive databases** store **facts** (statements known to be true) and **rules** (how new facts follow from them), and use an **inference engine** to derive facts that were never stored.
 
 ```prolog
 parent(ram, shyam).   parent(shyam, hari).
@@ -57,12 +59,12 @@ flowchart LR
 
 **Uses**
 
-1. Enforce complex integrity constraints and business rules.
-2. Audit and log changes.
-3. Maintain derived data (totals, stock).
-4. Send alerts and notifications.
-5. Enforce security.
-6. Replicate or synchronize tables.
+1. **Enforce business rules:** checks that CHECK and foreign keys cannot express, such as "salary cannot decrease".
+2. **Audit changes:** who changed what and when is recorded automatically.
+3. **Maintain derived data:** totals or stock are corrected with every change.
+4. **Send alerts:** for example, when stock falls below ten.
+5. **Enforce security:** unusual or forbidden changes are blocked.
+6. **Synchronize tables:** a copy is updated whenever the original changes.
 
 **Example**
 
@@ -82,9 +84,13 @@ END;
 ## What is the concept of an active database? What are triggers? | 5 | 2080:11
 Keywords: active rules; ECA model; automatic; row level; statement level; immediate, deferred
 
-An **active database** supports **active rules** that react **automatically** to events, so logic lives in the database instead of in every application.
+An **active database** contains rules that react **automatically** to events. An ordinary (passive) database does only what it is told. Because the logic is in the database, it works for every application and cannot be forgotten.
 
-**ECA model:** **Event** (change that activates), **Condition** (test), **Action** (what to do).
+**ECA model**
+
+- **Event:** the change that starts the rule, such as INSERT, UPDATE or DELETE.
+- **Condition:** a test made after the event. If it is false, nothing happens.
+- **Action:** the statements carried out when the condition is true.
 
 ```mermaid
 flowchart LR
@@ -109,10 +115,17 @@ END;
 | Fires once per affected row | Fires once per statement |
 | Can use OLD and NEW | Sees the statement as a whole |
 
+**Applications:** stock control, fraud detection in banks, share trading, network and air traffic control.
+
 ## What is a spatial database? Explain the concept of a trigger with an example. | 5 | 2079:11
 Keywords: spatial data types; spatial operators; R-tree; GIS; trigger; ECA; automatic execution
 
-**Spatial database:** a database that stores and queries data about **objects in space** (points, lines, polygons) with spatial data types, operators and indexes. Used in **GIS** and navigation.
+**Spatial database:** a database that stores and queries data about **objects in space**.
+
+- **Data types:** points (hospital), lines (road) and polygons (district).
+- **Operators:** inside, touches, distance and area.
+- **Index:** an R-tree, which finds nearby objects quickly.
+- **Uses:** GIS, navigation and planning.
 
 ```sql
 SELECT name FROM hospital
@@ -140,7 +153,12 @@ Inserting an order of 3 units automatically lowers that product's quantity by 3.
 ## Why do we need spatial databases? What are the common types of analysis for spatial data? | 5 | 2081:11
 Keywords: geometry; spatial index; GIS; measurement; spatial analysis; flow; location; terrain; search
 
-**Need:** ordinary databases cannot represent shapes or answer "near", "inside" or "crosses" efficiently. Spatial databases add **geometry types, operators and indexes** for GIS, navigation, planning, disaster management and telecom.
+**Need**
+
+- **Shapes as data:** ordinary databases have no types for points, lines and polygons.
+- **Questions about space:** they cannot answer "near", "inside" or "crosses" directly.
+- **Two-dimensional search:** a B+ tree sorts in one direction only; spatial indexes such as the R-tree work in two.
+- **Applications:** GIS, navigation, planning, disaster management and telecommunications.
 
 | Analysis | Finds | Example |
 |---|---|---|
@@ -173,10 +191,11 @@ flowchart LR
   DB[("Media + features")] --> M
 ```
 
-- **Retrieval:** by metadata or by **content** (colour, texture, shape, pitch).
-- **Storage:** BLOB/CLOB or file pointers, with **compression** (JPEG, MPEG, MP3).
-- **Challenges:** huge size, similarity rather than exact matching, synchronization, real-time delivery, copyright.
-- **Applications:** medical imaging, digital libraries, video on demand, face recognition.
+- **Contents:** *media data* (the image or sound itself), *format data* (resolution, sampling rate), *keyword data* (place, date, person) and *feature data* (colour, texture, shape).
+- **Retrieval:** by keywords, or by **content**, which compares features and returns the most similar items.
+- **Storage:** BLOBs or file pointers, with **compression** such as JPEG and MP3.
+- **Challenges:** huge size, much processing and bandwidth, approximate matching, and keeping sound and picture together.
+- **Applications:** medical images, digital libraries, video on demand, education and advertising.
 
 **Example:** upload a photo of a shoe and get visually similar products.
 
@@ -193,7 +212,13 @@ flowchart LR
   Q["Query"] --> M
 ```
 
-**Models:** Boolean, vector space (**TF-IDF**), probabilistic.
+**Steps:** text is divided into words (*tokenization*), common words such as "the" are removed (*stop words*), and words are reduced to their root (*stemming*). An **inverted index** then lists the documents containing each term.
+
+**Models**
+
+- **Boolean:** a document satisfies the AND/OR/NOT condition or not; there is no ranking.
+- **Vector space:** documents and query are vectors of **TF-IDF** weights, compared by angle.
+- **Probabilistic:** ranks by the estimated chance of relevance.
 
 **Inverted index:** `database → D1, D2`; `system → D1`.
 
@@ -223,10 +248,12 @@ superior(X,Y) :- supervise(X,Z), superior(Z,Y).
 ?- superior(james, john).     % true
 ```
 
-- `:-` means **if**; `,` means **and**.
-- Evaluation: **bottom-up** or **top-down**.
-- Strength: **recursion**.
-- Uses: expert systems, bill of materials, access control.
+- **Syntax:** `:-` means **if**, and `,` means **and**. Capital letters are variables.
+- **Facts (EDB):** what is really stored. **Rules (IDB):** what can be derived, like a view.
+- **Bottom-up evaluation:** start from the facts and derive everything possible.
+- **Top-down evaluation:** start from the question and look for facts that prove it.
+- **Strength:** **recursion**, so chains of any length are handled.
+- **Uses:** expert systems, bill of materials, access control.
 
 ## Explain temporal database concepts. | 5 | predicted
 Keywords: valid time; transaction time; bitemporal; history; Vst, Vet; tuple versioning; coalescing
@@ -235,9 +262,9 @@ A **temporal database** records **how data changes over time**.
 
 | Time | Meaning |
 |---|---|
-| **Valid time** | When the fact is true in reality |
-| **Transaction time** | When the database held it |
-| **Bitemporal** | Both |
+| **Valid time** | The period when the fact is true in the real world; given by the user |
+| **Transaction time** | The period when the database held the fact as current; set by the system |
+| **Bitemporal** | Both are stored, so past beliefs can also be seen |
 
 | Name | Salary | Vst | Vet |
 |---|---|---|---|
@@ -254,7 +281,11 @@ SELECT salary FROM emp_vt
 WHERE name = 'Ram' AND DATE '2020-05-01' BETWEEN vst AND vet;   -- 40000
 ```
 
-An update **closes** the old row and **inserts** a new one. **Uses:** HR, banking, medical history, audit.
+**How an update works:** the old row is **closed** by setting its end time and a new row is **inserted**. Nothing is overwritten.
+
+**Difference with an example:** a raise begins on 1 January but is entered on 10 January. The valid time starts on 1 January, the transaction time on 10 January.
+
+**Uses:** personnel records, banking, reservations, share prices, medical history and audit.
 
 ## What are the design and implementation issues of active databases? | 5 | predicted
 Keywords: activate, deactivate, drop; immediate, deferred, detached; termination; confluence; cascading triggers
@@ -273,7 +304,9 @@ Keywords: activate, deactivate, drop; immediate, deferred, detached; termination
 
 - **Termination:** rules that trigger each other may never stop.
 - **Confluence:** different firing orders may give different results.
-- Hard debugging and runtime overhead.
+- **Hard to debug:** the action runs without being called, so its source is not obvious.
+- **Overhead:** each change may start more work and slow the system.
+- **Lack of standard and tools:** syntax differs between products, and few tools help to design many rules together.
 
 ```mermaid
 flowchart LR
@@ -292,11 +325,57 @@ flowchart LR
   X --> R
 ```
 
-1. A **crawler** follows links and downloads pages.
-2. The **indexer** builds an inverted index.
-3. The **query processor** finds matching pages.
-4. The **ranker** orders them.
+1. **Crawler:** a program that visits pages, saves them and follows their links to find more.
+2. **Indexer:** reads the saved pages and builds an inverted index (word → pages).
+3. **Query processor:** cleans the user's words and finds matching pages in the index, not on the live web.
+4. **Ranker:** puts the pages in order of usefulness.
 
 **Ranking:** text relevance (**TF-IDF**) plus **link analysis**: **PageRank** (important pages are linked by important pages) and **HITS** (hubs and authorities).
 
 **Example:** a page linked from many respected university sites outranks an identical page with no links.
+
+## Differentiate between row-level and statement-level triggers. | 5 | predicted
+Keywords: FOR EACH ROW; once per row; once per statement; OLD and NEW; performance
+
+A trigger's **granularity** says how many times it runs for one SQL statement.
+
+| Aspect | Row level | Statement level |
+|---|---|---|
+| Written with | `FOR EACH ROW` | `FOR EACH STATEMENT`, or left out |
+| Runs | Once for every affected row | Once for the whole statement |
+| UPDATE of 50 rows | 50 times | 1 time |
+| UPDATE of 0 rows | Does not run | Still runs once |
+| Data seen | OLD and NEW values of the row | The changed rows as a set |
+| Performance | Slower for large changes | Faster |
+| Use | Checking or logging each row | Totals, security checks |
+
+```mermaid
+flowchart LR
+  U["UPDATE changes 3 rows"] --> R["Row level: fires 3 times"]
+  U --> S["Statement level: fires once"]
+```
+
+**Example.** Recording each employee's old and new salary needs a **row-level** trigger. Recording only "the salary table was changed by this user" needs a **statement-level** one.
+
+## Differentiate between information retrieval and data retrieval. | 5 | predicted
+Keywords: unstructured; structured; relevance; exact match; ranked; approximate; probabilistic; deterministic
+
+**Information retrieval (IR)** finds documents **about a subject** in a large collection of mostly unstructured text. **Data retrieval** finds records that **exactly satisfy a query** in a database.
+
+| Basis | Information retrieval | Data retrieval |
+|---|---|---|
+| Data | Unstructured text | Structured tables |
+| Meaning | Words can be ambiguous | Well defined |
+| Query | Keywords | SQL |
+| Matching | Approximate, best match | Exact |
+| Order of results | By relevance | None, unless ORDER BY is used |
+| Model | Mostly probabilistic | Deterministic |
+| Small errors | Tolerated | Make the answer wrong |
+
+```mermaid
+flowchart LR
+  A["'climate farming Nepal'"] --> B["IR system"] --> C["Ranked list of useful documents"]
+  D["WHERE roll = 12"] --> E["DBMS"] --> F["Exactly one record"]
+```
+
+**Example.** A web search is information retrieval; checking your marks by roll number is data retrieval.

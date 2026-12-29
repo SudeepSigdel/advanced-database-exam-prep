@@ -13,14 +13,14 @@ flowchart TD
 
 **Main concepts**
 
-1. **Object identity:** a system-generated, unique, immutable OID, independent of attribute values.
-2. **Object structure:** state made of attributes and references, built using constructors.
-3. **Encapsulation:** data is accessed only through the object's operations (interface).
-4. **Class and instance:** a class defines type and methods; the **extent** is the set of its instances.
-5. **Inheritance:** a subclass reuses the superclass's structure and behaviour.
-6. **Polymorphism:** one operation name, different behaviour by class (`area()` of Circle and Rectangle), with late binding.
-7. **Complex objects:** objects nested inside objects, plus large unstructured objects (BLOB).
-8. **Persistence:** transient objects die with the program; persistent objects are stored, by **naming** or **reachability**.
+1. **Object identity:** a unique number (OID) given by the system. It never changes, even if all values change, so two objects with equal values are still different objects.
+2. **State and structure:** the state is the set of values of the object's attributes at a given moment. Its structure is built with type constructors.
+3. **Encapsulation:** data is hidden inside the object and reached only through its operations. The inside can change without breaking the programs that use it.
+4. **Class and instance:** a class is the design (attributes and methods); an instance is one object made from it. The **extent** is the set of all instances.
+5. **Inheritance:** a subclass takes over the attributes and methods of its superclass, so code is reused.
+6. **Polymorphism:** one operation name works differently for each class, as `area()` does for Circle and Rectangle. With **late binding** the correct version is chosen while the program runs.
+7. **Complex objects:** objects made of other objects, sets or lists, and large unstructured objects such as images (BLOB).
+8. **Persistence:** *transient* objects end with the program; *persistent* objects stay in the database. An object is made persistent by **naming** it or by **reachability** from a named object.
 
 **Type constructors** are operators that **build complex types from simpler ones**, and can be nested.
 
@@ -51,14 +51,15 @@ Keywords: OID; encapsulation; inheritance; polymorphism; complex objects; persis
 
 | Feature | Meaning |
 |---|---|
-| Object identity | Permanent unique OID |
-| Complex objects | Built with tuple, set, list, bag, array |
-| Encapsulation | Operations hide the internal structure |
-| Classes and extents | Templates and their instance sets |
-| Inheritance | Reuse through class hierarchies |
-| Polymorphism | Overriding and late binding |
-| Persistence | Naming and reachability |
-| Versioning | Multiple versions of objects |
+| Object identity | A unique OID given by the system, which never changes |
+| Complex objects | Objects containing other objects, built with tuple, set, list, bag, array |
+| Encapsulation | Data is reached only through operations, which hide the inside |
+| Classes and extents | A class is the design; its extent is the set of all its objects |
+| Inheritance | A subclass reuses the attributes and methods of its superclass |
+| Polymorphism | A subclass may *override* a method; *late binding* chooses the right one at run time |
+| Persistence | Objects outlive the program, by naming or reachability |
+| Versioning | Several versions of a design are kept |
+| Extensibility | New data types with their operations can be added |
 
 ```eer
 canvas 560 230
@@ -72,11 +73,11 @@ text 280 115 inherits
 
 **Object-relational model:** a **hybrid** that keeps tables and SQL but **adds object features** (SQL:1999 onward):
 
-- user-defined structured types with methods,
-- typed tables and **REF** references,
-- **ARRAY** and **MULTISET** collections,
-- type and table inheritance with `UNDER`,
-- large objects (BLOB, CLOB).
+- **User-defined types:** a new structured type, such as an address, with its own methods.
+- **Typed tables and REF:** rows behave like objects, and REF points to a row like an OID.
+- **Collections:** ARRAY and MULTISET put many values in one column.
+- **Inheritance:** a type or table is made under another with `UNDER`.
+- **Large objects:** BLOB for images and video, CLOB for long text.
 
 ```sql
 CREATE TYPE PersonType AS (name VARCHAR(30), city VARCHAR(20)) NOT FINAL;
@@ -84,6 +85,12 @@ CREATE TABLE person OF PersonType (REF IS pid SYSTEM GENERATED);
 ```
 
 **Examples:** OODB: ObjectStore, db4o, Versant. ORDB: PostgreSQL, Oracle, DB2.
+
+| Advantages of OODB | Disadvantages of OODB |
+|---|---|
+| Handles complex data such as images and designs | No universally accepted data model |
+| No impedance mismatch with OO languages | Difficult for ordinary users |
+| Fast navigation by OID | Less mature tools and security |
 
 ## Compare object-oriented databases with object-relational databases. What object database features are included in SQL? | 10 | 2080:2
 Keywords: OQL vs SQL; OID vs primary key; UDT; typed table; REF; UNDER; ARRAY; MULTISET; methods; LOB
@@ -110,14 +117,14 @@ flowchart LR
 
 **Object features included in SQL**
 
-1. **User-defined types** (`CREATE TYPE`).
-2. **Typed tables** whose rows have identifiers.
-3. **Reference types** (`REF`, dereferenced with `->`).
-4. **Row types** (nested records).
-5. **Collection types** (`ARRAY`, `MULTISET`).
-6. **Inheritance** (`UNDER`).
-7. **Methods**, encapsulation and overloading.
-8. **Large objects** (`BLOB`, `CLOB`).
+1. **User-defined types** (`CREATE TYPE`): a new type with several fields that can be reused in many tables.
+2. **Typed tables** (`OF type`): each row is an object of that type and can have an identifier.
+3. **Reference types** (`REF`): a column points to a row, and `->` follows it without a join.
+4. **Row types** (`ROW`): a record nested inside a column (the *tuple* constructor).
+5. **Collection types** (`ARRAY`, `MULTISET`): many values in one column.
+6. **Inheritance** (`UNDER`): a subtype gets the attributes and methods of its supertype.
+7. **Methods:** functions attached to a type, which give *encapsulation*; *overloading* allows the same name for different types.
+8. **Large objects** (`BLOB`, `CLOB`): images, sound, video and long text.
 
 ```sql
 CREATE TYPE PersonType AS (name VARCHAR(30), dob DATE) NOT FINAL;
@@ -153,6 +160,8 @@ flowchart TD
 | **Extent and key** | All instances; unique attribute |
 | **Factory, database, transaction** | Create, name, look up and control objects |
 
+**Advantages:** programs can move between products that follow the standard; the same classes are used in program and database (no impedance mismatch); and new types can be added.
+
 **Example**
 
 ```cpp
@@ -184,6 +193,15 @@ class Manager extends Employee ( extent all_managers )
 { attribute float bonus; };
 ```
 
+**Elements of ODL**
+
+- **extent:** the name of the set of all objects of the class.
+- **key:** an attribute whose value is unique in the extent.
+- **attribute:** a stored property, simple or structured.
+- **relationship … inverse:** a two-way link; the system keeps both sides consistent.
+- **operation:** the signature of a method. Its code is written in the programming language.
+- **extends:** inheritance from another class.
+
 ```mermaid
 classDiagram
   class Employee {
@@ -212,7 +230,16 @@ flowchart LR
   E["Entry point: all_employees"] --> V["iterator e"] --> P["path e.works_for.dname"] --> R["result bag"]
 ```
 
-**Features:** entry points (extents, named objects), iterator variables, **path expressions**, `struct` results, aggregates, quantifiers, method calls, named queries with `DEFINE`.
+**Features**
+
+- **Entry point:** every query starts from an extent or a named object.
+- **Iterator variable:** takes each object of a collection in turn (`e IN all_employees`).
+- **Path expression:** follows links with dots (`e.works_for.dname`).
+- **Structured results:** `struct` builds a result with several parts.
+- **Method calls, aggregates and quantifiers:** such as `e.age()`, `COUNT` and `FOR ALL`.
+- **Named queries:** `DEFINE` saves a query like a view.
+
+The simplest query is only a name: `all_departments;` returns the whole collection.
 
 ```sql
 SELECT e.name FROM e IN all_employees
@@ -241,6 +268,8 @@ An ODL schema can be drawn so that classes and their links are visible at a glan
 | **M:N** | ↞ ↠ |
 | **Class inheritance (`extends`)** | Heavy or double arrow to the superclass |
 | **Interface inheritance (`:`)** | Plain or dashed arrow to the interface |
+
+**How to draw:** (1) draw a box for each class, (2) join them with relationship lines and put one or two arrowheads at each end, (3) add the inheritance arrows.
 
 ```mermaid
 classDiagram
@@ -304,12 +333,19 @@ d->has_emps.add(e1);                     // now persistent by reachability
 | Few root objects | Most objects |
 | Needed to start navigation | Depends on a named root |
 
+**Explanation of the code.** `d` becomes persistent because it is given a name. `e1` has no name, but the named department refers to it, so it is saved too. An object to which nothing persistent refers disappears when the program ends.
+
 Naming every object would be impractical, so **a few are named and the rest follow by reachability**.
 
 ## Explain OQL features with examples. | 5 | predicted
 Keywords: select-from-where; path expression; struct; DEFINE; quantifiers; aggregates; ORDER BY returns list
 
-**OQL** queries objects using **select-from-where** and **dot paths**.
+**OQL** is the declarative query language of the ODMG standard. It uses the **select-from-where** form of SQL, but works on objects.
+
+- **Path expression:** follows a relationship with a dot, so no join is written. A path cannot continue *through* a collection; use another iterator there.
+- **struct:** builds a result with named parts.
+- **DEFINE:** gives a query a name, like a view.
+- **Quantifiers:** `EXISTS` is true if one member satisfies the condition, `FOR ALL` if every member does.
 
 ```sql
 -- path
@@ -348,7 +384,9 @@ flowchart LR
   C --> E["Link with ODBMS"] --> F[("Database")]
 ```
 
-The **C++ binding** provides `d_Ref<T>` (persistent pointer), `d_Set<T>` and other collections, `d_Transaction`, and `d_OQL_Query`.
+- **C++ binding:** a class becomes able to persist by inheriting from a library class. It provides `d_Ref<T>` (persistent pointer), collections such as `d_Set<T>`, `d_Transaction` and `d_OQL_Query`.
+- **Java binding:** follows normal Java style without changing the language; objects persist by reachability.
+- **Smalltalk binding:** maps to Smalltalk's own collection classes and can call OQL.
 
 ```cpp
 d_Transaction t;  t.begin();
@@ -356,7 +394,7 @@ d_Ref<Employee> e = new(&db, "Employee") Employee("Ram");
 t.commit();
 ```
 
-**Conceptual design** is like EER design but also declares **operations**.
+**Conceptual design** is the first design stage, independent of software and physical storage. Its steps are: (1) analyse data and requirements, (2) model entities or classes, (3) verify the model against user needs, (4) plan distribution if needed. For objects, **operations** are also declared.
 
 | EER | ODL |
 |---|---|
@@ -375,7 +413,7 @@ Keywords: system generated; immutable; value independent; (i, c, v); constructor
 | Depends on values? | No | Yes |
 | Scope | Whole database | One table |
 
-Two objects with identical values are still **different objects** because their OIDs differ.
+**Explanation.** Two objects with identical values are still **different objects**, because their OIDs differ. Likewise, an employee whose every value has changed is still the same object.
 
 **Object structure:** a triple **(i, c, v)**: identifier, type constructor, value.
 
@@ -392,3 +430,73 @@ flowchart TD
   o2 --> a["i5"]
   o2 --> b["i7"]
 ```
+
+## Differentiate between OODBMS and RDBMS. | 5 | predicted
+Keywords: objects vs tables; OID vs primary key; methods; complex data; OQL vs SQL; impedance mismatch
+
+An **OODBMS** stores data as objects with state and behaviour. An **RDBMS** stores data in tables of rows and columns.
+
+```mermaid
+flowchart LR
+  subgraph O["OODBMS"]
+    A["Employee object: data + methods"] -->|reference| B["Department object"]
+  end
+  subgraph R["RDBMS"]
+    C["EMPLOYEE row: Dno = 5"] -->|"matching value"| D["DEPARTMENT row: Dno = 5"]
+  end
+```
+
+| Basis | OODBMS | RDBMS |
+|---|---|---|
+| Storage | Objects | Tables |
+| Type of data | Complex, nested, multimedia | Mainly simple values |
+| Methods | Stored with the class | Kept mostly in application programs |
+| Identity | System-generated OID | Primary key |
+| Relationships | References | Foreign keys and joins |
+| Query language | OQL | SQL |
+| Fit with OO languages | Direct | Impedance mismatch |
+| Maturity | Less common, fewer tools | Mature and widely used |
+
+**Example.** A car design with thousands of nested parts suits an OODBMS; a bank's accounts suit an RDBMS.
+
+## Define the state of an object. Distinguish between persistent and transient objects. | 5 | predicted
+Keywords: attribute values; snapshot; OID unchanged; database storage; program execution; naming and reachability
+
+**State of an object:** the set of values held by its attributes at a given moment, like a snapshot. *Example:* {name: Ram, salary: 40000}. When the salary changes, the **state** changes but the **identity (OID)** does not.
+
+| Persistent object | Transient object |
+|---|---|
+| Lives after the program ends | Lives only during the program |
+| State is stored in the database | State is only in memory |
+| Can be used by other programs | Used only by the program that made it |
+| Needs naming or reachability | Is the normal case for a new object |
+| Example: an Employee record | Example: a temporary total |
+
+```mermaid
+flowchart LR
+  N["new Employee: transient"] -->|"named, or reachable from a named object"| P["persistent"]
+  N -->|"otherwise"| D["lost when the program ends"]
+```
+
+## Differentiate between objects and literals in ODMG. | 5 | predicted
+Keywords: OID; mutable; immutable; atomic, structured, collection; lifetime
+
+In the ODMG model every data item is an **object** or a **literal**.
+
+| Basis | Object | Literal |
+|---|---|---|
+| Identifier | Has an **OID** | Has none |
+| Value | Can be changed | Constant |
+| Lifetime | Transient or persistent | Exists as part of an object |
+| Reference | Other objects can refer to it | Cannot be referred to |
+| Kinds | Atomic and collection objects | Atomic, structured, collection |
+| Example | An Employee | 25, "Ram", a date |
+
+```mermaid
+flowchart LR
+  E["Employee object, OID i5"] --> A["name: 'Ram' (literal)"]
+  E --> B["birth date (structured literal)"]
+  E -->|reference| D["Department object, OID i9"]
+```
+
+**Kinds of literal:** *atomic* (one value such as a number), *structured* (fixed fields such as a date) and *collection* (such as a set of numbers).

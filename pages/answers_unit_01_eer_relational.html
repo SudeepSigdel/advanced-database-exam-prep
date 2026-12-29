@@ -8,7 +8,7 @@ d.style.setProperty('--fs',(localStorage.getItem('adb:fs')||17)+'px');})();</scr
 <button class="ibtn" data-act="smaller" title="Smaller text">A−</button><button class="ibtn" data-act="bigger" title="Bigger text">A+</button>
 <button class="ibtn" data-act="theme" title="Light or dark">◐</button></header>
 <nav class="side"><a href="../index.html" class="">Home</a><h4>Units (notes and questions)</h4><a href="../pages/unit_01_eer_relational.html" class="on"><i class="dot">1</i>EER &amp; Relational Model</a><a href="../pages/unit_02_object_db.html" class=""><i class="dot">2</i>Object &amp; Object-Relational</a><a href="../pages/unit_03_query_processing.html" class=""><i class="dot">3</i>Query Processing</a><a href="../pages/unit_04_distributed_nosql_bigdata.html" class=""><i class="dot">4</i>Distributed, NoSQL, Big Data</a><a href="../pages/unit_05_advanced_models.html" class=""><i class="dot">5</i>Advanced Models</a><h4>After studying</h4><a href="../pages/02_cheat_sheet.html" class="two ">Revision sheet<small>Everything on one page</small></a><a href="../pages/flashcards.html" class="two ">Flashcards<small>Remember the terms</small></a><a href="../pages/short_questions.html" class="two ">Short questions<small>One-line answers</small></a><a href="../quiz/quiz.html" class="two ">Quiz<small>Multiple choice, scored</small></a><a href="../pages/my_notes.html" class="two ">My highlights<small>What you marked</small></a><h4>About the exam</h4><a href="../pages/00_analysis.html" class="">Paper analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><a href="../STUDY_GUIDE.html" class="">Printable full guide</a></nav>
-<main class=""><div class="doc"><article><nav class="tabs"><a href="unit_01_eer_relational.html" class="">1. Notes<small>Understand it</small></a><a href="answers_unit_01_eer_relational.html" class="on">2. Questions and answers<small>Practise it</small></a></nav><div class="hero"><span class="kicker">Unit 1 · 12 questions with full answers</span><h1>EER &amp; Relational Model: important questions</h1>
+<main class=""><div class="doc"><article><nav class="tabs"><a href="unit_01_eer_relational.html" class="">1. Notes<small>Understand it</small></a><a href="answers_unit_01_eer_relational.html" class="on">2. Questions and answers<small>Practise it</small></a></nav><div class="hero"><span class="kicker">Unit 1 · 14 questions with full answers</span><h1>EER &amp; Relational Model: important questions</h1>
 <p>Answer each one aloud or on paper first, then open it and check your keywords.</p>
 <div class="modes"><button class="btn primary" data-act="openall">Open all answers</button><button class="btn" data-act="closeall">Close all</button>
 <label class="chk"><input type="checkbox" id="onlypast"> Past-paper questions only</label>
@@ -22,24 +22,31 @@ Relationship (EER)</strong> model is the ER model extended with
 applications can be modelled more accurately.</p>
 <p><strong>Features</strong></p>
 <ol type="1">
-<li><strong>Superclass and subclass:</strong> a general entity type and
-its meaningful sub-groups. Every subclass member IS-A member of the
-superclass.</li>
+<li><strong>Superclass and subclass:</strong> a superclass is a general
+entity type (EMPLOYEE); a subclass is a meaningful group inside it
+(ENGINEER). Every subclass member IS-A member of the superclass.</li>
 <li><strong>Attribute and relationship inheritance:</strong> a subclass
-gets all of the superclass's attributes and relationships and may add
-local ones.</li>
-<li><strong>Specialization:</strong> defining subclasses of an entity
-type (top-down).</li>
-<li><strong>Generalization:</strong> forming a superclass from common
-features (bottom-up).</li>
-<li><strong>Constraints:</strong> <em>disjointness</em> (d or o) and
-<em>completeness</em> (total or partial).</li>
-<li><strong>Hierarchies and lattices:</strong> single and multiple
-inheritance.</li>
-<li><strong>Union types (categories):</strong> a subclass of the union
-of different superclasses.</li>
-<li><strong>Aggregation:</strong> a relationship treated as a
-higher-level entity.</li>
+automatically has all attributes and relationships of its superclass, so
+they are drawn and stored once. It may add <strong>local</strong> ones
+of its own.</li>
+<li><strong>Specialization:</strong> the process of dividing one entity
+type into subclasses according to a distinguishing feature, such as job
+type. It is <strong>top-down</strong>.</li>
+<li><strong>Generalization:</strong> the process of finding the common
+features of several entity types and forming one superclass. It is
+<strong>bottom-up</strong>.</li>
+<li><strong>Constraints:</strong> <em>disjointness</em> says whether an
+entity may be in several subclasses (d or o). <em>Completeness</em> says
+whether it must be in at least one (total or partial).</li>
+<li><strong>Hierarchies and lattices:</strong> in a hierarchy each
+subclass has one parent (single inheritance); in a lattice it may have
+several (multiple inheritance).</li>
+<li><strong>Union types (categories):</strong> a subclass whose members
+come from different kinds of superclass. <em>Example:</em> OWNER may be
+a PERSON or a BANK.</li>
+<li><strong>Aggregation:</strong> a relationship with its entities is
+treated as one higher-level entity, so that another relationship can
+connect to it.</li>
 </ol>
 <figure class="fig"><svg class="eer" viewBox="0 0 640 290" width="640" role="img" aria-label="EER diagram"><line x1="323.0" y1="40.0" x2="323.0" y2="135.0"/><line x1="317.0" y1="40.0" x2="317.0" y2="135.0"/><line x1="320" y1="135" x2="120" y2="235"/><path class="subset" d="M231.2,189.5 L224.0,193.0 C213.3,198.4 205.2,182.3 216.0,177.0 L223.1,173.4"/><line x1="320" y1="135" x2="320" y2="235"/><path class="subset" d="M329.0,177.0 L329.0,185.0 C329.0,197.0 311.0,197.0 311.0,185.0 L311.0,177.0"/><line x1="320" y1="135" x2="520" y2="235"/><path class="subset" d="M416.9,173.4 L424.0,177.0 C434.8,182.3 426.7,198.4 416.0,193.0 L408.8,189.5"/><rect class="ent" x="275" y="11" width="90" height="58" rx="3"/><text x="320" y="36.0" class="b">EMPLOYEE</text><text x="320" y="53.0" class="sm">Ssn, Name</text><circle class="op" cx="320" cy="135" r="15"/><text x="320" y="139.5" class="b">d</text><rect class="ent" x="63" y="206" width="113" height="58" rx="3"/><text x="120" y="231.0" class="b">SECRETARY</text><text x="120" y="248.0" class="sm">Typing_speed</text><rect class="ent" x="271" y="206" width="98" height="58" rx="3"/><text x="320" y="231.0" class="b">TECHNICIAN</text><text x="320" y="248.0" class="sm">Tgrade</text><rect class="ent" x="475" y="206" width="90" height="58" rx="3"/><text x="520" y="231.0" class="b">ENGINEER</text><text x="520" y="248.0" class="sm">Eng_type</text></svg></figure>
 
@@ -75,6 +82,21 @@ and Name and adds Eng_type.</p>
 <td>Result</td>
 <td>Subclasses with new attributes</td>
 <td>Superclass with shared attributes</td>
+</tr>
+<tr>
+<td>Applied to</td>
+<td>A single entity set</td>
+<td>Several entity sets</td>
+</tr>
+<tr>
+<td>Schema size</td>
+<td>Increases (new entity sets)</td>
+<td>Reduces (repeated attributes removed)</td>
+</tr>
+<tr>
+<td>Inheritance</td>
+<td>Yes</td>
+<td>Yes</td>
 </tr>
 <tr>
 <td>Example</td>
@@ -114,10 +136,26 @@ overlapping-partial.</p>
 <p><strong>Membership</strong> can also be <em>predicate-defined</em>
 (<code>Job_type = 'Engineer'</code>), <em>attribute-defined</em> or
 <em>user-defined</em>.</p>
+<p><strong>Other notation.</strong> Some books write the same rules in
+brackets beside an ISA triangle: <strong>{Mandatory}</strong> = total,
+<strong>{Optional}</strong> = partial, <strong>{Or}</strong> = disjoint,
+<strong>{And}</strong> = overlapping. So {Mandatory, Or} means total and
+disjoint.</p>
+<p><strong>Why they matter.</strong> They are business rules that the
+database enforces. With a total specialization, for example, a new
+superclass entity must also be inserted into a subclass.</p>
 </div></section><section class="qa" id="q1-3" data-sec="q1-3" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">Distinguish between disjointness and overlap constraints.</span></button><div class="tags"><span class="yr">2082 Q9</span></div>
-<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>at most one subclass</li><li>more than one subclass</li><li>d and o</li><li>mutually exclusive</li><li>intersecting sets</li></ul></div><p>Both answer: <em>how many subclasses may one superclass entity belong
-to?</em></p>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>at most one subclass</li><li>more than one subclass</li><li>d and o</li><li>mutually exclusive</li><li>intersecting sets</li></ul></div><p>Both answer the question: <em>how many subclasses may one superclass
+entity belong to?</em></p>
+<ul>
+<li><strong>Disjointness constraint:</strong> the subclasses have no
+common member. An entity can belong to <strong>at most one</strong> of
+them.</li>
+<li><strong>Overlap constraint:</strong> the subclasses may have common
+members. The same entity can belong to <strong>more than one</strong> of
+them at the same time.</li>
+</ul>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -156,8 +194,13 @@ to?</em></p>
 </table></div>
 <figure class="fig"><svg class="eer" viewBox="0 0 640 250" width="640" role="img" aria-label="EER diagram"><line x1="160" y1="35" x2="160" y2="125"/><line x1="160" y1="125" x2="80" y2="215"/><path class="subset" d="M132.0,170.0 L126.7,176.0 C118.8,184.9 105.3,173.0 113.3,164.0 L118.6,158.0"/><line x1="160" y1="125" x2="240" y2="215"/><path class="subset" d="M201.4,158.0 L206.7,164.0 C214.7,173.0 201.2,184.9 193.3,176.0 L188.0,170.0"/><line x1="480" y1="35" x2="480" y2="125"/><line x1="480" y1="125" x2="410" y2="215"/><path class="subset" d="M457.0,169.2 L452.1,175.5 C444.7,185.0 430.5,173.9 437.9,164.5 L442.8,158.2"/><line x1="480" y1="125" x2="550" y2="215"/><path class="subset" d="M517.2,158.2 L522.1,164.5 C529.5,173.9 515.3,185.0 507.9,175.5 L503.0,169.2"/><rect class="ent" x="115" y="14" width="90" height="41" rx="3"/><text x="160" y="39.5" class="b">EMPLOYEE</text><circle class="op" cx="160" cy="125" r="15"/><text x="160" y="129.5" class="b">d</text><rect class="ent" x="35" y="194" width="90" height="41" rx="3"/><text x="80" y="219.5" class="b">SECRETARY</text><rect class="ent" x="195" y="194" width="90" height="41" rx="3"/><text x="240" y="219.5" class="b">ENGINEER</text><rect class="ent" x="435" y="14" width="90" height="41" rx="3"/><text x="480" y="39.5" class="b">PERSON</text><circle class="op" cx="480" cy="125" r="15"/><text x="480" y="129.5" class="b">o</text><rect class="ent" x="365" y="194" width="90" height="41" rx="3"/><text x="410" y="219.5" class="b">STUDENT</text><rect class="ent" x="505" y="194" width="90" height="41" rx="3"/><text x="550" y="219.5" class="b">STAFF</text></svg></figure>
 
-<p><strong>Note:</strong> disjointness is separate from
-<strong>completeness</strong> (total or partial).</p>
+<p><strong>Explanation of the figure.</strong> An employee is a
+secretary or an engineer but never both, so the circle has
+<strong>d</strong>. A person may study and also work for the college, so
+the circle has <strong>o</strong>.</p>
+<p><strong>Note:</strong> this is separate from
+<strong>completeness</strong>, which asks whether an entity must be in
+<em>any</em> subclass (total or partial).</p>
 </div></section><section class="qa" id="q1-4" data-sec="q1-4" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">Discuss super type and sub type with an example.</span></button><div class="tags"><span class="yr">2082 Q8</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>superclass</li><li>subclass</li><li>IS-A</li><li>inheritance</li><li>local attributes</li><li>same real-world entity</li></ul></div><ul>
@@ -174,9 +217,18 @@ from the supertype.</li>
 
 <p><strong>Example.</strong> Person 7, "Sita", is a STUDENT: she has Id,
 Name, DOB (inherited) and Major, GPA (local).</p>
-<p><strong>Why use them:</strong> avoids repeating attributes, avoids
-NULLs, and lets a relationship apply only to the subtype (only TEACHER
-<em>teaches</em> a COURSE).</p>
+<p><strong>Why use them</strong></p>
+<ul>
+<li><strong>No repetition:</strong> common attributes are stored once,
+in the supertype.</li>
+<li><strong>Fewer NULLs:</strong> GPA is not stored for a teacher, who
+has none.</li>
+<li><strong>Specific relationships:</strong> only a TEACHER
+<em>teaches</em> a COURSE, so the relationship is joined to the
+subtype.</li>
+</ul>
+<p><strong>Rule to state:</strong> an entity cannot exist only in a
+subtype; it must also be a member of the supertype.</p>
 <p><strong>Tables:</strong> <code>PERSON(Id, Name, DOB)</code>,
 <code>STUDENT(Id→PERSON, Major, GPA)</code>,
 <code>TEACHER(Id→PERSON, Salary, Dept)</code>.</p>
@@ -186,12 +238,18 @@ NULLs, and lets a relationship apply only to the subtype (only TEACHER
 abstraction in which a <strong>relationship set, together with its
 participating entities, is treated as a single higher-level
 entity</strong> so that it can take part in another relationship.</p>
-<p><strong>Need.</strong> The ER model cannot connect one relationship
-directly to another.</p>
+<p><strong>Need.</strong> In an ER diagram a relationship can connect
+only entities, so one relationship cannot be connected directly to
+another. Aggregation solves this by drawing a box around the first
+relationship and treating the box as an entity.</p>
 <p><strong>Example.</strong> EMPLOYEE <em>works_on</em> PROJECT. A
 MANAGER <em>monitors</em> each such assignment.</p>
 <figure class="fig"><svg class="eer" viewBox="0 0 640 300" width="640" role="img" aria-label="EER diagram"><rect class="area" x="40" y="20" width="560" height="100" rx="8"/><text x="320.0" y="35" class="sm">WORKS_ON (aggregate)</text><line x1="130" y1="75" x2="320" y2="75"/><line x1="320" y1="75" x2="510" y2="75"/><line x1="320" y1="120" x2="320" y2="180"/><line x1="320" y1="180" x2="320" y2="265"/><rect class="ent" x="85" y="54" width="90" height="41" rx="3"/><text x="130" y="79.5" class="b">EMPLOYEE</text><path class="rel" d="M257.6,75 L320,49 L382.4,75 L320,101Z"/><text x="320" y="79.5" class="b">works_on</text><rect class="ent" x="465" y="54" width="90" height="41" rx="3"/><text x="510" y="79.5" class="b">PROJECT</text><path class="rel" d="M257.6,180 L320,154 L382.4,180 L320,206Z"/><text x="320" y="184.5" class="b">monitors</text><rect class="ent" x="275" y="244" width="90" height="41" rx="3"/><text x="320" y="269.5" class="b">MANAGER</text></svg></figure>
 
+<p><strong>Explanation.</strong> "Hari works on Project X" is one fact.
+The manager monitors <strong>that assignment</strong>, not Hari in
+general and not the whole project. So <em>monitors</em> is joined to the
+box and not to EMPLOYEE or PROJECT.</p>
 <p><strong>Relational schema</strong></p>
 <ul>
 <li><code>WORKS_ON(Emp_id, Proj_id)</code>, primary key (Emp_id,
@@ -221,6 +279,8 @@ Proj_id) → WORKS_ON and Mgr_id → MANAGER</li>
 </tr>
 </tbody>
 </table></div>
+<p><strong>Second example:</strong> a COLLEGE <em>offers</em> a COURSE,
+and a STUDENT <em>enquires</em> about that offer.</p>
 </div></section><section class="qa" id="q1-6" data-sec="q1-6" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">How do you map EER to relations? Illustrate with an example.</span></button><div class="tags"><span class="yr">2082 Q11</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>7 ER steps</li><li>foreign key</li><li>new relation</li><li>options 8A, 8B, 8C, 8D</li><li>surrogate key</li></ul></div><p><strong>A. ER constructs</strong></p>
@@ -229,28 +289,45 @@ Proj_id) → WORKS_ON and Mgr_id → MANAGER</li>
 <tr>
 <th>Construct</th>
 <th>Mapping</th>
+<th>Reason</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Strong entity</td>
-<td>Relation with primary key</td>
+<td>Relation with its own primary key; composite attributes are split
+into parts</td>
+<td>One column holds one simple value</td>
 </tr>
 <tr>
 <td>Weak entity</td>
 <td>Relation; key = owner key + partial key</td>
+<td>It cannot be identified alone</td>
 </tr>
 <tr>
 <td>1:1</td>
-<td>Foreign key on one side</td>
+<td>Foreign key on one side, preferably the total side</td>
+<td>Then the column is never NULL</td>
 </tr>
 <tr>
 <td>1:N</td>
 <td>Foreign key on the N side</td>
+<td>Each N-side row has only one partner</td>
 </tr>
 <tr>
-<td>M:N, multivalued, n-ary</td>
-<td>New relation</td>
+<td>M:N</td>
+<td>New relation; key = both foreign keys</td>
+<td>One cell cannot hold many values</td>
+</tr>
+<tr>
+<td>Multivalued attribute</td>
+<td>New relation (owner key, value)</td>
+<td>One row for each value</td>
+</tr>
+<tr>
+<td>n-ary relationship</td>
+<td>New relation with a foreign key to each participant</td>
+<td>It joins more than two entities</td>
 </tr>
 </tbody>
 </table></div>
@@ -265,8 +342,13 @@ Disjoint.</li>
 <li><strong>8D:</strong> single relation with Boolean flags.
 Overlapping.</li>
 </ul>
-<p><strong>C. Union type:</strong> category relation with a
-<strong>surrogate key</strong>.</p>
+<p><strong>C. Union type:</strong> a relation for the category with a
+<strong>surrogate key</strong> (an artificial key), because its
+superclasses have different keys. The key is also added to each
+superclass relation as a foreign key.</p>
+<p><strong>D. Aggregation:</strong> a relation for the outer
+relationship, holding the key of the inner relationship and the key of
+the other entity.</p>
 <p><strong>Example.</strong> EMPLOYEE(Ssn, Name) specialized into
 SECRETARY(Speed) and ENGINEER(Type), disjoint and partial.</p>
 <figure class="fig"><svg class="eer" viewBox="0 0 560 240" width="560" role="img" aria-label="EER diagram"><line x1="280" y1="35" x2="280" y2="120"/><line x1="280" y1="120" x2="140" y2="205"/><path class="subset" d="M221.5,166.0 L214.7,170.2 C204.4,176.4 195.1,161.0 205.3,154.8 L212.2,150.7"/><line x1="280" y1="120" x2="420" y2="205"/><path class="subset" d="M347.8,150.7 L354.7,154.8 C364.9,161.0 355.6,176.4 345.3,170.2 L338.5,166.0"/><rect class="ent" x="235" y="6" width="90" height="58" rx="3"/><text x="280" y="31.0" class="b">EMPLOYEE</text><text x="280" y="48.0" class="sm">Ssn, Name</text><circle class="op" cx="280" cy="120" r="15"/><text x="280" y="124.5" class="b">d</text><rect class="ent" x="95" y="176" width="90" height="58" rx="3"/><text x="140" y="201.0" class="b">SECRETARY</text><text x="140" y="218.0" class="sm">Speed</text><rect class="ent" x="375" y="176" width="90" height="58" rx="3"/><text x="420" y="201.0" class="b">ENGINEER</text><text x="420" y="218.0" class="sm">Type</text></svg></figure>
@@ -314,6 +396,31 @@ BORROWS(Member_id FK, Item_id FK, Issue_date,
 disjoint and overlapping cases without NULLs. Total participation of
 ITEM in <em>publishes</em> is enforced by <code>NOT NULL</code>; total
 specialization is enforced by triggers or application checks.</p>
+<p><strong>How each requirement is met</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Where it appears</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Specialization, disjoint</td>
+<td>MEMBER split into STUDENT and FACULTY, circle
+<strong>d</strong></td>
+</tr>
+<tr>
+<td>Generalization, overlapping</td>
+<td>BOOK, JOURNAL, DVD joined into ITEM, circle <strong>o</strong></td>
+</tr>
+<tr>
+<td>Total participation</td>
+<td>Double lines from MEMBER, from ITEM, and from ITEM to
+<em>publishes</em></td>
+</tr>
+</tbody>
+</table></div>
 </div></section><section class="qa" id="q1-8" data-sec="q1-8" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">Why is hashing important to store data? What is primary file organization?</span></button><div class="tags"><span class="yr">2080 Q4</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>hash function h(K)</li><li>bucket</li><li>direct access</li><li>O(1)</li><li>collision</li><li>heap, sorted, hashed</li></ul></div><p><strong>Hashing</strong> computes the <strong>disk block (bucket)
@@ -323,11 +430,19 @@ function such as <code>h(K) = K mod M</code>.</p>
 
 <p><strong>Importance</strong></p>
 <ul>
-<li>About <strong>one disk access</strong> for an equality search.</li>
-<li>No index to traverse or maintain.</li>
-<li>Fast insertion and deletion.</li>
-<li>Used in hash joins and data partitioning.</li>
+<li><strong>Direct access:</strong> the address is calculated, so an
+equality search needs about <strong>one disk access</strong>, however
+large the file is.</li>
+<li><strong>No index needed for the hash key:</strong> nothing extra has
+to be searched or updated.</li>
+<li><strong>Fast insertion and deletion:</strong> the correct bucket is
+found at once.</li>
+<li><strong>Useful elsewhere:</strong> the same idea is used in hash
+joins and in dividing data among servers (sharding).</li>
 </ul>
+<p><strong>Collision:</strong> two keys may give the same bucket. It is
+handled by <em>chaining</em> (linking an overflow record) or <em>open
+addressing</em> (using the next free place).</p>
 <p><strong>Primary file organization</strong> is the way records are
 <strong>physically placed in disk blocks</strong>, which fixes the main
 access method.</p>
@@ -337,23 +452,33 @@ access method.</p>
 <th>Organization</th>
 <th>Placement</th>
 <th>Search</th>
+<th>Best for</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Heap</td>
-<td>End of file</td>
-<td>Linear</td>
+<td><strong>Heap</strong></td>
+<td>At the end, in any order</td>
+<td>Linear, about b/2 blocks</td>
+<td>Fast insertion</td>
 </tr>
 <tr>
-<td>Sorted</td>
-<td>By ordering field</td>
-<td>Binary</td>
+<td><strong>Sorted (sequential)</strong></td>
+<td>In order of a field</td>
+<td>Binary, log₂ b blocks</td>
+<td>Range queries</td>
 </tr>
 <tr>
-<td>Hashed</td>
-<td>By h(key)</td>
-<td>Direct</td>
+<td><strong>Hashed</strong></td>
+<td>At the address h(key)</td>
+<td>Direct, about 1 block</td>
+<td>Exact-match search</td>
+</tr>
+<tr>
+<td><strong>Clustered</strong></td>
+<td>Related records of several tables together</td>
+<td>Few blocks for a join</td>
+<td>Tables often joined</td>
 </tr>
 </tbody>
 </table></div>
@@ -364,6 +489,8 @@ access method.</p>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>hash function</li><li>bucket</li><li>collision</li><li>chaining</li><li>open addressing</li><li>extendible and linear hashing</li><li>fewer disk I/O</li></ul></div><p><strong>Hashing</strong> maps a search key to a <strong>bucket
 address</strong> with a hash function, so the record is
 <strong>calculated</strong>, not searched for.</p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  K["Key 23"] --&gt; H["h(23) = 23 mod 7 = 2"] --&gt; B["Bucket 2: 23 → 9"] --&gt; R[("Record on disk")]</pre></figure>
+
 <p><strong>How it improves efficiency</strong></p>
 <div class="tw"><table>
 <thead>
@@ -385,11 +512,24 @@ address</strong> with a hash function, so the record is
 </table></div>
 <p>So a 3000-block file needs about 1500 reads (heap), 12 (sorted) or
 <strong>1</strong> (hashed).</p>
-<p>It also gives fast insert and delete, saves index space and supports
-<strong>hash joins</strong> and <strong>sharding</strong>.</p>
-<p><strong>Collision</strong> (two keys, one bucket) is handled by
-<strong>chaining</strong>, <strong>open addressing</strong> or
-<strong>multiple hashing</strong>.</p>
+<p><strong>Other gains</strong></p>
+<ul>
+<li><strong>Fast insert and delete:</strong> the bucket is found by one
+calculation.</li>
+<li><strong>Saves space and upkeep:</strong> no index is needed for the
+hash key.</li>
+<li><strong>Faster joins and sharding:</strong> equal keys always go to
+the same bucket or server.</li>
+</ul>
+<p><strong>Collision</strong> means that two keys get the same bucket.
+It is handled by:</p>
+<ul>
+<li><strong>Chaining:</strong> the extra record is linked to the
+bucket.</li>
+<li><strong>Open addressing:</strong> the next free place is used.</li>
+<li><strong>Multiple hashing:</strong> a second hash function is
+tried.</li>
+</ul>
 <p><strong>Example</strong> (M = 7, keys 23, 14, 31, 42, 9, 17):</p>
 <div class="tw"><table>
 <thead>
@@ -409,20 +549,37 @@ address</strong> with a hash function, so the record is
 </tr>
 </tbody>
 </table></div>
-<p><strong>Dynamic hashing</strong> (extendible, linear) lets the file
-grow without full reorganization.</p>
+<p><strong>Static and dynamic hashing.</strong> In <em>static</em>
+hashing the number of buckets is fixed, so overflow chains grow with the
+file. In <em>dynamic</em> hashing (extendible, linear) full buckets are
+<strong>split</strong>, so the file grows without being reorganized
+completely.</p>
 <p><strong>Limitation:</strong> no help for range or ordered
 queries.</p>
 </div></section><section class="qa" id="q1-10" data-sec="q1-10" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">Why is indexing important? What is a multilevel index?</span></button><div class="tags"><span class="yr">2079 Q4</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>(key, pointer)</li><li>fewer disk accesses</li><li>primary, clustering, secondary</li><li>index on an index</li><li>fan-out</li><li>t + 1 accesses</li><li>B+ tree</li></ul></div><p><strong>Index:</strong> an auxiliary ordered file of <strong>(search
 key, pointer)</strong> entries, like a book's index.</p>
-<p><strong>Importance:</strong> fewer disk accesses; faster search,
-range queries, sorting and joins. The cost is extra space and slower
-updates.</p>
-<p><strong>Types:</strong> <strong>primary</strong> (sparse, on the
-ordering key), <strong>clustering</strong> (ordering non-key),
-<strong>secondary</strong> (dense, non-ordering field).</p>
+<p><strong>Importance</strong></p>
+<ul>
+<li><strong>Fewer disk accesses:</strong> the small index is searched,
+not the whole table.</li>
+<li><strong>Faster range queries and sorting:</strong> the entries are
+already in order.</li>
+<li><strong>Faster joins:</strong> matching rows are found through the
+index.</li>
+<li><strong>Cost to mention:</strong> an index takes extra space and
+slows insert, update and delete.</li>
+</ul>
+<p><strong>Types</strong></p>
+<ul>
+<li><strong>Primary index:</strong> on the key by which the file is
+sorted; one entry per block (sparse).</li>
+<li><strong>Clustering index:</strong> on a non-key field by which the
+file is sorted; one entry per distinct value.</li>
+<li><strong>Secondary index:</strong> on a field by which the file is
+not sorted; an entry for every record (dense).</li>
+</ul>
 <p><strong>Multilevel index.</strong> A large single-level index is
 itself slow to search, so we build <strong>a sparse index on the
 index</strong>, repeating until the top level is <strong>one
@@ -442,8 +599,15 @@ subset of the <strong>union</strong> of superclasses representing
 <strong>different entity types</strong>.</p>
 <figure class="fig"><svg class="eer" viewBox="0 0 640 270" width="640" role="img" aria-label="EER diagram"><line x1="110" y1="40" x2="320" y2="135"/><line x1="320" y1="40" x2="320" y2="135"/><line x1="530" y1="40" x2="320" y2="135"/><line x1="320" y1="135" x2="320" y2="230"/><path class="subset" d="M329.0,174.5 L329.0,182.5 C329.0,194.5 311.0,194.5 311.0,182.5 L311.0,174.5"/><rect class="ent" x="65" y="20" width="90" height="41" rx="3"/><text x="110" y="44.5" class="b">PERSON</text><rect class="ent" x="275" y="20" width="90" height="41" rx="3"/><text x="320" y="44.5" class="b">BANK</text><rect class="ent" x="485" y="20" width="90" height="41" rx="3"/><text x="530" y="44.5" class="b">COMPANY</text><circle class="op" cx="320" cy="135" r="15"/><text x="320" y="139.5" class="b">U</text><rect class="ent" x="275" y="210" width="90" height="41" rx="3"/><text x="320" y="234.5" class="b">OWNER</text></svg></figure>
 
-<p><strong>Example.</strong> A vehicle OWNER is a person, a bank or a
-company, and inherits only that one's attributes.</p>
+<p><strong>Why it is needed.</strong> The owner of a vehicle may be a
+person, a bank or a company. These have different attributes and
+different keys, so no ordinary superclass fits all of them. A category
+gathers them into one role.</p>
+<p><strong>Example.</strong> An OWNER who is a person inherits only a
+person's attributes, not those of a bank. This is <strong>selective
+inheritance</strong>.</p>
+<p>A category is <strong>total</strong> if it contains every member of
+all its superclasses, and <strong>partial</strong> otherwise.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -523,6 +687,38 @@ BANK and COMPANY.</p>
 </tr>
 </tbody>
 </table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Set operation</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UNION</code></td>
+<td>Rows in either query, duplicates removed</td>
+</tr>
+<tr>
+<td><code>UNION ALL</code></td>
+<td>The same, duplicates kept</td>
+</tr>
+<tr>
+<td><code>INTERSECT</code></td>
+<td>Rows in both queries</td>
+</tr>
+<tr>
+<td><code>EXCEPT</code> (Oracle: <code>MINUS</code>)</td>
+<td>Rows in the first query but not in the second</td>
+</tr>
+<tr>
+<td><code>LIMIT n</code></td>
+<td>Only the first n rows</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Recursive query example:</strong> find all superiors of every
+employee.</p>
 <pre class="sql"><code>WITH RECURSIVE boss(emp, mgr) AS (
     SELECT ssn, super_ssn FROM employee
   UNION
@@ -530,5 +726,112 @@ BANK and COMPANY.</p>
 )
 SELECT * FROM boss;</code></pre>
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  E1["Worker"] --&gt; E2["Supervisor"] --&gt; E3["Manager"]</pre></figure>
+</div></section><section class="qa" id="q1-13" data-sec="q1-13" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">What is a join? Explain the types of joins with examples.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>Cartesian product plus selection</li><li>inner</li><li>theta</li><li>equi</li><li>natural</li><li>left, right, full outer</li><li>NULL</li></ul></div><p><strong>Definition.</strong> A <strong>join</strong> (⋈) combines
+related tuples of two relations into single tuples, keeping only the
+pairs that satisfy a condition. It equals a Cartesian product followed
+by a selection.</p>
+<figure class="fig"><svg class="eer" viewBox="0 0 680 150" width="680" role="img" aria-label="EER diagram"><circle class="vo" cx="68" cy="60" r="38"/><circle class="vo" cx="112" cy="60" r="38"/><path class="vf" d="M90,29 A38 38 0 0 1 90,91 A38 38 0 0 1 90,29Z"/><circle class="vl" cx="68" cy="60" r="38"/><circle class="vl" cx="112" cy="60" r="38"/><text x="50" y="64" class="b">R</text><text x="130" y="64" class="b">S</text><text x="90" y="118" class="sm">Inner join</text><circle class="vf" cx="233" cy="60" r="38"/><circle class="vo" cx="277" cy="60" r="38"/><path class="vf" d="M255,29 A38 38 0 0 1 255,91 A38 38 0 0 1 255,29Z"/><circle class="vl" cx="233" cy="60" r="38"/><circle class="vl" cx="277" cy="60" r="38"/><text x="215" y="64" class="b">R</text><text x="295" y="64" class="b">S</text><text x="255" y="118" class="sm">Left outer join</text><circle class="vo" cx="398" cy="60" r="38"/><circle class="vf" cx="442" cy="60" r="38"/><path class="vf" d="M420,29 A38 38 0 0 1 420,91 A38 38 0 0 1 420,29Z"/><circle class="vl" cx="398" cy="60" r="38"/><circle class="vl" cx="442" cy="60" r="38"/><text x="380" y="64" class="b">R</text><text x="460" y="64" class="b">S</text><text x="420" y="118" class="sm">Right outer join</text><circle class="vf" cx="563" cy="60" r="38"/><circle class="vf" cx="607" cy="60" r="38"/><path class="vf" d="M585,29 A38 38 0 0 1 585,91 A38 38 0 0 1 585,29Z"/><circle class="vl" cx="563" cy="60" r="38"/><circle class="vl" cx="607" cy="60" r="38"/><text x="545" y="64" class="b">R</text><text x="625" y="64" class="b">S</text><text x="585" y="118" class="sm">Full outer join</text></svg></figure>
+
+<p><strong>1. Inner join:</strong> keeps only matching tuples.</p>
+<ul>
+<li><strong>Theta join:</strong> the condition may use any comparison
+(=, &lt;, &gt;, &lt;&gt;).</li>
+<li><strong>Equi join:</strong> the condition uses only
+<strong>=</strong>; the common column appears twice.</li>
+<li><strong>Natural join:</strong> an equi join on the columns with the
+same name, shown <strong>once</strong>.</li>
+</ul>
+<p><strong>2. Outer join:</strong> also keeps tuples without a match,
+filling the empty side with <strong>NULL</strong>.</p>
+<ul>
+<li><strong>Left:</strong> all tuples of the left relation.
+<strong>Right:</strong> all of the right. <strong>Full:</strong> all of
+both.</li>
+</ul>
+<p><strong>Example.</strong> DEPARTMENT = {(1, Computer), (3,
+Economics)}; STAFF = {(Mohan, 1), (Sita, NULL)}.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Join</th>
+<th>Result (Dept, Staff)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Natural (inner)</td>
+<td>(Computer, Mohan)</td>
+</tr>
+<tr>
+<td>Left outer</td>
+<td>(Computer, Mohan), (Economics, <strong>NULL</strong>)</td>
+</tr>
+<tr>
+<td>Right outer</td>
+<td>(Computer, Mohan), (<strong>NULL</strong>, Sita)</td>
+</tr>
+<tr>
+<td>Full outer</td>
+<td>(Computer, Mohan), (Economics, NULL), (NULL, Sita)</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section class="qa" id="q1-14" data-sec="q1-14" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Differentiate between indexing and hashing.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>search key and pointer</li><li>hash function</li><li>bucket</li><li>range query</li><li>exact match</li><li>B+ tree</li><li>static and dynamic</li></ul></div><p><strong>Indexing</strong> uses a separate sorted file of (key,
+pointer) entries to find records. <strong>Hashing</strong> calculates
+the address of a record from its key.</p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  K1["Key 25"] --&gt; I["Search index"] --&gt; P["Pointer"] --&gt; R1[("Record")]&#10;  K2["Key 25"] --&gt; H["h(25) = 25 mod 7 = 4"] --&gt; R2[("Bucket 4")]</pre></figure>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Indexing</th>
+<th>Hashing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Method</td>
+<td>Search, then follow a pointer</td>
+<td>Calculate the address</td>
+</tr>
+<tr>
+<td>Extra structure</td>
+<td>Index file</td>
+<td>None for the hash key</td>
+</tr>
+<tr>
+<td>Exact match</td>
+<td>A few block reads</td>
+<td>About one block read</td>
+</tr>
+<tr>
+<td>Range query</td>
+<td><strong>Good</strong>, entries are in order</td>
+<td><strong>Poor</strong>, neighbours are scattered</td>
+</tr>
+<tr>
+<td>Sorted output</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Main problem</td>
+<td>Space and slower updates</td>
+<td>Collisions and overflow</td>
+</tr>
+<tr>
+<td>Types</td>
+<td>Primary, clustering, secondary, multilevel</td>
+<td>Static, dynamic</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>When to use:</strong> hashing for "roll number = 25"; a B+
+tree index for "marks between 60 and 80".</p>
 </div></section><div class="pager"><a href="unit_01_eer_relational.html"><small>Previous</small>Unit 1 notes</a><a class="r" href="unit_02_object_db.html"><small>Next</small>Unit 2 · Object &amp; Object-Relational</a></div></article></div></main>
 <script src="../assets/search.js"></script><script src="../assets/mermaid.min.js"></script><script src="../assets/app.js"></script></body></html>

@@ -8858,24 +8858,31 @@ Relationship (EER)</strong> model is the ER model extended with
 applications can be modelled more accurately.</p>
 <p><strong>Features</strong></p>
 <ol type="1">
-<li><strong>Superclass and subclass:</strong> a general entity type and
-its meaningful sub-groups. Every subclass member IS-A member of the
-superclass.</li>
+<li><strong>Superclass and subclass:</strong> a superclass is a general
+entity type (EMPLOYEE); a subclass is a meaningful group inside it
+(ENGINEER). Every subclass member IS-A member of the superclass.</li>
 <li><strong>Attribute and relationship inheritance:</strong> a subclass
-gets all of the superclass's attributes and relationships and may add
-local ones.</li>
-<li><strong>Specialization:</strong> defining subclasses of an entity
-type (top-down).</li>
-<li><strong>Generalization:</strong> forming a superclass from common
-features (bottom-up).</li>
-<li><strong>Constraints:</strong> <em>disjointness</em> (d or o) and
-<em>completeness</em> (total or partial).</li>
-<li><strong>Hierarchies and lattices:</strong> single and multiple
-inheritance.</li>
-<li><strong>Union types (categories):</strong> a subclass of the union
-of different superclasses.</li>
-<li><strong>Aggregation:</strong> a relationship treated as a
-higher-level entity.</li>
+automatically has all attributes and relationships of its superclass, so
+they are drawn and stored once. It may add <strong>local</strong> ones
+of its own.</li>
+<li><strong>Specialization:</strong> the process of dividing one entity
+type into subclasses according to a distinguishing feature, such as job
+type. It is <strong>top-down</strong>.</li>
+<li><strong>Generalization:</strong> the process of finding the common
+features of several entity types and forming one superclass. It is
+<strong>bottom-up</strong>.</li>
+<li><strong>Constraints:</strong> <em>disjointness</em> says whether an
+entity may be in several subclasses (d or o). <em>Completeness</em> says
+whether it must be in at least one (total or partial).</li>
+<li><strong>Hierarchies and lattices:</strong> in a hierarchy each
+subclass has one parent (single inheritance); in a lattice it may have
+several (multiple inheritance).</li>
+<li><strong>Union types (categories):</strong> a subclass whose members
+come from different kinds of superclass. <em>Example:</em> OWNER may be
+a PERSON or a BANK.</li>
+<li><strong>Aggregation:</strong> a relationship with its entities is
+treated as one higher-level entity, so that another relationship can
+connect to it.</li>
 </ol>
 <figure class="fig"><svg class="eer" viewBox="0 0 640 290" width="640" role="img" aria-label="EER diagram"><line x1="323.0" y1="40.0" x2="323.0" y2="135.0"/><line x1="317.0" y1="40.0" x2="317.0" y2="135.0"/><line x1="320" y1="135" x2="120" y2="235"/><path class="subset" d="M231.2,189.5 L224.0,193.0 C213.3,198.4 205.2,182.3 216.0,177.0 L223.1,173.4"/><line x1="320" y1="135" x2="320" y2="235"/><path class="subset" d="M329.0,177.0 L329.0,185.0 C329.0,197.0 311.0,197.0 311.0,185.0 L311.0,177.0"/><line x1="320" y1="135" x2="520" y2="235"/><path class="subset" d="M416.9,173.4 L424.0,177.0 C434.8,182.3 426.7,198.4 416.0,193.0 L408.8,189.5"/><rect class="ent" x="275" y="11" width="90" height="58" rx="3"/><text x="320" y="36.0" class="b">EMPLOYEE</text><text x="320" y="53.0" class="sm">Ssn, Name</text><circle class="op" cx="320" cy="135" r="15"/><text x="320" y="139.5" class="b">d</text><rect class="ent" x="63" y="206" width="113" height="58" rx="3"/><text x="120" y="231.0" class="b">SECRETARY</text><text x="120" y="248.0" class="sm">Typing_speed</text><rect class="ent" x="271" y="206" width="98" height="58" rx="3"/><text x="320" y="231.0" class="b">TECHNICIAN</text><text x="320" y="248.0" class="sm">Tgrade</text><rect class="ent" x="475" y="206" width="90" height="58" rx="3"/><text x="520" y="231.0" class="b">ENGINEER</text><text x="520" y="248.0" class="sm">Eng_type</text></svg></figure>
 
@@ -8911,6 +8918,21 @@ and Name and adds Eng_type.</p>
 <td>Result</td>
 <td>Subclasses with new attributes</td>
 <td>Superclass with shared attributes</td>
+</tr>
+<tr>
+<td>Applied to</td>
+<td>A single entity set</td>
+<td>Several entity sets</td>
+</tr>
+<tr>
+<td>Schema size</td>
+<td>Increases (new entity sets)</td>
+<td>Reduces (repeated attributes removed)</td>
+</tr>
+<tr>
+<td>Inheritance</td>
+<td>Yes</td>
+<td>Yes</td>
 </tr>
 <tr>
 <td>Example</td>
@@ -8950,10 +8972,26 @@ overlapping-partial.</p>
 <p><strong>Membership</strong> can also be <em>predicate-defined</em>
 (<code>Job_type = 'Engineer'</code>), <em>attribute-defined</em> or
 <em>user-defined</em>.</p>
+<p><strong>Other notation.</strong> Some books write the same rules in
+brackets beside an ISA triangle: <strong>{Mandatory}</strong> = total,
+<strong>{Optional}</strong> = partial, <strong>{Or}</strong> = disjoint,
+<strong>{And}</strong> = overlapping. So {Mandatory, Or} means total and
+disjoint.</p>
+<p><strong>Why they matter.</strong> They are business rules that the
+database enforces. With a total specialization, for example, a new
+superclass entity must also be inserted into a subclass.</p>
 </div></section><section class="qa" id="q1-3" data-sec="q1-3" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">Distinguish between disjointness and overlap constraints.</span></button><div class="tags"><span class="yr">2082 Q9</span></div>
-<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>at most one subclass</li><li>more than one subclass</li><li>d and o</li><li>mutually exclusive</li><li>intersecting sets</li></ul></div><p>Both answer: <em>how many subclasses may one superclass entity belong
-to?</em></p>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>at most one subclass</li><li>more than one subclass</li><li>d and o</li><li>mutually exclusive</li><li>intersecting sets</li></ul></div><p>Both answer the question: <em>how many subclasses may one superclass
+entity belong to?</em></p>
+<ul>
+<li><strong>Disjointness constraint:</strong> the subclasses have no
+common member. An entity can belong to <strong>at most one</strong> of
+them.</li>
+<li><strong>Overlap constraint:</strong> the subclasses may have common
+members. The same entity can belong to <strong>more than one</strong> of
+them at the same time.</li>
+</ul>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -8992,8 +9030,13 @@ to?</em></p>
 </table></div>
 <figure class="fig"><svg class="eer" viewBox="0 0 640 250" width="640" role="img" aria-label="EER diagram"><line x1="160" y1="35" x2="160" y2="125"/><line x1="160" y1="125" x2="80" y2="215"/><path class="subset" d="M132.0,170.0 L126.7,176.0 C118.8,184.9 105.3,173.0 113.3,164.0 L118.6,158.0"/><line x1="160" y1="125" x2="240" y2="215"/><path class="subset" d="M201.4,158.0 L206.7,164.0 C214.7,173.0 201.2,184.9 193.3,176.0 L188.0,170.0"/><line x1="480" y1="35" x2="480" y2="125"/><line x1="480" y1="125" x2="410" y2="215"/><path class="subset" d="M457.0,169.2 L452.1,175.5 C444.7,185.0 430.5,173.9 437.9,164.5 L442.8,158.2"/><line x1="480" y1="125" x2="550" y2="215"/><path class="subset" d="M517.2,158.2 L522.1,164.5 C529.5,173.9 515.3,185.0 507.9,175.5 L503.0,169.2"/><rect class="ent" x="115" y="14" width="90" height="41" rx="3"/><text x="160" y="39.5" class="b">EMPLOYEE</text><circle class="op" cx="160" cy="125" r="15"/><text x="160" y="129.5" class="b">d</text><rect class="ent" x="35" y="194" width="90" height="41" rx="3"/><text x="80" y="219.5" class="b">SECRETARY</text><rect class="ent" x="195" y="194" width="90" height="41" rx="3"/><text x="240" y="219.5" class="b">ENGINEER</text><rect class="ent" x="435" y="14" width="90" height="41" rx="3"/><text x="480" y="39.5" class="b">PERSON</text><circle class="op" cx="480" cy="125" r="15"/><text x="480" y="129.5" class="b">o</text><rect class="ent" x="365" y="194" width="90" height="41" rx="3"/><text x="410" y="219.5" class="b">STUDENT</text><rect class="ent" x="505" y="194" width="90" height="41" rx="3"/><text x="550" y="219.5" class="b">STAFF</text></svg></figure>
 
-<p><strong>Note:</strong> disjointness is separate from
-<strong>completeness</strong> (total or partial).</p>
+<p><strong>Explanation of the figure.</strong> An employee is a
+secretary or an engineer but never both, so the circle has
+<strong>d</strong>. A person may study and also work for the college, so
+the circle has <strong>o</strong>.</p>
+<p><strong>Note:</strong> this is separate from
+<strong>completeness</strong>, which asks whether an entity must be in
+<em>any</em> subclass (total or partial).</p>
 </div></section><section class="qa" id="q1-4" data-sec="q1-4" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">Discuss super type and sub type with an example.</span></button><div class="tags"><span class="yr">2082 Q8</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>superclass</li><li>subclass</li><li>IS-A</li><li>inheritance</li><li>local attributes</li><li>same real-world entity</li></ul></div><ul>
@@ -9010,9 +9053,18 @@ from the supertype.</li>
 
 <p><strong>Example.</strong> Person 7, "Sita", is a STUDENT: she has Id,
 Name, DOB (inherited) and Major, GPA (local).</p>
-<p><strong>Why use them:</strong> avoids repeating attributes, avoids
-NULLs, and lets a relationship apply only to the subtype (only TEACHER
-<em>teaches</em> a COURSE).</p>
+<p><strong>Why use them</strong></p>
+<ul>
+<li><strong>No repetition:</strong> common attributes are stored once,
+in the supertype.</li>
+<li><strong>Fewer NULLs:</strong> GPA is not stored for a teacher, who
+has none.</li>
+<li><strong>Specific relationships:</strong> only a TEACHER
+<em>teaches</em> a COURSE, so the relationship is joined to the
+subtype.</li>
+</ul>
+<p><strong>Rule to state:</strong> an entity cannot exist only in a
+subtype; it must also be a member of the supertype.</p>
 <p><strong>Tables:</strong> <code>PERSON(Id, Name, DOB)</code>,
 <code>STUDENT(Id→PERSON, Major, GPA)</code>,
 <code>TEACHER(Id→PERSON, Salary, Dept)</code>.</p>
@@ -9022,12 +9074,18 @@ NULLs, and lets a relationship apply only to the subtype (only TEACHER
 abstraction in which a <strong>relationship set, together with its
 participating entities, is treated as a single higher-level
 entity</strong> so that it can take part in another relationship.</p>
-<p><strong>Need.</strong> The ER model cannot connect one relationship
-directly to another.</p>
+<p><strong>Need.</strong> In an ER diagram a relationship can connect
+only entities, so one relationship cannot be connected directly to
+another. Aggregation solves this by drawing a box around the first
+relationship and treating the box as an entity.</p>
 <p><strong>Example.</strong> EMPLOYEE <em>works_on</em> PROJECT. A
 MANAGER <em>monitors</em> each such assignment.</p>
 <figure class="fig"><svg class="eer" viewBox="0 0 640 300" width="640" role="img" aria-label="EER diagram"><rect class="area" x="40" y="20" width="560" height="100" rx="8"/><text x="320.0" y="35" class="sm">WORKS_ON (aggregate)</text><line x1="130" y1="75" x2="320" y2="75"/><line x1="320" y1="75" x2="510" y2="75"/><line x1="320" y1="120" x2="320" y2="180"/><line x1="320" y1="180" x2="320" y2="265"/><rect class="ent" x="85" y="54" width="90" height="41" rx="3"/><text x="130" y="79.5" class="b">EMPLOYEE</text><path class="rel" d="M257.6,75 L320,49 L382.4,75 L320,101Z"/><text x="320" y="79.5" class="b">works_on</text><rect class="ent" x="465" y="54" width="90" height="41" rx="3"/><text x="510" y="79.5" class="b">PROJECT</text><path class="rel" d="M257.6,180 L320,154 L382.4,180 L320,206Z"/><text x="320" y="184.5" class="b">monitors</text><rect class="ent" x="275" y="244" width="90" height="41" rx="3"/><text x="320" y="269.5" class="b">MANAGER</text></svg></figure>
 
+<p><strong>Explanation.</strong> "Hari works on Project X" is one fact.
+The manager monitors <strong>that assignment</strong>, not Hari in
+general and not the whole project. So <em>monitors</em> is joined to the
+box and not to EMPLOYEE or PROJECT.</p>
 <p><strong>Relational schema</strong></p>
 <ul>
 <li><code>WORKS_ON(Emp_id, Proj_id)</code>, primary key (Emp_id,
@@ -9057,6 +9115,8 @@ Proj_id) → WORKS_ON and Mgr_id → MANAGER</li>
 </tr>
 </tbody>
 </table></div>
+<p><strong>Second example:</strong> a COLLEGE <em>offers</em> a COURSE,
+and a STUDENT <em>enquires</em> about that offer.</p>
 </div></section><section class="qa" id="q1-6" data-sec="q1-6" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">How do you map EER to relations? Illustrate with an example.</span></button><div class="tags"><span class="yr">2082 Q11</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>7 ER steps</li><li>foreign key</li><li>new relation</li><li>options 8A, 8B, 8C, 8D</li><li>surrogate key</li></ul></div><p><strong>A. ER constructs</strong></p>
@@ -9065,28 +9125,45 @@ Proj_id) → WORKS_ON and Mgr_id → MANAGER</li>
 <tr>
 <th>Construct</th>
 <th>Mapping</th>
+<th>Reason</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Strong entity</td>
-<td>Relation with primary key</td>
+<td>Relation with its own primary key; composite attributes are split
+into parts</td>
+<td>One column holds one simple value</td>
 </tr>
 <tr>
 <td>Weak entity</td>
 <td>Relation; key = owner key + partial key</td>
+<td>It cannot be identified alone</td>
 </tr>
 <tr>
 <td>1:1</td>
-<td>Foreign key on one side</td>
+<td>Foreign key on one side, preferably the total side</td>
+<td>Then the column is never NULL</td>
 </tr>
 <tr>
 <td>1:N</td>
 <td>Foreign key on the N side</td>
+<td>Each N-side row has only one partner</td>
 </tr>
 <tr>
-<td>M:N, multivalued, n-ary</td>
-<td>New relation</td>
+<td>M:N</td>
+<td>New relation; key = both foreign keys</td>
+<td>One cell cannot hold many values</td>
+</tr>
+<tr>
+<td>Multivalued attribute</td>
+<td>New relation (owner key, value)</td>
+<td>One row for each value</td>
+</tr>
+<tr>
+<td>n-ary relationship</td>
+<td>New relation with a foreign key to each participant</td>
+<td>It joins more than two entities</td>
 </tr>
 </tbody>
 </table></div>
@@ -9101,8 +9178,13 @@ Disjoint.</li>
 <li><strong>8D:</strong> single relation with Boolean flags.
 Overlapping.</li>
 </ul>
-<p><strong>C. Union type:</strong> category relation with a
-<strong>surrogate key</strong>.</p>
+<p><strong>C. Union type:</strong> a relation for the category with a
+<strong>surrogate key</strong> (an artificial key), because its
+superclasses have different keys. The key is also added to each
+superclass relation as a foreign key.</p>
+<p><strong>D. Aggregation:</strong> a relation for the outer
+relationship, holding the key of the inner relationship and the key of
+the other entity.</p>
 <p><strong>Example.</strong> EMPLOYEE(Ssn, Name) specialized into
 SECRETARY(Speed) and ENGINEER(Type), disjoint and partial.</p>
 <figure class="fig"><svg class="eer" viewBox="0 0 560 240" width="560" role="img" aria-label="EER diagram"><line x1="280" y1="35" x2="280" y2="120"/><line x1="280" y1="120" x2="140" y2="205"/><path class="subset" d="M221.5,166.0 L214.7,170.2 C204.4,176.4 195.1,161.0 205.3,154.8 L212.2,150.7"/><line x1="280" y1="120" x2="420" y2="205"/><path class="subset" d="M347.8,150.7 L354.7,154.8 C364.9,161.0 355.6,176.4 345.3,170.2 L338.5,166.0"/><rect class="ent" x="235" y="6" width="90" height="58" rx="3"/><text x="280" y="31.0" class="b">EMPLOYEE</text><text x="280" y="48.0" class="sm">Ssn, Name</text><circle class="op" cx="280" cy="120" r="15"/><text x="280" y="124.5" class="b">d</text><rect class="ent" x="95" y="176" width="90" height="58" rx="3"/><text x="140" y="201.0" class="b">SECRETARY</text><text x="140" y="218.0" class="sm">Speed</text><rect class="ent" x="375" y="176" width="90" height="58" rx="3"/><text x="420" y="201.0" class="b">ENGINEER</text><text x="420" y="218.0" class="sm">Type</text></svg></figure>
@@ -9150,6 +9232,31 @@ BORROWS(Member_id FK, Item_id FK, Issue_date,
 disjoint and overlapping cases without NULLs. Total participation of
 ITEM in <em>publishes</em> is enforced by <code>NOT NULL</code>; total
 specialization is enforced by triggers or application checks.</p>
+<p><strong>How each requirement is met</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Where it appears</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Specialization, disjoint</td>
+<td>MEMBER split into STUDENT and FACULTY, circle
+<strong>d</strong></td>
+</tr>
+<tr>
+<td>Generalization, overlapping</td>
+<td>BOOK, JOURNAL, DVD joined into ITEM, circle <strong>o</strong></td>
+</tr>
+<tr>
+<td>Total participation</td>
+<td>Double lines from MEMBER, from ITEM, and from ITEM to
+<em>publishes</em></td>
+</tr>
+</tbody>
+</table></div>
 </div></section><section class="qa" id="q1-8" data-sec="q1-8" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">Why is hashing important to store data? What is primary file organization?</span></button><div class="tags"><span class="yr">2080 Q4</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>hash function h(K)</li><li>bucket</li><li>direct access</li><li>O(1)</li><li>collision</li><li>heap, sorted, hashed</li></ul></div><p><strong>Hashing</strong> computes the <strong>disk block (bucket)
@@ -9159,11 +9266,19 @@ function such as <code>h(K) = K mod M</code>.</p>
 
 <p><strong>Importance</strong></p>
 <ul>
-<li>About <strong>one disk access</strong> for an equality search.</li>
-<li>No index to traverse or maintain.</li>
-<li>Fast insertion and deletion.</li>
-<li>Used in hash joins and data partitioning.</li>
+<li><strong>Direct access:</strong> the address is calculated, so an
+equality search needs about <strong>one disk access</strong>, however
+large the file is.</li>
+<li><strong>No index needed for the hash key:</strong> nothing extra has
+to be searched or updated.</li>
+<li><strong>Fast insertion and deletion:</strong> the correct bucket is
+found at once.</li>
+<li><strong>Useful elsewhere:</strong> the same idea is used in hash
+joins and in dividing data among servers (sharding).</li>
 </ul>
+<p><strong>Collision:</strong> two keys may give the same bucket. It is
+handled by <em>chaining</em> (linking an overflow record) or <em>open
+addressing</em> (using the next free place).</p>
 <p><strong>Primary file organization</strong> is the way records are
 <strong>physically placed in disk blocks</strong>, which fixes the main
 access method.</p>
@@ -9173,23 +9288,33 @@ access method.</p>
 <th>Organization</th>
 <th>Placement</th>
 <th>Search</th>
+<th>Best for</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Heap</td>
-<td>End of file</td>
-<td>Linear</td>
+<td><strong>Heap</strong></td>
+<td>At the end, in any order</td>
+<td>Linear, about b/2 blocks</td>
+<td>Fast insertion</td>
 </tr>
 <tr>
-<td>Sorted</td>
-<td>By ordering field</td>
-<td>Binary</td>
+<td><strong>Sorted (sequential)</strong></td>
+<td>In order of a field</td>
+<td>Binary, log₂ b blocks</td>
+<td>Range queries</td>
 </tr>
 <tr>
-<td>Hashed</td>
-<td>By h(key)</td>
-<td>Direct</td>
+<td><strong>Hashed</strong></td>
+<td>At the address h(key)</td>
+<td>Direct, about 1 block</td>
+<td>Exact-match search</td>
+</tr>
+<tr>
+<td><strong>Clustered</strong></td>
+<td>Related records of several tables together</td>
+<td>Few blocks for a join</td>
+<td>Tables often joined</td>
 </tr>
 </tbody>
 </table></div>
@@ -9200,6 +9325,8 @@ access method.</p>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>hash function</li><li>bucket</li><li>collision</li><li>chaining</li><li>open addressing</li><li>extendible and linear hashing</li><li>fewer disk I/O</li></ul></div><p><strong>Hashing</strong> maps a search key to a <strong>bucket
 address</strong> with a hash function, so the record is
 <strong>calculated</strong>, not searched for.</p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  K["Key 23"] --&gt; H["h(23) = 23 mod 7 = 2"] --&gt; B["Bucket 2: 23 → 9"] --&gt; R[("Record on disk")]</pre></figure>
+
 <p><strong>How it improves efficiency</strong></p>
 <div class="tw"><table>
 <thead>
@@ -9221,11 +9348,24 @@ address</strong> with a hash function, so the record is
 </table></div>
 <p>So a 3000-block file needs about 1500 reads (heap), 12 (sorted) or
 <strong>1</strong> (hashed).</p>
-<p>It also gives fast insert and delete, saves index space and supports
-<strong>hash joins</strong> and <strong>sharding</strong>.</p>
-<p><strong>Collision</strong> (two keys, one bucket) is handled by
-<strong>chaining</strong>, <strong>open addressing</strong> or
-<strong>multiple hashing</strong>.</p>
+<p><strong>Other gains</strong></p>
+<ul>
+<li><strong>Fast insert and delete:</strong> the bucket is found by one
+calculation.</li>
+<li><strong>Saves space and upkeep:</strong> no index is needed for the
+hash key.</li>
+<li><strong>Faster joins and sharding:</strong> equal keys always go to
+the same bucket or server.</li>
+</ul>
+<p><strong>Collision</strong> means that two keys get the same bucket.
+It is handled by:</p>
+<ul>
+<li><strong>Chaining:</strong> the extra record is linked to the
+bucket.</li>
+<li><strong>Open addressing:</strong> the next free place is used.</li>
+<li><strong>Multiple hashing:</strong> a second hash function is
+tried.</li>
+</ul>
 <p><strong>Example</strong> (M = 7, keys 23, 14, 31, 42, 9, 17):</p>
 <div class="tw"><table>
 <thead>
@@ -9245,20 +9385,37 @@ address</strong> with a hash function, so the record is
 </tr>
 </tbody>
 </table></div>
-<p><strong>Dynamic hashing</strong> (extendible, linear) lets the file
-grow without full reorganization.</p>
+<p><strong>Static and dynamic hashing.</strong> In <em>static</em>
+hashing the number of buckets is fixed, so overflow chains grow with the
+file. In <em>dynamic</em> hashing (extendible, linear) full buckets are
+<strong>split</strong>, so the file grows without being reorganized
+completely.</p>
 <p><strong>Limitation:</strong> no help for range or ordered
 queries.</p>
 </div></section><section class="qa" id="q1-10" data-sec="q1-10" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">Why is indexing important? What is a multilevel index?</span></button><div class="tags"><span class="yr">2079 Q4</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>(key, pointer)</li><li>fewer disk accesses</li><li>primary, clustering, secondary</li><li>index on an index</li><li>fan-out</li><li>t + 1 accesses</li><li>B+ tree</li></ul></div><p><strong>Index:</strong> an auxiliary ordered file of <strong>(search
 key, pointer)</strong> entries, like a book's index.</p>
-<p><strong>Importance:</strong> fewer disk accesses; faster search,
-range queries, sorting and joins. The cost is extra space and slower
-updates.</p>
-<p><strong>Types:</strong> <strong>primary</strong> (sparse, on the
-ordering key), <strong>clustering</strong> (ordering non-key),
-<strong>secondary</strong> (dense, non-ordering field).</p>
+<p><strong>Importance</strong></p>
+<ul>
+<li><strong>Fewer disk accesses:</strong> the small index is searched,
+not the whole table.</li>
+<li><strong>Faster range queries and sorting:</strong> the entries are
+already in order.</li>
+<li><strong>Faster joins:</strong> matching rows are found through the
+index.</li>
+<li><strong>Cost to mention:</strong> an index takes extra space and
+slows insert, update and delete.</li>
+</ul>
+<p><strong>Types</strong></p>
+<ul>
+<li><strong>Primary index:</strong> on the key by which the file is
+sorted; one entry per block (sparse).</li>
+<li><strong>Clustering index:</strong> on a non-key field by which the
+file is sorted; one entry per distinct value.</li>
+<li><strong>Secondary index:</strong> on a field by which the file is
+not sorted; an entry for every record (dense).</li>
+</ul>
 <p><strong>Multilevel index.</strong> A large single-level index is
 itself slow to search, so we build <strong>a sparse index on the
 index</strong>, repeating until the top level is <strong>one
@@ -9278,8 +9435,15 @@ subset of the <strong>union</strong> of superclasses representing
 <strong>different entity types</strong>.</p>
 <figure class="fig"><svg class="eer" viewBox="0 0 640 270" width="640" role="img" aria-label="EER diagram"><line x1="110" y1="40" x2="320" y2="135"/><line x1="320" y1="40" x2="320" y2="135"/><line x1="530" y1="40" x2="320" y2="135"/><line x1="320" y1="135" x2="320" y2="230"/><path class="subset" d="M329.0,174.5 L329.0,182.5 C329.0,194.5 311.0,194.5 311.0,182.5 L311.0,174.5"/><rect class="ent" x="65" y="20" width="90" height="41" rx="3"/><text x="110" y="44.5" class="b">PERSON</text><rect class="ent" x="275" y="20" width="90" height="41" rx="3"/><text x="320" y="44.5" class="b">BANK</text><rect class="ent" x="485" y="20" width="90" height="41" rx="3"/><text x="530" y="44.5" class="b">COMPANY</text><circle class="op" cx="320" cy="135" r="15"/><text x="320" y="139.5" class="b">U</text><rect class="ent" x="275" y="210" width="90" height="41" rx="3"/><text x="320" y="234.5" class="b">OWNER</text></svg></figure>
 
-<p><strong>Example.</strong> A vehicle OWNER is a person, a bank or a
-company, and inherits only that one's attributes.</p>
+<p><strong>Why it is needed.</strong> The owner of a vehicle may be a
+person, a bank or a company. These have different attributes and
+different keys, so no ordinary superclass fits all of them. A category
+gathers them into one role.</p>
+<p><strong>Example.</strong> An OWNER who is a person inherits only a
+person's attributes, not those of a bank. This is <strong>selective
+inheritance</strong>.</p>
+<p>A category is <strong>total</strong> if it contains every member of
+all its superclasses, and <strong>partial</strong> otherwise.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -9359,6 +9523,38 @@ BANK and COMPANY.</p>
 </tr>
 </tbody>
 </table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Set operation</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UNION</code></td>
+<td>Rows in either query, duplicates removed</td>
+</tr>
+<tr>
+<td><code>UNION ALL</code></td>
+<td>The same, duplicates kept</td>
+</tr>
+<tr>
+<td><code>INTERSECT</code></td>
+<td>Rows in both queries</td>
+</tr>
+<tr>
+<td><code>EXCEPT</code> (Oracle: <code>MINUS</code>)</td>
+<td>Rows in the first query but not in the second</td>
+</tr>
+<tr>
+<td><code>LIMIT n</code></td>
+<td>Only the first n rows</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Recursive query example:</strong> find all superiors of every
+employee.</p>
 <pre class="sql"><code>WITH RECURSIVE boss(emp, mgr) AS (
     SELECT ssn, super_ssn FROM employee
   UNION
@@ -9366,6 +9562,113 @@ BANK and COMPANY.</p>
 )
 SELECT * FROM boss;</code></pre>
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  E1["Worker"] --&gt; E2["Supervisor"] --&gt; E3["Manager"]</pre></figure>
+</div></section><section class="qa" id="q1-13" data-sec="q1-13" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">What is a join? Explain the types of joins with examples.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>Cartesian product plus selection</li><li>inner</li><li>theta</li><li>equi</li><li>natural</li><li>left, right, full outer</li><li>NULL</li></ul></div><p><strong>Definition.</strong> A <strong>join</strong> (⋈) combines
+related tuples of two relations into single tuples, keeping only the
+pairs that satisfy a condition. It equals a Cartesian product followed
+by a selection.</p>
+<figure class="fig"><svg class="eer" viewBox="0 0 680 150" width="680" role="img" aria-label="EER diagram"><circle class="vo" cx="68" cy="60" r="38"/><circle class="vo" cx="112" cy="60" r="38"/><path class="vf" d="M90,29 A38 38 0 0 1 90,91 A38 38 0 0 1 90,29Z"/><circle class="vl" cx="68" cy="60" r="38"/><circle class="vl" cx="112" cy="60" r="38"/><text x="50" y="64" class="b">R</text><text x="130" y="64" class="b">S</text><text x="90" y="118" class="sm">Inner join</text><circle class="vf" cx="233" cy="60" r="38"/><circle class="vo" cx="277" cy="60" r="38"/><path class="vf" d="M255,29 A38 38 0 0 1 255,91 A38 38 0 0 1 255,29Z"/><circle class="vl" cx="233" cy="60" r="38"/><circle class="vl" cx="277" cy="60" r="38"/><text x="215" y="64" class="b">R</text><text x="295" y="64" class="b">S</text><text x="255" y="118" class="sm">Left outer join</text><circle class="vo" cx="398" cy="60" r="38"/><circle class="vf" cx="442" cy="60" r="38"/><path class="vf" d="M420,29 A38 38 0 0 1 420,91 A38 38 0 0 1 420,29Z"/><circle class="vl" cx="398" cy="60" r="38"/><circle class="vl" cx="442" cy="60" r="38"/><text x="380" y="64" class="b">R</text><text x="460" y="64" class="b">S</text><text x="420" y="118" class="sm">Right outer join</text><circle class="vf" cx="563" cy="60" r="38"/><circle class="vf" cx="607" cy="60" r="38"/><path class="vf" d="M585,29 A38 38 0 0 1 585,91 A38 38 0 0 1 585,29Z"/><circle class="vl" cx="563" cy="60" r="38"/><circle class="vl" cx="607" cy="60" r="38"/><text x="545" y="64" class="b">R</text><text x="625" y="64" class="b">S</text><text x="585" y="118" class="sm">Full outer join</text></svg></figure>
+
+<p><strong>1. Inner join:</strong> keeps only matching tuples.</p>
+<ul>
+<li><strong>Theta join:</strong> the condition may use any comparison
+(=, &lt;, &gt;, &lt;&gt;).</li>
+<li><strong>Equi join:</strong> the condition uses only
+<strong>=</strong>; the common column appears twice.</li>
+<li><strong>Natural join:</strong> an equi join on the columns with the
+same name, shown <strong>once</strong>.</li>
+</ul>
+<p><strong>2. Outer join:</strong> also keeps tuples without a match,
+filling the empty side with <strong>NULL</strong>.</p>
+<ul>
+<li><strong>Left:</strong> all tuples of the left relation.
+<strong>Right:</strong> all of the right. <strong>Full:</strong> all of
+both.</li>
+</ul>
+<p><strong>Example.</strong> DEPARTMENT = {(1, Computer), (3,
+Economics)}; STAFF = {(Mohan, 1), (Sita, NULL)}.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Join</th>
+<th>Result (Dept, Staff)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Natural (inner)</td>
+<td>(Computer, Mohan)</td>
+</tr>
+<tr>
+<td>Left outer</td>
+<td>(Computer, Mohan), (Economics, <strong>NULL</strong>)</td>
+</tr>
+<tr>
+<td>Right outer</td>
+<td>(Computer, Mohan), (<strong>NULL</strong>, Sita)</td>
+</tr>
+<tr>
+<td>Full outer</td>
+<td>(Computer, Mohan), (Economics, NULL), (NULL, Sita)</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section class="qa" id="q1-14" data-sec="q1-14" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Differentiate between indexing and hashing.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>search key and pointer</li><li>hash function</li><li>bucket</li><li>range query</li><li>exact match</li><li>B+ tree</li><li>static and dynamic</li></ul></div><p><strong>Indexing</strong> uses a separate sorted file of (key,
+pointer) entries to find records. <strong>Hashing</strong> calculates
+the address of a record from its key.</p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  K1["Key 25"] --&gt; I["Search index"] --&gt; P["Pointer"] --&gt; R1[("Record")]&#10;  K2["Key 25"] --&gt; H["h(25) = 25 mod 7 = 4"] --&gt; R2[("Bucket 4")]</pre></figure>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Indexing</th>
+<th>Hashing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Method</td>
+<td>Search, then follow a pointer</td>
+<td>Calculate the address</td>
+</tr>
+<tr>
+<td>Extra structure</td>
+<td>Index file</td>
+<td>None for the hash key</td>
+</tr>
+<tr>
+<td>Exact match</td>
+<td>A few block reads</td>
+<td>About one block read</td>
+</tr>
+<tr>
+<td>Range query</td>
+<td><strong>Good</strong>, entries are in order</td>
+<td><strong>Poor</strong>, neighbours are scattered</td>
+</tr>
+<tr>
+<td>Sorted output</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Main problem</td>
+<td>Space and slower updates</td>
+<td>Collisions and overflow</td>
+</tr>
+<tr>
+<td>Types</td>
+<td>Primary, clustering, secondary, multilevel</td>
+<td>Static, dynamic</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>When to use:</strong> hashing for "roll number = 25"; a B+
+tree index for "marks between 60 and 80".</p>
 </div></section></div><div class="part" id="p6"><h1>Unit 2: important questions</h1><section class="qa" id="q2-1" data-sec="q2-1" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">10<small>marks</small></span><span class="qt">Explain the object database concepts. What are type constructors?</span></button><div class="tags"><span class="yr">2081 Q1</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>object identity (OID)</li><li>state and behaviour</li><li>encapsulation</li><li>inheritance</li><li>polymorphism</li><li>complex objects</li><li>persistence</li><li>atom, struct, set, bag, list, array</li></ul></div><p><strong>Introduction.</strong> Relational databases store flat tables
@@ -9377,24 +9680,31 @@ and integrates with object-oriented languages.</p>
 
 <p><strong>Main concepts</strong></p>
 <ol type="1">
-<li><strong>Object identity:</strong> a system-generated, unique,
-immutable OID, independent of attribute values.</li>
-<li><strong>Object structure:</strong> state made of attributes and
-references, built using constructors.</li>
-<li><strong>Encapsulation:</strong> data is accessed only through the
-object's operations (interface).</li>
-<li><strong>Class and instance:</strong> a class defines type and
-methods; the <strong>extent</strong> is the set of its instances.</li>
-<li><strong>Inheritance:</strong> a subclass reuses the superclass's
-structure and behaviour.</li>
-<li><strong>Polymorphism:</strong> one operation name, different
-behaviour by class (<code>area()</code> of Circle and Rectangle), with
-late binding.</li>
-<li><strong>Complex objects:</strong> objects nested inside objects,
-plus large unstructured objects (BLOB).</li>
-<li><strong>Persistence:</strong> transient objects die with the
-program; persistent objects are stored, by <strong>naming</strong> or
-<strong>reachability</strong>.</li>
+<li><strong>Object identity:</strong> a unique number (OID) given by the
+system. It never changes, even if all values change, so two objects with
+equal values are still different objects.</li>
+<li><strong>State and structure:</strong> the state is the set of values
+of the object's attributes at a given moment. Its structure is built
+with type constructors.</li>
+<li><strong>Encapsulation:</strong> data is hidden inside the object and
+reached only through its operations. The inside can change without
+breaking the programs that use it.</li>
+<li><strong>Class and instance:</strong> a class is the design
+(attributes and methods); an instance is one object made from it. The
+<strong>extent</strong> is the set of all instances.</li>
+<li><strong>Inheritance:</strong> a subclass takes over the attributes
+and methods of its superclass, so code is reused.</li>
+<li><strong>Polymorphism:</strong> one operation name works differently
+for each class, as <code>area()</code> does for Circle and Rectangle.
+With <strong>late binding</strong> the correct version is chosen while
+the program runs.</li>
+<li><strong>Complex objects:</strong> objects made of other objects,
+sets or lists, and large unstructured objects such as images
+(BLOB).</li>
+<li><strong>Persistence:</strong> <em>transient</em> objects end with
+the program; <em>persistent</em> objects stay in the database. An object
+is made persistent by <strong>naming</strong> it or by
+<strong>reachability</strong> from a named object.</li>
 </ol>
 <p><strong>Type constructors</strong> are operators that <strong>build
 complex types from simpler ones</strong>, and can be nested.</p>
@@ -9461,35 +9771,41 @@ an OO language.</p>
 <tbody>
 <tr>
 <td>Object identity</td>
-<td>Permanent unique OID</td>
+<td>A unique OID given by the system, which never changes</td>
 </tr>
 <tr>
 <td>Complex objects</td>
-<td>Built with tuple, set, list, bag, array</td>
+<td>Objects containing other objects, built with tuple, set, list, bag,
+array</td>
 </tr>
 <tr>
 <td>Encapsulation</td>
-<td>Operations hide the internal structure</td>
+<td>Data is reached only through operations, which hide the inside</td>
 </tr>
 <tr>
 <td>Classes and extents</td>
-<td>Templates and their instance sets</td>
+<td>A class is the design; its extent is the set of all its objects</td>
 </tr>
 <tr>
 <td>Inheritance</td>
-<td>Reuse through class hierarchies</td>
+<td>A subclass reuses the attributes and methods of its superclass</td>
 </tr>
 <tr>
 <td>Polymorphism</td>
-<td>Overriding and late binding</td>
+<td>A subclass may <em>override</em> a method; <em>late binding</em>
+chooses the right one at run time</td>
 </tr>
 <tr>
 <td>Persistence</td>
-<td>Naming and reachability</td>
+<td>Objects outlive the program, by naming or reachability</td>
 </tr>
 <tr>
 <td>Versioning</td>
-<td>Multiple versions of objects</td>
+<td>Several versions of a design are kept</td>
+</tr>
+<tr>
+<td>Extensibility</td>
+<td>New data types with their operations can be added</td>
 </tr>
 </tbody>
 </table></div>
@@ -9499,17 +9815,43 @@ an OO language.</p>
 that keeps tables and SQL but <strong>adds object features</strong>
 (SQL:1999 onward):</p>
 <ul>
-<li>user-defined structured types with methods,</li>
-<li>typed tables and <strong>REF</strong> references,</li>
-<li><strong>ARRAY</strong> and <strong>MULTISET</strong>
-collections,</li>
-<li>type and table inheritance with <code>UNDER</code>,</li>
-<li>large objects (BLOB, CLOB).</li>
+<li><strong>User-defined types:</strong> a new structured type, such as
+an address, with its own methods.</li>
+<li><strong>Typed tables and REF:</strong> rows behave like objects, and
+REF points to a row like an OID.</li>
+<li><strong>Collections:</strong> ARRAY and MULTISET put many values in
+one column.</li>
+<li><strong>Inheritance:</strong> a type or table is made under another
+with <code>UNDER</code>.</li>
+<li><strong>Large objects:</strong> BLOB for images and video, CLOB for
+long text.</li>
 </ul>
 <pre class="sql"><code>CREATE TYPE PersonType AS (name VARCHAR(30), city VARCHAR(20)) NOT FINAL;
 CREATE TABLE person OF PersonType (REF IS pid SYSTEM GENERATED);</code></pre>
 <p><strong>Examples:</strong> OODB: ObjectStore, db4o, Versant. ORDB:
 PostgreSQL, Oracle, DB2.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Advantages of OODB</th>
+<th>Disadvantages of OODB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Handles complex data such as images and designs</td>
+<td>No universally accepted data model</td>
+</tr>
+<tr>
+<td>No impedance mismatch with OO languages</td>
+<td>Difficult for ordinary users</td>
+</tr>
+<tr>
+<td>Fast navigation by OID</td>
+<td>Less mature tools and security</td>
+</tr>
+</tbody>
+</table></div>
 </div></section><section class="qa" id="q2-3" data-sec="q2-3" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">10<small>marks</small></span><span class="qt">Compare object-oriented databases with object-relational databases. What object database features are included in SQL?</span></button><div class="tags"><span class="yr">2080 Q2</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>OQL vs SQL</li><li>OID vs primary key</li><li>UDT</li><li>typed table</li><li>REF</li><li>UNDER</li><li>ARRAY</li><li>MULTISET</li><li>methods</li><li>LOB</li></ul></div><p><strong>Comparison</strong></p>
@@ -9573,17 +9915,23 @@ PostgreSQL, Oracle, DB2.</p>
 
 <p><strong>Object features included in SQL</strong></p>
 <ol type="1">
-<li><strong>User-defined types</strong> (<code>CREATE TYPE</code>).</li>
-<li><strong>Typed tables</strong> whose rows have identifiers.</li>
-<li><strong>Reference types</strong> (<code>REF</code>, dereferenced
-with <code>-&gt;</code>).</li>
-<li><strong>Row types</strong> (nested records).</li>
+<li><strong>User-defined types</strong> (<code>CREATE TYPE</code>): a
+new type with several fields that can be reused in many tables.</li>
+<li><strong>Typed tables</strong> (<code>OF type</code>): each row is an
+object of that type and can have an identifier.</li>
+<li><strong>Reference types</strong> (<code>REF</code>): a column points
+to a row, and <code>-&gt;</code> follows it without a join.</li>
+<li><strong>Row types</strong> (<code>ROW</code>): a record nested
+inside a column (the <em>tuple</em> constructor).</li>
 <li><strong>Collection types</strong> (<code>ARRAY</code>,
-<code>MULTISET</code>).</li>
-<li><strong>Inheritance</strong> (<code>UNDER</code>).</li>
-<li><strong>Methods</strong>, encapsulation and overloading.</li>
+<code>MULTISET</code>): many values in one column.</li>
+<li><strong>Inheritance</strong> (<code>UNDER</code>): a subtype gets
+the attributes and methods of its supertype.</li>
+<li><strong>Methods:</strong> functions attached to a type, which give
+<em>encapsulation</em>; <em>overloading</em> allows the same name for
+different types.</li>
 <li><strong>Large objects</strong> (<code>BLOB</code>,
-<code>CLOB</code>).</li>
+<code>CLOB</code>): images, sound, video and long text.</li>
 </ol>
 <pre class="sql"><code>CREATE TYPE PersonType AS (name VARCHAR(30), dob DATE) NOT FINAL;
 CREATE TYPE StudentType UNDER PersonType AS (major VARCHAR(20), phones VARCHAR(15) ARRAY[3]);
@@ -9648,6 +9996,9 @@ collection (<code>set</code>, <code>bag</code>, <code>list</code>,
 </tr>
 </tbody>
 </table></div>
+<p><strong>Advantages:</strong> programs can move between products that
+follow the standard; the same classes are used in program and database
+(no impedance mismatch); and new types can be added.</p>
 <p><strong>Example</strong></p>
 <pre class="cpp"><code>class Student ( extent students key roll )
 { attribute long roll;  attribute string name;
@@ -9677,6 +10028,20 @@ class Employee ( extent all_employees key ssn )
 
 class Manager extends Employee ( extent all_managers )
 { attribute float bonus; };</code></pre>
+<p><strong>Elements of ODL</strong></p>
+<ul>
+<li><strong>extent:</strong> the name of the set of all objects of the
+class.</li>
+<li><strong>key:</strong> an attribute whose value is unique in the
+extent.</li>
+<li><strong>attribute:</strong> a stored property, simple or
+structured.</li>
+<li><strong>relationship … inverse:</strong> a two-way link; the system
+keeps both sides consistent.</li>
+<li><strong>operation:</strong> the signature of a method. Its code is
+written in the programming language.</li>
+<li><strong>extends:</strong> inheritance from another class.</li>
+</ul>
 <figure class="fig"><pre class="mermaid">classDiagram&#10;  class Employee {&#10;    ssn&#10;    name&#10;    age()&#10;  }&#10;  class Department {&#10;    dname&#10;  }&#10;  Employee &lt;|-- Manager : extends&#10;  Employee "many" -- "1" Department : works_for</pre></figure>
 
 <p><strong>ODL maps to</strong> C++, Java or Smalltalk classes.</p>
@@ -9690,10 +10055,23 @@ of ODMG, with SQL-like <strong>select-from-where</strong> syntax that
 works on objects and collections.</p>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  E["Entry point: all_employees"] --&gt; V["iterator e"] --&gt; P["path e.works_for.dname"] --&gt; R["result bag"]</pre></figure>
 
-<p><strong>Features:</strong> entry points (extents, named objects),
-iterator variables, <strong>path expressions</strong>,
-<code>struct</code> results, aggregates, quantifiers, method calls,
-named queries with <code>DEFINE</code>.</p>
+<p><strong>Features</strong></p>
+<ul>
+<li><strong>Entry point:</strong> every query starts from an extent or a
+named object.</li>
+<li><strong>Iterator variable:</strong> takes each object of a
+collection in turn (<code>e IN all_employees</code>).</li>
+<li><strong>Path expression:</strong> follows links with dots
+(<code>e.works_for.dname</code>).</li>
+<li><strong>Structured results:</strong> <code>struct</code> builds a
+result with several parts.</li>
+<li><strong>Method calls, aggregates and quantifiers:</strong> such as
+<code>e.age()</code>, <code>COUNT</code> and <code>FOR ALL</code>.</li>
+<li><strong>Named queries:</strong> <code>DEFINE</code> saves a query
+like a view.</li>
+</ul>
+<p>The simplest query is only a name: <code>all_departments;</code>
+returns the whole collection.</p>
 <pre class="sql"><code>SELECT e.name FROM e IN all_employees
 WHERE  e.works_for.dname = &quot;Research&quot;;
 
@@ -9756,6 +10134,9 @@ names</td>
 </tr>
 </tbody>
 </table></div>
+<p><strong>How to draw:</strong> (1) draw a box for each class, (2) join
+them with relationship lines and put one or two arrowheads at each end,
+(3) add the inheritance arrows.</p>
 <figure class="fig"><pre class="mermaid">classDiagram&#10;  class Person {&#10;    &lt;&lt;interface&gt;&gt;&#10;    age()&#10;  }&#10;  class Student {&#10;    roll&#10;    gpa()&#10;  }&#10;  class Course {&#10;    code&#10;  }&#10;  class Graduate {&#10;    thesis&#10;  }&#10;  Person &lt;|.. Student : implements&#10;  Student &lt;|-- Graduate : extends&#10;  Student "M" -- "N" Course : takes / taken_by</pre></figure>
 
 <p><strong>The same schema in ODL</strong></p>
@@ -9806,12 +10187,27 @@ d-&gt;has_emps.add(e1);                     // now persistent by reachability</c
 </tr>
 </tbody>
 </table></div>
+<p><strong>Explanation of the code.</strong> <code>d</code> becomes
+persistent because it is given a name. <code>e1</code> has no name, but
+the named department refers to it, so it is saved too. An object to
+which nothing persistent refers disappears when the program ends.</p>
 <p>Naming every object would be impractical, so <strong>a few are named
 and the rest follow by reachability</strong>.</p>
 </div></section><section class="qa" id="q2-9" data-sec="q2-9" data-rep="0"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">Explain OQL features with examples.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
-<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>select-from-where</li><li>path expression</li><li>struct</li><li>DEFINE</li><li>quantifiers</li><li>aggregates</li><li>ORDER BY returns list</li></ul></div><p><strong>OQL</strong> queries objects using
-<strong>select-from-where</strong> and <strong>dot paths</strong>.</p>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>select-from-where</li><li>path expression</li><li>struct</li><li>DEFINE</li><li>quantifiers</li><li>aggregates</li><li>ORDER BY returns list</li></ul></div><p><strong>OQL</strong> is the declarative query language of the ODMG
+standard. It uses the <strong>select-from-where</strong> form of SQL,
+but works on objects.</p>
+<ul>
+<li><strong>Path expression:</strong> follows a relationship with a dot,
+so no join is written. A path cannot continue <em>through</em> a
+collection; use another iterator there.</li>
+<li><strong>struct:</strong> builds a result with named parts.</li>
+<li><strong>DEFINE:</strong> gives a query a name, like a view.</li>
+<li><strong>Quantifiers:</strong> <code>EXISTS</code> is true if one
+member satisfies the condition, <code>FOR ALL</code> if every member
+does.</li>
+</ul>
 <pre class="sql"><code>-- path
 SELECT e.name FROM e IN all_employees WHERE e.works_for.dname = &quot;HR&quot;;
 -- struct result
@@ -9853,14 +10249,24 @@ SELECT e.name FROM e IN all_employees ORDER BY e.name;</code></pre>
 directly</strong>.</p>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["ODL schema"] --&gt; B["Preprocessor"] --&gt; C["C++ classes"]&#10;  D["Application code"] --&gt; C&#10;  C --&gt; E["Link with ODBMS"] --&gt; F[("Database")]</pre></figure>
 
-<p>The <strong>C++ binding</strong> provides <code>d_Ref&lt;T&gt;</code>
-(persistent pointer), <code>d_Set&lt;T&gt;</code> and other collections,
-<code>d_Transaction</code>, and <code>d_OQL_Query</code>.</p>
+<ul>
+<li><strong>C++ binding:</strong> a class becomes able to persist by
+inheriting from a library class. It provides <code>d_Ref&lt;T&gt;</code>
+(persistent pointer), collections such as <code>d_Set&lt;T&gt;</code>,
+<code>d_Transaction</code> and <code>d_OQL_Query</code>.</li>
+<li><strong>Java binding:</strong> follows normal Java style without
+changing the language; objects persist by reachability.</li>
+<li><strong>Smalltalk binding:</strong> maps to Smalltalk's own
+collection classes and can call OQL.</li>
+</ul>
 <pre class="cpp"><code>d_Transaction t;  t.begin();
 d_Ref&lt;Employee&gt; e = new(&amp;db, &quot;Employee&quot;) Employee(&quot;Ram&quot;);
 t.commit();</code></pre>
-<p><strong>Conceptual design</strong> is like EER design but also
-declares <strong>operations</strong>.</p>
+<p><strong>Conceptual design</strong> is the first design stage,
+independent of software and physical storage. Its steps are: (1) analyse
+data and requirements, (2) model entities or classes, (3) verify the
+model against user needs, (4) plan distribution if needed. For objects,
+<strong>operations</strong> are also declared.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -9920,28 +10326,179 @@ declares <strong>operations</strong>.</p>
 </tr>
 </tbody>
 </table></div>
-<p>Two objects with identical values are still <strong>different
-objects</strong> because their OIDs differ.</p>
+<p><strong>Explanation.</strong> Two objects with identical values are
+still <strong>different objects</strong>, because their OIDs differ.
+Likewise, an employee whose every value has changed is still the same
+object.</p>
 <p><strong>Object structure:</strong> a triple <strong>(i, c,
 v)</strong>: identifier, type constructor, value.</p>
 <pre class="text"><code>o1 = (i1, atom,  &#39;Research&#39;)
 o2 = (i2, set,   {i5, i7})
 o3 = (i3, tuple, &lt;Dname: i1, Employees: i2&gt;)</code></pre>
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  o3["i3: tuple"] --&gt; o1["i1: atom 'Research'"]&#10;  o3 --&gt; o2["i2: set"]&#10;  o2 --&gt; a["i5"]&#10;  o2 --&gt; b["i7"]</pre></figure>
+</div></section><section class="qa" id="q2-12" data-sec="q2-12" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Differentiate between OODBMS and RDBMS.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>objects vs tables</li><li>OID vs primary key</li><li>methods</li><li>complex data</li><li>OQL vs SQL</li><li>impedance mismatch</li></ul></div><p>An <strong>OODBMS</strong> stores data as objects with state and
+behaviour. An <strong>RDBMS</strong> stores data in tables of rows and
+columns.</p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  subgraph O["OODBMS"]&#10;    A["Employee object: data + methods"] --&gt;|reference| B["Department object"]&#10;  end&#10;  subgraph R["RDBMS"]&#10;    C["EMPLOYEE row: Dno = 5"] --&gt;|"matching value"| D["DEPARTMENT row: Dno = 5"]&#10;  end</pre></figure>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>OODBMS</th>
+<th>RDBMS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Storage</td>
+<td>Objects</td>
+<td>Tables</td>
+</tr>
+<tr>
+<td>Type of data</td>
+<td>Complex, nested, multimedia</td>
+<td>Mainly simple values</td>
+</tr>
+<tr>
+<td>Methods</td>
+<td>Stored with the class</td>
+<td>Kept mostly in application programs</td>
+</tr>
+<tr>
+<td>Identity</td>
+<td>System-generated OID</td>
+<td>Primary key</td>
+</tr>
+<tr>
+<td>Relationships</td>
+<td>References</td>
+<td>Foreign keys and joins</td>
+</tr>
+<tr>
+<td>Query language</td>
+<td>OQL</td>
+<td>SQL</td>
+</tr>
+<tr>
+<td>Fit with OO languages</td>
+<td>Direct</td>
+<td>Impedance mismatch</td>
+</tr>
+<tr>
+<td>Maturity</td>
+<td>Less common, fewer tools</td>
+<td>Mature and widely used</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example.</strong> A car design with thousands of nested parts
+suits an OODBMS; a bank's accounts suit an RDBMS.</p>
+</div></section><section class="qa" id="q2-13" data-sec="q2-13" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Define the state of an object. Distinguish between persistent and transient objects.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>attribute values</li><li>snapshot</li><li>OID unchanged</li><li>database storage</li><li>program execution</li><li>naming and reachability</li></ul></div><p><strong>State of an object:</strong> the set of values held by its
+attributes at a given moment, like a snapshot. <em>Example:</em> {name:
+Ram, salary: 40000}. When the salary changes, the <strong>state</strong>
+changes but the <strong>identity (OID)</strong> does not.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Persistent object</th>
+<th>Transient object</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lives after the program ends</td>
+<td>Lives only during the program</td>
+</tr>
+<tr>
+<td>State is stored in the database</td>
+<td>State is only in memory</td>
+</tr>
+<tr>
+<td>Can be used by other programs</td>
+<td>Used only by the program that made it</td>
+</tr>
+<tr>
+<td>Needs naming or reachability</td>
+<td>Is the normal case for a new object</td>
+</tr>
+<tr>
+<td>Example: an Employee record</td>
+<td>Example: a temporary total</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  N["new Employee: transient"] --&gt;|"named, or reachable from a named object"| P["persistent"]&#10;  N --&gt;|"otherwise"| D["lost when the program ends"]</pre></figure>
+</div></section><section class="qa" id="q2-14" data-sec="q2-14" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Differentiate between objects and literals in ODMG.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>OID</li><li>mutable</li><li>immutable</li><li>atomic, structured, collection</li><li>lifetime</li></ul></div><p>In the ODMG model every data item is an <strong>object</strong> or a
+<strong>literal</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Object</th>
+<th>Literal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identifier</td>
+<td>Has an <strong>OID</strong></td>
+<td>Has none</td>
+</tr>
+<tr>
+<td>Value</td>
+<td>Can be changed</td>
+<td>Constant</td>
+</tr>
+<tr>
+<td>Lifetime</td>
+<td>Transient or persistent</td>
+<td>Exists as part of an object</td>
+</tr>
+<tr>
+<td>Reference</td>
+<td>Other objects can refer to it</td>
+<td>Cannot be referred to</td>
+</tr>
+<tr>
+<td>Kinds</td>
+<td>Atomic and collection objects</td>
+<td>Atomic, structured, collection</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>An Employee</td>
+<td>25, "Ram", a date</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  E["Employee object, OID i5"] --&gt; A["name: 'Ram' (literal)"]&#10;  E --&gt; B["birth date (structured literal)"]&#10;  E --&gt;|reference| D["Department object, OID i9"]</pre></figure>
+
+<p><strong>Kinds of literal:</strong> <em>atomic</em> (one value such as
+a number), <em>structured</em> (fixed fields such as a date) and
+<em>collection</em> (such as a set of numbers).</p>
 </div></section></div><div class="part" id="p7"><h1>Unit 3: important questions</h1><section class="qa" id="q3-1" data-sec="q3-1" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">10<small>marks</small></span><span class="qt">Discuss the reasons for converting SQL queries into relational algebra. What is heuristic optimization? Discuss the main heuristics with an example.</span></button><div class="tags"><span class="yr">2082 Q1</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>declarative vs procedural</li><li>equivalence rules</li><li>query tree</li><li>query block</li><li>select early</li><li>project early</li><li>join late</li><li>cascade of σ</li><li>pipelining</li></ul></div><p><strong>Why convert SQL into relational algebra</strong></p>
 <ol type="1">
-<li>SQL is <strong>declarative</strong> (what); algebra is
-<strong>procedural</strong> (how).</li>
-<li>Each algebra operator maps to an <strong>implemented
-algorithm</strong>.</li>
-<li><strong>Equivalence rules</strong> allow rewriting into cheaper
-forms.</li>
-<li>Algebra forms a <strong>query tree</strong> that is easy to
-manipulate and cost.</li>
-<li>SQL is split into <strong>query blocks</strong>, each translated and
-optimized separately.</li>
+<li><strong>SQL is declarative:</strong> it says <em>what</em> is wanted
+but not how to get it. Algebra is <strong>procedural</strong>: it gives
+operations in an order that can be carried out.</li>
+<li><strong>Operators map to algorithms:</strong> each has known
+methods, such as an index search for σ and a hash join for ⋈.</li>
+<li><strong>Equivalence rules exist:</strong> one expression can be
+changed into a cheaper one with the same result.</li>
+<li><strong>It forms a query tree:</strong> operations are easy to move,
+and the cost of each can be estimated.</li>
+<li><strong>It works block by block:</strong> SQL is divided into
+<strong>query blocks</strong> (one SELECT-FROM-WHERE each), which are
+translated and optimized separately.</li>
 </ol>
 <p><strong>Heuristic optimization</strong> transforms the initial query
 tree into an equivalent, more efficient one using <strong>general
@@ -9949,13 +10506,18 @@ rules</strong>, without computing costs. Principle: <strong>SELECT and
 PROJECT early, JOIN late</strong>.</p>
 <p><strong>Main heuristics</strong></p>
 <ol type="1">
-<li>Break conjunctive selections into a cascade of σ.</li>
-<li>Push selections down the tree.</li>
-<li>Rearrange leaves so the most restrictive operation runs first.</li>
-<li>Combine a Cartesian product with its selection into a
-<strong>join</strong>.</li>
-<li>Push projections down.</li>
-<li>Identify subtrees that can be <strong>pipelined</strong>.</li>
+<li><strong>Break up selections:</strong> <code>σ a AND b</code> becomes
+two selections, so that each can move separately.</li>
+<li><strong>Push selections down:</strong> filter each table early, so
+fewer rows enter the join.</li>
+<li><strong>Rearrange the leaves:</strong> the most restrictive
+operation runs first, which keeps intermediate results small.</li>
+<li><strong>Combine × and σ into a join:</strong> only matching pairs
+are made, not every possible pair.</li>
+<li><strong>Push projections down:</strong> drop unneeded columns early,
+but keep those used by later joins.</li>
+<li><strong>Identify subtrees to pipeline:</strong> operations that can
+run in one pass need no temporary files.</li>
 </ol>
 <p><strong>Example</strong></p>
 <pre class="sql"><code>SELECT Lname FROM EMPLOYEE, WORKS_ON, PROJECT
@@ -9976,21 +10538,37 @@ algorithms.</p>
 <span class="mk">10<small>marks</small></span><span class="qt">Why do we need query optimization? Explain heuristic query optimization with examples.</span></button><div class="tags"><span class="yr">2081 Q2</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>equivalent plans</li><li>disk I/O</li><li>intermediate results</li><li>response time</li><li>transformation rules</li><li>select early</li><li>join late</li></ul></div><p><strong>Need</strong></p>
 <ol type="1">
-<li>One query has many equivalent strategies with <strong>very different
-costs</strong>.</li>
-<li>Users write SQL without thinking about efficiency.</li>
-<li><strong>Disk I/O</strong> dominates, and optimization reduces
-it.</li>
-<li>It avoids large intermediate results.</li>
-<li>It improves response time and throughput.</li>
+<li><strong>Many equivalent plans:</strong> one query can be run in many
+ways with <strong>very different costs</strong>.</li>
+<li><strong>Users do not plan:</strong> SQL states only the result, so
+the DBMS must choose the method.</li>
+<li><strong>Less disk I/O:</strong> reading blocks is the slowest part,
+and a good plan reads fewer.</li>
+<li><strong>Small intermediate results:</strong> filtering early avoids
+building huge temporary tables.</li>
+<li><strong>Better performance:</strong> faster response for the user,
+and higher throughput for the system.</li>
+<li><strong>Scalability:</strong> a good plan remains usable when the
+data grows.</li>
 </ol>
 <p><strong>Illustration.</strong> 10,000 employees, 100 departments.
 Product then select builds <strong>1,000,000</strong> tuples; select the
 one department first and then join, and the work is about 10,000
 comparisons.</p>
 <p><strong>Heuristic optimization</strong> rewrites the query tree with
-rules: (1) break σ, (2) push σ down, (3) order leaves, (4) × + σ → ⋈,
-(5) push π down, (6) pipeline.</p>
+rules that usually help, without calculating costs:</p>
+<ul>
+<li><strong>Break and push σ:</strong> separate the conditions and
+filter each table as early as possible.</li>
+<li><strong>Order the leaves:</strong> begin with the most restrictive
+selection.</li>
+<li><strong>Replace × + σ by ⋈:</strong> avoid the Cartesian
+product.</li>
+<li><strong>Push π down:</strong> carry only the columns that are
+needed.</li>
+<li><strong>Pipeline:</strong> pass rows straight to the next
+operation.</li>
+</ul>
 <p><strong>Example 1</strong></p>
 <pre class="sql"><code>SELECT S.Name FROM STUDENT S, ENROLL E
 WHERE S.Id = E.Sid AND E.Course = &#39;DB&#39; AND S.Age &gt; 20;</code></pre>
@@ -10016,13 +10594,20 @@ expression: <strong>leaf nodes are input relations</strong>,
 
 <p><strong>Uses</strong></p>
 <ol type="1">
-<li>Internal representation of the parsed query.</li>
-<li>Shows the order of execution.</li>
-<li>Lets heuristic rules move and merge operations.</li>
-<li>Supports cost and size estimation at each node.</li>
-<li>Helps choose join order and tree shape.</li>
-<li>Identifies subtrees for pipelining.</li>
-<li>Input to the code generator.</li>
+<li><strong>Internal representation:</strong> after parsing, the DBMS
+keeps the query as a tree.</li>
+<li><strong>Shows the order of execution:</strong> an operation runs
+when its inputs below are ready.</li>
+<li><strong>Basis for optimization:</strong> heuristic rules move, merge
+or replace nodes.</li>
+<li><strong>Cost estimation:</strong> the size of the result can be
+estimated at each node.</li>
+<li><strong>Choice of join order:</strong> different tree shapes
+(left-deep, bushy) can be compared.</li>
+<li><strong>Pipelining:</strong> it shows which operations can pass rows
+directly to the next.</li>
+<li><strong>Input to the code generator:</strong> the final tree is
+turned into code, and the plan can be saved for reuse.</li>
 </ol>
 <p><strong>Example improvement:</strong> moving
 <code>σ Salary&gt;30000</code> below the join reduces the rows that
@@ -10032,19 +10617,20 @@ enter it.</p>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>scanner</li><li>parser</li><li>validator</li><li>query tree</li><li>optimizer</li><li>execution plan</li><li>code generator</li><li>runtime database processor</li></ul></div><figure class="fig"><pre class="mermaid">flowchart TD&#10;  A["SQL query"] --&gt; B["Scan, parse, validate"]&#10;  B --&gt; C["Query tree (algebra)"]&#10;  C --&gt; D["Optimizer"]&#10;  D --&gt; E["Execution plan"]&#10;  E --&gt; F["Code generator"]&#10;  F --&gt; G["Runtime processor"]&#10;  G --&gt; H["Result"]</pre></figure>
 
 <ol type="1">
-<li><strong>Scanning:</strong> tokens such as keywords and names are
-identified.</li>
-<li><strong>Parsing:</strong> syntax is checked.</li>
-<li><strong>Validation:</strong> relation and attribute names are
-checked against the catalog.</li>
-<li><strong>Translation:</strong> into relational algebra as a query
-tree.</li>
-<li><strong>Optimization:</strong> heuristic rules and cost estimates
-choose an execution plan.</li>
-<li><strong>Code generation:</strong> code is produced for the
-plan.</li>
-<li><strong>Execution:</strong> the runtime database processor runs it
-and returns results.</li>
+<li><strong>Scanning:</strong> the text is divided into tokens:
+keywords, names and operators.</li>
+<li><strong>Parsing:</strong> the grammar is checked.
+<code>SELEC name</code> fails here.</li>
+<li><strong>Validation (semantic analysis):</strong> the catalog is
+checked to see that the tables and columns exist and the types fit.</li>
+<li><strong>Translation:</strong> the query becomes relational algebra,
+kept as a query tree.</li>
+<li><strong>Optimization:</strong> different plans are compared, using
+rules and estimated costs, and a cheap one is chosen.</li>
+<li><strong>Code generation:</strong> the chosen plan is turned into
+code that can run.</li>
+<li><strong>Execution:</strong> the runtime database processor runs the
+code and returns the rows or an error.</li>
 </ol>
 <p><strong>Example.</strong>
 <code>SELECT name FROM emp WHERE dno = 5</code> →
@@ -10054,10 +10640,14 @@ executed.</p>
 <span class="mk">5<small>marks</small></span><span class="qt">Why is query optimization essential? What is heuristic optimization?</span></button><div class="tags"><span class="yr">2080 Q8</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>many equivalent plans</li><li>cost</li><li>disk I/O</li><li>rules</li><li>reduce intermediate results</li><li>select and project early</li></ul></div><p><strong>Why essential</strong></p>
 <ul>
-<li>Equivalent plans differ greatly in cost.</li>
-<li>SQL does not say how to execute.</li>
-<li>Less disk I/O, CPU and memory.</li>
-<li>Faster response and higher throughput.</li>
+<li><strong>Plans differ greatly in cost:</strong> the same answer may
+need a thousand times more work with a bad plan.</li>
+<li><strong>SQL does not say how to execute:</strong> the DBMS has to
+decide.</li>
+<li><strong>Saves resources:</strong> less disk I/O, CPU, memory and
+network traffic.</li>
+<li><strong>Faster response and higher throughput:</strong> users wait
+less, and more queries can run.</li>
 </ul>
 <p><strong>Heuristic optimization</strong> applies general rules to the
 query tree to get a cheaper equivalent tree, <strong>without cost
@@ -10073,10 +10663,12 @@ never does.</p>
 </div></section><section class="qa" id="q3-6" data-sec="q3-6" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">What is query processing? Differentiate query processing and query optimization.</span></button><div class="tags"><span class="yr">2079 Q7</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>whole process</li><li>one phase</li><li>parse, translate, optimize, execute</li><li>execution plan</li><li>cheapest</li></ul></div><p><strong>Query processing</strong> is the full set of activities that
-extract data for a high-level query: scanning, parsing, validation,
-translation, optimization, code generation and execution.</p>
-<p><strong>Query optimization</strong> is the phase that <strong>chooses
-an efficient execution strategy</strong>.</p>
+turn a high-level query into its result: scanning, parsing, validation,
+translation, optimization, code generation and execution. It is like the
+whole of a taxi journey.</p>
+<p><strong>Query optimization</strong> is the one phase that
+<strong>chooses an efficient execution plan</strong> among many
+equivalent ones. It is like choosing the route.</p>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["Parse"] --&gt; B["Translate"] --&gt; C["Optimize"] --&gt; D["Generate code"] --&gt; E["Execute"]&#10;  style C stroke-width:3px</pre></figure>
 
 <div class="tw"><table>
@@ -10119,17 +10711,25 @@ an efficient execution strategy</strong>.</p>
 optimization decides between an index and a full scan.</p>
 </div></section><section class="qa" id="q3-7" data-sec="q3-7" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">Why is query optimization necessary? Illustrate the choices of query execution plans.</span></button><div class="tags"><span class="yr">2079 Q8</span></div>
-<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>join order</li><li>access path</li><li>join algorithm</li><li>left-deep tree</li><li>materialized</li><li>pipelined</li><li>lowest cost</li></ul></div><p><strong>Necessity:</strong> the same result can cost very different
-amounts of I/O; optimization picks a cheap plan.</p>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>join order</li><li>access path</li><li>join algorithm</li><li>left-deep tree</li><li>materialized</li><li>pipelined</li><li>lowest cost</li></ul></div><p><strong>Necessity:</strong> the same result can need very different
+amounts of disk I/O. SQL does not state a method, so the optimizer must
+pick a cheap plan. This gives faster response and saves resources.</p>
 <p><strong>Choices</strong></p>
 <ol type="1">
-<li><strong>Access path:</strong> linear scan, binary search, primary or
-secondary index, hash.</li>
-<li><strong>Join algorithm:</strong> nested loop, index-based,
-sort-merge, hash join.</li>
-<li><strong>Join order:</strong> (A⋈B)⋈C or A⋈(B⋈C).</li>
-<li><strong>Tree shape:</strong> left-deep or bushy.</li>
-<li><strong>Evaluation:</strong> materialized or pipelined.</li>
+<li><strong>Access path:</strong> how rows are reached: by linear scan,
+binary search, index or hash.</li>
+<li><strong>Join algorithm:</strong> <em>nested loop</em> compares row
+by row; <em>index join</em> looks up matches in an index;
+<em>sort-merge</em> sorts both and merges; <em>hash join</em> compares
+only equal hash groups.</li>
+<li><strong>Join order:</strong> (A⋈B)⋈C or A⋈(B⋈C). The order with the
+smaller intermediate result is better.</li>
+<li><strong>Tree shape:</strong> <em>left-deep</em> always has a stored
+table on the right and suits pipelining; <em>bushy</em> may join two
+results.</li>
+<li><strong>Evaluation:</strong> <em>materialized</em> writes
+intermediate results to disk; <em>pipelined</em> passes rows directly
+on.</li>
 </ol>
 <p><strong>Illustration.</strong> <code>σ Ssn='123' (EMPLOYEE)</code>,
 2000 blocks, primary index with x = 2.</p>
@@ -10165,8 +10765,20 @@ Unit 4.)</em></p>
 statistics and chooses the cheapest</strong>.</p>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["Candidate plans"] --&gt; B["Estimate costs"] --&gt; C["Choose minimum"]&#10;  S[("r, b, bfr, x, d, selectivity")] --&gt; B</pre></figure>
 
-<p><strong>Cost components:</strong> disk access (dominant), storage of
-temporary files, CPU, memory, communication.</p>
+<p><strong>Cost components</strong></p>
+<ul>
+<li><strong>Disk access:</strong> blocks read and written; usually the
+largest part.</li>
+<li><strong>Storage:</strong> space for temporary files.</li>
+<li><strong>Computation:</strong> CPU work such as sorting and
+comparing.</li>
+<li><strong>Memory:</strong> buffers used.</li>
+<li><strong>Communication:</strong> data sent between sites in a
+distributed database.</li>
+</ul>
+<p><strong>Statistics used:</strong> number of records and blocks,
+distinct values, index levels, and <em>selectivity</em> (the fraction of
+rows that satisfy a condition).</p>
 <p><strong>Example</strong> (nested-loop join, b_R = 2000, b_S = 10, 3
 buffers):</p>
 <div class="tw"><table>
@@ -10215,6 +10827,9 @@ buffers):</p>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>selectivity</li><li>linear search b</li><li>binary search log b</li><li>primary index x+1</li><li>hash</li><li>nested loop</li><li>sort-merge</li><li>hash join</li></ul></div><p><strong>Cost-based optimization</strong> enumerates plans, estimates
 each cost from statistics (r, b, bfr, x, d, sl) and picks the
 minimum.</p>
+<p><strong>Meaning of the symbols:</strong> r = records, b = blocks, bfr
+= records per block, x = index levels, d = distinct values, s = number
+of rows selected, n_B = memory buffers.</p>
 <p><strong>Selection</strong></p>
 <div class="tw"><table>
 <thead>
@@ -10278,6 +10893,17 @@ non-key with d values, sl ≈ 1/d. So s = sl × r.</p>
 <p><strong>Example.</strong> r = 10,000, Dno has d = 50 values: s = 200
 matching employees.</p>
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  Q["σ Dno=5 (EMPLOYEE)"] --&gt; A["Full scan: b = 2000"]&#10;  Q --&gt; B["Secondary index: x+1+s = 2+1+200 = 203"]&#10;  B --&gt; W["Choose index"]</pre></figure>
+
+<p><strong>Cost as time.</strong> If tT is the time to transfer one
+block and tS the time for one seek, then for b transfers and S
+seeks:</p>
+<p><strong>Query cost = b × tT + S × tS</strong></p>
+<p>With tT = 0.1 ms and tS = 4 ms, scanning 400 blocks costs 40 + 4 =
+<strong>44 ms</strong>, and an index search with 4 seeks and 4 transfers
+costs 16 + 0.4 = <strong>16.4 ms</strong>.</p>
+<p><strong>Conclusion.</strong> The optimizer calculates such figures
+for each plan and takes the lowest. The choice is only as good as the
+statistics, so these must be kept up to date.</p>
 </div></section><section class="qa" id="q3-10" data-sec="q3-10" data-rep="0"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">Explain the transformation rules of relational algebra.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>cascade of selection</li><li>commutativity</li><li>associativity of join</li><li>pushing selection</li><li>product to join</li><li>equivalence</li></ul></div><p>Two expressions are <strong>equivalent</strong> if they give the same
@@ -10325,6 +10951,165 @@ result on every database state. Optimizers use these rules:</p>
 <p><strong>Example:</strong> <code>σ Salary&gt;50000 (EMP ⋈ DEPT)</code>
 → <code>σ Salary&gt;50000 (EMP) ⋈ DEPT</code>, so only high earners are
 joined.</p>
+<p><strong>Two cautions</strong></p>
+<ul>
+<li><strong>σ and π can be exchanged only if</strong> the condition uses
+the projected columns. In <code>π name (σ salary&gt;100 (R))</code> the
+projection cannot go first, because salary would be lost.</li>
+<li><strong>∪ and ∩ are commutative, but − is not:</strong> R − S ≢ S −
+R.</li>
+</ul>
+</div></section><section class="qa" id="q3-11" data-sec="q3-11" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">10<small>marks</small></span><span class="qt">Explain the different query optimization strategies. Differentiate heuristic and cost-based optimization.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>cost-based</li><li>heuristic</li><li>semantic</li><li>statistics</li><li>transformation rules</li><li>integrity constraints</li><li>estimated cost</li><li>overhead</li></ul></div><p><strong>Introduction.</strong> Query optimization chooses an
+efficient way to run a query. There are three main strategies.</p>
+<figure class="fig"><pre class="mermaid">flowchart TD&#10;  Q["Query optimization"] --&gt; C["Cost-based: lowest estimated cost"]&#10;  Q --&gt; H["Heuristic: general rules"]&#10;  Q --&gt; S["Semantic: database constraints"]</pre></figure>
+
+<p><strong>1. Cost-based optimization.</strong> Several plans are
+generated, the cost of each is estimated from catalog statistics
+(records, blocks, indexes, distinct values), and the cheapest is chosen.
+<em>Example:</em> for <code>σ ssn='123'</code> on 2000 blocks, a scan
+reads about 1000 blocks and a primary index with 2 levels reads 3, so
+the index is chosen.</p>
+<p><strong>2. Heuristic optimization.</strong> The query tree is changed
+by rules that usually reduce work:</p>
+<ul>
+<li><strong>Select early</strong>, which reduces the number of
+rows.</li>
+<li><strong>Project early</strong>, which reduces the number of
+columns.</li>
+<li><strong>Do the most restrictive selections and joins
+first.</strong></li>
+</ul>
+<p><em>Example:</em> <code>σ salary&gt;50000 (EMP ⋈ DEPT)</code> becomes
+<code>σ salary&gt;50000 (EMP) ⋈ DEPT</code>.</p>
+<p><strong>3. Semantic optimization.</strong> Constraints of the schema
+are used to rewrite the query into a simpler one.</p>
+<pre class="sql"><code>SELECT e.lname, m.lname FROM employee e, employee m
+WHERE e.super_ssn = m.ssn AND e.salary &gt; m.salary;</code></pre>
+<p>If a constraint says that no employee earns more than the supervisor,
+the result must be <strong>empty</strong>, and the table need not be
+read at all.</p>
+<p><strong>Heuristic and cost-based compared</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Heuristic</th>
+<th>Cost-based</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Approach</td>
+<td>Predefined rules</td>
+<td>Estimated costs</td>
+</tr>
+<tr>
+<td>Basis</td>
+<td>General experience</td>
+<td>Statistics</td>
+</tr>
+<tr>
+<td>Complexity</td>
+<td>Simple</td>
+<td>More complex</td>
+</tr>
+<tr>
+<td>Adapts to changed data</td>
+<td>No</td>
+<td>Yes, with updated statistics</td>
+</tr>
+<tr>
+<td>Needs accurate statistics</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Overhead</td>
+<td>Low</td>
+<td>Higher</td>
+</tr>
+<tr>
+<td>Plans explored</td>
+<td>Few</td>
+<td>Many</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conclusion.</strong> Real systems combine them: heuristics
+reduce the possibilities, and costs decide among those that remain.</p>
+</div></section><section class="qa" id="q3-12" data-sec="q3-12" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">How is the cost of a query measured?</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>disk access</li><li>block transfer</li><li>seek</li><li>tT</li><li>tS</li><li>CPU time</li><li>b × tT + S × tS</li></ul></div><p>The <strong>cost of a query</strong> is an estimate of the resources
+needed to run it: <strong>disk access, CPU time, memory</strong> and, in
+a distributed system, <strong>communication</strong>. Disk access
+usually dominates, so CPU time is often ignored.</p>
+<p>Reading a disk has two parts:</p>
+<ul>
+<li><strong>Seek:</strong> moving to the right place on the disk (with
+rotational delay).</li>
+<li><strong>Transfer:</strong> reading the block into memory.</li>
+</ul>
+<p><strong>Query cost = b × tT + S × tS</strong></p>
+<p>where b = blocks transferred, S = seeks, tT = time to transfer a
+block, tS = time for a seek.</p>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  Q["Plan"] --&gt; A["b block transfers × tT"] --&gt; T["Total time"]&#10;  Q --&gt; B["S seeks × tS"] --&gt; T</pre></figure>
+
+<p><strong>Example.</strong> tT = 0.1 ms, tS = 4 ms, table of 400
+blocks:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Plan</th>
+<th>Seeks</th>
+<th>Transfers</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full scan</td>
+<td>1</td>
+<td>400</td>
+<td>4 + 40 = <strong>44 ms</strong></td>
+</tr>
+<tr>
+<td>3-level index</td>
+<td>4</td>
+<td>4</td>
+<td>16 + 0.4 = <strong>16.4 ms</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The index is better here. For a <strong>large part</strong> of the
+table a scan can win, because each seek costs as much as 40
+transfers.</p>
+</div></section><section class="qa" id="q3-13" data-sec="q3-13" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Draw the initial and optimized query trees for a query that finds the marks of student 10 in subject 20.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>relational algebra</li><li>initial tree</li><li>push selection</li><li>push projection</li><li>join on stu_id</li></ul></div><pre class="sql"><code>SELECT stu_name, marks_obtained
+FROM student, marks
+WHERE student.stu_id = marks.stu_id
+  AND student.stu_id = 10 AND sub_id = 20;</code></pre>
+<p><strong>Algebra:</strong>
+<code>π stu_name, marks_obtained (σ stu_id=10 (σ sub_id=20 (STUDENT ⋈ MARKS)))</code></p>
+<p><strong>Initial tree</strong></p>
+<figure class="fig"><pre class="mermaid">flowchart BT&#10;  S[("STUDENT")] --&gt; J["⋈ stu_id = stu_id"]&#10;  M[("MARKS")] --&gt; J&#10;  J --&gt; A["σ sub_id = 20"] --&gt; B["σ stu_id = 10"] --&gt; P["π stu_name, marks_obtained"]</pre></figure>
+
+<p><strong>Optimized tree</strong></p>
+<figure class="fig"><pre class="mermaid">flowchart BT&#10;  S[("STUDENT")] --&gt; S1["σ stu_id = 10"] --&gt; S2["π stu_id, stu_name"] --&gt; J["⋈ stu_id = stu_id"]&#10;  M[("MARKS")] --&gt; M1["σ sub_id = 20"] --&gt; M2["π stu_id, marks_obtained"] --&gt; J&#10;  J --&gt; P["π stu_name, marks_obtained"]</pre></figure>
+
+<p><strong>Steps used</strong></p>
+<ol type="1">
+<li><strong>Push selections down:</strong> each condition moves to its
+own table.</li>
+<li><strong>Push projections down:</strong> only the join column and the
+wanted columns are kept.</li>
+<li><strong>Join last:</strong> it now receives one student and the
+marks of one subject.</li>
+</ol>
+<p><strong>Result:</strong> the same answer, with far fewer rows in the
+join.</p>
 </div></section></div><div class="part" id="p8"><h1>Unit 4: important questions</h1><section class="qa" id="q4-1" data-sec="q4-1" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">10<small>marks</small></span><span class="qt">List the types of transparency in distributed databases. Explain the distributed database architecture.</span></button><div class="tags"><span class="yr">2082 Q2</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>location</li><li>naming</li><li>replication</li><li>fragmentation</li><li>design</li><li>execution</li><li>parallel (shared-nothing)</li><li>client-server</li><li>peer-to-peer</li><li>global conceptual schema</li><li>federated</li></ul></div><p><strong>Transparency</strong> means hiding the details of
@@ -10338,53 +11123,67 @@ distribution so users see one database.</p>
 </thead>
 <tbody>
 <tr>
-<td>Location</td>
-<td>Where data is</td>
+<td><strong>Location</strong></td>
+<td>Where the data is stored; the query is the same from any site</td>
 </tr>
 <tr>
-<td>Naming</td>
-<td>Site-dependent names</td>
+<td><strong>Naming</strong></td>
+<td>Site names; one name works everywhere</td>
 </tr>
 <tr>
-<td>Replication</td>
-<td>Multiple copies</td>
+<td><strong>Replication</strong></td>
+<td>That several copies exist; the system updates them all</td>
 </tr>
 <tr>
-<td>Fragmentation</td>
-<td>Horizontal or vertical splitting</td>
+<td><strong>Fragmentation</strong></td>
+<td>That a table is split into rows or columns</td>
 </tr>
 <tr>
-<td>Design</td>
-<td>How data was fragmented and allocated</td>
+<td><strong>Design</strong></td>
+<td>How the data was fragmented and allocated</td>
 </tr>
 <tr>
-<td>Execution</td>
-<td>Where the query runs</td>
+<td><strong>Execution</strong></td>
+<td>At which site the query runs</td>
 </tr>
 <tr>
-<td>Concurrency</td>
-<td>Other simultaneous transactions</td>
+<td><strong>Concurrency</strong></td>
+<td>That other transactions run at the same time</td>
 </tr>
 <tr>
-<td>Failure</td>
-<td>Site and link failures</td>
+<td><strong>Failure</strong></td>
+<td>That a site or link has failed</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>Example:</strong> <code>SELECT * FROM EMP;</code> works
 although EMP is split across Kathmandu and Pokhara.</p>
 <p><strong>Architectures</strong></p>
-<p><em>1. Parallel</em> (tightly coupled): shared memory, shared disk,
-<strong>shared nothing</strong> (most scalable).</p>
-<p><em>2. Client-server (three-tier):</em></p>
+<p><em>1. Parallel (tightly coupled):</em> processors are together in
+one place. In <strong>shared memory</strong> they share memory and disk;
+in <strong>shared disk</strong> only the disk; in <strong>shared
+nothing</strong> each has its own memory and disk, which scales
+best.</p>
+<p><em>2. Client-server (three-tier):</em> the
+<strong>presentation</strong> tier shows the interface, the
+<strong>application</strong> tier holds the business logic, and the
+<strong>database</strong> tier runs queries and transactions.</p>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  C["Client: UI"] &lt;--&gt; A["Application server"] &lt;--&gt; D[("Database servers")]</pre></figure>
 
-<p><em>3. Peer-to-peer:</em> all sites are equal, described by these
-schemas:</p>
+<p><em>3. Peer-to-peer (pure distributed):</em> all sites are equal. The
+<strong>external schema</strong> is a user's view; the <strong>global
+conceptual schema (GCS)</strong> describes the whole database logically;
+the <strong>local conceptual schema (LCS)</strong> describes the data at
+one site; the <strong>local internal schema (LIS)</strong> describes how
+it is stored there.</p>
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  X["External schemas"] --&gt; G["Global conceptual schema"]&#10;  G --&gt; F["Fragmentation and allocation schema"]&#10;  F --&gt; L1["Local conceptual schema 1"] --&gt; I1["Local internal schema 1"]&#10;  F --&gt; L2["Local conceptual schema 2"] --&gt; I2["Local internal schema 2"]</pre></figure>
 
-<p><em>4. Federated:</em> autonomous databases joined by five schema
-levels: local → component → export → federated → external.</p>
+<p><em>4. Federated:</em> independent databases share a part of their
+data through five schema levels: <strong>local</strong> (own schema) →
+<strong>component</strong> (translated to a common model) →
+<strong>export</strong> (the shared part) → <strong>federated</strong>
+(all exports combined) → <strong>external</strong> (a user group's
+view).</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -10407,6 +11206,9 @@ levels: local → component → export → federated → external.</p>
 </tr>
 </tbody>
 </table></div>
+<p><strong>Conclusion.</strong> Transparency is what the user sees (one
+database), and the architecture is how the sites are arranged to make it
+possible.</p>
 </div></section><section class="qa" id="q4-2" data-sec="q4-2" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">10<small>marks</small></span><span class="qt">Explain the different distributed database architectures. What is data fragmentation?</span></button><div class="tags"><span class="yr">2081 Q3</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>shared memory, shared disk, shared nothing</li><li>three-tier</li><li>peer-to-peer</li><li>federated</li><li>horizontal</li><li>vertical</li><li>mixed</li><li>reconstruction</li></ul></div><p><strong>Architectures</strong> describe how software, data and
@@ -10416,12 +11218,15 @@ memory</em> (fast, poor scaling), <em>shared disk</em>, <em>shared
 nothing</em> (each node has CPU, memory, disk; scales best).</p>
 <p><strong>2. Client-server:</strong> client handles interface and
 logic, server handles data. Two-tier or three-tier.</p>
-<p><strong>3. Peer-to-peer:</strong> external schemas over a
-<strong>global conceptual schema</strong>, then fragmentation and
-allocation schemas, then local schemas at every site.</p>
-<p><strong>4. Federated (multidatabase):</strong> existing autonomous,
-possibly different databases, integrated through local, component,
-export, federated and external schemas.</p>
+<p><strong>3. Peer-to-peer:</strong> every site can store data and
+answer requests. External schemas are views over a <strong>global
+conceptual schema</strong>, which describes the whole database.
+Fragmentation and allocation schemas say how it is divided and where,
+and local schemas describe each site.</p>
+<p><strong>4. Federated:</strong> existing autonomous, possibly
+different databases share part of their data through local, component,
+export, federated and external schemas. (A <em>multidatabase</em> system
+is similar but has no permanent global schema.)</p>
 <figure class="fig"><pre class="mermaid">flowchart BT&#10;  L1["Local A"] --&gt; C1["Component"] --&gt; E1["Export"] --&gt; F["Federated schema"]&#10;  L2["Local B"] --&gt; C2["Component"] --&gt; E2["Export"] --&gt; F&#10;  F --&gt; X["External schemas"]</pre></figure>
 
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  C["Clients"] --&gt; S["Application server"] --&gt; D1[("DB site 1")]&#10;  S --&gt; D2[("DB site 2")]</pre></figure>
@@ -10458,19 +11263,32 @@ units (<strong>fragments</strong>) stored at different sites.</p>
 </tr>
 </tbody>
 </table></div>
-<p>A correct fragmentation is <strong>complete, reconstructable and
-disjoint</strong>.</p>
+<p><strong>Example.</strong> With branches in two cities, customers are
+divided by city (horizontal), so each branch works mainly with its own
+fragment.</p>
+<p><strong>Correctness rules</strong></p>
+<ul>
+<li><strong>Completeness:</strong> every data item is in some
+fragment.</li>
+<li><strong>Reconstruction:</strong> the original table can be
+rebuilt.</li>
+<li><strong>Disjointness:</strong> no item is repeated, except the
+primary key in vertical fragments.</li>
+</ul>
 </div></section><section class="qa" id="q4-3" data-sec="q4-3" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">10<small>marks</small></span><span class="qt">Why is a distributed database important? What is transparency? Explain the types.</span></button><div class="tags"><span class="yr">2080 Q3</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>geographically spread</li><li>availability</li><li>reliability</li><li>performance</li><li>expansion</li><li>local autonomy</li><li>location</li><li>replication</li><li>fragmentation</li></ul></div><p><strong>Importance</strong></p>
 <ol type="1">
-<li>Organizations are <strong>geographically spread</strong> (branches
-in several cities).</li>
-<li><strong>Availability and reliability:</strong> failure of one site
-does not stop all.</li>
-<li><strong>Performance:</strong> data is near its users.</li>
-<li><strong>Easy expansion:</strong> add sites as needed.</li>
-<li><strong>Local autonomy</strong> with global sharing.</li>
+<li><strong>Fits the organization:</strong> a company with branches in
+several cities is already distributed, so its data can be too.</li>
+<li><strong>Availability and reliability:</strong> if one site fails,
+the others continue, and copies of its data may be elsewhere.</li>
+<li><strong>Performance:</strong> data is near its users, and parts of a
+query can run in parallel.</li>
+<li><strong>Easy (modular) expansion:</strong> a new site is added
+without disturbing the others.</li>
+<li><strong>Local autonomy with sharing:</strong> each site controls its
+own data, yet all can use one logical database.</li>
 </ol>
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  K["Kathmandu branch"] &lt;--&gt; N(("Network"))&#10;  P["Pokhara branch"] &lt;--&gt; N&#10;  B["Biratnagar branch"] &lt;--&gt; N</pre></figure>
 
@@ -10584,8 +11402,18 @@ without interrupting service.</p>
 <li><strong>Horizontal:</strong> add more nodes (typical for DDBs).</li>
 <li><strong>Vertical:</strong> add capacity to a node.</li>
 </ul>
-<p><strong>Disadvantages:</strong> complexity, cost, security,
-distributed concurrency control and recovery.</p>
+<p><strong>Disadvantages</strong></p>
+<ul>
+<li><strong>Complexity:</strong> the system must track the location of
+data and keep copies equal.</li>
+<li><strong>Cost:</strong> more equipment, software and skilled
+staff.</li>
+<li><strong>Security:</strong> more sites and network links must be
+protected.</li>
+<li><strong>Harder transactions:</strong> a transaction over several
+sites needs distributed concurrency control and <em>two-phase
+commit</em> (all sites commit, or none).</li>
+</ul>
 </div></section><section class="qa" id="q4-5" data-sec="q4-5" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">Discuss the replication and allocation techniques for distributed database design.</span></button><div class="tags"><span class="yr">2082 Q4</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>full replication</li><li>partial</li><li>no replication</li><li>replication schema</li><li>allocation</li><li>read vs update frequency</li></ul></div><p><strong>Replication</strong> stores copies of data at several sites.
@@ -10622,8 +11450,25 @@ distributed concurrency control and recovery.</p>
 </table></div>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  F["Fragments A, B, C"] --&gt; S1["Site 1: A, B"]&#10;  F --&gt; S2["Site 2: B, C"]&#10;  F --&gt; S3["Site 3: A, C"]</pre></figure>
 
-<p><strong>Allocation depends on:</strong> where queries originate, read
-and update frequency, availability needs, storage and network cost.</p>
+<p><strong>Advantages of replication:</strong> higher
+<em>reliability</em> (another copy is used after a failure), <em>quick
+response</em> (the nearest copy is read) and <em>less network
+traffic</em>.</p>
+<p><strong>Disadvantages:</strong> more <em>storage</em>, and every
+update must reach all copies, which risks <em>inconsistency</em>.</p>
+<p><strong>Placement strategies</strong></p>
+<ul>
+<li><strong>Centralized:</strong> the whole database at one site.</li>
+<li><strong>Fragmented:</strong> separate fragments, each at one
+site.</li>
+<li><strong>Complete replication:</strong> a full copy at every
+site.</li>
+<li><strong>Selective replication:</strong> a mixture; important or
+mostly read fragments are copied.</li>
+</ul>
+<p><strong>Allocation depends on:</strong> where queries originate, how
+often data is read and updated, the availability needed, and storage and
+network cost.</p>
 <p><strong>Example.</strong> A branch's employees are stored at that
 branch (allocation). The small, rarely changed DEPARTMENT table is
 copied to every branch (replication).</p>
@@ -10636,10 +11481,12 @@ replication <strong>cannot guarantee all three</strong> of consistency,
 availability and partition tolerance <strong>at the same time</strong>;
 at most two.</p>
 <ul>
-<li><strong>C:</strong> every node sees the same, latest data.</li>
-<li><strong>A:</strong> every request receives a response.</li>
-<li><strong>P:</strong> the system continues despite network
-partitions.</li>
+<li><strong>Consistency:</strong> every node shows the same, latest
+data.</li>
+<li><strong>Availability:</strong> every request receives a proper
+reply, without waiting for ever.</li>
+<li><strong>Partition tolerance:</strong> the system continues although
+the network between nodes is broken.</li>
 </ul>
 <figure class="fig"><svg class="eer" viewBox="0 0 620 290" width="620" role="img" aria-label="EER diagram"><line x1="310" y1="40" x2="90" y2="250"/><line x1="310" y1="40" x2="530" y2="250"/><line x1="90" y1="250" x2="530" y2="250"/><rect class="ent" x="257" y="20" width="106" height="41" rx="3"/><text x="310" y="44.5" class="b">Consistency</text><rect class="ent" x="33" y="230" width="113" height="41" rx="3"/><text x="90" y="254.5" class="b">Availability</text><rect class="ent" x="447" y="230" width="166" height="41" rx="3"/><text x="530" y="254.5" class="b">Partition tolerance</text><text x="135" y="140" class="sm">CA</text><text x="485" y="140" class="sm">CP</text><text x="310" y="275" class="sm">AP</text></svg></figure>
 
@@ -10649,6 +11496,9 @@ or <strong>answers with old data</strong> (keeps A, loses C: AP, as in
 Cassandra).</p>
 <p><em>(The second part of 2082 Q5, cost-based optimization, is in Unit
 3.)</em></p>
+<p><strong>Conclusion.</strong> Network failures cannot be avoided, so
+in practice the choice during a partition is between <strong>C and
+A</strong>.</p>
 </div></section><section class="qa" id="q4-7" data-sec="q4-7" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">What is the CAP theorem? Explain.</span></button><div class="tags"><span class="yr">2081 Q8</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>consistency</li><li>availability</li><li>partition tolerance</li><li>trade-off</li><li>eventual consistency</li><li>BASE</li></ul></div><p><strong>CAP theorem:</strong> of <strong>Consistency, Availability
@@ -10710,23 +11560,38 @@ unavailable).</p>
 <p>Since partitions do happen, designers pick <strong>C or A</strong>.
 NoSQL systems often choose availability with <strong>eventual
 consistency (BASE)</strong>.</p>
+<p><strong>What each choice means</strong></p>
+<ul>
+<li><strong>CP:</strong> during a partition the system refuses some
+requests, so nobody reads a wrong value.</li>
+<li><strong>AP:</strong> it always answers, though the value may be old,
+and the copies become equal later.</li>
+<li><strong>CA:</strong> possible only while there is no partition, so
+in practice a single-site database.</li>
+</ul>
 </div></section><section class="qa" id="q4-8" data-sec="q4-8" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">Explain the features of NoSQL systems.</span></button><div class="tags"><span class="yr">2082 Q6</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>non-relational</li><li>horizontal scalability</li><li>sharding</li><li>replication</li><li>eventual consistency</li><li>schema-less</li><li>CRUD</li><li>versioning</li></ul></div><p><strong>NoSQL (Not Only SQL)</strong> systems are distributed,
 non-relational databases for very large and varied data.</p>
 <p><strong>Features</strong></p>
 <ol type="1">
-<li><strong>Horizontal scalability</strong> by adding nodes.</li>
-<li><strong>Sharding</strong> (partitioning) of data.</li>
-<li><strong>Replication</strong> for availability (master-slave,
-master-master).</li>
-<li><strong>Eventual consistency</strong> (BASE).</li>
-<li><strong>Schema-less</strong>, self-describing data (JSON).</li>
-<li><strong>High performance</strong> access by key (hashing or range
-partitioning).</li>
-<li><strong>Simple query interfaces</strong> (CRUD), usually without
-joins.</li>
-<li><strong>Versioning</strong> with timestamps.</li>
+<li><strong>Horizontal scalability:</strong> capacity grows by adding
+ordinary machines, even while the system is running.</li>
+<li><strong>Sharding:</strong> the data is divided among nodes by key,
+so the load is shared.</li>
+<li><strong>Replication:</strong> copies are kept on several nodes. In
+<em>master-slave</em> one node accepts writes; in <em>master-master</em>
+any copy can.</li>
+<li><strong>Eventual consistency (BASE):</strong> copies may differ for
+a short time but become equal later.</li>
+<li><strong>Schema-less data:</strong> records are self-describing (such
+as JSON) and may have different fields.</li>
+<li><strong>High performance:</strong> items are found directly by key,
+using hashing or range partitioning.</li>
+<li><strong>Simple query interfaces:</strong> create, read, update and
+delete (CRUD), usually without joins.</li>
+<li><strong>Versioning:</strong> older values can be kept with
+timestamps.</li>
 </ol>
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  C["Client"] --&gt; R["Router"]&#10;  R --&gt; S1["Shard 1 + replicas"]&#10;  R --&gt; S2["Shard 2 + replicas"]&#10;  R --&gt; S3["Shard 3 + replicas"]</pre></figure>
 
@@ -10747,23 +11612,27 @@ db.users.find({ name: &quot;Ram&quot; })</code></pre>
 <tbody>
 <tr>
 <td>Scalability</td>
-<td>Horizontal, while running</td>
+<td>Horizontal: nodes are added while the system runs</td>
 </tr>
 <tr>
 <td>Availability</td>
-<td>Replicated copies; eventual consistency</td>
+<td>Data is replicated, so another copy answers if a node fails; copies
+become equal <em>eventually</em></td>
 </tr>
 <tr>
 <td>Replication models</td>
-<td>Master-slave or master-master</td>
+<td><em>Master-slave:</em> writes go to one master.
+<em>Master-master:</em> any copy accepts writes</td>
 </tr>
 <tr>
 <td>Sharding</td>
-<td>Records spread across nodes</td>
+<td>Records are spread across nodes by key, so many nodes share the
+load</td>
 </tr>
 <tr>
 <td>Fast access</td>
-<td>Hash or range partitioning on keys</td>
+<td>The key gives the location directly, by hash or range
+partitioning</td>
 </tr>
 </tbody>
 </table></div>
@@ -10778,15 +11647,16 @@ db.users.find({ name: &quot;Ram&quot; })</code></pre>
 <tbody>
 <tr>
 <td>No required schema</td>
-<td>Semi-structured, self-describing</td>
+<td>Each record describes itself, so fields can differ and change</td>
 </tr>
 <tr>
 <td>Less powerful query language</td>
-<td>CRUD API, limited joins</td>
+<td>Simple CRUD operations; joins are usually done by the
+application</td>
 </tr>
 <tr>
 <td>Versioning</td>
-<td>Old values kept with timestamps</td>
+<td>Old values are kept with timestamps</td>
 </tr>
 </tbody>
 </table></div>
@@ -10798,18 +11668,29 @@ the user id, replicated, and read with one <code>get</code>.</p>
 <span class="mk">5<small>marks</small></span><span class="qt">Why are NoSQL systems essential? What are their characteristics?</span></button><div class="tags"><span class="yr">2079 Q10</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>big data</li><li>volume, velocity, variety</li><li>horizontal scaling</li><li>flexible schema</li><li>high availability</li><li>low latency</li></ul></div><p><strong>Why essential</strong></p>
 <ul>
-<li>Relational systems are expensive to scale to <strong>huge
-volumes</strong>.</li>
-<li>Data arrives <strong>fast</strong> and in <strong>varied</strong>
-forms.</li>
-<li>Applications need <strong>24×7 availability</strong> and low
-latency.</li>
-<li>Schemas change frequently.</li>
-<li>Strict ACID guarantees are not always needed.</li>
+<li><strong>Huge volume:</strong> relational systems are expensive to
+spread over many machines; NoSQL is designed for it.</li>
+<li><strong>Speed and variety:</strong> web data arrives fast and in
+many forms, such as text, JSON and images.</li>
+<li><strong>Availability:</strong> users expect service 24×7 with little
+delay, which replication provides.</li>
+<li><strong>Changing structure:</strong> applications change often, and
+a flexible schema avoids redesigning tables.</li>
+<li><strong>Relaxed consistency is acceptable:</strong> a "like" that
+appears two seconds late harms nobody, so strict ACID is not always
+needed.</li>
 </ul>
-<p><strong>Characteristics:</strong> horizontal scalability, sharding,
-replication, eventual consistency, flexible schema, simple APIs,
-versioning.</p>
+<p><strong>Characteristics</strong></p>
+<ul>
+<li><strong>Horizontal scalability and sharding:</strong> data is
+divided over many added nodes.</li>
+<li><strong>Replication and eventual consistency:</strong> copies give
+availability and become equal after a short time.</li>
+<li><strong>Flexible schema:</strong> records need not have the same
+fields.</li>
+<li><strong>Simple APIs and versioning:</strong> access by key, with
+timestamped values.</li>
+</ul>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -10838,9 +11719,17 @@ versioning.</p>
 Facebook's Cassandra.</p>
 </div></section><section class="qa" id="q4-11" data-sec="q4-11" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">Why is fragmentation carried out? Differentiate horizontal and vertical fragmentation.</span></button><div class="tags"><span class="yr">2079 Q9</span></div>
-<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>locality</li><li>performance</li><li>parallelism</li><li>σ and π</li><li>union and join</li><li>primary key</li></ul></div><p><strong>Why fragment:</strong> applications use only part of a table;
-storing that part <strong>near its users</strong> reduces traffic,
-speeds queries, allows parallelism and improves security.</p>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>locality</li><li>performance</li><li>parallelism</li><li>σ and π</li><li>union and join</li><li>primary key</li></ul></div><p><strong>Why fragment</strong></p>
+<ul>
+<li><strong>Locality:</strong> each part is stored near the users who
+need it.</li>
+<li><strong>Less traffic and smaller scans:</strong> only the needed
+part is read and sent.</li>
+<li><strong>Parallelism:</strong> one query can work on several
+fragments at once.</li>
+<li><strong>Security:</strong> private columns, such as salary, can stay
+at one site.</li>
+</ul>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -10881,6 +11770,9 @@ speeds queries, allows parallelism and improves security.</p>
 
 <p><strong>Example:</strong> <code>EMPLOYEE = σ Dno=5 ∪ σ Dno=4</code>
 and <code>EMPLOYEE = V1 ⋈ V2</code>.</p>
+<p><strong>Important:</strong> each vertical fragment must repeat the
+<strong>primary key</strong> (here Ssn). Without it the rows could not
+be joined again.</p>
 </div></section><section class="qa" id="q4-12" data-sec="q4-12" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">Define fragmentation. Explain horizontal fragmentation with an example.</span></button><div class="tags"><span class="yr">2080 Q9</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>fragment</li><li>subset of tuples</li><li>selection condition</li><li>union</li><li>completeness</li><li>disjointness</li></ul></div><p><strong>Fragmentation</strong> is dividing a relation into smaller
@@ -10923,8 +11815,16 @@ condition</strong>. All fragments have the same attributes.</p>
 
 <p><strong>Reconstruction:</strong>
 <code>EMPLOYEE = EMP5 ∪ EMP4</code>.</p>
-<p><strong>Conditions:</strong> complete (every row fits one condition)
-and disjoint (no row fits two).</p>
+<p><strong>Conditions</strong></p>
+<ul>
+<li><strong>Complete:</strong> every row satisfies the condition of some
+fragment.</li>
+<li><strong>Disjoint:</strong> no row satisfies two conditions.</li>
+<li><strong>Reconstructable:</strong> the union gives back the original
+table.</li>
+</ul>
+<p><strong>Benefit:</strong> the site of department 5 reads its own
+employees locally, without using the network.</p>
 <p><strong>Derived horizontal fragmentation:</strong> DEPENDENT is split
 the same way as its owner EMPLOYEE.</p>
 </div></section><section class="qa" id="q4-13" data-sec="q4-13" data-rep="1"><button class="qh" aria-expanded="false">
@@ -10960,11 +11860,13 @@ capture, store, manage and analyze.</p>
 </tr>
 </tbody>
 </table></div>
-<p>Additional: <strong>Veracity</strong> (accuracy) and
-<strong>Value</strong>.</p>
-<p><strong>Technologies:</strong> Hadoop, HDFS, MapReduce, Spark, NoSQL.
-<strong>Applications:</strong> recommendations, fraud detection,
-healthcare.</p>
+<p><strong>Additional V's:</strong> <strong>Veracity</strong> is how far
+the data can be trusted. <strong>Value</strong> is the useful result
+obtained from it.</p>
+<p><strong>Technologies:</strong> Hadoop (HDFS for storage, MapReduce
+for processing), Spark for fast in-memory work, and NoSQL databases.</p>
+<p><strong>Benefits:</strong> decisions based on data, better processes,
+and discovery of unusual events such as fraud.</p>
 </div></section><section class="qa" id="q4-14" data-sec="q4-14" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">Write short notes on: Big Data.</span></button><div class="tags"><span class="yr">2080 Q12</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>3 V's</li><li>sources</li><li>challenges</li><li>Hadoop</li><li>analytics</li></ul></div><p><em>(2080 Q12 has two parts; part b, information retrieval, is in
@@ -10972,15 +11874,20 @@ Unit 5.)</em></p>
 <p><strong>Big Data:</strong> data too <strong>large, fast and
 varied</strong> for conventional DBMSs.</p>
 <ul>
-<li><strong>3 V's:</strong> Volume, Velocity, Variety.</li>
-<li><strong>Sources:</strong> social media, IoT, transactions,
-logs.</li>
-<li><strong>Challenges:</strong> storage, processing time, data quality,
-privacy.</li>
+<li><strong>Volume:</strong> a huge amount, needing storage on many
+machines.</li>
+<li><strong>Velocity:</strong> it arrives quickly and must often be used
+at once.</li>
+<li><strong>Variety:</strong> tables, JSON, text, images and video
+together.</li>
+<li><strong>Sources:</strong> social media, sensors (IoT), transactions
+and web logs.</li>
+<li><strong>Challenges:</strong> storage, processing time, wrong or
+incomplete data, and privacy.</li>
 <li><strong>Solutions:</strong> distributed storage (HDFS), parallel
-processing (MapReduce, Spark), NoSQL.</li>
-<li><strong>Uses:</strong> recommendation, fraud detection, smart
-cities.</li>
+processing (MapReduce, Spark) and NoSQL.</li>
+<li><strong>Uses:</strong> recommendations, fraud detection, health care
+and smart cities.</li>
 </ul>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  S["Sources"] --&gt; H["Store: HDFS"] --&gt; P["Process: MapReduce"] --&gt; I["Insights"]</pre></figure>
 
@@ -10996,9 +11903,16 @@ cluster</strong>.</p>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  I["Input"] --&gt; M1["Map"]&#10;  I --&gt; M2["Map"]&#10;  M1 --&gt; S["Shuffle and sort"]&#10;  M2 --&gt; S&#10;  S --&gt; R["Reduce"] --&gt; O["Output"]</pre></figure>
 
 <ul>
-<li><strong>map(k1, v1) → list(k2, v2)</strong></li>
-<li><strong>reduce(k2, list(v2)) → list(k3, v3)</strong></li>
+<li><strong>Map:</strong> <code>map(k1, v1) → list(k2, v2)</code>. Each
+task reads one split of the input and gives out key-value pairs.</li>
+<li><strong>Shuffle and sort:</strong> the framework brings all values
+of one key together.</li>
+<li><strong>Reduce:</strong>
+<code>reduce(k2, list(v2)) → list(k3, v3)</code>. The values of each key
+are combined into the result.</li>
 </ul>
+<p>The programmer writes only map and reduce; the framework divides the
+work, runs it in parallel and handles failures.</p>
 <p><strong>Word count</strong> for "deer bear river / car car river /
 deer car bear":</p>
 <div class="tw"><table>
@@ -11023,9 +11937,11 @@ deer car bear":</p>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Advantages:</strong> scalable, fault tolerant (failed tasks
-are re-run), <strong>data locality</strong>.
-<strong>Limitations:</strong> batch processing, heavy disk I/O.</p>
+<p><strong>Advantages:</strong> scales to thousands of machines; failed
+tasks are run again (<em>fault tolerance</em>); the program runs where
+the data is (<em>data locality</em>).</p>
+<p><strong>Limitations:</strong> only batch processing, and much disk
+I/O because intermediate results are written to disk.</p>
 </div></section><section class="qa" id="q4-16" data-sec="q4-16" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">Write short notes on: CAP theorem.</span></button><div class="tags"><span class="yr">2079 Q12</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>consistency</li><li>availability</li><li>partition tolerance</li><li>two of three</li><li>CP</li><li>AP</li><li>eventual consistency</li></ul></div><p><em>(2079 Q12 has two parts; part b, deductive database, is in Unit
@@ -11037,12 +11953,14 @@ can be guaranteed (Brewer).</p>
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  CAP --&gt; C["C: same latest data"]&#10;  CAP --&gt; A["A: every request answered"]&#10;  CAP --&gt; P["P: survives network split"]</pre></figure>
 
 <ul>
-<li><strong>CP:</strong> reject requests to stay consistent
-(HBase).</li>
-<li><strong>AP:</strong> answer with possibly stale data
-(Cassandra).</li>
-<li>Partitions are unavoidable, so the choice is <strong>C or
-A</strong>.</li>
+<li><strong>CP systems:</strong> refuse some requests during a partition
+to stay consistent (HBase, MongoDB).</li>
+<li><strong>AP systems:</strong> always answer, possibly with old data
+that is corrected later (Cassandra, DynamoDB).</li>
+<li><strong>CA systems:</strong> possible only without partitions, so a
+single-site RDBMS.</li>
+<li><strong>In practice:</strong> partitions are unavoidable, so the
+real choice is <strong>C or A</strong>.</li>
 </ul>
 <p><strong>Example:</strong> a bank prefers CP; a "like" counter prefers
 AP.</p>
@@ -11090,6 +12008,19 @@ AP.</p>
 <pre class="text"><code>Key-value : put(&quot;session:42&quot;, &quot;...&quot;)      get(&quot;session:42&quot;)
 Column    : row &#39;E1&#39;, info:name = &#39;Ram&#39;, job:title = &#39;DBA&#39;
 Graph     : MATCH (a {name:&#39;Ram&#39;})-[:FRIEND]-&gt;(b) RETURN b.name</code></pre>
+<p><strong>Explanation</strong></p>
+<ul>
+<li><strong>Document store:</strong> each item is a self-describing
+document that may contain lists and nested objects, and can be searched
+by any field.</li>
+<li><strong>Key-value store:</strong> a value is found only by its
+unique key, like a numbered locker. It is the simplest and fastest.</li>
+<li><strong>Column-family store:</strong> related columns are stored
+together, and rows may have different columns. It suits huge,
+write-heavy data.</li>
+<li><strong>Graph store:</strong> nodes are things and edges are
+relationships. Connections are followed without joins.</li>
+</ul>
 </div></section><section class="qa" id="q4-18" data-sec="q4-18" data-rep="0"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">Explain Hadoop and the HDFS architecture.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>open source</li><li>commodity hardware</li><li>HDFS</li><li>NameNode</li><li>DataNode</li><li>block 128 MB</li><li>replication 3</li><li>YARN</li><li>MapReduce</li></ul></div><p><strong>Hadoop</strong> is an open-source framework for
@@ -11099,10 +12030,19 @@ commodity machines.</p>
 
 <p><strong>Core:</strong> HDFS (storage), YARN (resources), MapReduce
 (processing), Common (libraries).</p>
-<p><strong>HDFS:</strong> files are split into <strong>128 MB
-blocks</strong>, each <strong>replicated 3 times</strong>. The
-<strong>NameNode</strong> holds metadata; <strong>DataNodes</strong>
-hold blocks.</p>
+<p><strong>Main parts</strong></p>
+<ul>
+<li><strong>HDFS:</strong> stores a file as <strong>128 MB
+blocks</strong>, each kept in <strong>3 copies</strong> on different
+nodes.</li>
+<li><strong>NameNode (master):</strong> keeps the metadata: file names
+and the location of each block. It does not hold the data.</li>
+<li><strong>DataNode (worker):</strong> stores the blocks and sends a
+regular <em>heartbeat</em>. If it stops, its blocks are copied
+elsewhere.</li>
+<li><strong>YARN:</strong> shares CPU and memory among jobs.</li>
+<li><strong>MapReduce:</strong> processes the data in parallel.</li>
+</ul>
 <p><strong>Example:</strong> a 1 GB file = 8 blocks = 24 stored block
 copies.</p>
 <p><strong>Why Hadoop:</strong> scalable, cheap, fault tolerant, handles
@@ -11144,6 +12084,67 @@ heterogeneity</strong>.</p>
 </tr>
 </tbody>
 </table></div>
+<p><strong>Explanation</strong></p>
+<ul>
+<li><strong>Homogeneous:</strong> easy to manage, because all sites run
+the same software. It may be <em>autonomous</em> (sites work
+independently and exchange messages) or <em>non-autonomous</em> (a
+central DBMS coordinates).</li>
+<li><strong>Heterogeneous:</strong> needs <strong>middleware</strong> to
+translate queries and data between different systems.</li>
+<li><strong>Federated and multidatabase:</strong> both keep the sites
+independent; the difference is whether a permanent shared schema
+exists.</li>
+</ul>
+</div></section><section class="qa" id="q4-20" data-sec="q4-20" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Explain the data fragmentation techniques with examples.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>horizontal</li><li>vertical</li><li>hybrid</li><li>primary key repeated</li><li>union</li><li>join</li><li>σ and π</li></ul></div><p><strong>Data fragmentation</strong> divides a relation into smaller
+parts (<strong>fragments</strong>) that can be stored at different
+sites.</p>
+<figure class="fig"><svg class="eer" viewBox="0 0 660 150" width="660" role="img" aria-label="EER diagram"><rect class="vf vl" x="20.0" y="15.0" width="45.0" height="25.0"/><rect class="vf vl" x="20.0" y="40.0" width="45.0" height="25.0"/><rect class="vo vl" x="20.0" y="65.0" width="45.0" height="25.0"/><rect class="vo vl" x="20.0" y="90.0" width="45.0" height="25.0"/><rect class="vf vl" x="65.0" y="15.0" width="45.0" height="25.0"/><rect class="vf vl" x="65.0" y="40.0" width="45.0" height="25.0"/><rect class="vo vl" x="65.0" y="65.0" width="45.0" height="25.0"/><rect class="vo vl" x="65.0" y="90.0" width="45.0" height="25.0"/><rect class="vf vl" x="110.0" y="15.0" width="45.0" height="25.0"/><rect class="vf vl" x="110.0" y="40.0" width="45.0" height="25.0"/><rect class="vo vl" x="110.0" y="65.0" width="45.0" height="25.0"/><rect class="vo vl" x="110.0" y="90.0" width="45.0" height="25.0"/><rect class="vf vl" x="155.0" y="15.0" width="45.0" height="25.0"/><rect class="vf vl" x="155.0" y="40.0" width="45.0" height="25.0"/><rect class="vo vl" x="155.0" y="65.0" width="45.0" height="25.0"/><rect class="vo vl" x="155.0" y="90.0" width="45.0" height="25.0"/><text x="110.0" y="132" class="sm">Horizontal: some rows</text><rect class="vf vl" x="240.0" y="15.0" width="45.0" height="25.0"/><rect class="vf vl" x="240.0" y="40.0" width="45.0" height="25.0"/><rect class="vf vl" x="240.0" y="65.0" width="45.0" height="25.0"/><rect class="vf vl" x="240.0" y="90.0" width="45.0" height="25.0"/><rect class="vf vl" x="285.0" y="15.0" width="45.0" height="25.0"/><rect class="vf vl" x="285.0" y="40.0" width="45.0" height="25.0"/><rect class="vf vl" x="285.0" y="65.0" width="45.0" height="25.0"/><rect class="vf vl" x="285.0" y="90.0" width="45.0" height="25.0"/><rect class="vo vl" x="330.0" y="15.0" width="45.0" height="25.0"/><rect class="vo vl" x="330.0" y="40.0" width="45.0" height="25.0"/><rect class="vo vl" x="330.0" y="65.0" width="45.0" height="25.0"/><rect class="vo vl" x="330.0" y="90.0" width="45.0" height="25.0"/><rect class="vo vl" x="375.0" y="15.0" width="45.0" height="25.0"/><rect class="vo vl" x="375.0" y="40.0" width="45.0" height="25.0"/><rect class="vo vl" x="375.0" y="65.0" width="45.0" height="25.0"/><rect class="vo vl" x="375.0" y="90.0" width="45.0" height="25.0"/><text x="330.0" y="132" class="sm">Vertical: some columns</text><rect class="vf vl" x="460.0" y="15.0" width="45.0" height="25.0"/><rect class="vf vl" x="460.0" y="40.0" width="45.0" height="25.0"/><rect class="vo vl" x="460.0" y="65.0" width="45.0" height="25.0"/><rect class="vo vl" x="460.0" y="90.0" width="45.0" height="25.0"/><rect class="vf vl" x="505.0" y="15.0" width="45.0" height="25.0"/><rect class="vf vl" x="505.0" y="40.0" width="45.0" height="25.0"/><rect class="vo vl" x="505.0" y="65.0" width="45.0" height="25.0"/><rect class="vo vl" x="505.0" y="90.0" width="45.0" height="25.0"/><rect class="vo vl" x="550.0" y="15.0" width="45.0" height="25.0"/><rect class="vo vl" x="550.0" y="40.0" width="45.0" height="25.0"/><rect class="vo vl" x="550.0" y="65.0" width="45.0" height="25.0"/><rect class="vo vl" x="550.0" y="90.0" width="45.0" height="25.0"/><rect class="vo vl" x="595.0" y="15.0" width="45.0" height="25.0"/><rect class="vo vl" x="595.0" y="40.0" width="45.0" height="25.0"/><rect class="vo vl" x="595.0" y="65.0" width="45.0" height="25.0"/><rect class="vo vl" x="595.0" y="90.0" width="45.0" height="25.0"/><text x="550.0" y="132" class="sm">Hybrid: some of both</text></svg></figure>
+
+<p><strong>1. Horizontal:</strong> divides the <strong>rows</strong> by
+a condition. All fragments have the same columns. Rebuilt with
+<strong>UNION</strong>. <em>Example:</em> EMPLOYEE with Eid 1 to 100 at
+Site A, and 101 to 200 at Site B.</p>
+<p><strong>2. Vertical:</strong> divides the <strong>columns</strong>.
+Each fragment repeats the <strong>primary key</strong>. Rebuilt with
+<strong>JOIN</strong>. <em>Example:</em> PRODUCT(Pid, Pname, Category,
+Price, Stock) becomes F1(<strong>Pid</strong>, Pname) and
+F2(<strong>Pid</strong>, Category, Price, Stock).</p>
+<p><strong>3. Hybrid (mixed):</strong> uses both. <em>Example:</em>
+SALES is first divided by rows (Sid 1 to 500, 501 to 1000), and each
+part by columns: (<strong>Sid</strong>, Pid, Cid) and
+(<strong>Sid</strong>, Date, Qty, Total).</p>
+<p><strong>Correctness:</strong> the fragments must be complete,
+reconstructable and disjoint (except for the repeated key).</p>
+</div></section><section class="qa" id="q4-21" data-sec="q4-21" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Explain the three-tier client-server architecture.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>presentation tier</li><li>application tier</li><li>database tier</li><li>HTTP</li><li>ODBC, JDBC</li><li>business logic</li></ul></div><p>A <strong>three-tier architecture</strong> divides a database
+application into three layers, each with its own job.</p>
+<figure class="fig"><pre class="mermaid">flowchart TD&#10;  C["Client: presentation tier (browser, HTML, JavaScript)"] &lt;--&gt;|"HTTP"| A["Application server: business logic (Java, Python)"]&#10;  A &lt;--&gt;|"ODBC, JDBC, SQL/CLI"| D[("Database server: queries and transactions")]</pre></figure>
+
+<ul>
+<li><strong>Presentation tier (client):</strong> shows the interface,
+accepts the user's input and displays results.</li>
+<li><strong>Application tier:</strong> holds the business rules. It
+checks identity and security, decides which queries are needed and
+formats the results.</li>
+<li><strong>Database tier:</strong> runs the queries and updates,
+manages transactions and returns the data.</li>
+</ul>
+<p><strong>Example.</strong> In online banking the browser shows the
+form, the application server checks the balance and daily limit, and the
+database server records the transfer.</p>
+<p><strong>Advantages</strong></p>
+<ul>
+<li><strong>Security:</strong> users never reach the database
+directly.</li>
+<li><strong>Easy maintenance:</strong> business rules change in one
+place.</li>
+<li><strong>Scalability:</strong> more application servers can be
+added.</li>
+</ul>
 </div></section></div><div class="part" id="p9"><h1>Unit 5: important questions</h1><section class="qa" id="q5-1" data-sec="q5-1" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">10<small>marks</small></span><span class="qt">How do spatial databases differ from regular databases? What are deductive databases? How do you apply a trigger in an active database? Illustrate with an example.</span></button><div class="tags"><span class="yr">2082 Q3</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>geometry</li><li>spatial operators</li><li>R-tree</li><li>facts, rules, inference engine</li><li>ECA</li><li>CREATE TRIGGER</li><li>BEFORE/AFTER</li><li>FOR EACH ROW</li></ul></div><p><strong>(a) Spatial vs regular databases</strong></p>
@@ -11178,9 +12179,15 @@ heterogeneity</strong>.</p>
 </tr>
 </tbody>
 </table></div>
+<p>A spatial database treats shapes as data. <em>Topological</em>
+operators test relations such as inside and touches; <em>metric</em>
+ones calculate distance and area; <em>directional</em> ones compare
+positions such as north of. An <strong>R-tree</strong> groups nearby
+objects in rectangles, so a search can skip far regions.</p>
 <p><strong>(b) Deductive databases</strong> store <strong>facts</strong>
-and <strong>rules</strong> and use an <strong>inference engine</strong>
-to derive new facts.</p>
+(statements known to be true) and <strong>rules</strong> (how new facts
+follow from them), and use an <strong>inference engine</strong> to
+derive facts that were never stored.</p>
 <pre class="prolog"><code>parent(ram, shyam).   parent(shyam, hari).
 ancestor(X,Y) :- parent(X,Y).
 ancestor(X,Y) :- parent(X,Z), ancestor(Z,Y).
@@ -11218,12 +12225,18 @@ rejected.</p>
 
 <p><strong>Uses</strong></p>
 <ol type="1">
-<li>Enforce complex integrity constraints and business rules.</li>
-<li>Audit and log changes.</li>
-<li>Maintain derived data (totals, stock).</li>
-<li>Send alerts and notifications.</li>
-<li>Enforce security.</li>
-<li>Replicate or synchronize tables.</li>
+<li><strong>Enforce business rules:</strong> checks that CHECK and
+foreign keys cannot express, such as "salary cannot decrease".</li>
+<li><strong>Audit changes:</strong> who changed what and when is
+recorded automatically.</li>
+<li><strong>Maintain derived data:</strong> totals or stock are
+corrected with every change.</li>
+<li><strong>Send alerts:</strong> for example, when stock falls below
+ten.</li>
+<li><strong>Enforce security:</strong> unusual or forbidden changes are
+blocked.</li>
+<li><strong>Synchronize tables:</strong> a copy is updated whenever the
+original changes.</li>
 </ol>
 <p><strong>Example</strong></p>
 <pre class="sql"><code>CREATE TRIGGER log_salary
@@ -11239,12 +12252,19 @@ END;</code></pre>
 write an audit row.</p>
 </div></section><section class="qa" id="q5-3" data-sec="q5-3" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">What is the concept of an active database? What are triggers?</span></button><div class="tags"><span class="yr">2080 Q11</span></div>
-<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>active rules</li><li>ECA model</li><li>automatic</li><li>row level</li><li>statement level</li><li>immediate, deferred</li></ul></div><p>An <strong>active database</strong> supports <strong>active
-rules</strong> that react <strong>automatically</strong> to events, so
-logic lives in the database instead of in every application.</p>
-<p><strong>ECA model:</strong> <strong>Event</strong> (change that
-activates), <strong>Condition</strong> (test), <strong>Action</strong>
-(what to do).</p>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>active rules</li><li>ECA model</li><li>automatic</li><li>row level</li><li>statement level</li><li>immediate, deferred</li></ul></div><p>An <strong>active database</strong> contains rules that react
+<strong>automatically</strong> to events. An ordinary (passive) database
+does only what it is told. Because the logic is in the database, it
+works for every application and cannot be forgotten.</p>
+<p><strong>ECA model</strong></p>
+<ul>
+<li><strong>Event:</strong> the change that starts the rule, such as
+INSERT, UPDATE or DELETE.</li>
+<li><strong>Condition:</strong> a test made after the event. If it is
+false, nothing happens.</li>
+<li><strong>Action:</strong> the statements carried out when the
+condition is true.</li>
+</ul>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  APP["Application: INSERT"] --&gt; DB["Database"]&#10;  DB --&gt; R["Rule fires"] --&gt; C{"Condition?"} --&gt;|yes| ACT["Action"]</pre></figure>
 
 <p>A <strong>trigger</strong> is how SQL writes such a rule.</p>
@@ -11273,12 +12293,20 @@ END;</code></pre>
 </tr>
 </tbody>
 </table></div>
+<p><strong>Applications:</strong> stock control, fraud detection in
+banks, share trading, network and air traffic control.</p>
 </div></section><section class="qa" id="q5-4" data-sec="q5-4" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">What is a spatial database? Explain the concept of a trigger with an example.</span></button><div class="tags"><span class="yr">2079 Q11</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>spatial data types</li><li>spatial operators</li><li>R-tree</li><li>GIS</li><li>trigger</li><li>ECA</li><li>automatic execution</li></ul></div><p><strong>Spatial database:</strong> a database that stores and queries
-data about <strong>objects in space</strong> (points, lines, polygons)
-with spatial data types, operators and indexes. Used in
-<strong>GIS</strong> and navigation.</p>
+data about <strong>objects in space</strong>.</p>
+<ul>
+<li><strong>Data types:</strong> points (hospital), lines (road) and
+polygons (district).</li>
+<li><strong>Operators:</strong> inside, touches, distance and area.</li>
+<li><strong>Index:</strong> an R-tree, which finds nearby objects
+quickly.</li>
+<li><strong>Uses:</strong> GIS, navigation and planning.</li>
+</ul>
 <pre class="sql"><code>SELECT name FROM hospital
 WHERE ST_Distance(location, ST_Point(85.32, 27.70)) &lt; 5000;   -- metres, projected data</code></pre>
 <p><strong>Trigger:</strong> a rule that runs automatically on an
@@ -11296,10 +12324,17 @@ END;</code></pre>
 quantity by 3.</p>
 </div></section><section class="qa" id="q5-5" data-sec="q5-5" data-rep="1"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">Why do we need spatial databases? What are the common types of analysis for spatial data?</span></button><div class="tags"><span class="yr">2081 Q11</span></div>
-<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>geometry</li><li>spatial index</li><li>GIS</li><li>measurement</li><li>spatial analysis</li><li>flow</li><li>location</li><li>terrain</li><li>search</li></ul></div><p><strong>Need:</strong> ordinary databases cannot represent shapes or
-answer "near", "inside" or "crosses" efficiently. Spatial databases add
-<strong>geometry types, operators and indexes</strong> for GIS,
-navigation, planning, disaster management and telecom.</p>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>geometry</li><li>spatial index</li><li>GIS</li><li>measurement</li><li>spatial analysis</li><li>flow</li><li>location</li><li>terrain</li><li>search</li></ul></div><p><strong>Need</strong></p>
+<ul>
+<li><strong>Shapes as data:</strong> ordinary databases have no types
+for points, lines and polygons.</li>
+<li><strong>Questions about space:</strong> they cannot answer "near",
+"inside" or "crosses" directly.</li>
+<li><strong>Two-dimensional search:</strong> a B+ tree sorts in one
+direction only; spatial indexes such as the R-tree work in two.</li>
+<li><strong>Applications:</strong> GIS, navigation, planning, disaster
+management and telecommunications.</li>
+</ul>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -11351,14 +12386,20 @@ data.</p>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  Q["Sample image"] --&gt; F["Extract features"] --&gt; M["Match by similarity"] --&gt; R["Ranked images"]&#10;  DB[("Media + features")] --&gt; M</pre></figure>
 
 <ul>
-<li><strong>Retrieval:</strong> by metadata or by
-<strong>content</strong> (colour, texture, shape, pitch).</li>
-<li><strong>Storage:</strong> BLOB/CLOB or file pointers, with
-<strong>compression</strong> (JPEG, MPEG, MP3).</li>
-<li><strong>Challenges:</strong> huge size, similarity rather than exact
-matching, synchronization, real-time delivery, copyright.</li>
-<li><strong>Applications:</strong> medical imaging, digital libraries,
-video on demand, face recognition.</li>
+<li><strong>Contents:</strong> <em>media data</em> (the image or sound
+itself), <em>format data</em> (resolution, sampling rate), <em>keyword
+data</em> (place, date, person) and <em>feature data</em> (colour,
+texture, shape).</li>
+<li><strong>Retrieval:</strong> by keywords, or by
+<strong>content</strong>, which compares features and returns the most
+similar items.</li>
+<li><strong>Storage:</strong> BLOBs or file pointers, with
+<strong>compression</strong> such as JPEG and MP3.</li>
+<li><strong>Challenges:</strong> huge size, much processing and
+bandwidth, approximate matching, and keeping sound and picture
+together.</li>
+<li><strong>Applications:</strong> medical images, digital libraries,
+video on demand, education and advertising.</li>
 </ul>
 <p><strong>Example:</strong> upload a photo of a shoe and get visually
 similar products.</p>
@@ -11370,8 +12411,20 @@ user's <strong>information need</strong>, mainly in <strong>unstructured
 text</strong>, using keyword queries and <strong>ranking</strong>.</p>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  D["Documents"] --&gt; P["Tokenize, stop words, stemming"] --&gt; I["Inverted index"] --&gt; M["Match and rank"]&#10;  Q["Query"] --&gt; M</pre></figure>
 
-<p><strong>Models:</strong> Boolean, vector space
-(<strong>TF-IDF</strong>), probabilistic.</p>
+<p><strong>Steps:</strong> text is divided into words
+(<em>tokenization</em>), common words such as "the" are removed
+(<em>stop words</em>), and words are reduced to their root
+(<em>stemming</em>). An <strong>inverted index</strong> then lists the
+documents containing each term.</p>
+<p><strong>Models</strong></p>
+<ul>
+<li><strong>Boolean:</strong> a document satisfies the AND/OR/NOT
+condition or not; there is no ranking.</li>
+<li><strong>Vector space:</strong> documents and query are vectors of
+<strong>TF-IDF</strong> weights, compared by angle.</li>
+<li><strong>Probabilistic:</strong> ranks by the estimated chance of
+relevance.</li>
+</ul>
 <p><strong>Inverted index:</strong> <code>database → D1, D2</code>;
 <code>system → D1</code>.</p>
 <p><strong>Measures:</strong> <strong>Precision</strong> = relevant
@@ -11396,12 +12449,19 @@ superior(X,Y) :- supervise(X,Y).
 superior(X,Y) :- supervise(X,Z), superior(Z,Y).
 ?- superior(james, john).     % true</code></pre>
 <ul>
-<li><code>:-</code> means <strong>if</strong>; <code>,</code> means
-<strong>and</strong>.</li>
-<li>Evaluation: <strong>bottom-up</strong> or
-<strong>top-down</strong>.</li>
-<li>Strength: <strong>recursion</strong>.</li>
-<li>Uses: expert systems, bill of materials, access control.</li>
+<li><strong>Syntax:</strong> <code>:-</code> means <strong>if</strong>,
+and <code>,</code> means <strong>and</strong>. Capital letters are
+variables.</li>
+<li><strong>Facts (EDB):</strong> what is really stored. <strong>Rules
+(IDB):</strong> what can be derived, like a view.</li>
+<li><strong>Bottom-up evaluation:</strong> start from the facts and
+derive everything possible.</li>
+<li><strong>Top-down evaluation:</strong> start from the question and
+look for facts that prove it.</li>
+<li><strong>Strength:</strong> <strong>recursion</strong>, so chains of
+any length are handled.</li>
+<li><strong>Uses:</strong> expert systems, bill of materials, access
+control.</li>
 </ul>
 </div></section><section class="qa" id="q5-9" data-sec="q5-9" data-rep="0"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">Explain temporal database concepts.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
@@ -11417,15 +12477,17 @@ over time</strong>.</p>
 <tbody>
 <tr>
 <td><strong>Valid time</strong></td>
-<td>When the fact is true in reality</td>
+<td>The period when the fact is true in the real world; given by the
+user</td>
 </tr>
 <tr>
 <td><strong>Transaction time</strong></td>
-<td>When the database held it</td>
+<td>The period when the database held the fact as current; set by the
+system</td>
 </tr>
 <tr>
 <td><strong>Bitemporal</strong></td>
-<td>Both</td>
+<td>Both are stored, so past beliefs can also be seen</td>
 </tr>
 </tbody>
 </table></div>
@@ -11457,9 +12519,14 @@ over time</strong>.</p>
 
 <pre class="sql"><code>SELECT salary FROM emp_vt
 WHERE name = &#39;Ram&#39; AND DATE &#39;2020-05-01&#39; BETWEEN vst AND vet;   -- 40000</code></pre>
-<p>An update <strong>closes</strong> the old row and
-<strong>inserts</strong> a new one. <strong>Uses:</strong> HR, banking,
-medical history, audit.</p>
+<p><strong>How an update works:</strong> the old row is
+<strong>closed</strong> by setting its end time and a new row is
+<strong>inserted</strong>. Nothing is overwritten.</p>
+<p><strong>Difference with an example:</strong> a raise begins on 1
+January but is entered on 10 January. The valid time starts on 1
+January, the transaction time on 10 January.</p>
+<p><strong>Uses:</strong> personnel records, banking, reservations,
+share prices, medical history and audit.</p>
 </div></section><section class="qa" id="q5-10" data-sec="q5-10" data-rep="0"><button class="qh" aria-expanded="false">
 <span class="mk">5<small>marks</small></span><span class="qt">What are the design and implementation issues of active databases?</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>activate, deactivate, drop</li><li>immediate, deferred, detached</li><li>termination</li><li>confluence</li><li>cascading triggers</li></ul></div><p><strong>Rule management:</strong> rules can be <strong>activated,
@@ -11493,7 +12560,12 @@ deactivated and dropped</strong>.</p>
 never stop.</li>
 <li><strong>Confluence:</strong> different firing orders may give
 different results.</li>
-<li>Hard debugging and runtime overhead.</li>
+<li><strong>Hard to debug:</strong> the action runs without being
+called, so its source is not obvious.</li>
+<li><strong>Overhead:</strong> each change may start more work and slow
+the system.</li>
+<li><strong>Lack of standard and tools:</strong> syntax differs between
+products, and few tools help to design many rules together.</li>
 </ul>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["Trigger on T1 updates T2"] --&gt; B["Trigger on T2 updates T1"] --&gt; A</pre></figure>
 
@@ -11504,10 +12576,13 @@ condition stops it.</p>
 <div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>crawler</li><li>indexer</li><li>inverted index</li><li>query processor</li><li>TF-IDF</li><li>PageRank</li><li>hubs and authorities</li></ul></div><figure class="fig"><pre class="mermaid">flowchart LR&#10;  W["Web"] --&gt; C["Crawler"] --&gt; I["Indexer"] --&gt; X[("Index")]&#10;  U["Query"] --&gt; Q["Query processor"] --&gt; R["Ranker"] --&gt; P["Results"]&#10;  X --&gt; R</pre></figure>
 
 <ol type="1">
-<li>A <strong>crawler</strong> follows links and downloads pages.</li>
-<li>The <strong>indexer</strong> builds an inverted index.</li>
-<li>The <strong>query processor</strong> finds matching pages.</li>
-<li>The <strong>ranker</strong> orders them.</li>
+<li><strong>Crawler:</strong> a program that visits pages, saves them
+and follows their links to find more.</li>
+<li><strong>Indexer:</strong> reads the saved pages and builds an
+inverted index (word → pages).</li>
+<li><strong>Query processor:</strong> cleans the user's words and finds
+matching pages in the index, not on the live web.</li>
+<li><strong>Ranker:</strong> puts the pages in order of usefulness.</li>
 </ol>
 <p><strong>Ranking:</strong> text relevance (<strong>TF-IDF</strong>)
 plus <strong>link analysis</strong>: <strong>PageRank</strong>
@@ -11515,6 +12590,118 @@ plus <strong>link analysis</strong>: <strong>PageRank</strong>
 <strong>HITS</strong> (hubs and authorities).</p>
 <p><strong>Example:</strong> a page linked from many respected
 university sites outranks an identical page with no links.</p>
+</div></section><section class="qa" id="q5-12" data-sec="q5-12" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Differentiate between row-level and statement-level triggers.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>FOR EACH ROW</li><li>once per row</li><li>once per statement</li><li>OLD and NEW</li><li>performance</li></ul></div><p>A trigger's <strong>granularity</strong> says how many times it runs
+for one SQL statement.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Row level</th>
+<th>Statement level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Written with</td>
+<td><code>FOR EACH ROW</code></td>
+<td><code>FOR EACH STATEMENT</code>, or left out</td>
+</tr>
+<tr>
+<td>Runs</td>
+<td>Once for every affected row</td>
+<td>Once for the whole statement</td>
+</tr>
+<tr>
+<td>UPDATE of 50 rows</td>
+<td>50 times</td>
+<td>1 time</td>
+</tr>
+<tr>
+<td>UPDATE of 0 rows</td>
+<td>Does not run</td>
+<td>Still runs once</td>
+</tr>
+<tr>
+<td>Data seen</td>
+<td>OLD and NEW values of the row</td>
+<td>The changed rows as a set</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Slower for large changes</td>
+<td>Faster</td>
+</tr>
+<tr>
+<td>Use</td>
+<td>Checking or logging each row</td>
+<td>Totals, security checks</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  U["UPDATE changes 3 rows"] --&gt; R["Row level: fires 3 times"]&#10;  U --&gt; S["Statement level: fires once"]</pre></figure>
+
+<p><strong>Example.</strong> Recording each employee's old and new
+salary needs a <strong>row-level</strong> trigger. Recording only "the
+salary table was changed by this user" needs a
+<strong>statement-level</strong> one.</p>
+</div></section><section class="qa" id="q5-13" data-sec="q5-13" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Differentiate between information retrieval and data retrieval.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>unstructured</li><li>structured</li><li>relevance</li><li>exact match</li><li>ranked</li><li>approximate</li><li>probabilistic</li><li>deterministic</li></ul></div><p><strong>Information retrieval (IR)</strong> finds documents
+<strong>about a subject</strong> in a large collection of mostly
+unstructured text. <strong>Data retrieval</strong> finds records that
+<strong>exactly satisfy a query</strong> in a database.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Information retrieval</th>
+<th>Data retrieval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data</td>
+<td>Unstructured text</td>
+<td>Structured tables</td>
+</tr>
+<tr>
+<td>Meaning</td>
+<td>Words can be ambiguous</td>
+<td>Well defined</td>
+</tr>
+<tr>
+<td>Query</td>
+<td>Keywords</td>
+<td>SQL</td>
+</tr>
+<tr>
+<td>Matching</td>
+<td>Approximate, best match</td>
+<td>Exact</td>
+</tr>
+<tr>
+<td>Order of results</td>
+<td>By relevance</td>
+<td>None, unless ORDER BY is used</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>Mostly probabilistic</td>
+<td>Deterministic</td>
+</tr>
+<tr>
+<td>Small errors</td>
+<td>Tolerated</td>
+<td>Make the answer wrong</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["'climate farming Nepal'"] --&gt; B["IR system"] --&gt; C["Ranked list of useful documents"]&#10;  D["WHERE roll = 12"] --&gt; E["DBMS"] --&gt; F["Exactly one record"]</pre></figure>
+
+<p><strong>Example.</strong> A web search is information retrieval;
+checking your marks by roll number is data retrieval.</p>
 </div></section></div><div class="part" id="p10"><h1 id="last-day-revision-sheet">Last-day revision sheet</h1>
 <p>Read this after you have studied the units. Each row is one thing you
 should be able to say without looking.</p>
