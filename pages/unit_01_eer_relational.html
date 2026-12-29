@@ -32,6 +32,17 @@ about them, and how they connect.</p>
 <strong>relationships</strong> (links between things).</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Nobody builds a house without a plan, and nobody should build a
+database without one. The ER model is that plan. You look at the real
+situation (a college, say), list the <strong>things</strong> you must
+remember (student, course), the <strong>facts</strong> about each (name,
+roll number) and the <strong>links</strong> between them (a student
+enrolls in a course). A person who knows no SQL can check the drawing
+before any table is made.</p>
+</div>
+
 <div class="tw"><table>
 <thead>
 <tr>
@@ -102,6 +113,36 @@ owner</td>
 or a relationship connected to another relationship. That is why
 <strong>EER</strong> exists.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Entity:</strong> a real thing or concept that we store data
+about, such as the student Ram. An <strong>entity type</strong> is the
+whole group, STUDENT.</li>
+<li><strong>Attribute:</strong> a property that describes an entity,
+such as Name or Age.</li>
+<li><strong>Key attribute:</strong> an attribute whose value is
+different for every entity, so it identifies one exactly.
+<em>Example:</em> Roll_no.</li>
+<li><strong>Composite attribute:</strong> can be divided into smaller
+parts. <em>Example:</em> Name into First and Last.</li>
+<li><strong>Multivalued attribute:</strong> can hold several values for
+one entity. <em>Example:</em> phone numbers.</li>
+<li><strong>Derived attribute:</strong> calculated from another, so it
+need not be stored. <em>Example:</em> Age from date of birth.</li>
+<li><strong>Relationship:</strong> an association between entities.
+<em>Example:</em> a student ENROLLS in a course.</li>
+<li><strong>Cardinality ratio:</strong> how many entities can be linked
+on each side: 1:1, 1:N or M:N.</li>
+<li><strong>Participation:</strong> <em>total</em> means every entity
+must take part in the relationship; <em>partial</em> means some may
+not.</li>
+<li><strong>Weak entity:</strong> has no full key of its own and is
+identified through its owner. <em>Example:</em> a DEPENDENT (child) of
+an EMPLOYEE.</li>
+</ul>
+</div>
 </section><section class="topic must" id="eer-model-and-its-features" data-sec="eer-model-and-its-features"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>EER model and its features</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>ER could not say “a secretary is a kind of employee”. EER adds that,
@@ -113,6 +154,17 @@ and a few related tools.</p>
 <p><mark>EER = ER + subclasses/superclasses, inheritance,
 specialization/generalization with constraints, union types and
 aggregation.</mark></p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Suppose a company has employees, and some are engineers, some
+secretaries. In plain ER you must either put every possible attribute in
+EMPLOYEE (most of them empty) or make separate entities and repeat name
+and address in each. Both are poor. The <strong>Enhanced ER</strong>
+model lets you say "an engineer <strong>is a kind of</strong> employee",
+so common facts are written once. It keeps everything in ER and adds the
+features below.</p>
 </div>
 
 <div class="tw"><table>
@@ -174,6 +226,33 @@ aggregation.</mark></p>
 Hari Uses Apps" → Subclass, Inheritance, Specialization, Generalization,
 Constraints, Hierarchy, Union, Aggregation.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Superclass and subclass:</strong> the superclass is the
+general group (EMPLOYEE) and a subclass is a special group inside it
+(ENGINEER).</li>
+<li><strong>Inheritance:</strong> a subclass automatically has all
+attributes and relationships of its superclass, so they are not
+repeated.</li>
+<li><strong>Specialization:</strong> dividing a general class into
+subclasses according to their differences (top-down).</li>
+<li><strong>Generalization:</strong> joining several classes into one
+general class according to what they share (bottom-up).</li>
+<li><strong>Constraints:</strong> rules about membership.
+<em>Disjoint/overlapping</em> says whether an entity can be in many
+subclasses; <em>total/partial</em> says whether it must be in one.</li>
+<li><strong>Hierarchy and lattice:</strong> in a hierarchy each subclass
+has one parent; in a lattice a subclass may have several.</li>
+<li><strong>Union type (category):</strong> one subclass whose members
+come from different kinds of superclass. <em>Example:</em> OWNER may be
+a person or a bank.</li>
+<li><strong>Aggregation:</strong> treating a relationship together with
+its entities as one unit, so that something else can be related to
+it.</li>
+</ul>
+</div>
 </section><section class="topic must" id="superclass-subclass-and-inheritance" data-sec="superclass-subclass-and-inheritance"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082</span></div><h2>Superclass, subclass and inheritance</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>A general group and a special group inside it. The special one gets
@@ -186,6 +265,17 @@ everything the general one has, plus extras.</p>
 <strong>superclass</strong>. Every subclass member <mark>IS-A</mark>
 member of the superclass and <strong>inherits</strong> all its
 attributes and relationships.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Every secretary is an employee, but not every employee is a
+secretary. So SECRETARY is a smaller group <strong>inside</strong>
+EMPLOYEE. We make a subclass for two reasons: the group has
+<strong>extra attributes</strong> (typing speed has no meaning for an
+engineer), or it takes part in <strong>its own relationships</strong>
+(only managers manage a project). Remember that Sita the secretary and
+Sita the employee are one person, described at two levels.</p>
 </div>
 
 <ul>
@@ -236,6 +326,27 @@ GPA (local).</p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Superclass:</strong> the general entity type that holds the
+common attributes and relationships.</li>
+<li><strong>Subclass:</strong> a meaningful subgroup of the superclass,
+with its own additional (local) attributes or relationships.</li>
+<li><strong>IS-A relationship:</strong> the link between them. Each
+member of the subclass <em>is a</em> member of the superclass.</li>
+<li><strong>Attribute inheritance:</strong> the subclass gets all
+attributes of the superclass. SECRETARY has Ssn, Name and Address
+without their being drawn again.</li>
+<li><strong>Relationship inheritance:</strong> if EMPLOYEE works for
+DEPARTMENT, then SECRETARY does too.</li>
+<li><strong>Membership rule:</strong> an entity cannot exist only in a
+subclass; it must also be in the superclass.</li>
+<li><strong>Shared subclass:</strong> a subclass with more than one
+superclass. It inherits from all of them (<em>multiple
+inheritance</em>).</li>
+</ul>
+</div>
 </section><section class="topic must" id="specialization-vs-generalization" data-sec="specialization-vs-generalization"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080</span></div><h2>Specialization vs generalization</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The same family tree built two ways: split one big group, or join
@@ -247,6 +358,17 @@ small groups into a big one.</p>
 <p><mark>Specialization splits (top-down); generalization gathers
 (bottom-up).</mark> The final diagram can be identical; only the design
 direction differs.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Imagine sorting a box of clothes. If you start with "clothes" and
+divide them into shirts and trousers, you are
+<strong>specializing</strong>. If you start with shirts and trousers,
+notice that both have a size and a colour, and call them all "clothes",
+you are <strong>generalizing</strong>. The final diagram may look the
+same. What differs is where the designer started and what they were
+looking for.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart TB&#10;  subgraph G["Generalization: start specific, merge"]&#10;    direction BT&#10;    CAR["CAR"] --&gt; V["VEHICLE"]&#10;    TR["TRUCK"] --&gt; V&#10;  end&#10;  subgraph S["Specialization: start general, split"]&#10;    direction TB&#10;    E["EMPLOYEE"] --&gt; SE["SECRETARY"]&#10;    E --&gt; EN["ENGINEER"]&#10;  end</pre></figure>
@@ -292,6 +414,29 @@ direction differs.</p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Specialization, definition:</strong> the process of defining
+a set of subclasses of one entity type, based on some distinguishing
+feature. <em>Example:</em> EMPLOYEE split by job type into SECRETARY and
+ENGINEER.</li>
+<li><strong>Why specialize:</strong> to give attributes only to the
+entities that need them, which avoids many empty (NULL) values.</li>
+<li><strong>Generalization, definition:</strong> the process of finding
+the common features of several entity types and forming one superclass
+from them. <em>Example:</em> CAR and TRUCK both have a price and a
+licence number, so they form VEHICLE.</li>
+<li><strong>Why generalize:</strong> to remove repetition, because
+shared attributes are stored once.</li>
+<li><strong>Direction:</strong> specialization is <em>top-down</em>
+(general to specific); generalization is <em>bottom-up</em> (specific to
+general).</li>
+<li><strong>Several specializations:</strong> the same superclass can be
+split in more than one way, such as EMPLOYEE by job type and also by
+salary method.</li>
+</ul>
+</div>
 </section><section class="topic must" id="constraints-on-specialization-and-generalization" data-sec="constraints-on-specialization-and-generalization"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081</span></div><h2>Constraints on specialization and generalization</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Two yes/no questions: can someone be in two subgroups at once, and
@@ -303,6 +448,16 @@ must everyone be in one?</p>
 <p>Two main constraints: <mark>Disjointness</mark> (can one entity be in
 <strong>several</strong> subclasses?) and <mark>Completeness</mark>
 (must it be in <strong>at least one</strong>?).</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>After drawing subclasses, two questions remain, and the diagram must
+answer them. Can Ram be <strong>both</strong> a secretary and an
+engineer? That is <em>disjointness</em>. Can Ram be
+<strong>neither</strong>? That is <em>completeness</em>. The answers are
+business rules that the database will enforce, so a wrong choice either
+blocks valid data or allows wrong data.</p>
 </div>
 
 <h3 id="1-disjointness">1. Disjointness</h3>
@@ -411,6 +566,33 @@ predicate-defined subclass.</li>
 <strong>independent</strong>: d/o is about <strong>overlap</strong>;
 total/partial is about <strong>completeness</strong>.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Disjointness constraint:</strong> states whether an entity
+may belong to more than one subclass of the specialization.</li>
+<li><strong>Disjoint (d):</strong> at most one subclass.
+<em>Example:</em> a vehicle is a car or a truck, never both.</li>
+<li><strong>Overlapping (o):</strong> may be in several at once.
+<em>Example:</em> a person who is a student and also an employee of the
+college.</li>
+<li><strong>Completeness constraint:</strong> states whether every
+superclass entity must belong to some subclass.</li>
+<li><strong>Total (double line):</strong> everyone must be in at least
+one subclass.</li>
+<li><strong>Partial (single line):</strong> some may be in none.</li>
+<li><strong>Predicate-defined subclass:</strong> a condition decides
+membership automatically, such as Job_type = 'Secretary'.</li>
+<li><strong>Attribute-defined specialization:</strong> all the
+subclasses are decided by the value of one attribute.</li>
+<li><strong>User-defined subclass:</strong> no condition exists; a
+person decides for each entity.</li>
+<li><strong>Why the insert and delete rules follow:</strong> a subclass
+member <em>is</em> a superclass member, so deleting the employee must
+also remove the engineer record.</li>
+</ul>
+</div>
 </section><section class="topic basic" id="union-types-categories" data-sec="union-types-categories"><div class="tags"><span class="pri p1">Basics</span></div><h2>Union types (categories)</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>One role that can be filled by very different things: an owner may be
@@ -422,6 +604,16 @@ a person, a bank or a company.</p>
 <p>A <strong>category</strong> is a subclass of the <mark>UNION of
 superclasses of different entity types</mark>. Each member comes from
 <strong>exactly one</strong> of them.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>A vehicle needs an owner. The owner might be a person, a bank or a
+company. These are quite different things with different keys
+(citizenship number, bank code, registration number), so no ordinary
+superclass fits them. A <strong>union type</strong> collects them into
+one role, OWNER, so that the vehicle needs only one relationship, "owned
+by".</p>
 </div>
 
 <figure class="fig"><svg class="eer" viewBox="0 0 640 270" width="640" role="img" aria-label="EER diagram"><line x1="110" y1="40" x2="320" y2="135"/><line x1="320" y1="40" x2="320" y2="135"/><line x1="530" y1="40" x2="320" y2="135"/><line x1="320" y1="135" x2="320" y2="230"/><path class="subset" d="M329.0,174.5 L329.0,182.5 C329.0,194.5 311.0,194.5 311.0,182.5 L311.0,174.5"/><rect class="ent" x="65" y="20" width="90" height="41" rx="3"/><text x="110" y="44.5" class="b">PERSON</text><rect class="ent" x="275" y="20" width="90" height="41" rx="3"/><text x="320" y="44.5" class="b">BANK</text><rect class="ent" x="485" y="20" width="90" height="41" rx="3"/><text x="530" y="44.5" class="b">COMPANY</text><circle class="op" cx="320" cy="135" r="15"/><text x="320" y="139.5" class="b">U</text><rect class="ent" x="275" y="210" width="90" height="41" rx="3"/><text x="320" y="234.5" class="b">OWNER</text></svg></figure>
@@ -466,6 +658,28 @@ company. An owner inherits the attributes of only the one it actually is
 </table></div>
 <p>A category can be <strong>total</strong> (holds every entity of the
 union) or <strong>partial</strong>.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Union type (category):</strong> a subclass that represents a
+collection of entities from two or more different superclasses.</li>
+<li><strong>One source only:</strong> each member belongs to exactly one
+of the superclasses; an owner is a person OR a bank, not both.</li>
+<li><strong>Selective inheritance:</strong> a member inherits the
+attributes of only its own superclass. An owner who is a person has a
+name and date of birth, not a bank code.</li>
+<li><strong>Total category:</strong> every entity of all the
+superclasses must be in it. <strong>Partial category:</strong> only some
+are. <em>Example:</em> not every person owns a vehicle.</li>
+<li><strong>Symbol:</strong> a circle containing
+<strong>U</strong>.</li>
+<li><strong>Difference from a shared subclass:</strong> a shared
+subclass member must be in <em>all</em> its superclasses (intersection),
+while a category member is in <em>one</em> (union).</li>
+<li><strong>Surrogate key:</strong> an artificial key such as Owner_id,
+needed in the table because the superclasses have different keys.</li>
+</ul>
+</div>
 </section><section class="topic must" id="aggregation" data-sec="aggregation"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>Aggregation</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Wrap a relationship in a box and treat the box as a single thing, so
@@ -477,6 +691,16 @@ something else can relate to it.</p>
 <p><mark>Aggregation treats a relationship, with its participating
 entities, as one higher-level entity</mark> so it can take part in
 another relationship.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Hari works on Project X. That fact, "Hari works on X", is a
+relationship. Now a manager supervises <strong>that assignment</strong>,
+not Hari everywhere and not all of Project X. In ER, a relationship can
+join only entities, so a line from MANAGER to the WORKS_ON diamond is
+not allowed. Aggregation solves this by drawing a box around the whole
+fact and treating it as an entity.</p>
 </div>
 
 <p><strong>Why:</strong> ER cannot connect a diamond to another
@@ -540,6 +764,30 @@ the project.</p>
 join <strong>in one fact</strong>; aggregation means one relationship
 happens first and another relates <strong>to it</strong>.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Aggregation, definition:</strong> an abstraction in which a
+relationship and its participating entities are treated as one
+higher-level entity.</li>
+<li><strong>Purpose:</strong> to show a relationship between a
+relationship and an entity, which plain ER cannot express.</li>
+<li><strong>How to draw it:</strong> put a rectangle around the first
+relationship and its entities, then connect the second relationship to
+the edge of that rectangle.</li>
+<li><strong>Order of facts:</strong> the inner relationship can exist
+alone. An assignment may exist before any manager monitors it.</li>
+<li><strong>Mapping to tables:</strong> the inner relationship becomes a
+table, and the outer relationship's table uses its key as a foreign
+key.</li>
+<li><strong>Benefit:</strong> it avoids repeating the same
+employee-project pair in two unrelated relationships.</li>
+<li><strong>Other meaning:</strong> aggregation also names a
+<em>part-of</em> link, in which a whole is built from parts, as a car
+from engine and wheels.</li>
+</ul>
+</div>
 </section><section class="topic basic" id="relational-model-revised" data-sec="relational-model-revised"><div class="tags"><span class="pri p1">Basics</span></div><h2>Relational model revised</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Everything is a table. Keys say which row is which and how tables
@@ -550,6 +798,16 @@ point to each other.</p>
 
 <p>Data is stored in <strong>relations (tables)</strong>; rows are
 <strong>tuples</strong>, columns are <strong>attributes</strong>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>E. F. Codd proposed the relational model in 1970 with one simple
+idea: store everything in <strong>tables</strong>, and link tables by
+<strong>matching values</strong> instead of physical pointers. If the
+STUDENT table has Dno = 5, you find the department by looking for 5 in
+the DEPARTMENT table. Because the user only thinks about tables, the
+system is free to change how data is kept on disk.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  R["Relation STUDENT"] --&gt; A["Attribute = column"]&#10;  R --&gt; T["Tuple = row"]&#10;  A --&gt; D["Domain = allowed values"]&#10;  R --&gt; Dg["Degree = number of columns"]&#10;  R --&gt; C["Cardinality = number of rows"]</pre></figure>
@@ -644,6 +902,34 @@ point to each other.</p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Relation:</strong> a table with a name, columns and rows. No
+two rows are identical, and row order has no meaning.</li>
+<li><strong>Tuple:</strong> one row; the facts about one entity.</li>
+<li><strong>Attribute and domain:</strong> a column, and the set of
+values allowed in it. <em>Example:</em> marks from 0 to 100.</li>
+<li><strong>Degree and cardinality:</strong> the number of columns, and
+the number of rows.</li>
+<li><strong>Superkey:</strong> any set of columns that identifies a row,
+even with unnecessary extra columns.</li>
+<li><strong>Candidate key:</strong> a superkey from which nothing can be
+removed (<em>minimal</em>).</li>
+<li><strong>Primary key:</strong> the candidate key chosen to identify
+rows.</li>
+<li><strong>Foreign key:</strong> a column that refers to the primary
+key of another table (or the same one), and so connects them.</li>
+<li><strong>Entity integrity:</strong> a primary key cannot be NULL,
+because an unidentified row could not be found.</li>
+<li><strong>Referential integrity:</strong> a foreign key must match an
+existing row or be NULL. It prevents a student from belonging to a
+department that does not exist.</li>
+<li><strong>Relational algebra:</strong> a set of operations (select,
+project, join and others) that take tables and give a new table. Queries
+are translated into it.</li>
+</ul>
+</div>
 </section><section class="topic must" id="mapping-er-and-eer-to-relations" data-sec="mapping-er-and-eer-to-relations"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2079</span></div><h2>Mapping ER and EER to relations</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The recipe for turning a diagram into actual tables.</p>
@@ -654,6 +940,16 @@ point to each other.</p>
 <p>ER part: <strong>7 steps</strong>. EER part: <mark>options 8A, 8B,
 8C, 8D</mark> for specialization and <strong>step 9</strong> for union
 types.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>A diagram cannot store data; a DBMS needs tables. Mapping is the
+fixed recipe that turns one into the other. The reasoning behind each
+step is simple: a single value fits in a <strong>column</strong>, a link
+to <strong>one</strong> thing fits in a <strong>foreign key</strong>,
+and a link to <strong>many</strong> things needs a <strong>new
+table</strong>, because one cell cannot hold many values.</p>
 </div>
 
 <h3 id="steps-1-to-7-er">Steps 1 to 7 (ER)</h3>
@@ -768,6 +1064,40 @@ lost.</li>
 <p><strong>A = All cases. B = only if Both total (and disjoint). C = one
 tyPe Column. D = many Digital flags.</strong></p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Strong entity → table:</strong> each simple attribute is a
+column. For a composite attribute only its parts are stored.</li>
+<li><strong>Weak entity → table with the owner's key:</strong> a weak
+entity cannot be identified alone, so its key is owner key + partial
+key.</li>
+<li><strong>1:1 → foreign key on one side:</strong> choose the side with
+total participation, because then the column is never empty.</li>
+<li><strong>1:N → foreign key on the N side:</strong> each employee has
+one department, so the department number fits in the employee row.</li>
+<li><strong>M:N → new table:</strong> a student has many courses and a
+course has many students, so each pair becomes a row in a third
+table.</li>
+<li><strong>Multivalued attribute → new table:</strong> one row for each
+value, such as one row per phone number.</li>
+<li><strong>n-ary relationship → new table:</strong> holds a foreign key
+for every participant.</li>
+<li><strong>Option 8A (superclass and subclass tables):</strong> common
+data is in one table and special data in others. Always correct, but
+reading everything needs a join.</li>
+<li><strong>Option 8B (subclass tables only):</strong> no join, but it
+works only when every entity is in some subclass (total).</li>
+<li><strong>Option 8C (one table with a type column):</strong> one type
+value per row, so only for disjoint subclasses. Unused columns are
+NULL.</li>
+<li><strong>Option 8D (one table with a flag per subclass):</strong>
+several flags can be true, so it handles overlapping.</li>
+<li><strong>Union type → table with a surrogate key:</strong> one common
+Owner_id replaces the different keys.</li>
+</ul>
+</div>
 </section><section class="topic basic" id="sql-and-advanced-features" data-sec="sql-and-advanced-features"><div class="tags"><span class="pri p1">Basics</span></div><h2>SQL and advanced features</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The language used to create tables and ask them questions, plus
@@ -779,6 +1109,17 @@ extras that let the database do more work.</p>
 <p>SQL has DDL (define), DML (query and change), DCL (grant) and TCL
 (commit), plus advanced features such as views, triggers and
 recursion.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>SQL is <strong>declarative</strong>: you say what you want, and the
+DBMS decides how to get it. Basic SQL creates tables and reads or
+changes rows. The advanced features exist because applications kept
+repeating the same work: the same long query (so views), the same
+checking (so constraints and triggers), the same steps (so procedures).
+Moving this into the database means that every application follows the
+same rules.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  SQL --&gt; DDL["DDL: CREATE, ALTER, DROP"]&#10;  SQL --&gt; DML["DML: SELECT, INSERT, UPDATE, DELETE"]&#10;  SQL --&gt; DCL["DCL: GRANT, REVOKE"]&#10;  SQL --&gt; TCL["TCL: COMMIT, ROLLBACK"]</pre></figure>
@@ -847,6 +1188,39 @@ GROUP BY d.dname HAVING COUNT(*) &gt; 5;</code></pre>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>DDL (data definition):</strong> creates or changes the
+structure: CREATE, ALTER, DROP.</li>
+<li><strong>DML (data manipulation):</strong> works on the rows: SELECT,
+INSERT, UPDATE, DELETE.</li>
+<li><strong>DCL (data control):</strong> gives or removes permission:
+GRANT, REVOKE.</li>
+<li><strong>TCL (transaction control):</strong> COMMIT makes changes
+permanent; ROLLBACK cancels them.</li>
+<li><strong>View:</strong> a saved query that is used like a table. It
+stores no rows itself, simplifies long queries and hides private
+columns.</li>
+<li><strong>CHECK and assertion:</strong> CHECK is a rule on a table's
+own values. An assertion is a rule over several tables, though few
+systems support it.</li>
+<li><strong>Trigger:</strong> code that runs automatically when a row is
+inserted, updated or deleted.</li>
+<li><strong>Stored procedure and function:</strong> named code kept in
+the database. A function returns a value; a procedure performs
+steps.</li>
+<li><strong>Outer join:</strong> keeps rows that have no match, and
+fills the missing side with NULL.</li>
+<li><strong>Recursive query:</strong> repeats itself to follow a chain,
+such as employee → manager → manager's manager.</li>
+<li><strong>Window function:</strong> calculates over related rows
+without merging them, such as a rank beside each employee.</li>
+<li><strong>Embedded and dynamic SQL:</strong> SQL inside a program.
+<em>Dynamic</em> means the query text is built while the program
+runs.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="file-structures-primary-file-organization" data-sec="file-structures-primary-file-organization"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2080</span></div><h2>File structures: primary file organization</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>How rows are arranged on disk, like books piled anyhow, sorted on a
@@ -857,6 +1231,16 @@ shelf, or in numbered lockers.</p>
 
 <p><mark>Primary file organization decides how records are physically
 placed in disk blocks</mark>, and so how they can be found.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>A disk is much slower than memory, and it is read one
+<strong>block</strong> at a time, not one row at a time. So the speed of
+a query depends mostly on <strong>how many blocks must be read</strong>.
+File organization decides this. Compare storing books: thrown in a pile
+(heap), arranged by title (sorted), or placed in a locker whose number
+is calculated from the title (hashed).</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  F["File"] --&gt; B["Blocks (pages)"] --&gt; R["Records"]</pre></figure>
@@ -910,6 +1294,33 @@ without moving the records.</p>
 records. Blocking factor <strong>bfr = ⌊B/R⌋ = 10</strong>; blocks
 <strong>b = ⌈r/bfr⌉ = 3000</strong>.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Block (page):</strong> the smallest amount that is moved
+between disk and memory in one read.</li>
+<li><strong>Blocking factor (bfr):</strong> how many records fit in one
+block.</li>
+<li><strong>Heap file:</strong> a new record goes at the end. Inserting
+is very fast, but a search must read block after block, on average half
+the file.</li>
+<li><strong>Sorted file:</strong> records are kept in order of one
+field. Binary search halves the remaining blocks each time, and ranges
+are easy. Inserting is slow, because room must be made in the
+middle.</li>
+<li><strong>Hashed file:</strong> a function applied to the key gives
+the block address, so one record is found in about one access. It cannot
+help with ranges, because neighbouring keys go to unrelated blocks.</li>
+<li><strong>B-tree file:</strong> records are kept in a balanced tree.
+Both single searches and ranges are good, but the tree must be
+maintained.</li>
+<li><strong>Primary and secondary organization:</strong>
+<em>primary</em> decides where the records physically are, so a file has
+only one. <em>Secondary</em> is an additional index, and there can be
+many.</li>
+</ul>
+</div>
 </section><section class="topic must" id="hashing" data-sec="hashing"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080</span></div><h2>Hashing</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Work out where a record is from its key with a sum, instead of
@@ -921,6 +1332,19 @@ looking for it.</p>
 <p><mark>Hashing computes the block address directly from the
 key</mark>, so an equality search needs about <strong>one disk
 access</strong>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>At a cloakroom, the attendant does not search every coat. Your ticket
+number leads straight to the hook. Hashing does the same: it
+<strong>calculates</strong> the place from the key. If h(K) = K mod 7,
+the record with key 23 is in bucket 2, because 23 divided by 7 leaves
+2.</p>
+<p>The difficulty is that different keys can give the same number (9
+also leaves 2). This is a <strong>collision</strong>, and most of the
+topic is about handling it, and about what to do when the file
+grows.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  K["Key K = 23"] --&gt; H["h(K) = K mod 7"] --&gt; B["Bucket 2"] --&gt; R[("Record on disk")]</pre></figure>
@@ -1053,6 +1477,35 @@ efficiency</h3>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Hash function:</strong> a calculation that converts a key
+into a bucket number. A good one is quick and spreads keys evenly.</li>
+<li><strong>Bucket:</strong> a place holding one or more records,
+usually one disk block or a few.</li>
+<li><strong>Collision:</strong> two different keys get the same bucket.
+With space left in the bucket this is harmless; when it is full there is
+<em>overflow</em>.</li>
+<li><strong>Open addressing:</strong> look at the following positions
+until an empty one is found.</li>
+<li><strong>Chaining:</strong> keep the extra records in an overflow
+area and link them to the bucket.</li>
+<li><strong>Multiple hashing:</strong> use a second function if the
+first gives a full place.</li>
+<li><strong>Static hashing:</strong> the number of buckets never
+changes. If the file grows, chains become long and slow; if it shrinks,
+space is wasted.</li>
+<li><strong>Extendible hashing:</strong> a <strong>directory</strong> of
+pointers uses the first d bits of the hash value. When a bucket is full
+only that bucket splits, and the directory doubles if necessary. (d is
+the <em>global depth</em>; the bits a bucket really uses are its
+<em>local depth</em>.)</li>
+<li><strong>Linear hashing:</strong> needs no directory. Buckets are
+split one after another in a fixed order, so the file grows
+gradually.</li>
+</ul>
+</div>
 </section><section class="topic must" id="indexing" data-sec="indexing"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2079</span></div><h2>Indexing</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>A short sorted list that says where each record is, like the index of
@@ -1063,6 +1516,16 @@ a book.</p>
 
 <p>An index is a small ordered file of <mark>(key value, pointer)</mark>
 entries, like the index at the back of a book.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>To find "hashing" in a textbook you do not read every page. You open
+the index at the back, find the word in alphabetical order, and go to
+the page number. A database index is the same: a small sorted file of
+(value, pointer). Being small, it is read in a few block accesses, and
+the pointer then leads to the right data block. The price is that each
+insert or delete must also update the index.</p>
 </div>
 
 <p><strong>Gain:</strong> fewer disk accesses, faster search, range,
@@ -1107,6 +1570,32 @@ update, delete.</p>
 one per block). A file can have only one primary or clustering index,
 but many secondary ones.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Primary index:</strong> built on the key by which the file
+is physically sorted. One entry for each data block is enough, since the
+order tells you which block to open.</li>
+<li><strong>Clustering index:</strong> the file is sorted on a field
+that is not unique, such as department number. There is one entry per
+distinct value, pointing to the first block with it.</li>
+<li><strong>Secondary index:</strong> built on a field by which the file
+is not sorted. It gives another way to search, and needs an entry for
+every record because matching rows are scattered.</li>
+<li><strong>Dense index:</strong> has an entry for every record (or
+every search value). Bigger, but it can tell you directly whether a
+value exists.</li>
+<li><strong>Sparse index:</strong> has entries for only some records.
+Smaller, but it needs a sorted file.</li>
+<li><strong>Why only one primary or clustering index:</strong> a file
+can be physically sorted in only one way.</li>
+<li><strong>Advantage:</strong> far fewer disk reads for searching,
+sorting and joining.</li>
+<li><strong>Disadvantage:</strong> extra space, and slower INSERT,
+UPDATE and DELETE.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="multilevel-index-b-tree-and-b-tree" data-sec="multilevel-index-b-tree-and-b-tree"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2079</span></div><h2>Multilevel index, B-tree and B+ tree</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>When the index gets big, make an index for the index.</p>
@@ -1117,6 +1606,18 @@ but many secondary ones.</p>
 <p>A multilevel index is <mark>an index on the index</mark>, repeated
 until the top level fits in <strong>one block</strong>. Search cost =
 <strong>t + 1</strong> block accesses (t levels).</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>If the index itself has thousands of blocks, searching it is slow
+too. So we index the index, and repeat until the top is one block. A
+country directory works this way: province, then district, then ward. A
+few steps reach any place.</p>
+<p>A fixed multilevel index is hard to update, however. <strong>B-trees
+and B+ trees</strong> are multilevel indexes that rearrange themselves
+on insert and delete and always stay balanced. Most databases use B+
+trees.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  T["Level 2: 1 block"] --&gt; A["Level 1: block 1"]&#10;  T --&gt; B["Level 1: block 2 ... 45"]&#10;  A --&gt; D1[("Data blocks")]&#10;  B --&gt; D2[("Data blocks")]</pre></figure>
@@ -1178,6 +1679,27 @@ until the top level fits in <strong>one block</strong>. Search cost =
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Multilevel index:</strong> an index built over another
+index, so each level is much smaller than the one below.</li>
+<li><strong>Fan-out:</strong> how many entries, and so how many
+children, fit in one index block. A higher fan-out means fewer
+levels.</li>
+<li><strong>Balanced tree:</strong> all leaves are at the same depth, so
+every search costs about the same.</li>
+<li><strong>Node splitting:</strong> when a full node gets a new key it
+divides in two, and one key moves up. This is how the tree grows.</li>
+<li><strong>B-tree:</strong> each key appears once, with its data
+pointer, in whichever node it lies. A search may finish early.</li>
+<li><strong>B+ tree:</strong> inner nodes hold only keys to guide the
+search; all data pointers are in the leaves.</li>
+<li><strong>Why B+ trees are preferred:</strong> inner nodes hold more
+keys, so the tree is shallower, and linked leaves let a range be read by
+moving sideways.</li>
+</ul>
+</div>
 </section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The pairs in this unit that are easiest to swap by mistake. Cover the

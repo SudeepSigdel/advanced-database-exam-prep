@@ -12,6 +12,9 @@ flowchart LR
 > [!KEY]
 > A DDB is ==a collection of multiple, logically interrelated databases spread over a computer network==. A **DDBMS** manages it and makes the distribution **transparent**.
 
+> [!WHY]
+> A bank with branches in Kathmandu, Pokhara and Biratnagar could keep all its data in Kathmandu. Then every withdrawal in Biratnagar must cross the network, and if Kathmandu fails, all branches stop. If instead each branch keeps its own customers' data, and the three computers cooperate, local work is quick and one failure does not stop everybody. Yet a manager can still ask one question about all branches as if it were one database.
+
 ```mermaid
 flowchart TD
   U1["User"] --> S1["Site 1 Kathmandu"]
@@ -42,12 +45,32 @@ flowchart TD
 > [!REMEMBER]
 > Benefits = **"RAPS-L"**: Reliability, Availability, Performance, Scalability, Local autonomy.
 
+> [!POINTS]
+> - **Distributed database (DDB):** several logically related databases placed at different sites of a network. "Logically related" matters: unconnected files on many computers are not a DDB.
+> - **Distributed DBMS:** the software that manages them and makes them appear as one database.
+>
+> **Advantages:**
+> - **Reliability and availability:** if one site fails, others continue, and copies of its data may be elsewhere.
+> - **Better performance:** data is near its users (*data localization*), and parts of a query can run on several sites together.
+> - **Easier expansion:** a new branch is added as a new site.
+> - **Local autonomy:** each site can control its own data and rules.
+> - **Flexible development:** applications can be built and used at any location.
+>
+> **Disadvantages:**
+> - **Complexity:** the system must track where data is and keep copies equal.
+> - **Two-phase commit:** a transaction over several sites must commit everywhere or nowhere. First all sites are asked whether they are ready (*prepare*), then all are told to commit or abort.
+> - **Security:** more sites and network links must be protected.
+> - **Cost:** more equipment, software and skilled staff.
+
 ## Types of distributed database systems | basic
 
 > [!PLAIN] Are all the sites the same software, and how independent is each one?
 
 > [!KEY]
 > Classified by ==homogeneity, autonomy and distribution==.
+
+> [!WHY]
+> Some distributed systems are planned from the beginning, with the same software everywhere. Others appear by accident: two companies merge, one with Oracle and one with MySQL, and now both must be queried together. The types describe this range, from "all the same and centrally controlled" to "all different and independent".
 
 ```mermaid
 flowchart TD
@@ -64,12 +87,23 @@ flowchart TD
 | Local autonomy | Low | High | Full |
 | Difficulty | Easiest | Hard: translation | Hardest for users |
 
+> [!POINTS]
+> - **Homogeneous system:** all sites use the same DBMS software. Easy to manage, and it looks like one system.
+> - **Heterogeneous system:** sites use different DBMSs, or even different data models. Queries and data must be translated between them.
+> - **Autonomy:** how independently a site can work. *Design autonomy* is choosing its own data model; *communication autonomy* is deciding what to share; *execution autonomy* is running local operations without interference.
+> - **Federated database:** independent databases that agree on a global view of the part they share. Local users continue as before.
+> - **Multidatabase system:** has no permanent global schema; the application builds a combined view when needed.
+> - **Why heterogeneity is difficult:** systems differ in data model, query language, constraints and **semantics**. *Example:* "salary" may be monthly in one and yearly in another.
+
 ## Transparency | must | 2082, 2080
 
 > [!PLAIN] The user should not notice that the data is spread around.
 
 > [!KEY]
 > Transparency means ==hiding how data is distributed==, so users see one ordinary database.
+
+> [!WHY]
+> When you send money from an app, you do not know which server holds your account, how many copies exist or whether one of them is down. You simply press Send. That is transparency: the distribution is there, but you "see through" it. Without it, each user would need to write site names and combine pieces by hand, and every program would break when data moved.
 
 ```mermaid
 flowchart LR
@@ -97,12 +131,27 @@ Location and naming together are called **distribution (network) transparency**,
 > [!REMEMBER]
 > **"L-N-R-F"** first (Location, Naming, Replication, Fragmentation), then Design, Execution, and the system-level ones.
 
+> [!POINTS]
+> - **Location transparency:** a query is the same wherever the data is, and wherever the user is.
+> - **Naming transparency:** once an object has a name, it can be used without adding a site name.
+> - **Replication transparency:** users do not know that copies exist. The system updates them all.
+> - **Fragmentation transparency:** users query the whole table, and the system finds and joins the pieces.
+> - **Design transparency:** users need not know how the distributed database was designed.
+> - **Execution transparency:** users need not know where a transaction runs.
+> - **Concurrency transparency:** many users work together and each gets correct results.
+> - **Failure transparency:** the system hides and recovers from the failure of a site or link.
+> - **Benefit:** simpler programs, and data can be reorganised without changing them.
+> - **Cost:** full transparency makes the DBMS more complex, and may hide the fact that a query is slow because its data is far away.
+
 ## Data fragmentation | must | 2081, 2080, 2079
 
 > [!PLAIN] Cut a table into pieces and keep each piece where it is used.
 
 > [!KEY]
 > Fragmentation ==splits a relation into pieces stored where they are used==: **horizontal** (rows), **vertical** (columns), **mixed** (both).
+
+> [!WHY]
+> If Pokhara branch only uses Pokhara customers, sending it the whole customer table is a waste. **Fragmentation** cuts the table so that each site keeps the part it uses. You can cut **across** (some rows: horizontal) or **down** (some columns: vertical). The rule in every case is that you must be able to put the pieces together again and get the original table.
 
 **Why:** locality, smaller scans, less network traffic, parallelism, security.
 
@@ -152,12 +201,27 @@ flowchart TD
 > [!TRAP]
 > Leaving the **primary key** out of a vertical fragment. Then the table cannot be rebuilt.
 
+> [!POINTS]
+> - **Fragmentation, definition:** dividing a relation into smaller logical units, called fragments, which can be stored at different sites.
+> - **Horizontal fragmentation:** each fragment is a group of rows chosen by a condition. *Example:* employees of department 5.
+> - **Derived horizontal fragmentation:** a table is divided according to its parent's division, so related rows stay together. *Example:* orders kept at the same site as their customer.
+> - **Vertical fragmentation:** each fragment has some columns. The primary key is repeated in all, so the rows can be matched again.
+> - **Mixed (hybrid) fragmentation:** both together, such as only the name column of the Pokhara rows.
+> - **Fragmentation schema:** the definition of all the fragments, which must cover the whole database.
+>
+> **Benefits:** data is near its users, scans are smaller, queries run in parallel, and private columns can be kept at one site.
+>
+> **Drawback:** a query that needs many fragments must collect them from several sites, which is slow.
+
 ## Replication and allocation | must | 2082
 
 > [!PLAIN] Replication: how many copies. Allocation: where each piece or copy goes.
 
 > [!KEY]
 > **Replication** = keeping copies. **Allocation** = ==deciding which site stores which fragment or copy==.
+
+> [!WHY]
+> If only one library has a book, everybody must travel there, and if it closes nobody can read. Copies in every town solve both problems, but when a new edition appears, **every copy must be replaced**. Replication is exactly this trade: reading becomes easy and safe, updating becomes costly. Allocation is then the decision about which library gets which book.
 
 | | No replication | Partial | Full |
 |---|---|---|---|
@@ -195,12 +259,26 @@ The **replication schema** describes which fragments are copied; the **allocatio
 > [!REMEMBER]
 > **Read-heavy → replicate more. Update-heavy → replicate less.**
 
+> [!POINTS]
+> - **Replication, definition:** storing copies of the same fragment at more than one site.
+> - **Full replication:** the whole database is at every site. Reading is fastest and the system survives most failures, but each update must reach every site.
+> - **No replication:** each fragment is at exactly one site. Updating is simple, but if that site fails its data is unavailable.
+> - **Partial replication:** some fragments are copied and others not. This is the most common choice.
+> - **Synchronous update:** all copies change before the transaction ends. Always equal, but slow.
+> - **Asynchronous update:** one copy changes first and the others follow. Fast, but copies may differ for a short time.
+> - **Allocation, definition:** assigning each fragment, or each copy, to a site.
+> - **Aim of allocation:** the lowest total cost of access and communication, with the needed performance and availability.
+> - **How to decide:** put data where it is used most, copy what is mainly read, and keep few copies of what often changes.
+
 ## Distributed database architectures | must | 2082, 2081
 
 > [!PLAIN] The wiring plan: who holds the data, who does the work, who talks to whom.
 
 > [!KEY]
 > Four views to know: ==parallel, client-server, peer-to-peer (pure distributed) and federated==.
+
+> [!WHY]
+> An architecture answers three questions: where is the data, who processes the query, and who is in charge? In a **parallel** system the machines sit side by side in one room and work for speed. In **client-server**, one side asks and the other serves. In **peer-to-peer** all sites are equal. In a **federated** system independent databases cooperate but keep their freedom. Draw the figure first, then explain its parts.
 
 ### 1. Parallel architectures (one location, built for speed)
 
@@ -266,12 +344,26 @@ flowchart BT
 | Peer-to-peer | Equal sites, one global schema | Medium |
 | Federated | Independent databases share part | High |
 
+> [!POINTS]
+> - **Shared memory:** all processors use the same memory and disks. Communication is quick, but the shared memory becomes crowded, so few processors can be added.
+> - **Shared disk:** each processor has its own memory, but all use the same disks. If one processor fails, another can take over.
+> - **Shared nothing:** each node has its own processor, memory and disk, and uses the network to communicate. It grows the furthest, so big-data systems use it.
+> - **Difference between parallel and distributed:** parallel nodes are close together, alike and centrally controlled. Distributed sites are far apart, and may differ and be independent.
+> - **Client-server (three-tier):** the *presentation* tier shows the interface, the *application* tier holds the business logic, and the *database* tier stores the data.
+> - **Peer-to-peer (pure distributed):** each site stores data and also answers requests, under one global conceptual schema.
+> - **Global conceptual schema:** one logical description of the whole database, hiding the distribution.
+> - **Local schemas:** describe the data kept at one site and how it is stored.
+> - **Federated architecture:** each site keeps its own schema and exports only the part it wants to share. The exported parts are joined into a federated schema.
+
 ## NoSQL: introduction and features | must | 2082, 2080, 2079
 
 > [!PLAIN] Databases built to grow by adding ordinary machines, with looser rules than SQL tables.
 
 > [!KEY]
 > NoSQL (**Not Only SQL**) systems are ==non-relational, distributed, horizontally scalable, with flexible schemas==.
+
+> [!WHY]
+> Around the 2000s, sites such as Google and Amazon had more data and users than one database server could manage. Relational databases are excellent for accounts, but they are hard to spread over thousands of machines, because joins and strict transactions need the machines to coordinate constantly. NoSQL systems **give up some of these guarantees** to gain size, speed and flexibility. If a friend's "like" appears two seconds late, nobody is harmed.
 
 **Why needed:** huge, fast, varied web data; relational systems are costly to scale out; applications need availability and quick change.
 
@@ -311,12 +403,27 @@ flowchart LR
 > [!TRAP]
 > "NoSQL means no SQL." It means **Not Only SQL**.
 
+> [!POINTS]
+> - **NoSQL, definition:** a family of non-relational databases for large, distributed data with flexible structure.
+> - **Horizontal scalability:** capacity grows by adding ordinary machines while the system is running.
+> - **Sharding:** the data is divided among nodes by key, so that the load is shared.
+> - **Replication:** copies are kept on several nodes. In *master-slave*, writes go to one master and are copied. In *master-master*, any copy can accept writes, so conflicts must be resolved.
+> - **Eventual consistency:** copies may differ for a short time, but become equal if no new updates arrive.
+> - **Schema-less:** records in one collection can have different fields, so the design can change quickly.
+> - **Simple access:** data is mostly read and written by key; joins are done by the application if needed.
+> - **BASE:** *Basically Available* (always gives some answer), *Soft state* (data may change while copies synchronise), *Eventually consistent*.
+> - **ACID:** *atomicity* (all or nothing), *consistency* (rules are kept), *isolation* (transactions do not disturb each other), *durability* (committed data survives).
+> - **Drawbacks:** weaker transactions, no common query language, and more work for the application programmer.
+
 ## CAP theorem | must | 2082, 2081, 2079
 
 > [!PLAIN] When the network breaks between two copies, you must choose: answer with maybe-old data, or do not answer.
 
 > [!KEY]
 > A distributed data system ==cannot guarantee Consistency, Availability and Partition tolerance all at once==; at most two (Eric Brewer).
+
+> [!WHY]
+> Two friends in different cities share one notebook of appointments, and phone each other after every change. One day the phone line is cut, and somebody asks one of them for an appointment. They can **answer** from their own notebook, perhaps with old information (available but not consistent), or **refuse** until the line is repaired (consistent but not available). Nothing lets them do both. That is the CAP theorem, and the cut line is the *partition*.
 
 | Letter | Meaning |
 |---|---|
@@ -356,12 +463,25 @@ flowchart LR
 > [!EXAM]
 > Add one line: ==since network partitions cannot be avoided, the real choice is C or A during a partition==. Also note that CAP's "consistency" means replica consistency, not ACID's C.
 
+> [!POINTS]
+> - **CAP theorem, definition:** a distributed system with replicated data cannot guarantee consistency, availability and partition tolerance at the same time. Proposed by Eric Brewer.
+> - **Consistency:** all nodes give the same, most recent value.
+> - **Availability:** every request receives a proper reply and does not wait for ever.
+> - **Partition tolerance:** the system continues although messages between nodes are lost.
+> - **CP system:** during a partition it refuses some requests to avoid wrong answers. *Example:* a bank balance.
+> - **AP system:** during a partition it always answers, though the value may be old, and corrects itself later. *Example:* a shopping cart.
+> - **CA system:** possible only if the network never breaks, so in practice a single-site database.
+> - **Why P is not optional:** networks do fail, so the real question is whether to give up C or A **while** a partition lasts. When the network is healthy, a system can offer both.
+
 ## Four categories of NoSQL systems | imp
 
 > [!PLAIN] Four shapes of storage: documents, a big dictionary, column groups, and a network of dots and lines.
 
 > [!KEY]
 > ==Document, key-value, column-based, graph==. All four are named in the syllabus.
+
+> [!WHY]
+> NoSQL is not one product. Each category began with a different need: storing web objects that vary in shape (document), finding one item extremely quickly (key-value), handling enormous tables with many columns (column-based), and following connections (graph). In an exam, give for each its data model, how it is accessed, one use and one example.
 
 ```mermaid
 flowchart TD
@@ -395,12 +515,22 @@ flowchart LR
 | row key `E1` | name=Ram, city=KTM | title=DBA |
 | row key `E2` | name=Sita | title=Dev, grade=7 |
 
+> [!POINTS]
+> - **Document store:** each item is a self-describing document, usually JSON, that may contain nested lists and objects. Documents in a *collection* may differ. You can search by any field. *Example:* MongoDB, for product catalogues.
+> - **Key-value store:** each value is found by its unique key, like a locker number. The system usually does not look inside the value. It is the simplest and fastest. *Examples:* Redis and DynamoDB, for sessions and carts.
+> - **Column-based store:** columns are grouped into *column families*, which are stored separately. Each row may have different columns, and a cell can keep several versions with timestamps. *Examples:* HBase and Cassandra, for logs and time series.
+> - **Graph store:** data is *nodes* (things), *edges* (relationships) and *properties*. Following connections is fast, because the links are stored directly and need no joins. *Example:* Neo4j, for friend suggestions.
+> - **How to choose:** varied documents → document; look-up by key only → key-value; huge write-heavy data → column; relationships matter most → graph.
+
 ## Big Data | must | 2081, 2080
 
 > [!PLAIN] Data so large, fast or mixed that ordinary tools cannot cope.
 
 > [!KEY]
 > Data ==too large, fast or varied for traditional tools== to capture, store and analyze. The **3 V's** are Volume, Velocity, Variety.
+
+> [!WHY]
+> A shop's yearly sales fit into a spreadsheet. The clicks, videos, messages and sensor readings of millions of people do not. They are too **much**, arrive too **fast** and are too **mixed** for one ordinary database server. "Big" is therefore not a fixed number of gigabytes. It means that ordinary tools can no longer do the job in reasonable time.
 
 ```mermaid
 flowchart TD
@@ -420,12 +550,25 @@ flowchart TD
 
 **Sources:** social media, IoT, web logs, mobile, science. **Challenges:** storage, processing time, quality, privacy. **Tools:** Hadoop, MapReduce, Spark, NoSQL, Hive.
 
+> [!POINTS]
+> - **Big data, definition:** data whose size, speed or variety is beyond the ability of ordinary database tools to capture, store, manage and analyse.
+> - **Volume:** the amount. It requires storage spread over many machines.
+> - **Velocity:** the speed at which data arrives and must be used. *Example:* card payments checked for fraud within seconds.
+> - **Variety:** the different forms. *Structured* data fits in tables; *semi-structured* data has tags, like JSON and XML; *unstructured* data has no fixed form, like video and free text.
+> - **Veracity:** how far the data can be trusted. Wrong or incomplete data gives wrong conclusions.
+> - **Value:** the useful result. Without it, storing the data is only a cost.
+> - **Applications:** recommendations, fraud detection, health research, traffic control and marketing.
+> - **Challenges:** storage, processing time, cleaning, privacy and a shortage of skilled people.
+
 ## MapReduce | must | 2081
 
 > [!PLAIN] Many workers each count their own part, then the results are added up by group.
 
 > [!KEY]
 > A programming model for parallel processing on a cluster: ==map emits key-value pairs, the framework groups them by key, reduce combines each group==.
+
+> [!WHY]
+> To count the votes of a whole country, no one person reads every ballot. Each polling centre counts its own (**map**), the counts are sorted by candidate (**shuffle**), and one total is made for each candidate (**reduce**). MapReduce does this with data. You write only the two small functions, and the framework divides the data, starts the tasks, moves the results and repeats whatever fails.
 
 ```mermaid
 flowchart LR
@@ -468,12 +611,27 @@ reduce(word, counts):
 | Fault tolerant: failed tasks re-run | Much disk I/O |
 | **Data locality**: code moves to data | Poor for iterative jobs |
 
+> [!POINTS]
+> - **MapReduce, definition:** a programming model and its implementation for processing large data sets in parallel on a cluster, published by Google in 2004.
+> - **Input split:** the piece of input given to one map task.
+> - **Map:** reads its split and gives out intermediate key-value pairs.
+> - **Combiner (optional):** adds up pairs on the map machine first, to reduce network traffic.
+> - **Partitioner:** decides which reducer receives each key.
+> - **Shuffle and sort:** moves pairs to the reducers and groups them by key.
+> - **Reduce:** receives one key with the list of its values and produces the result.
+> - **Fault tolerance:** a failed task is started again on another node, since the input is still stored there in copies.
+> - **Data locality:** the task runs where its data is, because moving code is cheaper than moving data.
+> - **Limitation:** intermediate results go to disk, so repeated or interactive work is slow.
+
 ## Hadoop | imp
 
 > [!PLAIN] The free software that stores huge files across many machines and runs MapReduce on them.
 
 > [!KEY]
 > Apache Hadoop is an open-source framework for ==distributed storage (HDFS) and processing (MapReduce)== on commodity machines, with **YARN** managing resources.
+
+> [!WHY]
+> Hadoop is a free implementation of two ideas from Google: a file system that spreads huge files over many cheap machines, and MapReduce to process them there. Cheap machines fail often, so Hadoop **expects** failure: each block has copies, and lost work is repeated. In HDFS the NameNode is like a library catalogue, which knows where each book is; the DataNodes are the shelves that hold the books.
 
 ```mermaid
 flowchart TD
@@ -507,6 +665,17 @@ flowchart TD
 
 > [!REMEMBER]
 > **Store = HDFS, Manage = YARN, Compute = MapReduce.**
+
+> [!POINTS]
+> - **Hadoop, definition:** an open-source framework for storing and processing very large data on clusters of ordinary computers.
+> - **HDFS:** the distributed file system. It divides a file into large blocks and stores copies on different nodes. It suits large files that are written once and read many times.
+> - **NameNode (master):** keeps the *metadata*: file names, and which blocks are on which nodes. It does not hold the data itself.
+> - **DataNode (worker):** stores the actual blocks and sends a regular *heartbeat* to show that it is alive. If it stops, its blocks are copied elsewhere.
+> - **Secondary NameNode:** regularly merges the NameNode's log into its saved state. Despite the name, it does not take over on failure.
+> - **YARN:** manages the cluster's resources. The **ResourceManager** shares them among applications, and a **NodeManager** controls each machine.
+> - **MapReduce:** the processing layer, which runs jobs through YARN.
+> - **Advantages:** low cost, easy to extend, fault tolerant, and accepts any kind of data.
+> - **Limitations:** poor for many small files, for quick answers and for frequent updates.
 
 ## Which is which | must
 

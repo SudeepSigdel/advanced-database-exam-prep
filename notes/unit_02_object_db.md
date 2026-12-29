@@ -17,6 +17,11 @@ flowchart LR
 > [!KEY]
 > An object database stores ==objects = state (data) + behaviour (methods)==, each with a permanent **identity (OID)**.
 
+> [!WHY]
+> Think of a car in a design program: it has an engine, the engine has cylinders, and each has measurements and operations such as "rotate". In a relational database this one car is broken over many tables and rebuilt by joins each time. An **object database** stores the car as the program sees it: one object with parts and methods.
+>
+> The clash between tables and program objects is called **impedance mismatch**, and avoiding it is the main reason object databases were created.
+
 **Why:** CAD, GIS and multimedia have complex, nested data. Flat tables need many joins, and there is an **impedance mismatch** between tables and programming-language objects.
 
 ```mermaid
@@ -59,12 +64,27 @@ flowchart TD
 > [!REMEMBER]
 > **"I-E-I-P-P"**: Identity, Encapsulation, Inheritance, Polymorphism, Persistence are the five words an examiner looks for.
 
+> [!POINTS]
+> - **Object:** a unit with a *state* (its values) and *behaviour* (the operations it can perform).
+> - **Object identity (OID):** a unique number given by the system, which never changes even if all values change. Two objects with the same values are still two different objects.
+> - **Encapsulation:** data is hidden inside the object and reached only through its operations. The inside can be changed without breaking programs that use it.
+> - **Class and instance:** a class is the design; an instance is one object made from it.
+> - **Inheritance:** a new class takes over the attributes and methods of an existing one, so code is reused.
+> - **Polymorphism:** the same operation name works differently for different classes. *Example:* area() for a circle and for a square.
+> - **Late binding:** the system chooses the correct version while the program is running, by looking at the object's class.
+> - **Complex object:** an object made of other objects, sets or lists.
+> - **Persistence:** the object stays stored after the program ends.
+> - **Versioning:** several versions of the same object are kept, which is useful when designs change.
+
 ## Type constructors | must | 2081
 
 > [!PLAIN] Building blocks for making big data shapes out of small values: records, sets, lists.
 
 > [!KEY]
 > Type constructors are ==operators that build complex types from simpler ones==, and they can be **nested** to any depth.
+
+> [!WHY]
+> Children build any model from a few kinds of block. Type constructors are those blocks for data. You start with simple values (atoms) and combine them: a **struct** groups different fields, a **set** gathers similar items, a **list** keeps them in order. Because one may go inside another, a whole employee with address, skills and projects can be described as a single type.
 
 | Constructor | Ordered? | Duplicates? | Example |
 |---|---|---|---|
@@ -101,12 +121,25 @@ define type Employee:
 > [!REMEMBER]
 > **A-S-S-B-L-A**: Atom, Struct, Set, Bag, List, Array.
 
+> [!POINTS]
+> - **Atom:** one basic value that is not divided, such as an integer or a string.
+> - **Struct (tuple):** a fixed group of named fields that may have different types. *Example:* Address(city, street).
+> - **Set:** unordered items with no repetition. *Use:* a person's skills.
+> - **Bag (multiset):** unordered, but repetition is allowed. *Use:* the marks of a class, where two students may score the same.
+> - **List:** ordered items, repetition allowed, any length. *Use:* the steps of a recipe.
+> - **Array:** ordered items reached by position number, usually with a fixed maximum size. *Use:* marks in five subjects.
+> - **Dictionary:** pairs of key and value, in which each key occurs once. *Use:* city → postal code.
+> - **Nesting:** using one constructor inside another, such as a set of structs. This is how complex objects are described.
+
 ## Persistence: naming and reachability | imp | 2082
 
 > [!PLAIN] How an object survives after the program ends: give it a name, or link it to something that has one.
 
 > [!KEY]
 > A **transient** object dies with the program; a **persistent** one is stored. An object becomes persistent ==by naming or by reachability==.
+
+> [!WHY]
+> An object made in a program normally lives in memory and disappears when the program ends. A database must keep some objects, but keeping every temporary one would fill it with rubbish. So a rule is needed for **which objects to keep**. Naming says: keep those I have named. Reachability says: keep everything that a kept object points to. Together, a few names are enough to save a whole network of objects.
 
 ```mermaid
 flowchart LR
@@ -132,12 +165,24 @@ d->has_emps.add(e1);                   // e1 persistent by reachability
 > [!REMEMBER]
 > Naming = a **nameplate** on the door. Reachability = **friends of a member get in**.
 
+> [!POINTS]
+> - **Transient object:** exists only while the program runs.
+> - **Persistent object:** stored in the database, and available to later programs.
+> - **Naming:** giving an object a unique permanent name by which any program can find it.
+> - **Entry point (root):** a named object from which a program starts to explore the database.
+> - **Reachability:** object B is reachable from A if following references from A leads to B. Whatever is reachable from a persistent object becomes persistent.
+> - **Why both are needed:** naming thousands of objects is not practical, so we name one collection, such as Research_Dept, and its members are saved by reachability.
+> - **When it is no longer reachable:** nothing persistent points to it, so it can be removed (*garbage collection*).
+
 ## Object features in SQL (object-relational) | must | 2080, 2079
 
 > [!PLAIN] Keep SQL and tables, and let columns and rows behave a bit like objects.
 
 > [!KEY]
 > Instead of replacing SQL, ==SQL:1999 and later add object features to relational tables== → **ORDBMS**.
+
+> [!WHY]
+> Companies had large relational databases and would not throw them away for a new kind of system. The practical answer was to **teach SQL some object ideas**. Tables stay, SQL stays, but a column may now contain a whole address, an array or an image, and one type can inherit from another. The result is the object-relational DBMS, such as PostgreSQL or Oracle.
 
 | Feature | SQL keyword | Purpose |
 |---|---|---|
@@ -176,12 +221,25 @@ classDiagram
   PersonType <|-- StudentType : UNDER
 ```
 
+> [!POINTS]
+> - **User-defined type (UDT):** a new type that you create, so one column can hold a structured value such as an address. It can be reused in many tables.
+> - **Typed table:** a table whose rows are all objects of one type.
+> - **Reference type (REF):** a column that points to a row in a typed table. You follow it with `->` instead of writing a join.
+> - **Collections:** ARRAY holds an ordered list and MULTISET an unordered one, so many values can be in one column.
+> - **Type inheritance (UNDER):** a subtype gets the attributes and methods of its supertype.
+> - **Table inheritance:** a row in the subtable (student) also appears when the supertable (person) is queried.
+> - **Methods:** functions attached to a type, which give *encapsulation*. Different types may define the same method differently (*overloading*).
+> - **Large objects:** BLOB for binary data such as images; CLOB for long text.
+
 ## OODB vs ORDB | must | 2080
 
 > [!PLAIN] A new object-only database against an old table database that learned object tricks.
 
 > [!KEY]
 > **OODB** starts from objects (a new model). **ORDB** starts from tables and adds objects (an extension).
+
+> [!WHY]
+> Both want to store complex objects, but they start from opposite ends. OODB asks: "How can we make a programming language's objects permanent?" ORDB asks: "How can we make tables accept objects?" An OODB suits design software that moves from object to object. An ORDB suits a business that needs SQL and reports, with some complex data.
 
 | Basis | OODB | ORDB |
 |---|---|---|
@@ -199,12 +257,24 @@ classDiagram
 > [!REMEMBER]
 > OODB = **revolution**. ORDB = **evolution**.
 
+> [!POINTS]
+> - **OODB, definition:** a database that directly stores and manages objects, closely joined to an object-oriented language.
+> - **ORDB, definition:** a relational database extended with object features such as user-defined types, inheritance and collections.
+> - **Data access:** an OODB *navigates* from object to object by references, which is very fast; an ORDB mainly uses set-based SQL queries.
+> - **Impedance mismatch:** almost none in an OODB. In an ORDB some conversion between rows and objects remains.
+> - **Maturity:** ORDBs inherit years of work on optimization, security and recovery. OODB products were less mature.
+> - **Market:** ORDB became common because old applications and SQL skills could still be used; OODB remained in special fields.
+> - **When to choose:** OODB for CAD, simulation and similar work; ORDB for business systems with some complex data.
+
 ## ODMG object model | must | 2081, 2080, 2079
 
 > [!PLAIN] The agreed rulebook for what an object database contains, so products behave alike.
 
 > [!KEY]
 > ODMG (Object Data Management Group) is the ==standard for object databases: object model + ODL + OQL + language bindings==.
+
+> [!WHY]
+> Early object databases were all different, so a program written for one did not work with another. Relational systems had SQL as a common standard, and object systems needed the same. A group of vendors, **ODMG**, therefore agreed on the meaning of "object", "class" and "relationship", and on languages to define and query them. The object model is the base; ODL, OQL and the bindings all use its terms.
 
 ```mermaid
 flowchart TD
@@ -243,12 +313,28 @@ flowchart BT
   M["class Manager"] -->|"extends: state and behaviour"| C
 ```
 
+> [!POINTS]
+> - **Object:** has an identity and a state that can change. It is described by its identifier, name, lifetime, structure and how it was created.
+> - **Literal:** only a value, with no identity. It never changes; you replace it with another value.
+> - **Lifetime:** says whether an object is transient or persistent.
+> - **Atomic, structured and collection:** the three kinds of literal: a single value, a group of fields, and a group of items.
+> - **Attribute and relationship:** an attribute describes the object itself; a relationship links it with other objects.
+> - **Inverse:** the other side of a relationship. If an employee is added to a department, the system updates both sides.
+> - **Interface:** describes only operations, and no object can be made from it directly.
+> - **Class:** describes state and operations, and objects can be made from it.
+> - **Extent:** the collection of all present objects of a class, like a table's rows. Queries usually start here.
+> - **Key:** one or more properties whose values are unique within the extent.
+> - **Factory object:** an object used to create other objects.
+
 ## Object Definition Language (ODL) | must | 2080
 
 > [!PLAIN] How you write down the classes: the object version of CREATE TABLE.
 
 > [!KEY]
 > ODL is a ==language-independent way to define an object schema==: classes, attributes, relationships and operations. It is the object-world version of SQL's DDL.
+
+> [!WHY]
+> Before storing objects you must describe their classes, as you use CREATE TABLE before inserting rows. ODL does this. It belongs to no single programming language, so one ODL design can be used from C++, Java or Smalltalk. ODL only **describes**: it says which operations exist, but their code is written in the programming language.
 
 ```cpp
 class Department
@@ -285,12 +371,25 @@ class Manager extends Employee ( extent all_managers )
 | `set<>`, `list<>` | The "many" side |
 | `extends` | Class inheritance |
 
+> [!POINTS]
+> - **ODL, definition:** the language of the ODMG standard for specifying object types, meaning their attributes, relationships and operations.
+> - **Class declaration:** gives the class name and its properties, like a table definition with behaviour added.
+> - **Extent:** names the set of all objects of the class, which queries then use.
+> - **Key:** says which attribute must be unique.
+> - **Attribute:** a stored value. It can be simple, a struct, an enum (a fixed list of choices) or a collection.
+> - **Relationship with inverse:** a two-way link declared in both classes. Using `set<>` shows the "many" side.
+> - **Operation signature:** the name, parameters, return type and possible errors (`raises`) of a method, without its code.
+> - **extends:** makes one class a subclass of another, inheriting state and behaviour.
+
 ## Graphical notation for ODL schemas | imp | 2082
 
 > [!PLAIN] How you draw those classes and the links between them.
 
 > [!KEY]
 > Draw **classes as boxes**, **relationships as lines** with arrowheads for cardinality, and a **different arrow for inheritance**.
+
+> [!WHY]
+> ODL text is exact but slow to read. A diagram shows at a glance which classes exist, how they are linked and which inherits from which. It does for object schemas what the ER diagram does for tables. When drawing one, do three things in order: draw the **boxes**, join them with **relationship lines**, then add the **inheritance arrows**.
 
 | What | How it is usually drawn | ODL form |
 |---|---|---|
@@ -327,12 +426,25 @@ classDiagram
 > [!EXAM]
 > Line styles differ between textbooks and slides. Draw the figure, then ==add a small legend== saying what each symbol means. The legend is what protects your marks.
 
+> [!POINTS]
+> - **Class box:** a rectangle with the class name, and if wanted its attributes and operations.
+> - **Interface box:** drawn differently or marked «interface», because no objects are created from it.
+> - **1:1 relationship:** a single arrowhead at both ends; each object is linked to one other.
+> - **1:N relationship:** a single arrowhead at the "one" side and a double at the "many" side.
+> - **M:N relationship:** double arrowheads at both ends.
+> - **Relationship names:** write both names, such as works_for and has_emps, since each is the inverse of the other.
+> - **Inheritance arrow:** goes from the subclass to its superclass. Class inheritance (`extends`) and interface inheritance (`:`) use different arrows.
+> - **Legend:** a small key that explains the symbols, so the examiner cannot misread your notation.
+
 ## Object Query Language (OQL) | must | 2079
 
 > [!PLAIN] How you ask questions: SQL-like, but you follow links with dots instead of joining.
 
 > [!KEY]
 > OQL is SQL-like **select-from-where** over objects. It ==follows relationships with dot paths instead of joins==.
+
+> [!WHY]
+> In SQL, "employees whose department is Research" needs a join, because the tables are linked only by matching numbers. In an object database the employee already **holds a link** to the department, so you follow it: `e.works_for.dname`. Read the dot as "go to". Apart from this, OQL looks almost the same as SQL.
 
 ```sql
 -- names of employees in Research (path expression)
@@ -372,12 +484,26 @@ COUNT(research_staff);
 | Can call methods | Limited functions |
 | Returns objects or literals | Returns tables |
 
+> [!POINTS]
+> - **OQL, definition:** the declarative query language of the ODMG standard, similar to SQL but working on objects.
+> - **Entry point:** a named persistent object or an extent, where each query must begin.
+> - **Iterator variable:** takes each member of a collection in turn, as `e` does in `e IN all_employees`.
+> - **Path expression:** a chain of names joined by dots that moves through relationships. If a step leads to many objects, you need another iterator and cannot simply continue with a dot.
+> - **Flexible results:** a query can return a value, an object, a collection or a nested structure built with `struct`.
+> - **Named query (DEFINE):** saves a query under a name, like a view.
+> - **Method calls:** operations such as `e.age()` can be used in a query.
+> - **Aggregates and quantifiers:** COUNT, AVG and others work on collections. FOR ALL is true if every member satisfies the condition; EXISTS if at least one does.
+> - **Use inside programs:** OQL can be called from C++, Java or Smalltalk, and it returns objects of that language.
+
 ## Language binding in ODMG | basic
 
 > [!PLAIN] The bridge that lets C++, Java or Smalltalk code use the database directly.
 
 > [!KEY]
 > A binding lets a ==C++, Java or Smalltalk program use database objects directly==, without a mismatch between program types and stored types.
+
+> [!WHY]
+> With SQL inside Java you work with two worlds: rows from the database and objects in the program, and you copy values between them. A **language binding** removes this work. It states how ODL classes appear in a certain language, so the programmer creates, changes and queries database objects almost like ordinary ones.
 
 ```mermaid
 flowchart LR
@@ -397,12 +523,26 @@ flowchart LR
 
 Java binding uses ordinary Java classes with persistence by reachability, plus `Database.open`, `bind`, `lookup`.
 
+> [!POINTS]
+> - **Language binding, definition:** the rules that map ODMG concepts (objects, relationships, collections, queries) to a particular programming language.
+> - **ODL binding:** how the schema is written as classes of that language.
+> - **OML (object manipulation language):** how objects are created, read, changed and deleted in the program.
+> - **OQL binding:** how queries are sent from the program and how results return.
+> - **C++ binding:** adds a class library with the prefix `d_`. `d_Ref<T>` is a pointer to a persistent object.
+> - **Smalltalk binding:** maps to Smalltalk's own classes and dynamic style.
+> - **Java binding:** uses normal Java classes, with persistence by reachability.
+> - **Benefit:** one type system for program and database, so there is no impedance mismatch.
+> - **Limit:** some ODMG ideas do not exist in every language, so the bindings are not identical.
+
 ## Object database conceptual design | basic
 
 > [!PLAIN] Planning an object database: decide the classes, their links and what they can do.
 
 > [!KEY]
 > Like EER design, but **operations (behaviour) are part of the schema**, and relationships are references with inverses rather than foreign keys.
+
+> [!WHY]
+> The first half of the design is the same as before: find the entities and draw an EER diagram. The difference appears when you convert it. A relational designer thinks "which foreign keys and extra tables?" An object designer thinks "which references, which collections and **which operations**?" Many extra tables disappear, because an object can hold a set of values or references directly.
 
 | Point | Relational design | Object design |
 |---|---|---|
@@ -427,6 +567,19 @@ Java binding uses ordinary Java classes with persistence by reachability, plus `
 flowchart LR
   A["1 Identify classes"] --> B["2 Attributes"] --> C["3 Relationships + inverses"] --> D["4 Inheritance"] --> E["5 Operations"] --> F["6 Extents and keys"]
 ```
+
+> [!POINTS]
+> - **Relationships by reference:** objects store the OIDs of related objects, usually in both directions, where a table stores a foreign key.
+> - **Inheritance built in:** EER subclasses become subclasses directly, with no special mapping option.
+> - **Operations designed early:** methods are part of the class, so behaviour must be considered with the data.
+>
+> **Steps for mapping EER to ODL:**
+> 1. **Create a class for each entity type,** with an extent and key. Multivalued attributes become set, bag or list; composite ones become struct.
+> 2. **Add relationships** as references in both classes, declared as inverses. Use a collection on the "many" side.
+> 3. **Add operations** to each class from the needs of the application.
+> 4. **Declare subclasses** with `extends`.
+> 5. **Map weak entities** as ordinary classes, or as a collection of structs inside the owner.
+> 6. **Map union types and n-ary relationships** separately; an n-ary relationship becomes a class with a reference to each participant.
 
 ## Which is which | must
 

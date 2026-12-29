@@ -319,3 +319,8 @@ details.map[open] summary{background:none;border:0}
   .fig svg{max-height:230mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* longer explanations: plain text, no box */
+.callout.why,.callout.points{background:none;border-left:0;padding-left:0}
+.callout.points li{margin:.45em 0}
+@media print{.callout.points{break-inside:auto}}

@@ -27,6 +27,17 @@ about them, and how they connect.</p>
 <strong>relationships</strong> (links between things).</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Nobody builds a house without a plan, and nobody should build a
+database without one. The ER model is that plan. You look at the real
+situation (a college, say), list the <strong>things</strong> you must
+remember (student, course), the <strong>facts</strong> about each (name,
+roll number) and the <strong>links</strong> between them (a student
+enrolls in a course). A person who knows no SQL can check the drawing
+before any table is made.</p>
+</div>
+
 <div class="tw"><table>
 <thead>
 <tr>
@@ -97,6 +108,36 @@ owner</td>
 or a relationship connected to another relationship. That is why
 <strong>EER</strong> exists.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Entity:</strong> a real thing or concept that we store data
+about, such as the student Ram. An <strong>entity type</strong> is the
+whole group, STUDENT.</li>
+<li><strong>Attribute:</strong> a property that describes an entity,
+such as Name or Age.</li>
+<li><strong>Key attribute:</strong> an attribute whose value is
+different for every entity, so it identifies one exactly.
+<em>Example:</em> Roll_no.</li>
+<li><strong>Composite attribute:</strong> can be divided into smaller
+parts. <em>Example:</em> Name into First and Last.</li>
+<li><strong>Multivalued attribute:</strong> can hold several values for
+one entity. <em>Example:</em> phone numbers.</li>
+<li><strong>Derived attribute:</strong> calculated from another, so it
+need not be stored. <em>Example:</em> Age from date of birth.</li>
+<li><strong>Relationship:</strong> an association between entities.
+<em>Example:</em> a student ENROLLS in a course.</li>
+<li><strong>Cardinality ratio:</strong> how many entities can be linked
+on each side: 1:1, 1:N or M:N.</li>
+<li><strong>Participation:</strong> <em>total</em> means every entity
+must take part in the relationship; <em>partial</em> means some may
+not.</li>
+<li><strong>Weak entity:</strong> has no full key of its own and is
+identified through its owner. <em>Example:</em> a DEPENDENT (child) of
+an EMPLOYEE.</li>
+</ul>
+</div>
 </section><section class="topic must" id="eer-model-and-its-features" data-sec="eer-model-and-its-features"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>EER model and its features</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>ER could not say “a secretary is a kind of employee”. EER adds that,
@@ -108,6 +149,17 @@ and a few related tools.</p>
 <p><mark>EER = ER + subclasses/superclasses, inheritance,
 specialization/generalization with constraints, union types and
 aggregation.</mark></p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Suppose a company has employees, and some are engineers, some
+secretaries. In plain ER you must either put every possible attribute in
+EMPLOYEE (most of them empty) or make separate entities and repeat name
+and address in each. Both are poor. The <strong>Enhanced ER</strong>
+model lets you say "an engineer <strong>is a kind of</strong> employee",
+so common facts are written once. It keeps everything in ER and adds the
+features below.</p>
 </div>
 
 <div class="tw"><table>
@@ -169,6 +221,33 @@ aggregation.</mark></p>
 Hari Uses Apps" → Subclass, Inheritance, Specialization, Generalization,
 Constraints, Hierarchy, Union, Aggregation.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Superclass and subclass:</strong> the superclass is the
+general group (EMPLOYEE) and a subclass is a special group inside it
+(ENGINEER).</li>
+<li><strong>Inheritance:</strong> a subclass automatically has all
+attributes and relationships of its superclass, so they are not
+repeated.</li>
+<li><strong>Specialization:</strong> dividing a general class into
+subclasses according to their differences (top-down).</li>
+<li><strong>Generalization:</strong> joining several classes into one
+general class according to what they share (bottom-up).</li>
+<li><strong>Constraints:</strong> rules about membership.
+<em>Disjoint/overlapping</em> says whether an entity can be in many
+subclasses; <em>total/partial</em> says whether it must be in one.</li>
+<li><strong>Hierarchy and lattice:</strong> in a hierarchy each subclass
+has one parent; in a lattice a subclass may have several.</li>
+<li><strong>Union type (category):</strong> one subclass whose members
+come from different kinds of superclass. <em>Example:</em> OWNER may be
+a person or a bank.</li>
+<li><strong>Aggregation:</strong> treating a relationship together with
+its entities as one unit, so that something else can be related to
+it.</li>
+</ul>
+</div>
 </section><section class="topic must" id="superclass-subclass-and-inheritance" data-sec="superclass-subclass-and-inheritance"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082</span></div><h2>Superclass, subclass and inheritance</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>A general group and a special group inside it. The special one gets
@@ -181,6 +260,17 @@ everything the general one has, plus extras.</p>
 <strong>superclass</strong>. Every subclass member <mark>IS-A</mark>
 member of the superclass and <strong>inherits</strong> all its
 attributes and relationships.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Every secretary is an employee, but not every employee is a
+secretary. So SECRETARY is a smaller group <strong>inside</strong>
+EMPLOYEE. We make a subclass for two reasons: the group has
+<strong>extra attributes</strong> (typing speed has no meaning for an
+engineer), or it takes part in <strong>its own relationships</strong>
+(only managers manage a project). Remember that Sita the secretary and
+Sita the employee are one person, described at two levels.</p>
 </div>
 
 <ul>
@@ -231,6 +321,27 @@ GPA (local).</p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Superclass:</strong> the general entity type that holds the
+common attributes and relationships.</li>
+<li><strong>Subclass:</strong> a meaningful subgroup of the superclass,
+with its own additional (local) attributes or relationships.</li>
+<li><strong>IS-A relationship:</strong> the link between them. Each
+member of the subclass <em>is a</em> member of the superclass.</li>
+<li><strong>Attribute inheritance:</strong> the subclass gets all
+attributes of the superclass. SECRETARY has Ssn, Name and Address
+without their being drawn again.</li>
+<li><strong>Relationship inheritance:</strong> if EMPLOYEE works for
+DEPARTMENT, then SECRETARY does too.</li>
+<li><strong>Membership rule:</strong> an entity cannot exist only in a
+subclass; it must also be in the superclass.</li>
+<li><strong>Shared subclass:</strong> a subclass with more than one
+superclass. It inherits from all of them (<em>multiple
+inheritance</em>).</li>
+</ul>
+</div>
 </section><section class="topic must" id="specialization-vs-generalization" data-sec="specialization-vs-generalization"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080</span></div><h2>Specialization vs generalization</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The same family tree built two ways: split one big group, or join
@@ -242,6 +353,17 @@ small groups into a big one.</p>
 <p><mark>Specialization splits (top-down); generalization gathers
 (bottom-up).</mark> The final diagram can be identical; only the design
 direction differs.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Imagine sorting a box of clothes. If you start with "clothes" and
+divide them into shirts and trousers, you are
+<strong>specializing</strong>. If you start with shirts and trousers,
+notice that both have a size and a colour, and call them all "clothes",
+you are <strong>generalizing</strong>. The final diagram may look the
+same. What differs is where the designer started and what they were
+looking for.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart TB&#10;  subgraph G["Generalization: start specific, merge"]&#10;    direction BT&#10;    CAR["CAR"] --&gt; V["VEHICLE"]&#10;    TR["TRUCK"] --&gt; V&#10;  end&#10;  subgraph S["Specialization: start general, split"]&#10;    direction TB&#10;    E["EMPLOYEE"] --&gt; SE["SECRETARY"]&#10;    E --&gt; EN["ENGINEER"]&#10;  end</pre></figure>
@@ -287,6 +409,29 @@ direction differs.</p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Specialization, definition:</strong> the process of defining
+a set of subclasses of one entity type, based on some distinguishing
+feature. <em>Example:</em> EMPLOYEE split by job type into SECRETARY and
+ENGINEER.</li>
+<li><strong>Why specialize:</strong> to give attributes only to the
+entities that need them, which avoids many empty (NULL) values.</li>
+<li><strong>Generalization, definition:</strong> the process of finding
+the common features of several entity types and forming one superclass
+from them. <em>Example:</em> CAR and TRUCK both have a price and a
+licence number, so they form VEHICLE.</li>
+<li><strong>Why generalize:</strong> to remove repetition, because
+shared attributes are stored once.</li>
+<li><strong>Direction:</strong> specialization is <em>top-down</em>
+(general to specific); generalization is <em>bottom-up</em> (specific to
+general).</li>
+<li><strong>Several specializations:</strong> the same superclass can be
+split in more than one way, such as EMPLOYEE by job type and also by
+salary method.</li>
+</ul>
+</div>
 </section><section class="topic must" id="constraints-on-specialization-and-generalization" data-sec="constraints-on-specialization-and-generalization"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081</span></div><h2>Constraints on specialization and generalization</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Two yes/no questions: can someone be in two subgroups at once, and
@@ -298,6 +443,16 @@ must everyone be in one?</p>
 <p>Two main constraints: <mark>Disjointness</mark> (can one entity be in
 <strong>several</strong> subclasses?) and <mark>Completeness</mark>
 (must it be in <strong>at least one</strong>?).</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>After drawing subclasses, two questions remain, and the diagram must
+answer them. Can Ram be <strong>both</strong> a secretary and an
+engineer? That is <em>disjointness</em>. Can Ram be
+<strong>neither</strong>? That is <em>completeness</em>. The answers are
+business rules that the database will enforce, so a wrong choice either
+blocks valid data or allows wrong data.</p>
 </div>
 
 <h3 id="1-disjointness">1. Disjointness</h3>
@@ -406,6 +561,33 @@ predicate-defined subclass.</li>
 <strong>independent</strong>: d/o is about <strong>overlap</strong>;
 total/partial is about <strong>completeness</strong>.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Disjointness constraint:</strong> states whether an entity
+may belong to more than one subclass of the specialization.</li>
+<li><strong>Disjoint (d):</strong> at most one subclass.
+<em>Example:</em> a vehicle is a car or a truck, never both.</li>
+<li><strong>Overlapping (o):</strong> may be in several at once.
+<em>Example:</em> a person who is a student and also an employee of the
+college.</li>
+<li><strong>Completeness constraint:</strong> states whether every
+superclass entity must belong to some subclass.</li>
+<li><strong>Total (double line):</strong> everyone must be in at least
+one subclass.</li>
+<li><strong>Partial (single line):</strong> some may be in none.</li>
+<li><strong>Predicate-defined subclass:</strong> a condition decides
+membership automatically, such as Job_type = 'Secretary'.</li>
+<li><strong>Attribute-defined specialization:</strong> all the
+subclasses are decided by the value of one attribute.</li>
+<li><strong>User-defined subclass:</strong> no condition exists; a
+person decides for each entity.</li>
+<li><strong>Why the insert and delete rules follow:</strong> a subclass
+member <em>is</em> a superclass member, so deleting the employee must
+also remove the engineer record.</li>
+</ul>
+</div>
 </section><section class="topic basic" id="union-types-categories" data-sec="union-types-categories"><div class="tags"><span class="pri p1">Basics</span></div><h2>Union types (categories)</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>One role that can be filled by very different things: an owner may be
@@ -417,6 +599,16 @@ a person, a bank or a company.</p>
 <p>A <strong>category</strong> is a subclass of the <mark>UNION of
 superclasses of different entity types</mark>. Each member comes from
 <strong>exactly one</strong> of them.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>A vehicle needs an owner. The owner might be a person, a bank or a
+company. These are quite different things with different keys
+(citizenship number, bank code, registration number), so no ordinary
+superclass fits them. A <strong>union type</strong> collects them into
+one role, OWNER, so that the vehicle needs only one relationship, "owned
+by".</p>
 </div>
 
 <figure class="fig"><svg class="eer" viewBox="0 0 640 270" width="640" role="img" aria-label="EER diagram"><line x1="110" y1="40" x2="320" y2="135"/><line x1="320" y1="40" x2="320" y2="135"/><line x1="530" y1="40" x2="320" y2="135"/><line x1="320" y1="135" x2="320" y2="230"/><path class="subset" d="M329.0,174.5 L329.0,182.5 C329.0,194.5 311.0,194.5 311.0,182.5 L311.0,174.5"/><rect class="ent" x="65" y="20" width="90" height="41" rx="3"/><text x="110" y="44.5" class="b">PERSON</text><rect class="ent" x="275" y="20" width="90" height="41" rx="3"/><text x="320" y="44.5" class="b">BANK</text><rect class="ent" x="485" y="20" width="90" height="41" rx="3"/><text x="530" y="44.5" class="b">COMPANY</text><circle class="op" cx="320" cy="135" r="15"/><text x="320" y="139.5" class="b">U</text><rect class="ent" x="275" y="210" width="90" height="41" rx="3"/><text x="320" y="234.5" class="b">OWNER</text></svg></figure>
@@ -461,6 +653,28 @@ company. An owner inherits the attributes of only the one it actually is
 </table></div>
 <p>A category can be <strong>total</strong> (holds every entity of the
 union) or <strong>partial</strong>.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Union type (category):</strong> a subclass that represents a
+collection of entities from two or more different superclasses.</li>
+<li><strong>One source only:</strong> each member belongs to exactly one
+of the superclasses; an owner is a person OR a bank, not both.</li>
+<li><strong>Selective inheritance:</strong> a member inherits the
+attributes of only its own superclass. An owner who is a person has a
+name and date of birth, not a bank code.</li>
+<li><strong>Total category:</strong> every entity of all the
+superclasses must be in it. <strong>Partial category:</strong> only some
+are. <em>Example:</em> not every person owns a vehicle.</li>
+<li><strong>Symbol:</strong> a circle containing
+<strong>U</strong>.</li>
+<li><strong>Difference from a shared subclass:</strong> a shared
+subclass member must be in <em>all</em> its superclasses (intersection),
+while a category member is in <em>one</em> (union).</li>
+<li><strong>Surrogate key:</strong> an artificial key such as Owner_id,
+needed in the table because the superclasses have different keys.</li>
+</ul>
+</div>
 </section><section class="topic must" id="aggregation" data-sec="aggregation"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>Aggregation</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Wrap a relationship in a box and treat the box as a single thing, so
@@ -472,6 +686,16 @@ something else can relate to it.</p>
 <p><mark>Aggregation treats a relationship, with its participating
 entities, as one higher-level entity</mark> so it can take part in
 another relationship.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Hari works on Project X. That fact, "Hari works on X", is a
+relationship. Now a manager supervises <strong>that assignment</strong>,
+not Hari everywhere and not all of Project X. In ER, a relationship can
+join only entities, so a line from MANAGER to the WORKS_ON diamond is
+not allowed. Aggregation solves this by drawing a box around the whole
+fact and treating it as an entity.</p>
 </div>
 
 <p><strong>Why:</strong> ER cannot connect a diamond to another
@@ -535,6 +759,30 @@ the project.</p>
 join <strong>in one fact</strong>; aggregation means one relationship
 happens first and another relates <strong>to it</strong>.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Aggregation, definition:</strong> an abstraction in which a
+relationship and its participating entities are treated as one
+higher-level entity.</li>
+<li><strong>Purpose:</strong> to show a relationship between a
+relationship and an entity, which plain ER cannot express.</li>
+<li><strong>How to draw it:</strong> put a rectangle around the first
+relationship and its entities, then connect the second relationship to
+the edge of that rectangle.</li>
+<li><strong>Order of facts:</strong> the inner relationship can exist
+alone. An assignment may exist before any manager monitors it.</li>
+<li><strong>Mapping to tables:</strong> the inner relationship becomes a
+table, and the outer relationship's table uses its key as a foreign
+key.</li>
+<li><strong>Benefit:</strong> it avoids repeating the same
+employee-project pair in two unrelated relationships.</li>
+<li><strong>Other meaning:</strong> aggregation also names a
+<em>part-of</em> link, in which a whole is built from parts, as a car
+from engine and wheels.</li>
+</ul>
+</div>
 </section><section class="topic basic" id="relational-model-revised" data-sec="relational-model-revised"><div class="tags"><span class="pri p1">Basics</span></div><h2>Relational model revised</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Everything is a table. Keys say which row is which and how tables
@@ -545,6 +793,16 @@ point to each other.</p>
 
 <p>Data is stored in <strong>relations (tables)</strong>; rows are
 <strong>tuples</strong>, columns are <strong>attributes</strong>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>E. F. Codd proposed the relational model in 1970 with one simple
+idea: store everything in <strong>tables</strong>, and link tables by
+<strong>matching values</strong> instead of physical pointers. If the
+STUDENT table has Dno = 5, you find the department by looking for 5 in
+the DEPARTMENT table. Because the user only thinks about tables, the
+system is free to change how data is kept on disk.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  R["Relation STUDENT"] --&gt; A["Attribute = column"]&#10;  R --&gt; T["Tuple = row"]&#10;  A --&gt; D["Domain = allowed values"]&#10;  R --&gt; Dg["Degree = number of columns"]&#10;  R --&gt; C["Cardinality = number of rows"]</pre></figure>
@@ -639,6 +897,34 @@ point to each other.</p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Relation:</strong> a table with a name, columns and rows. No
+two rows are identical, and row order has no meaning.</li>
+<li><strong>Tuple:</strong> one row; the facts about one entity.</li>
+<li><strong>Attribute and domain:</strong> a column, and the set of
+values allowed in it. <em>Example:</em> marks from 0 to 100.</li>
+<li><strong>Degree and cardinality:</strong> the number of columns, and
+the number of rows.</li>
+<li><strong>Superkey:</strong> any set of columns that identifies a row,
+even with unnecessary extra columns.</li>
+<li><strong>Candidate key:</strong> a superkey from which nothing can be
+removed (<em>minimal</em>).</li>
+<li><strong>Primary key:</strong> the candidate key chosen to identify
+rows.</li>
+<li><strong>Foreign key:</strong> a column that refers to the primary
+key of another table (or the same one), and so connects them.</li>
+<li><strong>Entity integrity:</strong> a primary key cannot be NULL,
+because an unidentified row could not be found.</li>
+<li><strong>Referential integrity:</strong> a foreign key must match an
+existing row or be NULL. It prevents a student from belonging to a
+department that does not exist.</li>
+<li><strong>Relational algebra:</strong> a set of operations (select,
+project, join and others) that take tables and give a new table. Queries
+are translated into it.</li>
+</ul>
+</div>
 </section><section class="topic must" id="mapping-er-and-eer-to-relations" data-sec="mapping-er-and-eer-to-relations"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2079</span></div><h2>Mapping ER and EER to relations</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The recipe for turning a diagram into actual tables.</p>
@@ -649,6 +935,16 @@ point to each other.</p>
 <p>ER part: <strong>7 steps</strong>. EER part: <mark>options 8A, 8B,
 8C, 8D</mark> for specialization and <strong>step 9</strong> for union
 types.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>A diagram cannot store data; a DBMS needs tables. Mapping is the
+fixed recipe that turns one into the other. The reasoning behind each
+step is simple: a single value fits in a <strong>column</strong>, a link
+to <strong>one</strong> thing fits in a <strong>foreign key</strong>,
+and a link to <strong>many</strong> things needs a <strong>new
+table</strong>, because one cell cannot hold many values.</p>
 </div>
 
 <h3 id="steps-1-to-7-er">Steps 1 to 7 (ER)</h3>
@@ -763,6 +1059,40 @@ lost.</li>
 <p><strong>A = All cases. B = only if Both total (and disjoint). C = one
 tyPe Column. D = many Digital flags.</strong></p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Strong entity → table:</strong> each simple attribute is a
+column. For a composite attribute only its parts are stored.</li>
+<li><strong>Weak entity → table with the owner's key:</strong> a weak
+entity cannot be identified alone, so its key is owner key + partial
+key.</li>
+<li><strong>1:1 → foreign key on one side:</strong> choose the side with
+total participation, because then the column is never empty.</li>
+<li><strong>1:N → foreign key on the N side:</strong> each employee has
+one department, so the department number fits in the employee row.</li>
+<li><strong>M:N → new table:</strong> a student has many courses and a
+course has many students, so each pair becomes a row in a third
+table.</li>
+<li><strong>Multivalued attribute → new table:</strong> one row for each
+value, such as one row per phone number.</li>
+<li><strong>n-ary relationship → new table:</strong> holds a foreign key
+for every participant.</li>
+<li><strong>Option 8A (superclass and subclass tables):</strong> common
+data is in one table and special data in others. Always correct, but
+reading everything needs a join.</li>
+<li><strong>Option 8B (subclass tables only):</strong> no join, but it
+works only when every entity is in some subclass (total).</li>
+<li><strong>Option 8C (one table with a type column):</strong> one type
+value per row, so only for disjoint subclasses. Unused columns are
+NULL.</li>
+<li><strong>Option 8D (one table with a flag per subclass):</strong>
+several flags can be true, so it handles overlapping.</li>
+<li><strong>Union type → table with a surrogate key:</strong> one common
+Owner_id replaces the different keys.</li>
+</ul>
+</div>
 </section><section class="topic basic" id="sql-and-advanced-features" data-sec="sql-and-advanced-features"><div class="tags"><span class="pri p1">Basics</span></div><h2>SQL and advanced features</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The language used to create tables and ask them questions, plus
@@ -774,6 +1104,17 @@ extras that let the database do more work.</p>
 <p>SQL has DDL (define), DML (query and change), DCL (grant) and TCL
 (commit), plus advanced features such as views, triggers and
 recursion.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>SQL is <strong>declarative</strong>: you say what you want, and the
+DBMS decides how to get it. Basic SQL creates tables and reads or
+changes rows. The advanced features exist because applications kept
+repeating the same work: the same long query (so views), the same
+checking (so constraints and triggers), the same steps (so procedures).
+Moving this into the database means that every application follows the
+same rules.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  SQL --&gt; DDL["DDL: CREATE, ALTER, DROP"]&#10;  SQL --&gt; DML["DML: SELECT, INSERT, UPDATE, DELETE"]&#10;  SQL --&gt; DCL["DCL: GRANT, REVOKE"]&#10;  SQL --&gt; TCL["TCL: COMMIT, ROLLBACK"]</pre></figure>
@@ -842,6 +1183,39 @@ GROUP BY d.dname HAVING COUNT(*) &gt; 5;</code></pre>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>DDL (data definition):</strong> creates or changes the
+structure: CREATE, ALTER, DROP.</li>
+<li><strong>DML (data manipulation):</strong> works on the rows: SELECT,
+INSERT, UPDATE, DELETE.</li>
+<li><strong>DCL (data control):</strong> gives or removes permission:
+GRANT, REVOKE.</li>
+<li><strong>TCL (transaction control):</strong> COMMIT makes changes
+permanent; ROLLBACK cancels them.</li>
+<li><strong>View:</strong> a saved query that is used like a table. It
+stores no rows itself, simplifies long queries and hides private
+columns.</li>
+<li><strong>CHECK and assertion:</strong> CHECK is a rule on a table's
+own values. An assertion is a rule over several tables, though few
+systems support it.</li>
+<li><strong>Trigger:</strong> code that runs automatically when a row is
+inserted, updated or deleted.</li>
+<li><strong>Stored procedure and function:</strong> named code kept in
+the database. A function returns a value; a procedure performs
+steps.</li>
+<li><strong>Outer join:</strong> keeps rows that have no match, and
+fills the missing side with NULL.</li>
+<li><strong>Recursive query:</strong> repeats itself to follow a chain,
+such as employee → manager → manager's manager.</li>
+<li><strong>Window function:</strong> calculates over related rows
+without merging them, such as a rank beside each employee.</li>
+<li><strong>Embedded and dynamic SQL:</strong> SQL inside a program.
+<em>Dynamic</em> means the query text is built while the program
+runs.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="file-structures-primary-file-organization" data-sec="file-structures-primary-file-organization"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2080</span></div><h2>File structures: primary file organization</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>How rows are arranged on disk, like books piled anyhow, sorted on a
@@ -852,6 +1226,16 @@ shelf, or in numbered lockers.</p>
 
 <p><mark>Primary file organization decides how records are physically
 placed in disk blocks</mark>, and so how they can be found.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>A disk is much slower than memory, and it is read one
+<strong>block</strong> at a time, not one row at a time. So the speed of
+a query depends mostly on <strong>how many blocks must be read</strong>.
+File organization decides this. Compare storing books: thrown in a pile
+(heap), arranged by title (sorted), or placed in a locker whose number
+is calculated from the title (hashed).</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  F["File"] --&gt; B["Blocks (pages)"] --&gt; R["Records"]</pre></figure>
@@ -905,6 +1289,33 @@ without moving the records.</p>
 records. Blocking factor <strong>bfr = ⌊B/R⌋ = 10</strong>; blocks
 <strong>b = ⌈r/bfr⌉ = 3000</strong>.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Block (page):</strong> the smallest amount that is moved
+between disk and memory in one read.</li>
+<li><strong>Blocking factor (bfr):</strong> how many records fit in one
+block.</li>
+<li><strong>Heap file:</strong> a new record goes at the end. Inserting
+is very fast, but a search must read block after block, on average half
+the file.</li>
+<li><strong>Sorted file:</strong> records are kept in order of one
+field. Binary search halves the remaining blocks each time, and ranges
+are easy. Inserting is slow, because room must be made in the
+middle.</li>
+<li><strong>Hashed file:</strong> a function applied to the key gives
+the block address, so one record is found in about one access. It cannot
+help with ranges, because neighbouring keys go to unrelated blocks.</li>
+<li><strong>B-tree file:</strong> records are kept in a balanced tree.
+Both single searches and ranges are good, but the tree must be
+maintained.</li>
+<li><strong>Primary and secondary organization:</strong>
+<em>primary</em> decides where the records physically are, so a file has
+only one. <em>Secondary</em> is an additional index, and there can be
+many.</li>
+</ul>
+</div>
 </section><section class="topic must" id="hashing" data-sec="hashing"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080</span></div><h2>Hashing</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Work out where a record is from its key with a sum, instead of
@@ -916,6 +1327,19 @@ looking for it.</p>
 <p><mark>Hashing computes the block address directly from the
 key</mark>, so an equality search needs about <strong>one disk
 access</strong>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>At a cloakroom, the attendant does not search every coat. Your ticket
+number leads straight to the hook. Hashing does the same: it
+<strong>calculates</strong> the place from the key. If h(K) = K mod 7,
+the record with key 23 is in bucket 2, because 23 divided by 7 leaves
+2.</p>
+<p>The difficulty is that different keys can give the same number (9
+also leaves 2). This is a <strong>collision</strong>, and most of the
+topic is about handling it, and about what to do when the file
+grows.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  K["Key K = 23"] --&gt; H["h(K) = K mod 7"] --&gt; B["Bucket 2"] --&gt; R[("Record on disk")]</pre></figure>
@@ -1048,6 +1472,35 @@ efficiency</h3>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Hash function:</strong> a calculation that converts a key
+into a bucket number. A good one is quick and spreads keys evenly.</li>
+<li><strong>Bucket:</strong> a place holding one or more records,
+usually one disk block or a few.</li>
+<li><strong>Collision:</strong> two different keys get the same bucket.
+With space left in the bucket this is harmless; when it is full there is
+<em>overflow</em>.</li>
+<li><strong>Open addressing:</strong> look at the following positions
+until an empty one is found.</li>
+<li><strong>Chaining:</strong> keep the extra records in an overflow
+area and link them to the bucket.</li>
+<li><strong>Multiple hashing:</strong> use a second function if the
+first gives a full place.</li>
+<li><strong>Static hashing:</strong> the number of buckets never
+changes. If the file grows, chains become long and slow; if it shrinks,
+space is wasted.</li>
+<li><strong>Extendible hashing:</strong> a <strong>directory</strong> of
+pointers uses the first d bits of the hash value. When a bucket is full
+only that bucket splits, and the directory doubles if necessary. (d is
+the <em>global depth</em>; the bits a bucket really uses are its
+<em>local depth</em>.)</li>
+<li><strong>Linear hashing:</strong> needs no directory. Buckets are
+split one after another in a fixed order, so the file grows
+gradually.</li>
+</ul>
+</div>
 </section><section class="topic must" id="indexing" data-sec="indexing"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2079</span></div><h2>Indexing</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>A short sorted list that says where each record is, like the index of
@@ -1058,6 +1511,16 @@ a book.</p>
 
 <p>An index is a small ordered file of <mark>(key value, pointer)</mark>
 entries, like the index at the back of a book.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>To find "hashing" in a textbook you do not read every page. You open
+the index at the back, find the word in alphabetical order, and go to
+the page number. A database index is the same: a small sorted file of
+(value, pointer). Being small, it is read in a few block accesses, and
+the pointer then leads to the right data block. The price is that each
+insert or delete must also update the index.</p>
 </div>
 
 <p><strong>Gain:</strong> fewer disk accesses, faster search, range,
@@ -1102,6 +1565,32 @@ update, delete.</p>
 one per block). A file can have only one primary or clustering index,
 but many secondary ones.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Primary index:</strong> built on the key by which the file
+is physically sorted. One entry for each data block is enough, since the
+order tells you which block to open.</li>
+<li><strong>Clustering index:</strong> the file is sorted on a field
+that is not unique, such as department number. There is one entry per
+distinct value, pointing to the first block with it.</li>
+<li><strong>Secondary index:</strong> built on a field by which the file
+is not sorted. It gives another way to search, and needs an entry for
+every record because matching rows are scattered.</li>
+<li><strong>Dense index:</strong> has an entry for every record (or
+every search value). Bigger, but it can tell you directly whether a
+value exists.</li>
+<li><strong>Sparse index:</strong> has entries for only some records.
+Smaller, but it needs a sorted file.</li>
+<li><strong>Why only one primary or clustering index:</strong> a file
+can be physically sorted in only one way.</li>
+<li><strong>Advantage:</strong> far fewer disk reads for searching,
+sorting and joining.</li>
+<li><strong>Disadvantage:</strong> extra space, and slower INSERT,
+UPDATE and DELETE.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="multilevel-index-b-tree-and-b-tree" data-sec="multilevel-index-b-tree-and-b-tree"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2079</span></div><h2>Multilevel index, B-tree and B+ tree</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>When the index gets big, make an index for the index.</p>
@@ -1112,6 +1601,18 @@ but many secondary ones.</p>
 <p>A multilevel index is <mark>an index on the index</mark>, repeated
 until the top level fits in <strong>one block</strong>. Search cost =
 <strong>t + 1</strong> block accesses (t levels).</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>If the index itself has thousands of blocks, searching it is slow
+too. So we index the index, and repeat until the top is one block. A
+country directory works this way: province, then district, then ward. A
+few steps reach any place.</p>
+<p>A fixed multilevel index is hard to update, however. <strong>B-trees
+and B+ trees</strong> are multilevel indexes that rearrange themselves
+on insert and delete and always stay balanced. Most databases use B+
+trees.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  T["Level 2: 1 block"] --&gt; A["Level 1: block 1"]&#10;  T --&gt; B["Level 1: block 2 ... 45"]&#10;  A --&gt; D1[("Data blocks")]&#10;  B --&gt; D2[("Data blocks")]</pre></figure>
@@ -1173,6 +1674,27 @@ until the top level fits in <strong>one block</strong>. Search cost =
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Multilevel index:</strong> an index built over another
+index, so each level is much smaller than the one below.</li>
+<li><strong>Fan-out:</strong> how many entries, and so how many
+children, fit in one index block. A higher fan-out means fewer
+levels.</li>
+<li><strong>Balanced tree:</strong> all leaves are at the same depth, so
+every search costs about the same.</li>
+<li><strong>Node splitting:</strong> when a full node gets a new key it
+divides in two, and one key moves up. This is how the tree grows.</li>
+<li><strong>B-tree:</strong> each key appears once, with its data
+pointer, in whichever node it lies. A search may finish early.</li>
+<li><strong>B+ tree:</strong> inner nodes hold only keys to guide the
+search; all data pointers are in the leaves.</li>
+<li><strong>Why B+ trees are preferred:</strong> inner nodes hold more
+keys, so the tree is shallower, and linked leaves let a range be read by
+moving sideways.</li>
+</ul>
+</div>
 </section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The pairs in this unit that are easiest to swap by mistake. Cover the
@@ -1257,6 +1779,18 @@ data and actions, not flat rows.</p>
 <p>An object database stores <mark>objects = state (data) + behaviour
 (methods)</mark>, each with a permanent <strong>identity
 (OID)</strong>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Think of a car in a design program: it has an engine, the engine has
+cylinders, and each has measurements and operations such as "rotate". In
+a relational database this one car is broken over many tables and
+rebuilt by joins each time. An <strong>object database</strong> stores
+the car as the program sees it: one object with parts and methods.</p>
+<p>The clash between tables and program objects is called
+<strong>impedance mismatch</strong>, and avoiding it is the main reason
+object databases were created.</p>
 </div>
 
 <p><strong>Why:</strong> CAD, GIS and multimedia have complex, nested
@@ -1377,6 +1911,36 @@ binding</strong></td>
 <p><strong>"I-E-I-P-P"</strong>: Identity, Encapsulation, Inheritance,
 Polymorphism, Persistence are the five words an examiner looks for.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Object:</strong> a unit with a <em>state</em> (its values)
+and <em>behaviour</em> (the operations it can perform).</li>
+<li><strong>Object identity (OID):</strong> a unique number given by the
+system, which never changes even if all values change. Two objects with
+the same values are still two different objects.</li>
+<li><strong>Encapsulation:</strong> data is hidden inside the object and
+reached only through its operations. The inside can be changed without
+breaking programs that use it.</li>
+<li><strong>Class and instance:</strong> a class is the design; an
+instance is one object made from it.</li>
+<li><strong>Inheritance:</strong> a new class takes over the attributes
+and methods of an existing one, so code is reused.</li>
+<li><strong>Polymorphism:</strong> the same operation name works
+differently for different classes. <em>Example:</em> area() for a circle
+and for a square.</li>
+<li><strong>Late binding:</strong> the system chooses the correct
+version while the program is running, by looking at the object's
+class.</li>
+<li><strong>Complex object:</strong> an object made of other objects,
+sets or lists.</li>
+<li><strong>Persistence:</strong> the object stays stored after the
+program ends.</li>
+<li><strong>Versioning:</strong> several versions of the same object are
+kept, which is useful when designs change.</li>
+</ul>
+</div>
 </section><section class="topic must" id="type-constructors" data-sec="type-constructors"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081</span></div><h2>Type constructors</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Building blocks for making big data shapes out of small values:
@@ -1388,6 +1952,16 @@ records, sets, lists.</p>
 <p>Type constructors are <mark>operators that build complex types from
 simpler ones</mark>, and they can be <strong>nested</strong> to any
 depth.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Children build any model from a few kinds of block. Type constructors
+are those blocks for data. You start with simple values (atoms) and
+combine them: a <strong>struct</strong> groups different fields, a
+<strong>set</strong> gathers similar items, a <strong>list</strong>
+keeps them in order. Because one may go inside another, a whole employee
+with address, skills and projects can be described as a single type.</p>
 </div>
 
 <div class="tw"><table>
@@ -1465,6 +2039,30 @@ depth.</p>
 <p><strong>A-S-S-B-L-A</strong>: Atom, Struct, Set, Bag, List,
 Array.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Atom:</strong> one basic value that is not divided, such as
+an integer or a string.</li>
+<li><strong>Struct (tuple):</strong> a fixed group of named fields that
+may have different types. <em>Example:</em> Address(city, street).</li>
+<li><strong>Set:</strong> unordered items with no repetition.
+<em>Use:</em> a person's skills.</li>
+<li><strong>Bag (multiset):</strong> unordered, but repetition is
+allowed. <em>Use:</em> the marks of a class, where two students may
+score the same.</li>
+<li><strong>List:</strong> ordered items, repetition allowed, any
+length. <em>Use:</em> the steps of a recipe.</li>
+<li><strong>Array:</strong> ordered items reached by position number,
+usually with a fixed maximum size. <em>Use:</em> marks in five
+subjects.</li>
+<li><strong>Dictionary:</strong> pairs of key and value, in which each
+key occurs once. <em>Use:</em> city → postal code.</li>
+<li><strong>Nesting:</strong> using one constructor inside another, such
+as a set of structs. This is how complex objects are described.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="persistence-naming-and-reachability" data-sec="persistence-naming-and-reachability"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2082</span></div><h2>Persistence: naming and reachability</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>How an object survives after the program ends: give it a name, or
@@ -1476,6 +2074,16 @@ link it to something that has one.</p>
 <p>A <strong>transient</strong> object dies with the program; a
 <strong>persistent</strong> one is stored. An object becomes persistent
 <mark>by naming or by reachability</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>An object made in a program normally lives in memory and disappears
+when the program ends. A database must keep some objects, but keeping
+every temporary one would fill it with rubbish. So a rule is needed for
+<strong>which objects to keep</strong>. Naming says: keep those I have
+named. Reachability says: keep everything that a kept object points to.
+Together, a few names are enough to save a whole network of objects.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  N["Named root: Research_Dept"] --&gt; E1["e1: persistent"]&#10;  N --&gt; E2["e2: persistent"]&#10;  E1 --&gt; A["Address: persistent"]&#10;  X["x: nobody refers to it"]:::t&#10;  classDef t stroke-dasharray:5 5</pre></figure>
@@ -1515,6 +2123,28 @@ d-&gt;has_emps.add(e1);                   // e1 persistent by reachability</code
 <p>Naming = a <strong>nameplate</strong> on the door. Reachability =
 <strong>friends of a member get in</strong>.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Transient object:</strong> exists only while the program
+runs.</li>
+<li><strong>Persistent object:</strong> stored in the database, and
+available to later programs.</li>
+<li><strong>Naming:</strong> giving an object a unique permanent name by
+which any program can find it.</li>
+<li><strong>Entry point (root):</strong> a named object from which a
+program starts to explore the database.</li>
+<li><strong>Reachability:</strong> object B is reachable from A if
+following references from A leads to B. Whatever is reachable from a
+persistent object becomes persistent.</li>
+<li><strong>Why both are needed:</strong> naming thousands of objects is
+not practical, so we name one collection, such as Research_Dept, and its
+members are saved by reachability.</li>
+<li><strong>When it is no longer reachable:</strong> nothing persistent
+points to it, so it can be removed (<em>garbage collection</em>).</li>
+</ul>
+</div>
 </section><section class="topic must" id="object-features-in-sql-object-relational" data-sec="object-features-in-sql-object-relational"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>Object features in SQL (object-relational)</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Keep SQL and tables, and let columns and rows behave a bit like
@@ -1525,6 +2155,16 @@ objects.</p>
 
 <p>Instead of replacing SQL, <mark>SQL:1999 and later add object
 features to relational tables</mark> → <strong>ORDBMS</strong>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Companies had large relational databases and would not throw them
+away for a new kind of system. The practical answer was to <strong>teach
+SQL some object ideas</strong>. Tables stay, SQL stays, but a column may
+now contain a whole address, an array or an image, and one type can
+inherit from another. The result is the object-relational DBMS, such as
+PostgreSQL or Oracle.</p>
 </div>
 
 <div class="tw"><table>
@@ -1593,6 +2233,31 @@ CREATE TABLE student OF StudentType UNDER person;
 
 SELECT p.name, p.address.city FROM person p WHERE p.address.city = &#39;Pokhara&#39;;</code></pre>
 <figure class="fig"><pre class="mermaid">classDiagram&#10;  class PersonType {&#10;    name&#10;    address&#10;  }&#10;  class StudentType {&#10;    major&#10;    marks&#10;  }&#10;  PersonType &lt;|-- StudentType : UNDER</pre></figure>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>User-defined type (UDT):</strong> a new type that you
+create, so one column can hold a structured value such as an address. It
+can be reused in many tables.</li>
+<li><strong>Typed table:</strong> a table whose rows are all objects of
+one type.</li>
+<li><strong>Reference type (REF):</strong> a column that points to a row
+in a typed table. You follow it with <code>-&gt;</code> instead of
+writing a join.</li>
+<li><strong>Collections:</strong> ARRAY holds an ordered list and
+MULTISET an unordered one, so many values can be in one column.</li>
+<li><strong>Type inheritance (UNDER):</strong> a subtype gets the
+attributes and methods of its supertype.</li>
+<li><strong>Table inheritance:</strong> a row in the subtable (student)
+also appears when the supertable (person) is queried.</li>
+<li><strong>Methods:</strong> functions attached to a type, which give
+<em>encapsulation</em>. Different types may define the same method
+differently (<em>overloading</em>).</li>
+<li><strong>Large objects:</strong> BLOB for binary data such as images;
+CLOB for long text.</li>
+</ul>
+</div>
 </section><section class="topic must" id="oodb-vs-ordb" data-sec="oodb-vs-ordb"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080</span></div><h2>OODB vs ORDB</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>A new object-only database against an old table database that learned
@@ -1604,6 +2269,15 @@ object tricks.</p>
 <p><strong>OODB</strong> starts from objects (a new model).
 <strong>ORDB</strong> starts from tables and adds objects (an
 extension).</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Both want to store complex objects, but they start from opposite
+ends. OODB asks: "How can we make a programming language's objects
+permanent?" ORDB asks: "How can we make tables accept objects?" An OODB
+suits design software that moves from object to object. An ORDB suits a
+business that needs SQL and reports, with some complex data.</p>
 </div>
 
 <div class="tw"><table>
@@ -1672,6 +2346,30 @@ extension).</p>
 <p>OODB = <strong>revolution</strong>. ORDB =
 <strong>evolution</strong>.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>OODB, definition:</strong> a database that directly stores
+and manages objects, closely joined to an object-oriented language.</li>
+<li><strong>ORDB, definition:</strong> a relational database extended
+with object features such as user-defined types, inheritance and
+collections.</li>
+<li><strong>Data access:</strong> an OODB <em>navigates</em> from object
+to object by references, which is very fast; an ORDB mainly uses
+set-based SQL queries.</li>
+<li><strong>Impedance mismatch:</strong> almost none in an OODB. In an
+ORDB some conversion between rows and objects remains.</li>
+<li><strong>Maturity:</strong> ORDBs inherit years of work on
+optimization, security and recovery. OODB products were less
+mature.</li>
+<li><strong>Market:</strong> ORDB became common because old applications
+and SQL skills could still be used; OODB remained in special
+fields.</li>
+<li><strong>When to choose:</strong> OODB for CAD, simulation and
+similar work; ORDB for business systems with some complex data.</li>
+</ul>
+</div>
 </section><section class="topic must" id="odmg-object-model" data-sec="odmg-object-model"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080, 2079</span></div><h2>ODMG object model</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The agreed rulebook for what an object database contains, so products
@@ -1682,6 +2380,17 @@ behave alike.</p>
 
 <p>ODMG (Object Data Management Group) is the <mark>standard for object
 databases: object model + ODL + OQL + language bindings</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Early object databases were all different, so a program written for
+one did not work with another. Relational systems had SQL as a common
+standard, and object systems needed the same. A group of vendors,
+<strong>ODMG</strong>, therefore agreed on the meaning of "object",
+"class" and "relationship", and on languages to define and query them.
+The object model is the base; ODL, OQL and the bindings all use its
+terms.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  G["ODMG 3.0"] --&gt; OM["Object model"]&#10;  G --&gt; D["ODL: define schema"]&#10;  G --&gt; Q["OQL: query"]&#10;  G --&gt; L["Bindings: C++, Java, Smalltalk"]</pre></figure>
@@ -1782,6 +2491,36 @@ transactions</td>
 </tbody>
 </table></div>
 <figure class="fig"><pre class="mermaid">flowchart BT&#10;  C["class Employee"] --&gt;|": behaviour only"| I["interface Object"]&#10;  M["class Manager"] --&gt;|"extends: state and behaviour"| C</pre></figure>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Object:</strong> has an identity and a state that can
+change. It is described by its identifier, name, lifetime, structure and
+how it was created.</li>
+<li><strong>Literal:</strong> only a value, with no identity. It never
+changes; you replace it with another value.</li>
+<li><strong>Lifetime:</strong> says whether an object is transient or
+persistent.</li>
+<li><strong>Atomic, structured and collection:</strong> the three kinds
+of literal: a single value, a group of fields, and a group of
+items.</li>
+<li><strong>Attribute and relationship:</strong> an attribute describes
+the object itself; a relationship links it with other objects.</li>
+<li><strong>Inverse:</strong> the other side of a relationship. If an
+employee is added to a department, the system updates both sides.</li>
+<li><strong>Interface:</strong> describes only operations, and no object
+can be made from it directly.</li>
+<li><strong>Class:</strong> describes state and operations, and objects
+can be made from it.</li>
+<li><strong>Extent:</strong> the collection of all present objects of a
+class, like a table's rows. Queries usually start here.</li>
+<li><strong>Key:</strong> one or more properties whose values are unique
+within the extent.</li>
+<li><strong>Factory object:</strong> an object used to create other
+objects.</li>
+</ul>
+</div>
 </section><section class="topic must" id="object-definition-language-odl" data-sec="object-definition-language-odl"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080</span></div><h2>Object Definition Language (ODL)</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>How you write down the classes: the object version of CREATE
@@ -1793,6 +2532,16 @@ TABLE.</p>
 <p>ODL is a <mark>language-independent way to define an object
 schema</mark>: classes, attributes, relationships and operations. It is
 the object-world version of SQL's DDL.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Before storing objects you must describe their classes, as you use
+CREATE TABLE before inserting rows. ODL does this. It belongs to no
+single programming language, so one ODL design can be used from C++,
+Java or Smalltalk. ODL only <strong>describes</strong>: it says which
+operations exist, but their code is written in the programming
+language.</p>
 </div>
 
 <pre class="cpp"><code>class Department
@@ -1852,6 +2601,29 @@ class Manager extends Employee ( extent all_managers )
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>ODL, definition:</strong> the language of the ODMG standard
+for specifying object types, meaning their attributes, relationships and
+operations.</li>
+<li><strong>Class declaration:</strong> gives the class name and its
+properties, like a table definition with behaviour added.</li>
+<li><strong>Extent:</strong> names the set of all objects of the class,
+which queries then use.</li>
+<li><strong>Key:</strong> says which attribute must be unique.</li>
+<li><strong>Attribute:</strong> a stored value. It can be simple, a
+struct, an enum (a fixed list of choices) or a collection.</li>
+<li><strong>Relationship with inverse:</strong> a two-way link declared
+in both classes. Using <code>set&lt;&gt;</code> shows the "many"
+side.</li>
+<li><strong>Operation signature:</strong> the name, parameters, return
+type and possible errors (<code>raises</code>) of a method, without its
+code.</li>
+<li><strong>extends:</strong> makes one class a subclass of another,
+inheriting state and behaviour.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="graphical-notation-for-odl-schemas" data-sec="graphical-notation-for-odl-schemas"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2082</span></div><h2>Graphical notation for ODL schemas</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>How you draw those classes and the links between them.</p>
@@ -1862,6 +2634,16 @@ class Manager extends Employee ( extent all_managers )
 <p>Draw <strong>classes as boxes</strong>, <strong>relationships as
 lines</strong> with arrowheads for cardinality, and a <strong>different
 arrow for inheritance</strong>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>ODL text is exact but slow to read. A diagram shows at a glance which
+classes exist, how they are linked and which inherits from which. It
+does for object schemas what the ER diagram does for tables. When
+drawing one, do three things in order: draw the <strong>boxes</strong>,
+join them with <strong>relationship lines</strong>, then add the
+<strong>inheritance arrows</strong>.</p>
 </div>
 
 <div class="tw"><table>
@@ -1918,6 +2700,29 @@ arrow for inheritance</strong>.</p>
 then <mark>add a small legend</mark> saying what each symbol means. The
 legend is what protects your marks.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Class box:</strong> a rectangle with the class name, and if
+wanted its attributes and operations.</li>
+<li><strong>Interface box:</strong> drawn differently or marked
+«interface», because no objects are created from it.</li>
+<li><strong>1:1 relationship:</strong> a single arrowhead at both ends;
+each object is linked to one other.</li>
+<li><strong>1:N relationship:</strong> a single arrowhead at the "one"
+side and a double at the "many" side.</li>
+<li><strong>M:N relationship:</strong> double arrowheads at both
+ends.</li>
+<li><strong>Relationship names:</strong> write both names, such as
+works_for and has_emps, since each is the inverse of the other.</li>
+<li><strong>Inheritance arrow:</strong> goes from the subclass to its
+superclass. Class inheritance (<code>extends</code>) and interface
+inheritance (<code>:</code>) use different arrows.</li>
+<li><strong>Legend:</strong> a small key that explains the symbols, so
+the examiner cannot misread your notation.</li>
+</ul>
+</div>
 </section><section class="topic must" id="object-query-language-oql" data-sec="object-query-language-oql"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2079</span></div><h2>Object Query Language (OQL)</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>How you ask questions: SQL-like, but you follow links with dots
@@ -1928,6 +2733,15 @@ instead of joining.</p>
 
 <p>OQL is SQL-like <strong>select-from-where</strong> over objects. It
 <mark>follows relationships with dot paths instead of joins</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>In SQL, "employees whose department is Research" needs a join,
+because the tables are linked only by matching numbers. In an object
+database the employee already <strong>holds a link</strong> to the
+department, so you follow it: <code>e.works_for.dname</code>. Read the
+dot as "go to". Apart from this, OQL looks almost the same as SQL.</p>
 </div>
 
 <pre class="sql"><code>-- names of employees in Research (path expression)
@@ -2010,6 +2824,33 @@ COUNT(research_staff);</code></pre>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>OQL, definition:</strong> the declarative query language of
+the ODMG standard, similar to SQL but working on objects.</li>
+<li><strong>Entry point:</strong> a named persistent object or an
+extent, where each query must begin.</li>
+<li><strong>Iterator variable:</strong> takes each member of a
+collection in turn, as <code>e</code> does in
+<code>e IN all_employees</code>.</li>
+<li><strong>Path expression:</strong> a chain of names joined by dots
+that moves through relationships. If a step leads to many objects, you
+need another iterator and cannot simply continue with a dot.</li>
+<li><strong>Flexible results:</strong> a query can return a value, an
+object, a collection or a nested structure built with
+<code>struct</code>.</li>
+<li><strong>Named query (DEFINE):</strong> saves a query under a name,
+like a view.</li>
+<li><strong>Method calls:</strong> operations such as
+<code>e.age()</code> can be used in a query.</li>
+<li><strong>Aggregates and quantifiers:</strong> COUNT, AVG and others
+work on collections. FOR ALL is true if every member satisfies the
+condition; EXISTS if at least one does.</li>
+<li><strong>Use inside programs:</strong> OQL can be called from C++,
+Java or Smalltalk, and it returns objects of that language.</li>
+</ul>
+</div>
 </section><section class="topic basic" id="language-binding-in-odmg" data-sec="language-binding-in-odmg"><div class="tags"><span class="pri p1">Basics</span></div><h2>Language binding in ODMG</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The bridge that lets C++, Java or Smalltalk code use the database
@@ -2021,6 +2862,15 @@ directly.</p>
 <p>A binding lets a <mark>C++, Java or Smalltalk program use database
 objects directly</mark>, without a mismatch between program types and
 stored types.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>With SQL inside Java you work with two worlds: rows from the database
+and objects in the program, and you copy values between them. A
+<strong>language binding</strong> removes this work. It states how ODL
+classes appear in a certain language, so the programmer creates, changes
+and queries database objects almost like ordinary ones.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  ODL["ODL schema"] --&gt; P["Preprocessor"] --&gt; H["Host-language classes"]&#10;  App["Application (OML)"] --&gt; H&#10;  H --&gt; L["Compile and link with ODBMS library"] --&gt; DB[("Object database")]</pre></figure>
@@ -2069,6 +2919,31 @@ stored types.</p>
 <p>Java binding uses ordinary Java classes with persistence by
 reachability, plus <code>Database.open</code>, <code>bind</code>,
 <code>lookup</code>.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Language binding, definition:</strong> the rules that map
+ODMG concepts (objects, relationships, collections, queries) to a
+particular programming language.</li>
+<li><strong>ODL binding:</strong> how the schema is written as classes
+of that language.</li>
+<li><strong>OML (object manipulation language):</strong> how objects are
+created, read, changed and deleted in the program.</li>
+<li><strong>OQL binding:</strong> how queries are sent from the program
+and how results return.</li>
+<li><strong>C++ binding:</strong> adds a class library with the prefix
+<code>d_</code>. <code>d_Ref&lt;T&gt;</code> is a pointer to a
+persistent object.</li>
+<li><strong>Smalltalk binding:</strong> maps to Smalltalk's own classes
+and dynamic style.</li>
+<li><strong>Java binding:</strong> uses normal Java classes, with
+persistence by reachability.</li>
+<li><strong>Benefit:</strong> one type system for program and database,
+so there is no impedance mismatch.</li>
+<li><strong>Limit:</strong> some ODMG ideas do not exist in every
+language, so the bindings are not identical.</li>
+</ul>
+</div>
 </section><section class="topic basic" id="object-database-conceptual-design" data-sec="object-database-conceptual-design"><div class="tags"><span class="pri p1">Basics</span></div><h2>Object database conceptual design</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Planning an object database: decide the classes, their links and what
@@ -2080,6 +2955,16 @@ they can do.</p>
 <p>Like EER design, but <strong>operations (behaviour) are part of the
 schema</strong>, and relationships are references with inverses rather
 than foreign keys.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>The first half of the design is the same as before: find the entities
+and draw an EER diagram. The difference appears when you convert it. A
+relational designer thinks "which foreign keys and extra tables?" An
+object designer thinks "which references, which collections and
+<strong>which operations</strong>?" Many extra tables disappear, because
+an object can hold a set of values or references directly.</p>
 </div>
 
 <div class="tw"><table>
@@ -2161,6 +3046,35 @@ than foreign keys.</p>
 </tbody>
 </table></div>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["1 Identify classes"] --&gt; B["2 Attributes"] --&gt; C["3 Relationships + inverses"] --&gt; D["4 Inheritance"] --&gt; E["5 Operations"] --&gt; F["6 Extents and keys"]</pre></figure>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Relationships by reference:</strong> objects store the OIDs
+of related objects, usually in both directions, where a table stores a
+foreign key.</li>
+<li><strong>Inheritance built in:</strong> EER subclasses become
+subclasses directly, with no special mapping option.</li>
+<li><strong>Operations designed early:</strong> methods are part of the
+class, so behaviour must be considered with the data.</li>
+</ul>
+<p><strong>Steps for mapping EER to ODL:</strong></p>
+<ol type="1">
+<li><strong>Create a class for each entity type,</strong> with an extent
+and key. Multivalued attributes become set, bag or list; composite ones
+become struct.</li>
+<li><strong>Add relationships</strong> as references in both classes,
+declared as inverses. Use a collection on the "many" side.</li>
+<li><strong>Add operations</strong> to each class from the needs of the
+application.</li>
+<li><strong>Declare subclasses</strong> with <code>extends</code>.</li>
+<li><strong>Map weak entities</strong> as ordinary classes, or as a
+collection of structs inside the owner.</li>
+<li><strong>Map union types and n-ary relationships</strong> separately;
+an n-ary relationship becomes a class with a reference to each
+participant.</li>
+</ol>
+</div>
 </section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The pairs in this unit that are easiest to swap by mistake. Cover the
@@ -2240,6 +3154,16 @@ result</mark>: scan, parse, validate, translate, optimize, generate
 code, execute.</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>You type SQL, but the disk understands only "read block 57".
+Something must translate between them. Think of asking a taxi driver to
+take you to the airport: the driver first understands your words, checks
+that the place exists, thinks of possible routes, chooses the quickest
+and then drives. A DBMS does the same with a query, and <strong>choosing
+the route</strong> is query optimization.</p>
+</div>
+
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  A["SQL query"] --&gt; B["1. Scanner, parser, validator"]&#10;  B --&gt; C["2. Relational algebra: query tree"]&#10;  C --&gt; D["3. Query optimizer"]&#10;  S[("Catalog statistics")] -.-&gt; D&#10;  D --&gt; E["Execution plan"]&#10;  E --&gt; F["4. Code generator"]&#10;  F --&gt; G["5. Runtime database processor"]&#10;  G --&gt; H["Result"]</pre></figure>
 
 <div class="tw"><table>
@@ -2311,6 +3235,32 @@ code, execute.</p>
 <p><strong>S-P-V-T-O-C-R</strong>: Scan, Parse, Validate, Translate,
 Optimize, Code, Run.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Scanning:</strong> the query text is divided into
+<em>tokens</em>: keywords, names, operators and constants.</li>
+<li><strong>Parsing:</strong> the tokens are checked against SQL
+grammar. Writing <code>SELEC</code> fails here.</li>
+<li><strong>Validation:</strong> the catalog is checked to see that the
+tables and columns exist and types fit. A wrong column name fails
+here.</li>
+<li><strong>Translation:</strong> the correct query is changed into an
+internal form, a <em>query tree</em> of relational algebra.</li>
+<li><strong>Optimization:</strong> different ways of running the tree
+are compared, and a cheap one is chosen.</li>
+<li><strong>Execution plan:</strong> the chosen tree with an exact
+method for each operation, such as "use the index on Dno".</li>
+<li><strong>Code generation:</strong> the plan is changed into code that
+can run, either at once (<em>interpreted</em>) or stored for later
+(<em>compiled</em>).</li>
+<li><strong>Execution:</strong> the runtime processor runs the code and
+returns the rows, or reports an error.</li>
+<li><strong>Catalog:</strong> the DBMS's own tables, which describe all
+tables, columns, indexes and their statistics.</li>
+</ul>
+</div>
 </section><section class="topic must" id="sql-to-relational-algebra" data-sec="sql-to-relational-algebra"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082</span></div><h2>SQL to relational algebra</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Turn the wish (SQL) into a list of steps the computer can rearrange
@@ -2321,6 +3271,15 @@ and run.</p>
 
 <p>SQL says <strong>what</strong> you want; algebra says <mark>how, step
 by step</mark>, and can be rewritten using equivalence rules.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>"Bring me tea" says what you want, not how to make it. SQL is like
+this. The computer needs steps: boil the water, add the leaves, pour.
+Relational algebra supplies these steps, and because it follows
+mathematical rules, the DBMS can rearrange them safely to reach the same
+result with less work.</p>
 </div>
 
 <div class="tw"><table>
@@ -2392,6 +3351,28 @@ constant <strong>c</strong></li>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Declarative language:</strong> states the wanted result and
+leaves the method to the system (SQL).</li>
+<li><strong>Procedural expression:</strong> gives operations in an order
+(relational algebra).</li>
+<li><strong>Query block:</strong> the basic unit of translation: one
+SELECT-FROM-WHERE, with GROUP BY and HAVING if present. A nested query
+makes a separate block.</li>
+<li><strong>Uncorrelated nested query:</strong> the inner query does not
+use the outer row, so it is run once and its result is used as a
+constant, as in the example.</li>
+<li><strong>Correlated nested query:</strong> the inner query uses a
+value of the outer row, so in principle it is repeated for each row. The
+optimizer tries to turn it into a join.</li>
+<li><strong>Extended operators:</strong> ordinary algebra has no
+aggregates, so ℱ was added for SUM, COUNT, MAX and grouping.</li>
+<li><strong>Equivalence:</strong> two expressions are equivalent if they
+always give the same result. This is what permits optimization.</li>
+</ul>
+</div>
 </section><section class="topic must" id="why-optimize-a-query" data-sec="why-optimize-a-query"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080, 2079</span></div><h2>Why optimize a query</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Two routes give the same answer, but one can be a thousand times
@@ -2403,6 +3384,15 @@ slower.</p>
 <p>Many plans give the <strong>same answer</strong> with <mark>very
 different cost</mark>; the DBMS, not the user, should pick the cheap
 one.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>You can go from Kathmandu to Pokhara directly, or by way of
+Biratnagar. Both arrive, but one wastes a day. A query also has many
+correct routes, and the slow one may take hours where the good one takes
+a second. SQL users only state what they want and should not need to
+know about indexes and disk blocks, so the DBMS must choose.</p>
 </div>
 
 <ul>
@@ -2438,6 +3428,28 @@ one.</p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Query optimization, definition:</strong> the process of
+choosing the most efficient execution plan among many equivalent ones.
+In practice the aim is a <em>reasonably good</em> plan, since checking
+all of them would take too long.</li>
+<li><strong>Less disk I/O:</strong> reading blocks from disk is the
+slowest part, so reducing it gives the largest gain.</li>
+<li><strong>Smaller intermediate results:</strong> filtering early means
+that later operations handle fewer rows.</li>
+<li><strong>Shorter response time:</strong> the user receives the answer
+sooner.</li>
+<li><strong>Higher throughput:</strong> each query uses fewer resources,
+so the system serves more users.</li>
+<li><strong>Proper use of indexes and join methods:</strong> the
+optimizer knows which exist and when they help.</li>
+<li><strong>Independence for the user:</strong> a query need not be
+written in a clever way, and it can improve by itself when an index is
+added.</li>
+</ul>
+</div>
 </section><section class="topic must" id="query-trees-and-query-graphs" data-sec="query-trees-and-query-graphs"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081</span></div><h2>Query trees and query graphs</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>A drawing of the steps: tables at the bottom, the answer at the
@@ -2449,6 +3461,16 @@ top.</p>
 <p>A query tree shows an algebra expression: <mark>leaves are tables,
 inner nodes are operations, the root is the result</mark>. It runs
 <strong>bottom-up</strong>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>To calculate (3 + 4) × 5 you do the addition first. A tree makes this
+order visible: the inner calculation is lower down. A <strong>query
+tree</strong> does the same with tables: raw tables at the bottom,
+operations above, and the answer at the top. A <strong>query
+graph</strong> shows only which tables are connected and by which
+condition, with no order at all, like a map without a route.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart BT&#10;  E[("EMPLOYEE")] --&gt; J["⋈ Dno = Dnumber"]&#10;  D[("DEPARTMENT")] --&gt; S["σ Dname = 'Research'"] --&gt; J&#10;  J --&gt; P["π Name"]</pre></figure>
@@ -2503,6 +3525,26 @@ inner nodes are operations, the root is the result</mark>. It runs
 </tbody>
 </table></div>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  E(("E")) ---|"E.Dno = D.Dnumber"| D(("D"))&#10;  D ---|"Dname ="| C(("Research"))</pre></figure>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Query tree, definition:</strong> a tree structure that
+represents a relational algebra expression, with relations as leaf nodes
+and operations as internal nodes.</li>
+<li><strong>Execution order:</strong> a node runs once its inputs are
+ready, and is then replaced by its result. This continues up to the
+root.</li>
+<li><strong>Canonical (initial) tree:</strong> the first, unoptimized
+tree made straight from SQL: Cartesian products, then all selections,
+then the projection. It is correct but very slow, and it is where
+optimization starts.</li>
+<li><strong>Query graph, definition:</strong> a graph with relations and
+constants as nodes, and selection and join conditions as edges.</li>
+<li><strong>Why the tree is preferred:</strong> an optimizer must decide
+the order of operations, and a graph cannot show it.</li>
+</ul>
+</div>
 </section><section class="topic must" id="heuristic-optimization" data-sec="heuristic-optimization"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081, 2080</span></div><h2>Heuristic optimization</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Rules of thumb: throw away unneeded rows and columns first, combine
@@ -2513,6 +3555,16 @@ tables last.</p>
 
 <p>Transform the query tree with general rules, without computing costs:
 <mark>do SELECT and PROJECT early, JOIN late</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Suppose you must find the phone numbers of the ten students from
+Pokhara in a college of 5,000. You would first pick out those ten and
+then look up their numbers. You would not copy all 5,000 numbers and
+throw most away. That common sense is the main heuristic: <strong>reduce
+first, combine later</strong>. A <em>heuristic</em> is a rule of thumb
+that usually works well, though it is not guaranteed to be the best.</p>
 </div>
 
 <h3 id="the-six-steps-in-order">The six steps, in order</h3>
@@ -2590,6 +3642,35 @@ tree is cheaper.</p>
 <p>Saying heuristic optimization uses cost estimates. It uses
 <strong>rules only</strong>.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Heuristic optimization, definition:</strong> improving a
+query tree by applying general rules that usually reduce the size of
+intermediate results.</li>
+<li><strong>Break up selections:</strong> <code>σ a AND b</code> becomes
+two selections, so each can move to the table it concerns.</li>
+<li><strong>Push SELECT down:</strong> filter rows as soon as the table
+is read, so that later joins receive fewer rows.</li>
+<li><strong>Most restrictive first:</strong> begin with the condition
+that leaves the fewest rows. In the example only one project is called
+Aquarius.</li>
+<li><strong>Avoid Cartesian products when reordering:</strong>
+neighbouring tables should have a join condition between them.</li>
+<li><strong>Combine product and selection into a join:</strong> a
+product makes every possible pair, while a join makes only the matching
+ones.</li>
+<li><strong>Push PROJECT down:</strong> drop unneeded columns early, but
+keep those required for later joins and the final result.</li>
+<li><strong>Identify subtrees for one algorithm:</strong> a group of
+operations that can be done in a single pass needs no temporary
+files.</li>
+<li><strong>Advantage:</strong> quick and simple.
+<strong>Disadvantage:</strong> it ignores actual table sizes, so
+sometimes the result is not the best.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="transformation-rules" data-sec="transformation-rules"><div class="tags"><span class="pri p2">Important</span></div><h2>Transformation rules</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The moves you are allowed to make on the tree without changing the
@@ -2599,6 +3680,15 @@ answer.</p>
 <div class="callout key"><span class="cl">Exam definition</span>
 
 <p>These are the legal rewrites; each keeps the result the same.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>In arithmetic, 2 × (3 + 4) equals 2×3 + 2×4, so you may use whichever
+is easier. Relational algebra has similar rules. They are the
+optimizer's <strong>permission</strong> to change a tree: each
+guarantees that the result stays the same. Heuristics say which change
+is <em>useful</em>; these rules say which is <em>legal</em>.</p>
 </div>
 
 <div class="tw"><table>
@@ -2652,6 +3742,31 @@ answer.</p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Cascade of selections:</strong> one selection with several
+AND conditions equals several selections in sequence. <em>Use:</em>
+splits a condition so that its parts can be pushed down.</li>
+<li><strong>Commuting selections:</strong> the order of two filters does
+not matter, so the stronger can go first.</li>
+<li><strong>Cascade of projections:</strong> only the last projection
+counts, so earlier unnecessary ones can be dropped.</li>
+<li><strong>Selection with projection:</strong> they may be exchanged if
+the condition uses only the kept columns.</li>
+<li><strong>Selection through join:</strong> if the condition concerns
+one table only, filter it before the join. This is the most useful
+rule.</li>
+<li><strong>Commutative join:</strong> R ⋈ S equals S ⋈ R apart from
+column order, so either may be the outer table.</li>
+<li><strong>Associative join:</strong> three tables can be joined in any
+grouping, so the smallest result can be made first.</li>
+<li><strong>Product to join:</strong> a product followed by a matching
+condition is a join.</li>
+<li><strong>Set difference:</strong> R − S is not the same as S − R, so
+it cannot be exchanged.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="choice-of-query-execution-plans" data-sec="choice-of-query-execution-plans"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2079</span></div><h2>Choice of query execution plans</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Picking the actual method: use an index or not, which join, in what
@@ -2662,6 +3777,15 @@ order.</p>
 
 <p>An execution plan is the tree <strong>plus</strong> <mark>an
 algorithm and access path for every operation</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>A query tree says "join these two tables", but not
+<strong>how</strong>. There may be four ways to do it and two ways to
+read each table. An execution plan fills in all of these choices. It is
+the difference between "travel to Pokhara" and "take the 7 a.m. bus from
+Kalanki".</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  P["Plan choices"] --&gt; O["Join order"]&#10;  P --&gt; A["Access path: scan or index"]&#10;  P --&gt; J["Join algorithm"]&#10;  P --&gt; S["Tree shape: left-deep or bushy"]&#10;  P --&gt; E["Materialized or pipelined"]</pre></figure>
@@ -2733,6 +3857,36 @@ algorithm and access path for every operation</mark>.</p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Execution plan, definition:</strong> a query tree together
+with the access path for each table and the algorithm for each
+operation.</li>
+<li><strong>Access path:</strong> how a table's rows are reached: by
+<em>full scan</em> (read everything) or by an <em>index</em>. An index
+is good for few rows; for most of the table a scan is quicker.</li>
+<li><strong>Nested-loop join:</strong> for each row (or block) of the
+outer table, look through the inner table. Works for any condition, but
+slow for two big tables.</li>
+<li><strong>Index nested-loop join:</strong> the inner table is searched
+by its index and not scanned.</li>
+<li><strong>Sort-merge join:</strong> both tables are sorted on the join
+column and then read together once, like merging two sorted piles.</li>
+<li><strong>Hash join:</strong> both tables are divided by a hash of the
+join column, so only matching parts are compared. Works for equality
+only.</li>
+<li><strong>Materialization:</strong> each intermediate result is
+written to disk before the next step uses it.</li>
+<li><strong>Pipelining:</strong> each row passes to the next operation
+as soon as it is produced, which saves disk writing.</li>
+<li><strong>Left-deep tree:</strong> the right input of each join is
+always a stored table, so its index can be used and results can be
+pipelined.</li>
+<li><strong>Bushy tree:</strong> both inputs may be results of joins.
+There are more possible plans, so it costs more to search them.</li>
+</ul>
+</div>
 </section><section class="topic must" id="cost-based-optimization" data-sec="cost-based-optimization"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082</span></div><h2>Cost-based optimization</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Estimate the price of each plan from statistics, then take the
@@ -2743,6 +3897,19 @@ cheapest.</p>
 
 <p>Estimate the cost of several plans from <mark>catalog
 statistics</mark> and choose the <strong>cheapest</strong>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Heuristics say "filter early" without looking at the data. Cost-based
+optimization <strong>uses numbers</strong>. The DBMS keeps statistics,
+such as "EMPLOYEE has 10,000 rows in 2,000 blocks and 125 different
+departments". From these it estimates how many blocks each plan would
+read, and chooses the lowest. A shopkeeper comparing the total price of
+three suppliers does the same.</p>
+<p>The figures are estimates. If statistics are old, the choice may be
+wrong, which is why databases have commands such as ANALYZE to refresh
+them.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  Q["Query"] --&gt; G["Generate plans"] --&gt; C["Estimate each cost"] --&gt; M["Pick minimum"]&#10;  S[("Statistics")] -.-&gt; C</pre></figure>
@@ -2913,6 +4080,37 @@ outer loop.</p>
 "check the traffic numbers before choosing a road". Real DBMSs use
 <strong>both</strong>.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Cost-based optimization, definition:</strong> estimating the
+cost of different execution strategies with cost functions and choosing
+the one with the lowest estimate.</li>
+<li><strong>Disk access cost:</strong> reading and writing blocks. In
+large databases it is the main part.</li>
+<li><strong>Storage cost:</strong> space for temporary files made during
+the query.</li>
+<li><strong>Computation cost:</strong> CPU work in memory. Important for
+small databases that fit in memory.</li>
+<li><strong>Memory cost:</strong> the number of buffers used.</li>
+<li><strong>Communication cost:</strong> sending data between sites.
+Important in distributed databases.</li>
+<li><strong>Catalog statistics:</strong> stored facts about the data,
+such as number of rows, blocks and distinct values.</li>
+<li><strong>Selectivity:</strong> the fraction of rows that satisfy a
+condition, from 0 to 1. <em>Example:</em> for equality on a column with
+d distinct, evenly spread values it is about 1/d.</li>
+<li><strong>Selection cardinality:</strong> the expected number of rows,
+selectivity × r. <em>Example:</em> 10,000 rows and 125 departments give
+about 80 rows per department.</li>
+<li><strong>Histogram:</strong> a table of how values are distributed,
+which improves the estimate when they are uneven.</li>
+<li><strong>Limit the search:</strong> the number of join orders grows
+very quickly with the number of tables, so only some plans are
+examined.</li>
+</ul>
+</div>
 </section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The pairs in this unit that are easiest to swap by mistake. Cover the
@@ -2989,6 +4187,17 @@ databases spread over a computer network</mark>. A
 <strong>transparent</strong>.</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>A bank with branches in Kathmandu, Pokhara and Biratnagar could keep
+all its data in Kathmandu. Then every withdrawal in Biratnagar must
+cross the network, and if Kathmandu fails, all branches stop. If instead
+each branch keeps its own customers' data, and the three computers
+cooperate, local work is quick and one failure does not stop everybody.
+Yet a manager can still ask one question about all branches as if it
+were one database.</p>
+</div>
+
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  U1["User"] --&gt; S1["Site 1 Kathmandu"]&#10;  U2["User"] --&gt; S3["Site 3 Biratnagar"]&#10;  S1 &lt;--&gt; N(("Network"))&#10;  S2["Site 2 Pokhara"] &lt;--&gt; N&#10;  S3 &lt;--&gt; N</pre></figure>
 
 <div class="tw"><table>
@@ -3062,6 +4271,45 @@ security risk, harder concurrency control, recovery and commit
 <p>Benefits = <strong>"RAPS-L"</strong>: Reliability, Availability,
 Performance, Scalability, Local autonomy.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Distributed database (DDB):</strong> several logically
+related databases placed at different sites of a network. "Logically
+related" matters: unconnected files on many computers are not a
+DDB.</li>
+<li><strong>Distributed DBMS:</strong> the software that manages them
+and makes them appear as one database.</li>
+</ul>
+<p><strong>Advantages:</strong></p>
+<ul>
+<li><strong>Reliability and availability:</strong> if one site fails,
+others continue, and copies of its data may be elsewhere.</li>
+<li><strong>Better performance:</strong> data is near its users
+(<em>data localization</em>), and parts of a query can run on several
+sites together.</li>
+<li><strong>Easier expansion:</strong> a new branch is added as a new
+site.</li>
+<li><strong>Local autonomy:</strong> each site can control its own data
+and rules.</li>
+<li><strong>Flexible development:</strong> applications can be built and
+used at any location.</li>
+</ul>
+<p><strong>Disadvantages:</strong></p>
+<ul>
+<li><strong>Complexity:</strong> the system must track where data is and
+keep copies equal.</li>
+<li><strong>Two-phase commit:</strong> a transaction over several sites
+must commit everywhere or nowhere. First all sites are asked whether
+they are ready (<em>prepare</em>), then all are told to commit or
+abort.</li>
+<li><strong>Security:</strong> more sites and network links must be
+protected.</li>
+<li><strong>Cost:</strong> more equipment, software and skilled
+staff.</li>
+</ul>
+</div>
 </section><section class="topic basic" id="types-of-distributed-database-systems" data-sec="types-of-distributed-database-systems"><div class="tags"><span class="pri p1">Basics</span></div><h2>Types of distributed database systems</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Are all the sites the same software, and how independent is each
@@ -3072,6 +4320,15 @@ one?</p>
 
 <p>Classified by <mark>homogeneity, autonomy and
 distribution</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Some distributed systems are planned from the beginning, with the
+same software everywhere. Others appear by accident: two companies
+merge, one with Oracle and one with MySQL, and now both must be queried
+together. The types describe this range, from "all the same and
+centrally controlled" to "all different and independent".</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  D["Distributed DB systems"] --&gt; Ho["Homogeneous: same DBMS everywhere"]&#10;  D --&gt; He["Heterogeneous: different DBMSs"]&#10;  He --&gt; F["Federated: has a global or shared schema"]&#10;  He --&gt; M["Multidatabase: no global schema"]</pre></figure>
@@ -3112,6 +4369,29 @@ distribution</mark>.</p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Homogeneous system:</strong> all sites use the same DBMS
+software. Easy to manage, and it looks like one system.</li>
+<li><strong>Heterogeneous system:</strong> sites use different DBMSs, or
+even different data models. Queries and data must be translated between
+them.</li>
+<li><strong>Autonomy:</strong> how independently a site can work.
+<em>Design autonomy</em> is choosing its own data model;
+<em>communication autonomy</em> is deciding what to share; <em>execution
+autonomy</em> is running local operations without interference.</li>
+<li><strong>Federated database:</strong> independent databases that
+agree on a global view of the part they share. Local users continue as
+before.</li>
+<li><strong>Multidatabase system:</strong> has no permanent global
+schema; the application builds a combined view when needed.</li>
+<li><strong>Why heterogeneity is difficult:</strong> systems differ in
+data model, query language, constraints and <strong>semantics</strong>.
+<em>Example:</em> "salary" may be monthly in one and yearly in
+another.</li>
+</ul>
+</div>
 </section><section class="topic must" id="transparency" data-sec="transparency"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2080</span></div><h2>Transparency</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The user should not notice that the data is spread around.</p>
@@ -3121,6 +4401,16 @@ distribution</mark>.</p>
 
 <p>Transparency means <mark>hiding how data is distributed</mark>, so
 users see one ordinary database.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>When you send money from an app, you do not know which server holds
+your account, how many copies exist or whether one of them is down. You
+simply press Send. That is transparency: the distribution is there, but
+you "see through" it. Without it, each user would need to write site
+names and combine pieces by hand, and every program would break when
+data moved.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  U["User: SELECT * FROM EMP"] --&gt; D["DDBMS hides location, copies, fragments"]&#10;  D --&gt; A[("EMP fragment 1, Site A")]&#10;  D --&gt; B[("EMP fragment 2, Site B")]&#10;  D --&gt; C[("Replica, Site C")]</pre></figure>
@@ -3183,6 +4473,33 @@ transparency.</p>
 <p><strong>"L-N-R-F"</strong> first (Location, Naming, Replication,
 Fragmentation), then Design, Execution, and the system-level ones.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Location transparency:</strong> a query is the same wherever
+the data is, and wherever the user is.</li>
+<li><strong>Naming transparency:</strong> once an object has a name, it
+can be used without adding a site name.</li>
+<li><strong>Replication transparency:</strong> users do not know that
+copies exist. The system updates them all.</li>
+<li><strong>Fragmentation transparency:</strong> users query the whole
+table, and the system finds and joins the pieces.</li>
+<li><strong>Design transparency:</strong> users need not know how the
+distributed database was designed.</li>
+<li><strong>Execution transparency:</strong> users need not know where a
+transaction runs.</li>
+<li><strong>Concurrency transparency:</strong> many users work together
+and each gets correct results.</li>
+<li><strong>Failure transparency:</strong> the system hides and recovers
+from the failure of a site or link.</li>
+<li><strong>Benefit:</strong> simpler programs, and data can be
+reorganised without changing them.</li>
+<li><strong>Cost:</strong> full transparency makes the DBMS more
+complex, and may hide the fact that a query is slow because its data is
+far away.</li>
+</ul>
+</div>
 </section><section class="topic must" id="data-fragmentation" data-sec="data-fragmentation"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080, 2079</span></div><h2>Data fragmentation</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Cut a table into pieces and keep each piece where it is used.</p>
@@ -3193,6 +4510,16 @@ Fragmentation), then Design, Execution, and the system-level ones.</p>
 <p>Fragmentation <mark>splits a relation into pieces stored where they
 are used</mark>: <strong>horizontal</strong> (rows),
 <strong>vertical</strong> (columns), <strong>mixed</strong> (both).</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>If Pokhara branch only uses Pokhara customers, sending it the whole
+customer table is a waste. <strong>Fragmentation</strong> cuts the table
+so that each site keeps the part it uses. You can cut
+<strong>across</strong> (some rows: horizontal) or <strong>down</strong>
+(some columns: vertical). The rule in every case is that you must be
+able to put the pieces together again and get the original table.</p>
 </div>
 
 <p><strong>Why:</strong> locality, smaller scans, less network traffic,
@@ -3332,6 +4659,34 @@ on Ssn.</p>
 <p>Leaving the <strong>primary key</strong> out of a vertical fragment.
 Then the table cannot be rebuilt.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Fragmentation, definition:</strong> dividing a relation into
+smaller logical units, called fragments, which can be stored at
+different sites.</li>
+<li><strong>Horizontal fragmentation:</strong> each fragment is a group
+of rows chosen by a condition. <em>Example:</em> employees of department
+5.</li>
+<li><strong>Derived horizontal fragmentation:</strong> a table is
+divided according to its parent's division, so related rows stay
+together. <em>Example:</em> orders kept at the same site as their
+customer.</li>
+<li><strong>Vertical fragmentation:</strong> each fragment has some
+columns. The primary key is repeated in all, so the rows can be matched
+again.</li>
+<li><strong>Mixed (hybrid) fragmentation:</strong> both together, such
+as only the name column of the Pokhara rows.</li>
+<li><strong>Fragmentation schema:</strong> the definition of all the
+fragments, which must cover the whole database.</li>
+</ul>
+<p><strong>Benefits:</strong> data is near its users, scans are smaller,
+queries run in parallel, and private columns can be kept at one
+site.</p>
+<p><strong>Drawback:</strong> a query that needs many fragments must
+collect them from several sites, which is slow.</p>
+</div>
 </section><section class="topic must" id="replication-and-allocation" data-sec="replication-and-allocation"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082</span></div><h2>Replication and allocation</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Replication: how many copies. Allocation: where each piece or copy
@@ -3343,6 +4698,16 @@ goes.</p>
 <p><strong>Replication</strong> = keeping copies.
 <strong>Allocation</strong> = <mark>deciding which site stores which
 fragment or copy</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>If only one library has a book, everybody must travel there, and if
+it closes nobody can read. Copies in every town solve both problems, but
+when a new edition appears, <strong>every copy must be
+replaced</strong>. Replication is exactly this trade: reading becomes
+easy and safe, updating becomes costly. Allocation is then the decision
+about which library gets which book.</p>
 </div>
 
 <div class="tw"><table>
@@ -3423,6 +4788,32 @@ is.</p>
 <p><strong>Read-heavy → replicate more. Update-heavy → replicate
 less.</strong></p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Replication, definition:</strong> storing copies of the same
+fragment at more than one site.</li>
+<li><strong>Full replication:</strong> the whole database is at every
+site. Reading is fastest and the system survives most failures, but each
+update must reach every site.</li>
+<li><strong>No replication:</strong> each fragment is at exactly one
+site. Updating is simple, but if that site fails its data is
+unavailable.</li>
+<li><strong>Partial replication:</strong> some fragments are copied and
+others not. This is the most common choice.</li>
+<li><strong>Synchronous update:</strong> all copies change before the
+transaction ends. Always equal, but slow.</li>
+<li><strong>Asynchronous update:</strong> one copy changes first and the
+others follow. Fast, but copies may differ for a short time.</li>
+<li><strong>Allocation, definition:</strong> assigning each fragment, or
+each copy, to a site.</li>
+<li><strong>Aim of allocation:</strong> the lowest total cost of access
+and communication, with the needed performance and availability.</li>
+<li><strong>How to decide:</strong> put data where it is used most, copy
+what is mainly read, and keep few copies of what often changes.</li>
+</ul>
+</div>
 </section><section class="topic must" id="distributed-database-architectures" data-sec="distributed-database-architectures"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081</span></div><h2>Distributed database architectures</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The wiring plan: who holds the data, who does the work, who talks to
@@ -3433,6 +4824,18 @@ whom.</p>
 
 <p>Four views to know: <mark>parallel, client-server, peer-to-peer (pure
 distributed) and federated</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>An architecture answers three questions: where is the data, who
+processes the query, and who is in charge? In a
+<strong>parallel</strong> system the machines sit side by side in one
+room and work for speed. In <strong>client-server</strong>, one side
+asks and the other serves. In <strong>peer-to-peer</strong> all sites
+are equal. In a <strong>federated</strong> system independent databases
+cooperate but keep their freedom. Draw the figure first, then explain
+its parts.</p>
 </div>
 
 <h3 id="1-parallel-architectures-one-location-built-for-speed">1.
@@ -3535,6 +4938,36 @@ five-level schema architecture</h3>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Shared memory:</strong> all processors use the same memory
+and disks. Communication is quick, but the shared memory becomes
+crowded, so few processors can be added.</li>
+<li><strong>Shared disk:</strong> each processor has its own memory, but
+all use the same disks. If one processor fails, another can take
+over.</li>
+<li><strong>Shared nothing:</strong> each node has its own processor,
+memory and disk, and uses the network to communicate. It grows the
+furthest, so big-data systems use it.</li>
+<li><strong>Difference between parallel and distributed:</strong>
+parallel nodes are close together, alike and centrally controlled.
+Distributed sites are far apart, and may differ and be independent.</li>
+<li><strong>Client-server (three-tier):</strong> the
+<em>presentation</em> tier shows the interface, the <em>application</em>
+tier holds the business logic, and the <em>database</em> tier stores the
+data.</li>
+<li><strong>Peer-to-peer (pure distributed):</strong> each site stores
+data and also answers requests, under one global conceptual schema.</li>
+<li><strong>Global conceptual schema:</strong> one logical description
+of the whole database, hiding the distribution.</li>
+<li><strong>Local schemas:</strong> describe the data kept at one site
+and how it is stored.</li>
+<li><strong>Federated architecture:</strong> each site keeps its own
+schema and exports only the part it wants to share. The exported parts
+are joined into a federated schema.</li>
+</ul>
+</div>
 </section><section class="topic must" id="nosql-introduction-and-features" data-sec="nosql-introduction-and-features"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2080, 2079</span></div><h2>NoSQL: introduction and features</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Databases built to grow by adding ordinary machines, with looser
@@ -3546,6 +4979,17 @@ rules than SQL tables.</p>
 <p>NoSQL (<strong>Not Only SQL</strong>) systems are
 <mark>non-relational, distributed, horizontally scalable, with flexible
 schemas</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Around the 2000s, sites such as Google and Amazon had more data and
+users than one database server could manage. Relational databases are
+excellent for accounts, but they are hard to spread over thousands of
+machines, because joins and strict transactions need the machines to
+coordinate constantly. NoSQL systems <strong>give up some of these
+guarantees</strong> to gain size, speed and flexibility. If a friend's
+"like" appears two seconds late, nobody is harmed.</p>
 </div>
 
 <p><strong>Why needed:</strong> huge, fast, varied web data; relational
@@ -3666,6 +5110,37 @@ quick change.</p>
 
 <p>"NoSQL means no SQL." It means <strong>Not Only SQL</strong>.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>NoSQL, definition:</strong> a family of non-relational
+databases for large, distributed data with flexible structure.</li>
+<li><strong>Horizontal scalability:</strong> capacity grows by adding
+ordinary machines while the system is running.</li>
+<li><strong>Sharding:</strong> the data is divided among nodes by key,
+so that the load is shared.</li>
+<li><strong>Replication:</strong> copies are kept on several nodes. In
+<em>master-slave</em>, writes go to one master and are copied. In
+<em>master-master</em>, any copy can accept writes, so conflicts must be
+resolved.</li>
+<li><strong>Eventual consistency:</strong> copies may differ for a short
+time, but become equal if no new updates arrive.</li>
+<li><strong>Schema-less:</strong> records in one collection can have
+different fields, so the design can change quickly.</li>
+<li><strong>Simple access:</strong> data is mostly read and written by
+key; joins are done by the application if needed.</li>
+<li><strong>BASE:</strong> <em>Basically Available</em> (always gives
+some answer), <em>Soft state</em> (data may change while copies
+synchronise), <em>Eventually consistent</em>.</li>
+<li><strong>ACID:</strong> <em>atomicity</em> (all or nothing),
+<em>consistency</em> (rules are kept), <em>isolation</em> (transactions
+do not disturb each other), <em>durability</em> (committed data
+survives).</li>
+<li><strong>Drawbacks:</strong> weaker transactions, no common query
+language, and more work for the application programmer.</li>
+</ul>
+</div>
 </section><section class="topic must" id="cap-theorem" data-sec="cap-theorem"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081, 2079</span></div><h2>CAP theorem</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>When the network breaks between two copies, you must choose: answer
@@ -3677,6 +5152,18 @@ with maybe-old data, or do not answer.</p>
 <p>A distributed data system <mark>cannot guarantee Consistency,
 Availability and Partition tolerance all at once</mark>; at most two
 (Eric Brewer).</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Two friends in different cities share one notebook of appointments,
+and phone each other after every change. One day the phone line is cut,
+and somebody asks one of them for an appointment. They can
+<strong>answer</strong> from their own notebook, perhaps with old
+information (available but not consistent), or <strong>refuse</strong>
+until the line is repaired (consistent but not available). Nothing lets
+them do both. That is the CAP theorem, and the cut line is the
+<em>partition</em>.</p>
 </div>
 
 <div class="tw"><table>
@@ -3739,6 +5226,32 @@ split</td>
 real choice is C or A during a partition</mark>. Also note that CAP's
 "consistency" means replica consistency, not ACID's C.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>CAP theorem, definition:</strong> a distributed system with
+replicated data cannot guarantee consistency, availability and partition
+tolerance at the same time. Proposed by Eric Brewer.</li>
+<li><strong>Consistency:</strong> all nodes give the same, most recent
+value.</li>
+<li><strong>Availability:</strong> every request receives a proper reply
+and does not wait for ever.</li>
+<li><strong>Partition tolerance:</strong> the system continues although
+messages between nodes are lost.</li>
+<li><strong>CP system:</strong> during a partition it refuses some
+requests to avoid wrong answers. <em>Example:</em> a bank balance.</li>
+<li><strong>AP system:</strong> during a partition it always answers,
+though the value may be old, and corrects itself later.
+<em>Example:</em> a shopping cart.</li>
+<li><strong>CA system:</strong> possible only if the network never
+breaks, so in practice a single-site database.</li>
+<li><strong>Why P is not optional:</strong> networks do fail, so the
+real question is whether to give up C or A <strong>while</strong> a
+partition lasts. When the network is healthy, a system can offer
+both.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="four-categories-of-nosql-systems" data-sec="four-categories-of-nosql-systems"><div class="tags"><span class="pri p2">Important</span></div><h2>Four categories of NoSQL systems</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Four shapes of storage: documents, a big dictionary, column groups,
@@ -3749,6 +5262,16 @@ and a network of dots and lines.</p>
 
 <p><mark>Document, key-value, column-based, graph</mark>. All four are
 named in the syllabus.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>NoSQL is not one product. Each category began with a different need:
+storing web objects that vary in shape (document), finding one item
+extremely quickly (key-value), handling enormous tables with many
+columns (column-based), and following connections (graph). In an exam,
+give for each its data model, how it is accessed, one use and one
+example.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  N["NoSQL"] --&gt; D["Document: MongoDB, CouchDB"]&#10;  N --&gt; K["Key-value: DynamoDB, Redis"]&#10;  N --&gt; C["Column: Bigtable, HBase, Cassandra"]&#10;  N --&gt; G["Graph: Neo4j"]</pre></figure>
@@ -3814,6 +5337,30 @@ named in the syllabus.</p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Document store:</strong> each item is a self-describing
+document, usually JSON, that may contain nested lists and objects.
+Documents in a <em>collection</em> may differ. You can search by any
+field. <em>Example:</em> MongoDB, for product catalogues.</li>
+<li><strong>Key-value store:</strong> each value is found by its unique
+key, like a locker number. The system usually does not look inside the
+value. It is the simplest and fastest. <em>Examples:</em> Redis and
+DynamoDB, for sessions and carts.</li>
+<li><strong>Column-based store:</strong> columns are grouped into
+<em>column families</em>, which are stored separately. Each row may have
+different columns, and a cell can keep several versions with timestamps.
+<em>Examples:</em> HBase and Cassandra, for logs and time series.</li>
+<li><strong>Graph store:</strong> data is <em>nodes</em> (things),
+<em>edges</em> (relationships) and <em>properties</em>. Following
+connections is fast, because the links are stored directly and need no
+joins. <em>Example:</em> Neo4j, for friend suggestions.</li>
+<li><strong>How to choose:</strong> varied documents → document; look-up
+by key only → key-value; huge write-heavy data → column; relationships
+matter most → graph.</li>
+</ul>
+</div>
 </section><section class="topic must" id="big-data" data-sec="big-data"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080</span></div><h2>Big Data</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Data so large, fast or mixed that ordinary tools cannot cope.</p>
@@ -3824,6 +5371,16 @@ named in the syllabus.</p>
 <p>Data <mark>too large, fast or varied for traditional tools</mark> to
 capture, store and analyze. The <strong>3 V's</strong> are Volume,
 Velocity, Variety.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>A shop's yearly sales fit into a spreadsheet. The clicks, videos,
+messages and sensor readings of millions of people do not. They are too
+<strong>much</strong>, arrive too <strong>fast</strong> and are too
+<strong>mixed</strong> for one ordinary database server. "Big" is
+therefore not a fixed number of gigabytes. It means that ordinary tools
+can no longer do the job in reasonable time.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  B["Big Data"] --&gt; V1["Volume: how much"]&#10;  B --&gt; V2["Velocity: how fast"]&#10;  B --&gt; V3["Variety: how different"]&#10;  B --&gt; X["Also: Veracity, Value"]</pre></figure>
@@ -3868,6 +5425,31 @@ Velocity, Variety.</p>
 science. <strong>Challenges:</strong> storage, processing time, quality,
 privacy. <strong>Tools:</strong> Hadoop, MapReduce, Spark, NoSQL,
 Hive.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Big data, definition:</strong> data whose size, speed or
+variety is beyond the ability of ordinary database tools to capture,
+store, manage and analyse.</li>
+<li><strong>Volume:</strong> the amount. It requires storage spread over
+many machines.</li>
+<li><strong>Velocity:</strong> the speed at which data arrives and must
+be used. <em>Example:</em> card payments checked for fraud within
+seconds.</li>
+<li><strong>Variety:</strong> the different forms. <em>Structured</em>
+data fits in tables; <em>semi-structured</em> data has tags, like JSON
+and XML; <em>unstructured</em> data has no fixed form, like video and
+free text.</li>
+<li><strong>Veracity:</strong> how far the data can be trusted. Wrong or
+incomplete data gives wrong conclusions.</li>
+<li><strong>Value:</strong> the useful result. Without it, storing the
+data is only a cost.</li>
+<li><strong>Applications:</strong> recommendations, fraud detection,
+health research, traffic control and marketing.</li>
+<li><strong>Challenges:</strong> storage, processing time, cleaning,
+privacy and a shortage of skilled people.</li>
+</ul>
+</div>
 </section><section class="topic must" id="mapreduce" data-sec="mapreduce"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081</span></div><h2>MapReduce</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Many workers each count their own part, then the results are added up
@@ -3879,6 +5461,17 @@ by group.</p>
 <p>A programming model for parallel processing on a cluster: <mark>map
 emits key-value pairs, the framework groups them by key, reduce combines
 each group</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>To count the votes of a whole country, no one person reads every
+ballot. Each polling centre counts its own (<strong>map</strong>), the
+counts are sorted by candidate (<strong>shuffle</strong>), and one total
+is made for each candidate (<strong>reduce</strong>). MapReduce does
+this with data. You write only the two small functions, and the
+framework divides the data, starts the tasks, moves the results and
+repeats whatever fails.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  I["Input splits"] --&gt; M1["Map"]&#10;  I --&gt; M2["Map"]&#10;  M1 --&gt; S["Shuffle and sort by key"]&#10;  M2 --&gt; S&#10;  S --&gt; R1["Reduce"]&#10;  S --&gt; R2["Reduce"]&#10;  R1 --&gt; O["Output"]&#10;  R2 --&gt; O</pre></figure>
@@ -3965,6 +5558,32 @@ reduce(word, counts):
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>MapReduce, definition:</strong> a programming model and its
+implementation for processing large data sets in parallel on a cluster,
+published by Google in 2004.</li>
+<li><strong>Input split:</strong> the piece of input given to one map
+task.</li>
+<li><strong>Map:</strong> reads its split and gives out intermediate
+key-value pairs.</li>
+<li><strong>Combiner (optional):</strong> adds up pairs on the map
+machine first, to reduce network traffic.</li>
+<li><strong>Partitioner:</strong> decides which reducer receives each
+key.</li>
+<li><strong>Shuffle and sort:</strong> moves pairs to the reducers and
+groups them by key.</li>
+<li><strong>Reduce:</strong> receives one key with the list of its
+values and produces the result.</li>
+<li><strong>Fault tolerance:</strong> a failed task is started again on
+another node, since the input is still stored there in copies.</li>
+<li><strong>Data locality:</strong> the task runs where its data is,
+because moving code is cheaper than moving data.</li>
+<li><strong>Limitation:</strong> intermediate results go to disk, so
+repeated or interactive work is slow.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="hadoop" data-sec="hadoop"><div class="tags"><span class="pri p2">Important</span></div><h2>Hadoop</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The free software that stores huge files across many machines and
@@ -3976,6 +5595,17 @@ runs MapReduce on them.</p>
 <p>Apache Hadoop is an open-source framework for <mark>distributed
 storage (HDFS) and processing (MapReduce)</mark> on commodity machines,
 with <strong>YARN</strong> managing resources.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Hadoop is a free implementation of two ideas from Google: a file
+system that spreads huge files over many cheap machines, and MapReduce
+to process them there. Cheap machines fail often, so Hadoop
+<strong>expects</strong> failure: each block has copies, and lost work
+is repeated. In HDFS the NameNode is like a library catalogue, which
+knows where each book is; the DataNodes are the shelves that hold the
+books.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  C["Client"] --&gt;|"where are the blocks?"| NN["NameNode: metadata"]&#10;  C --&gt;|"read and write data"| D1["DataNode 1: B1 B3"]&#10;  C --&gt; D2["DataNode 2: B1 B2"]&#10;  C --&gt; D3["DataNode 3: B2 B3"]&#10;  D1 -.heartbeat.-&gt; NN&#10;  D2 -.heartbeat.-&gt; NN&#10;  D3 -.heartbeat.-&gt; NN</pre></figure>
@@ -4057,6 +5687,36 @@ copies by default)</td>
 
 <p><strong>Store = HDFS, Manage = YARN, Compute =
 MapReduce.</strong></p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Hadoop, definition:</strong> an open-source framework for
+storing and processing very large data on clusters of ordinary
+computers.</li>
+<li><strong>HDFS:</strong> the distributed file system. It divides a
+file into large blocks and stores copies on different nodes. It suits
+large files that are written once and read many times.</li>
+<li><strong>NameNode (master):</strong> keeps the <em>metadata</em>:
+file names, and which blocks are on which nodes. It does not hold the
+data itself.</li>
+<li><strong>DataNode (worker):</strong> stores the actual blocks and
+sends a regular <em>heartbeat</em> to show that it is alive. If it
+stops, its blocks are copied elsewhere.</li>
+<li><strong>Secondary NameNode:</strong> regularly merges the NameNode's
+log into its saved state. Despite the name, it does not take over on
+failure.</li>
+<li><strong>YARN:</strong> manages the cluster's resources. The
+<strong>ResourceManager</strong> shares them among applications, and a
+<strong>NodeManager</strong> controls each machine.</li>
+<li><strong>MapReduce:</strong> the processing layer, which runs jobs
+through YARN.</li>
+<li><strong>Advantages:</strong> low cost, easy to extend, fault
+tolerant, and accepts any kind of data.</li>
+<li><strong>Limitations:</strong> poor for many small files, for quick
+answers and for frequent updates.</li>
+</ul>
 </div>
 </section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
 
@@ -4188,6 +5848,18 @@ happen</mark>. A rule follows <strong>Event → Condition → Action
 (ECA)</strong>.</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>An ordinary (passive) database does only what it is told. If stock
+falls below ten, it says nothing until somebody asks. An
+<strong>active</strong> database watches for itself, like a fire alarm:
+smoke appears (<strong>event</strong>), is it above the limit?
+(<strong>condition</strong>), then ring the bell
+(<strong>action</strong>). The rule is written once in the database, so
+it works whichever program changed the data, and nobody can forget
+it.</p>
+</div>
+
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  E["Event: insert, update, delete"] --&gt; C{"Condition true?"}&#10;  C --&gt;|yes| A["Action"]&#10;  C --&gt;|no| N["Nothing"]</pre></figure>
 
 <pre class="sql"><code>CREATE TRIGGER name
@@ -4315,6 +5987,39 @@ transaction)</td>
 <p>Forgetting <code>NEW</code> and <code>OLD</code>, or using
 <code>OLD</code> in an INSERT trigger.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Active database, definition:</strong> a database that
+contains rules which run automatically when certain events occur.</li>
+<li><strong>Trigger:</strong> the usual SQL form of an active rule.</li>
+<li><strong>Event:</strong> what starts the rule: usually INSERT, UPDATE
+or DELETE, and sometimes a time.</li>
+<li><strong>Condition:</strong> a test made after the event. The action
+runs only if it is true; if no condition is written, it always
+runs.</li>
+<li><strong>Action:</strong> the SQL statements or procedure to be
+carried out.</li>
+<li><strong>BEFORE trigger:</strong> runs before the change, so it can
+check or correct the new values.</li>
+<li><strong>AFTER trigger:</strong> runs after the change, so it suits
+logs and totals.</li>
+<li><strong>INSTEAD OF trigger:</strong> replaces the original
+operation, mainly on views that cannot be updated directly.</li>
+<li><strong>Row-level and statement-level:</strong> if one UPDATE
+changes 50 rows, a row-level trigger runs 50 times and a statement-level
+trigger once.</li>
+<li><strong>OLD and NEW:</strong> the row's values before and after the
+change.</li>
+<li><strong>Immediate, deferred and detached:</strong> the condition is
+checked at once, at the end of the transaction, or in a separate
+transaction.</li>
+<li><strong>Termination problem:</strong> triggers may activate each
+other for ever. <em>Example:</em> A updates table B, whose trigger
+updates A.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="temporal-databases" data-sec="temporal-databases"><div class="tags"><span class="pri p2">Important</span></div><h2>Temporal databases</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Keeps the old values too, with the dates when each was true.</p>
@@ -4324,6 +6029,18 @@ transaction)</td>
 
 <p>A temporal database stores <mark>history: when a fact was true, and
 when the database knew it</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>A normal database is like a whiteboard: when a salary changes, the
+old number is wiped off. Then "What was Ram's salary in 2020?" cannot be
+answered. A temporal database is like a diary: nothing is erased, and
+each fact carries its dates.</p>
+<p>Two kinds of date matter. If Ram's raise began on 1 January but was
+typed in on 10 January, then 1 January is the <strong>valid
+time</strong> and 10 January is the <strong>transaction
+time</strong>.</p>
 </div>
 
 <div class="tw"><table>
@@ -4448,6 +6165,37 @@ added.</p>
 </table></div>
 <p><strong>Uses:</strong> HR, banking, medical and insurance records,
 audit. <strong>Standards:</strong> TSQL2, SQL:2011 temporal tables.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Temporal database, definition:</strong> a database that
+stores time-related information and supports queries about past, present
+and future states.</li>
+<li><strong>Valid time:</strong> the period when a fact is true in the
+real world. A user gives it, and may correct it.</li>
+<li><strong>Transaction time:</strong> the period when the fact is
+recorded as current in the database. The system sets it, and it cannot
+be changed, which makes it good for audits.</li>
+<li><strong>Bitemporal relation:</strong> keeps both, so it can also
+answer "what did we <em>believe</em> on 5 January?"</li>
+<li><strong>Snapshot relation:</strong> an ordinary table that shows
+only the present state.</li>
+<li><strong>Update in a valid-time table:</strong> close the old version
+by setting its end time, then insert a new version.</li>
+<li><strong>Delete in a valid-time table:</strong> only set the end
+time; the history stays.</li>
+<li><strong>Tuple versioning:</strong> a new row for every change.
+Simple, but unchanged values are repeated.</li>
+<li><strong>Attribute versioning:</strong> each attribute keeps its own
+list of values with times inside one object.</li>
+<li><strong>Chronon:</strong> the smallest time unit the system uses,
+such as a day or a second (its <em>granularity</em>).</li>
+<li><strong>Coalescing:</strong> joining neighbouring rows with equal
+values into one longer period.</li>
+<li><strong>Time series:</strong> values recorded at particular regular
+times, such as daily share prices.</li>
+</ul>
+</div>
 </section><section class="topic must" id="spatial-databases" data-sec="spatial-databases"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081, 2079</span></div><h2>Spatial databases</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>A database that understands maps: where things are and how near they
@@ -4458,6 +6206,17 @@ are.</p>
 
 <p>A spatial database <mark>stores and queries objects in space</mark>
 (points, lines, polygons) with spatial operators and indexes.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>You could store a hospital's latitude and longitude as two ordinary
+numbers. But then ask: "Which hospitals are within 5 km of me?" or
+"Which roads cross this river?" An ordinary database does not know what
+distance or crossing means, and a B+ tree sorts in one direction only,
+while a map has two. A spatial database adds <strong>shapes as data
+types</strong>, <strong>questions about space</strong> and
+<strong>indexes for two dimensions</strong>.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  S["Spatial data types"] --&gt; P["Point: hospital, ATM"]&#10;  S --&gt; L["Line: road, river"]&#10;  S --&gt; G["Polygon: district, lake"]</pre></figure>
@@ -4583,6 +6342,40 @@ WHERE d.name = &#39;Kaski&#39; AND ST_Within(h.location, d.boundary);</code></pr
 (MBRs)</strong>, arranged in a tree. A search skips every rectangle that
 does not touch the query area.</p>
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  R["Root"] --&gt; A["MBR A: north"]&#10;  R --&gt; B["MBR B: south"]&#10;  A --&gt; a1["obj 1"]&#10;  A --&gt; a2["obj 2"]&#10;  B --&gt; b1["obj 3"]&#10;  B --&gt; b2["obj 4"]</pre></figure>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Spatial database, definition:</strong> a database optimised
+to store and query data about objects in space.</li>
+<li><strong>Point, line and polygon:</strong> a location with no size, a
+path with length, and an area with a boundary.</li>
+<li><strong>Raster data:</strong> a grid of cells with values, such as a
+satellite image.</li>
+<li><strong>Topological operators:</strong> relations that remain when
+the map is stretched, such as inside, touches and overlaps.</li>
+<li><strong>Directional operators:</strong> compare positions, such as
+north of or above.</li>
+<li><strong>Metric operators:</strong> calculate numbers, such as
+distance and area.</li>
+<li><strong>Range query:</strong> finds objects inside a given
+region.</li>
+<li><strong>Nearest-neighbour query:</strong> finds the object or
+objects closest to a location.</li>
+<li><strong>Spatial join (overlay):</strong> pairs objects of two sets
+by a spatial condition, such as houses inside flood zones.</li>
+<li><strong>R-tree:</strong> a balanced tree like a B-tree, in which
+each node stores a rectangle enclosing its children. Rectangles may
+overlap, so a search may follow several branches.</li>
+<li><strong>Minimum bounding rectangle (MBR):</strong> the smallest
+upright rectangle that contains a shape. It is quick to compare, and the
+exact shape is checked only for those that remain.</li>
+<li><strong>Quadtree:</strong> divides an area into four equal parts,
+again and again where there are many objects.</li>
+<li><strong>Applications:</strong> maps and navigation, city planning,
+disaster management, delivery services.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="multimedia-databases" data-sec="multimedia-databases"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2081</span></div><h2>Multimedia databases</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>A database for pictures, sound and video that can search by what is
@@ -4593,6 +6386,16 @@ inside them.</p>
 
 <p>A multimedia database manages <mark>text, images, audio, video and
 graphics</mark>, and can search them <strong>by content</strong>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>You can store a photo as a file in any database, but can you ask for
+"photos that look like this sunset"? The database sees only millions of
+bytes. A multimedia database describes what is <strong>inside</strong>
+the media (colours, shapes, sounds) as numbers called <em>features</em>,
+and compares those. The answer is not a yes-or-no match but a list of
+the most similar items.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  Q["Query: a sample image"] --&gt; F["Feature extraction"]&#10;  F --&gt; M["Similarity matching"]&#10;  DB[("Objects + metadata + feature index")] --&gt; M&#10;  M --&gt; R["Ranked results"]</pre></figure>
@@ -4653,6 +6456,35 @@ graphics</mark>, and can search them <strong>by content</strong>.</p>
 (tags, date) or by <strong>content</strong> (content-based retrieval).
 <strong>Uses:</strong> medical imaging, digital libraries, video on
 demand, surveillance, e-commerce.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Multimedia database, definition:</strong> a database that
+stores, manages and retrieves different media, such as text, images,
+audio and video.</li>
+<li><strong>Metadata-based retrieval:</strong> searching by descriptions
+added to the media, such as title, date or tags. Simple, but somebody
+must write them, and people describe things differently.</li>
+<li><strong>Content-based retrieval:</strong> searching by features
+found automatically in the media itself. <em>Example:</em> finding a
+song by humming.</li>
+<li><strong>Feature extraction:</strong> changing media into numbers
+that describe it, such as the amount of each colour.</li>
+<li><strong>Similarity search:</strong> ranking items by how near their
+features are to those of the query.</li>
+<li><strong>Segmentation:</strong> dividing a video into <em>shots</em>
+and scenes, or an image into regions, so that each can be searched.</li>
+<li><strong>Compression:</strong> reducing size for storage and
+transfer. <em>Lossy</em> methods, such as JPEG, drop details that people
+hardly notice.</li>
+<li><strong>Synchronization:</strong> keeping sound and picture together
+while playing.</li>
+<li><strong>Quality of service:</strong> delivering data steadily enough
+for smooth playing.</li>
+<li><strong>Applications:</strong> medical images, news archives, video
+on demand, security cameras and online teaching.</li>
+</ul>
+</div>
 </section><section class="topic must" id="deductive-databases" data-sec="deductive-databases"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2079</span></div><h2>Deductive databases</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>You give facts and rules, and it works out answers nobody typed
@@ -4663,6 +6495,16 @@ in.</p>
 
 <p>Facts <strong>+</strong> rules <strong>+</strong> an inference engine
 → <mark>new facts that were never stored</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>You store "Ram is Shyam's parent" and "Shyam is Hari's parent".
+Nobody stores "Ram is Hari's grandparent", yet you know it, because you
+know the <strong>rule</strong>: a parent's parent is a grandparent. A
+deductive database can do the same. It keeps facts and rules, and works
+out the rest when asked. This saves storing endless derived facts, and
+it handles chains of any length, such as ancestors.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  F["Facts (EDB)"] --&gt; E["Inference engine"]&#10;  R["Rules (IDB)"] --&gt; E&#10;  Q["Query (goal)"] --&gt; E&#10;  E --&gt; A["Derived answers"]</pre></figure>
@@ -4745,6 +6587,36 @@ ancestor(X, Y) :- parent(X, Z), ancestor(Z, Y).      % recursive rule
 </table></div>
 <p><strong>Uses:</strong> expert systems, bill of materials, access
 control, family trees.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Deductive database, definition:</strong> a database system
+that can derive new facts from stored facts by means of rules. It joins
+logic programming with databases.</li>
+<li><strong>Fact:</strong> a statement that is directly true, like a row
+in a table.</li>
+<li><strong>Rule:</strong> says that something is true if other things
+are true, similar to a view.</li>
+<li><strong>Extensional database (EDB):</strong> the facts really
+stored.</li>
+<li><strong>Intensional database (IDB):</strong> the facts defined by
+rules and derived when needed.</li>
+<li><strong>Inference engine:</strong> the part that applies the rules
+to the facts to find answers.</li>
+<li><strong>Datalog:</strong> a rule language like Prolog, but designed
+for databases. The order of its rules does not matter.</li>
+<li><strong>Recursive rule:</strong> a rule that uses itself, as
+ancestor does. It needs a base rule so that it can stop.</li>
+<li><strong>Forward chaining (bottom-up):</strong> begins with facts and
+keeps applying rules until nothing new appears. It may derive facts
+nobody asked for.</li>
+<li><strong>Backward chaining (top-down):</strong> begins with the
+question and searches only for what can prove it.</li>
+<li><strong>Safe rule:</strong> a rule that gives a finite number of
+results. Each variable in the head must also occur in a normal,
+non-negated part of the body.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="information-retrieval" data-sec="information-retrieval"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2080</span></div><h2>Information retrieval</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Finding the best documents for some search words.</p>
@@ -4754,6 +6626,18 @@ control, family trees.</p>
 
 <p>IR finds <mark>relevant documents in unstructured text</mark> for a
 keyword query and <strong>ranks</strong> them.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>In a database you ask for the student with roll number 12, and there
+is one exact answer. In a library search you type "climate farming
+Nepal" and expect the <strong>most useful</strong> documents first. No
+document is exactly right or wrong; some are only more relevant.
+Information retrieval deals with this uncertain matching between a short
+query and a lot of free text.</p>
+<p>To be quick, it prepares an <strong>inverted index</strong>
+beforehand: for each word, a list of the documents containing it.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  D["Documents"] --&gt; P["Tokenize, remove stop words, stem"] --&gt; I["Inverted index"]&#10;  Q["Query"] --&gt; M["Match and rank"]&#10;  I --&gt; M --&gt; R["Ranked list"]</pre></figure>
@@ -4860,6 +6744,39 @@ document and rare overall scores high.</p>
 relevant. P = 60/80 = <strong>0.75</strong>, R = 60/100 =
 <strong>0.60</strong>, F = <strong>0.67</strong>.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Information retrieval, definition:</strong> finding
+documents in a large collection of unstructured text that satisfy a
+user's information need.</li>
+<li><strong>Relevance:</strong> how well a document answers what the
+user really wanted.</li>
+<li><strong>Tokenization:</strong> dividing text into separate
+words.</li>
+<li><strong>Stop-word removal:</strong> dropping very common words such
+as "the" and "is", which say little about the topic.</li>
+<li><strong>Stemming:</strong> reducing words to a common root, so that
+"connected" and "connection" both match "connect".</li>
+<li><strong>Inverted index:</strong> a list from each term to the
+documents that contain it. "Inverted" because it goes from word to
+document, not from document to word.</li>
+<li><strong>Boolean model:</strong> a document either satisfies the
+AND/OR/NOT condition or not. Clear, but it gives no order.</li>
+<li><strong>Vector space model:</strong> documents and query become
+lists of weights, and those with the smallest angle between them are
+most similar.</li>
+<li><strong>Probabilistic model:</strong> orders documents by their
+estimated chance of being relevant.</li>
+<li><strong>TF (term frequency):</strong> how often the word occurs in
+the document. <strong>IDF (inverse document frequency):</strong> higher
+for words found in few documents.</li>
+<li><strong>Precision:</strong> the share of the results that are
+relevant. <strong>Recall:</strong> the share of all relevant documents
+that were found. Raising one often lowers the other.</li>
+</ul>
+</div>
 </section><section class="topic basic" id="web-search" data-sec="web-search"><div class="tags"><span class="pri p1">Basics</span></div><h2>Web search</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Collect web pages, list which words are where, then put the best
@@ -4870,6 +6787,16 @@ pages first.</p>
 
 <p>Crawl → index → rank. <mark>Links between pages</mark> are used to
 judge importance.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>A search engine does not search the web when you press Enter; that
+would take days. It has already visited billions of pages and built an
+index, so your query looks only at this index. The harder problem is
+order: a million pages contain your words, so which ten come first? The
+clever idea was to treat a <strong>link as a vote</strong>: a page that
+many important pages link to is probably important.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  W["Web"] --&gt; C["Crawler"] --&gt; I["Indexer"] --&gt; X[("Inverted index")]&#10;  U["Query"] --&gt; P["Query processor"] --&gt; K["Ranking"] --&gt; S["Results page"]&#10;  X --&gt; K</pre></figure>
@@ -4921,6 +6848,36 @@ judge importance.</p>
 </table></div>
 <p><strong>Challenges:</strong> scale, spam, freshness, duplicate
 pages.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Web search, definition:</strong> information retrieval
+applied to the web, where pages are linked, numerous and constantly
+changing.</li>
+<li><strong>Crawler (spider):</strong> a program that visits pages,
+saves them and follows their links to find more.</li>
+<li><strong>Indexer:</strong> reads the saved pages and builds the
+inverted index.</li>
+<li><strong>Query processor:</strong> cleans the user's words and finds
+the matching pages in the index.</li>
+<li><strong>Ranking:</strong> puts results in order using page content,
+links and other signals.</li>
+<li><strong>PageRank:</strong> gives each page a score based on the
+number and the importance of pages linking to it.</li>
+<li><strong>HITS:</strong> gives each page two scores. An
+<em>authority</em> has good information; a <em>hub</em> links to many
+good authorities.</li>
+<li><strong>Web content mining:</strong> finds useful information in the
+text and media of pages.</li>
+<li><strong>Web structure mining:</strong> studies the links to find
+important or related pages.</li>
+<li><strong>Web usage mining:</strong> studies what visitors do, by
+means of server logs.</li>
+<li><strong>Difference from ordinary IR:</strong> the web is far larger,
+has links to use, changes all the time, and includes pages that try to
+cheat the ranking (<em>spam</em>).</li>
+</ul>
+</div>
 </section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The pairs in this unit that are easiest to swap by mistake. Cover the

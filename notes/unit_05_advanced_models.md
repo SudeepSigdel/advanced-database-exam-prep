@@ -16,6 +16,9 @@
 > [!KEY]
 > An active database ==runs rules automatically when events happen==. A rule follows **Event → Condition → Action (ECA)**.
 
+> [!WHY]
+> An ordinary (passive) database does only what it is told. If stock falls below ten, it says nothing until somebody asks. An **active** database watches for itself, like a fire alarm: smoke appears (**event**), is it above the limit? (**condition**), then ring the bell (**action**). The rule is written once in the database, so it works whichever program changed the data, and nobody can forget it.
+
 ```mermaid
 flowchart LR
   E["Event: insert, update, delete"] --> C{"Condition true?"}
@@ -74,12 +77,31 @@ FOR EACH ROW
 > [!TRAP]
 > Forgetting `NEW` and `OLD`, or using `OLD` in an INSERT trigger.
 
+> [!POINTS]
+> - **Active database, definition:** a database that contains rules which run automatically when certain events occur.
+> - **Trigger:** the usual SQL form of an active rule.
+> - **Event:** what starts the rule: usually INSERT, UPDATE or DELETE, and sometimes a time.
+> - **Condition:** a test made after the event. The action runs only if it is true; if no condition is written, it always runs.
+> - **Action:** the SQL statements or procedure to be carried out.
+> - **BEFORE trigger:** runs before the change, so it can check or correct the new values.
+> - **AFTER trigger:** runs after the change, so it suits logs and totals.
+> - **INSTEAD OF trigger:** replaces the original operation, mainly on views that cannot be updated directly.
+> - **Row-level and statement-level:** if one UPDATE changes 50 rows, a row-level trigger runs 50 times and a statement-level trigger once.
+> - **OLD and NEW:** the row's values before and after the change.
+> - **Immediate, deferred and detached:** the condition is checked at once, at the end of the transaction, or in a separate transaction.
+> - **Termination problem:** triggers may activate each other for ever. *Example:* A updates table B, whose trigger updates A.
+
 ## Temporal databases | imp
 
 > [!PLAIN] Keeps the old values too, with the dates when each was true.
 
 > [!KEY]
 > A temporal database stores ==history: when a fact was true, and when the database knew it==.
+
+> [!WHY]
+> A normal database is like a whiteboard: when a salary changes, the old number is wiped off. Then "What was Ram's salary in 2020?" cannot be answered. A temporal database is like a diary: nothing is erased, and each fact carries its dates.
+>
+> Two kinds of date matter. If Ram's raise began on 1 January but was typed in on 10 January, then 1 January is the **valid time** and 10 January is the **transaction time**.
 
 | Time | Meaning | Set by |
 |---|---|---|
@@ -118,12 +140,29 @@ flowchart LR
 
 **Uses:** HR, banking, medical and insurance records, audit. **Standards:** TSQL2, SQL:2011 temporal tables.
 
+> [!POINTS]
+> - **Temporal database, definition:** a database that stores time-related information and supports queries about past, present and future states.
+> - **Valid time:** the period when a fact is true in the real world. A user gives it, and may correct it.
+> - **Transaction time:** the period when the fact is recorded as current in the database. The system sets it, and it cannot be changed, which makes it good for audits.
+> - **Bitemporal relation:** keeps both, so it can also answer "what did we *believe* on 5 January?"
+> - **Snapshot relation:** an ordinary table that shows only the present state.
+> - **Update in a valid-time table:** close the old version by setting its end time, then insert a new version.
+> - **Delete in a valid-time table:** only set the end time; the history stays.
+> - **Tuple versioning:** a new row for every change. Simple, but unchanged values are repeated.
+> - **Attribute versioning:** each attribute keeps its own list of values with times inside one object.
+> - **Chronon:** the smallest time unit the system uses, such as a day or a second (its *granularity*).
+> - **Coalescing:** joining neighbouring rows with equal values into one longer period.
+> - **Time series:** values recorded at particular regular times, such as daily share prices.
+
 ## Spatial databases | must | 2082, 2081, 2079
 
 > [!PLAIN] A database that understands maps: where things are and how near they are.
 
 > [!KEY]
 > A spatial database ==stores and queries objects in space== (points, lines, polygons) with spatial operators and indexes.
+
+> [!WHY]
+> You could store a hospital's latitude and longitude as two ordinary numbers. But then ask: "Which hospitals are within 5 km of me?" or "Which roads cross this river?" An ordinary database does not know what distance or crossing means, and a B+ tree sorts in one direction only, while a map has two. A spatial database adds **shapes as data types**, **questions about space** and **indexes for two dimensions**.
 
 ```mermaid
 flowchart TD
@@ -180,12 +219,30 @@ flowchart TD
   B --> b2["obj 4"]
 ```
 
+> [!POINTS]
+> - **Spatial database, definition:** a database optimised to store and query data about objects in space.
+> - **Point, line and polygon:** a location with no size, a path with length, and an area with a boundary.
+> - **Raster data:** a grid of cells with values, such as a satellite image.
+> - **Topological operators:** relations that remain when the map is stretched, such as inside, touches and overlaps.
+> - **Directional operators:** compare positions, such as north of or above.
+> - **Metric operators:** calculate numbers, such as distance and area.
+> - **Range query:** finds objects inside a given region.
+> - **Nearest-neighbour query:** finds the object or objects closest to a location.
+> - **Spatial join (overlay):** pairs objects of two sets by a spatial condition, such as houses inside flood zones.
+> - **R-tree:** a balanced tree like a B-tree, in which each node stores a rectangle enclosing its children. Rectangles may overlap, so a search may follow several branches.
+> - **Minimum bounding rectangle (MBR):** the smallest upright rectangle that contains a shape. It is quick to compare, and the exact shape is checked only for those that remain.
+> - **Quadtree:** divides an area into four equal parts, again and again where there are many objects.
+> - **Applications:** maps and navigation, city planning, disaster management, delivery services.
+
 ## Multimedia databases | imp | 2081
 
 > [!PLAIN] A database for pictures, sound and video that can search by what is inside them.
 
 > [!KEY]
 > A multimedia database manages ==text, images, audio, video and graphics==, and can search them **by content**.
+
+> [!WHY]
+> You can store a photo as a file in any database, but can you ask for "photos that look like this sunset"? The database sees only millions of bytes. A multimedia database describes what is **inside** the media (colours, shapes, sounds) as numbers called *features*, and compares those. The answer is not a yes-or-no match but a list of the most similar items.
 
 ```mermaid
 flowchart LR
@@ -212,12 +269,27 @@ flowchart LR
 **Two ways to retrieve:** by **metadata** (tags, date) or by **content** (content-based retrieval).
 **Uses:** medical imaging, digital libraries, video on demand, surveillance, e-commerce.
 
+> [!POINTS]
+> - **Multimedia database, definition:** a database that stores, manages and retrieves different media, such as text, images, audio and video.
+> - **Metadata-based retrieval:** searching by descriptions added to the media, such as title, date or tags. Simple, but somebody must write them, and people describe things differently.
+> - **Content-based retrieval:** searching by features found automatically in the media itself. *Example:* finding a song by humming.
+> - **Feature extraction:** changing media into numbers that describe it, such as the amount of each colour.
+> - **Similarity search:** ranking items by how near their features are to those of the query.
+> - **Segmentation:** dividing a video into *shots* and scenes, or an image into regions, so that each can be searched.
+> - **Compression:** reducing size for storage and transfer. *Lossy* methods, such as JPEG, drop details that people hardly notice.
+> - **Synchronization:** keeping sound and picture together while playing.
+> - **Quality of service:** delivering data steadily enough for smooth playing.
+> - **Applications:** medical images, news archives, video on demand, security cameras and online teaching.
+
 ## Deductive databases | must | 2082, 2079
 
 > [!PLAIN] You give facts and rules, and it works out answers nobody typed in.
 
 > [!KEY]
 > Facts **+** rules **+** an inference engine → ==new facts that were never stored==.
+
+> [!WHY]
+> You store "Ram is Shyam's parent" and "Shyam is Hari's parent". Nobody stores "Ram is Hari's grandparent", yet you know it, because you know the **rule**: a parent's parent is a grandparent. A deductive database can do the same. It keeps facts and rules, and works out the rest when asked. This saves storing endless derived facts, and it handles chains of any length, such as ancestors.
 
 ```mermaid
 flowchart LR
@@ -265,12 +337,30 @@ flowchart LR
 
 **Uses:** expert systems, bill of materials, access control, family trees.
 
+> [!POINTS]
+> - **Deductive database, definition:** a database system that can derive new facts from stored facts by means of rules. It joins logic programming with databases.
+> - **Fact:** a statement that is directly true, like a row in a table.
+> - **Rule:** says that something is true if other things are true, similar to a view.
+> - **Extensional database (EDB):** the facts really stored.
+> - **Intensional database (IDB):** the facts defined by rules and derived when needed.
+> - **Inference engine:** the part that applies the rules to the facts to find answers.
+> - **Datalog:** a rule language like Prolog, but designed for databases. The order of its rules does not matter.
+> - **Recursive rule:** a rule that uses itself, as ancestor does. It needs a base rule so that it can stop.
+> - **Forward chaining (bottom-up):** begins with facts and keeps applying rules until nothing new appears. It may derive facts nobody asked for.
+> - **Backward chaining (top-down):** begins with the question and searches only for what can prove it.
+> - **Safe rule:** a rule that gives a finite number of results. Each variable in the head must also occur in a normal, non-negated part of the body.
+
 ## Information retrieval | imp | 2080
 
 > [!PLAIN] Finding the best documents for some search words.
 
 > [!KEY]
 > IR finds ==relevant documents in unstructured text== for a keyword query and **ranks** them.
+
+> [!WHY]
+> In a database you ask for the student with roll number 12, and there is one exact answer. In a library search you type "climate farming Nepal" and expect the **most useful** documents first. No document is exactly right or wrong; some are only more relevant. Information retrieval deals with this uncertain matching between a short query and a lot of free text.
+>
+> To be quick, it prepares an **inverted index** beforehand: for each word, a list of the documents containing it.
 
 ```mermaid
 flowchart LR
@@ -310,12 +400,28 @@ flowchart LR
 > [!EXAMPLE]
 > 100 relevant documents exist, 80 are retrieved, 60 of those are relevant. P = 60/80 = **0.75**, R = 60/100 = **0.60**, F = **0.67**.
 
+> [!POINTS]
+> - **Information retrieval, definition:** finding documents in a large collection of unstructured text that satisfy a user's information need.
+> - **Relevance:** how well a document answers what the user really wanted.
+> - **Tokenization:** dividing text into separate words.
+> - **Stop-word removal:** dropping very common words such as "the" and "is", which say little about the topic.
+> - **Stemming:** reducing words to a common root, so that "connected" and "connection" both match "connect".
+> - **Inverted index:** a list from each term to the documents that contain it. "Inverted" because it goes from word to document, not from document to word.
+> - **Boolean model:** a document either satisfies the AND/OR/NOT condition or not. Clear, but it gives no order.
+> - **Vector space model:** documents and query become lists of weights, and those with the smallest angle between them are most similar.
+> - **Probabilistic model:** orders documents by their estimated chance of being relevant.
+> - **TF (term frequency):** how often the word occurs in the document. **IDF (inverse document frequency):** higher for words found in few documents.
+> - **Precision:** the share of the results that are relevant. **Recall:** the share of all relevant documents that were found. Raising one often lowers the other.
+
 ## Web search | basic
 
 > [!PLAIN] Collect web pages, list which words are where, then put the best pages first.
 
 > [!KEY]
 > Crawl → index → rank. ==Links between pages== are used to judge importance.
+
+> [!WHY]
+> A search engine does not search the web when you press Enter; that would take days. It has already visited billions of pages and built an index, so your query looks only at this index. The harder problem is order: a million pages contain your words, so which ten come first? The clever idea was to treat a **link as a vote**: a page that many important pages link to is probably important.
 
 ```mermaid
 flowchart LR
@@ -337,6 +443,19 @@ flowchart LR
 | Usage | Click and server logs |
 
 **Challenges:** scale, spam, freshness, duplicate pages.
+
+> [!POINTS]
+> - **Web search, definition:** information retrieval applied to the web, where pages are linked, numerous and constantly changing.
+> - **Crawler (spider):** a program that visits pages, saves them and follows their links to find more.
+> - **Indexer:** reads the saved pages and builds the inverted index.
+> - **Query processor:** cleans the user's words and finds the matching pages in the index.
+> - **Ranking:** puts results in order using page content, links and other signals.
+> - **PageRank:** gives each page a score based on the number and the importance of pages linking to it.
+> - **HITS:** gives each page two scores. An *authority* has good information; a *hub* links to many good authorities.
+> - **Web content mining:** finds useful information in the text and media of pages.
+> - **Web structure mining:** studies the links to find important or related pages.
+> - **Web usage mining:** studies what visitors do, by means of server logs.
+> - **Difference from ordinary IR:** the web is far larger, has links to use, changes all the time, and includes pages that try to cheat the ranking (*spam*).
 
 ## Which is which | must
 

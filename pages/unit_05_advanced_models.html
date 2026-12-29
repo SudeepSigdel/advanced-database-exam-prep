@@ -71,6 +71,18 @@ happen</mark>. A rule follows <strong>Event → Condition → Action
 (ECA)</strong>.</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>An ordinary (passive) database does only what it is told. If stock
+falls below ten, it says nothing until somebody asks. An
+<strong>active</strong> database watches for itself, like a fire alarm:
+smoke appears (<strong>event</strong>), is it above the limit?
+(<strong>condition</strong>), then ring the bell
+(<strong>action</strong>). The rule is written once in the database, so
+it works whichever program changed the data, and nobody can forget
+it.</p>
+</div>
+
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  E["Event: insert, update, delete"] --&gt; C{"Condition true?"}&#10;  C --&gt;|yes| A["Action"]&#10;  C --&gt;|no| N["Nothing"]</pre></figure>
 
 <pre class="sql"><code>CREATE TRIGGER name
@@ -198,6 +210,39 @@ transaction)</td>
 <p>Forgetting <code>NEW</code> and <code>OLD</code>, or using
 <code>OLD</code> in an INSERT trigger.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Active database, definition:</strong> a database that
+contains rules which run automatically when certain events occur.</li>
+<li><strong>Trigger:</strong> the usual SQL form of an active rule.</li>
+<li><strong>Event:</strong> what starts the rule: usually INSERT, UPDATE
+or DELETE, and sometimes a time.</li>
+<li><strong>Condition:</strong> a test made after the event. The action
+runs only if it is true; if no condition is written, it always
+runs.</li>
+<li><strong>Action:</strong> the SQL statements or procedure to be
+carried out.</li>
+<li><strong>BEFORE trigger:</strong> runs before the change, so it can
+check or correct the new values.</li>
+<li><strong>AFTER trigger:</strong> runs after the change, so it suits
+logs and totals.</li>
+<li><strong>INSTEAD OF trigger:</strong> replaces the original
+operation, mainly on views that cannot be updated directly.</li>
+<li><strong>Row-level and statement-level:</strong> if one UPDATE
+changes 50 rows, a row-level trigger runs 50 times and a statement-level
+trigger once.</li>
+<li><strong>OLD and NEW:</strong> the row's values before and after the
+change.</li>
+<li><strong>Immediate, deferred and detached:</strong> the condition is
+checked at once, at the end of the transaction, or in a separate
+transaction.</li>
+<li><strong>Termination problem:</strong> triggers may activate each
+other for ever. <em>Example:</em> A updates table B, whose trigger
+updates A.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="temporal-databases" data-sec="temporal-databases"><div class="tags"><span class="pri p2">Important</span></div><h2>Temporal databases</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Keeps the old values too, with the dates when each was true.</p>
@@ -207,6 +252,18 @@ transaction)</td>
 
 <p>A temporal database stores <mark>history: when a fact was true, and
 when the database knew it</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>A normal database is like a whiteboard: when a salary changes, the
+old number is wiped off. Then "What was Ram's salary in 2020?" cannot be
+answered. A temporal database is like a diary: nothing is erased, and
+each fact carries its dates.</p>
+<p>Two kinds of date matter. If Ram's raise began on 1 January but was
+typed in on 10 January, then 1 January is the <strong>valid
+time</strong> and 10 January is the <strong>transaction
+time</strong>.</p>
 </div>
 
 <div class="tw"><table>
@@ -331,6 +388,37 @@ added.</p>
 </table></div>
 <p><strong>Uses:</strong> HR, banking, medical and insurance records,
 audit. <strong>Standards:</strong> TSQL2, SQL:2011 temporal tables.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Temporal database, definition:</strong> a database that
+stores time-related information and supports queries about past, present
+and future states.</li>
+<li><strong>Valid time:</strong> the period when a fact is true in the
+real world. A user gives it, and may correct it.</li>
+<li><strong>Transaction time:</strong> the period when the fact is
+recorded as current in the database. The system sets it, and it cannot
+be changed, which makes it good for audits.</li>
+<li><strong>Bitemporal relation:</strong> keeps both, so it can also
+answer "what did we <em>believe</em> on 5 January?"</li>
+<li><strong>Snapshot relation:</strong> an ordinary table that shows
+only the present state.</li>
+<li><strong>Update in a valid-time table:</strong> close the old version
+by setting its end time, then insert a new version.</li>
+<li><strong>Delete in a valid-time table:</strong> only set the end
+time; the history stays.</li>
+<li><strong>Tuple versioning:</strong> a new row for every change.
+Simple, but unchanged values are repeated.</li>
+<li><strong>Attribute versioning:</strong> each attribute keeps its own
+list of values with times inside one object.</li>
+<li><strong>Chronon:</strong> the smallest time unit the system uses,
+such as a day or a second (its <em>granularity</em>).</li>
+<li><strong>Coalescing:</strong> joining neighbouring rows with equal
+values into one longer period.</li>
+<li><strong>Time series:</strong> values recorded at particular regular
+times, such as daily share prices.</li>
+</ul>
+</div>
 </section><section class="topic must" id="spatial-databases" data-sec="spatial-databases"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081, 2079</span></div><h2>Spatial databases</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>A database that understands maps: where things are and how near they
@@ -341,6 +429,17 @@ are.</p>
 
 <p>A spatial database <mark>stores and queries objects in space</mark>
 (points, lines, polygons) with spatial operators and indexes.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>You could store a hospital's latitude and longitude as two ordinary
+numbers. But then ask: "Which hospitals are within 5 km of me?" or
+"Which roads cross this river?" An ordinary database does not know what
+distance or crossing means, and a B+ tree sorts in one direction only,
+while a map has two. A spatial database adds <strong>shapes as data
+types</strong>, <strong>questions about space</strong> and
+<strong>indexes for two dimensions</strong>.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  S["Spatial data types"] --&gt; P["Point: hospital, ATM"]&#10;  S --&gt; L["Line: road, river"]&#10;  S --&gt; G["Polygon: district, lake"]</pre></figure>
@@ -466,6 +565,40 @@ WHERE d.name = &#39;Kaski&#39; AND ST_Within(h.location, d.boundary);</code></pr
 (MBRs)</strong>, arranged in a tree. A search skips every rectangle that
 does not touch the query area.</p>
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  R["Root"] --&gt; A["MBR A: north"]&#10;  R --&gt; B["MBR B: south"]&#10;  A --&gt; a1["obj 1"]&#10;  A --&gt; a2["obj 2"]&#10;  B --&gt; b1["obj 3"]&#10;  B --&gt; b2["obj 4"]</pre></figure>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Spatial database, definition:</strong> a database optimised
+to store and query data about objects in space.</li>
+<li><strong>Point, line and polygon:</strong> a location with no size, a
+path with length, and an area with a boundary.</li>
+<li><strong>Raster data:</strong> a grid of cells with values, such as a
+satellite image.</li>
+<li><strong>Topological operators:</strong> relations that remain when
+the map is stretched, such as inside, touches and overlaps.</li>
+<li><strong>Directional operators:</strong> compare positions, such as
+north of or above.</li>
+<li><strong>Metric operators:</strong> calculate numbers, such as
+distance and area.</li>
+<li><strong>Range query:</strong> finds objects inside a given
+region.</li>
+<li><strong>Nearest-neighbour query:</strong> finds the object or
+objects closest to a location.</li>
+<li><strong>Spatial join (overlay):</strong> pairs objects of two sets
+by a spatial condition, such as houses inside flood zones.</li>
+<li><strong>R-tree:</strong> a balanced tree like a B-tree, in which
+each node stores a rectangle enclosing its children. Rectangles may
+overlap, so a search may follow several branches.</li>
+<li><strong>Minimum bounding rectangle (MBR):</strong> the smallest
+upright rectangle that contains a shape. It is quick to compare, and the
+exact shape is checked only for those that remain.</li>
+<li><strong>Quadtree:</strong> divides an area into four equal parts,
+again and again where there are many objects.</li>
+<li><strong>Applications:</strong> maps and navigation, city planning,
+disaster management, delivery services.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="multimedia-databases" data-sec="multimedia-databases"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2081</span></div><h2>Multimedia databases</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>A database for pictures, sound and video that can search by what is
@@ -476,6 +609,16 @@ inside them.</p>
 
 <p>A multimedia database manages <mark>text, images, audio, video and
 graphics</mark>, and can search them <strong>by content</strong>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>You can store a photo as a file in any database, but can you ask for
+"photos that look like this sunset"? The database sees only millions of
+bytes. A multimedia database describes what is <strong>inside</strong>
+the media (colours, shapes, sounds) as numbers called <em>features</em>,
+and compares those. The answer is not a yes-or-no match but a list of
+the most similar items.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  Q["Query: a sample image"] --&gt; F["Feature extraction"]&#10;  F --&gt; M["Similarity matching"]&#10;  DB[("Objects + metadata + feature index")] --&gt; M&#10;  M --&gt; R["Ranked results"]</pre></figure>
@@ -536,6 +679,35 @@ graphics</mark>, and can search them <strong>by content</strong>.</p>
 (tags, date) or by <strong>content</strong> (content-based retrieval).
 <strong>Uses:</strong> medical imaging, digital libraries, video on
 demand, surveillance, e-commerce.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Multimedia database, definition:</strong> a database that
+stores, manages and retrieves different media, such as text, images,
+audio and video.</li>
+<li><strong>Metadata-based retrieval:</strong> searching by descriptions
+added to the media, such as title, date or tags. Simple, but somebody
+must write them, and people describe things differently.</li>
+<li><strong>Content-based retrieval:</strong> searching by features
+found automatically in the media itself. <em>Example:</em> finding a
+song by humming.</li>
+<li><strong>Feature extraction:</strong> changing media into numbers
+that describe it, such as the amount of each colour.</li>
+<li><strong>Similarity search:</strong> ranking items by how near their
+features are to those of the query.</li>
+<li><strong>Segmentation:</strong> dividing a video into <em>shots</em>
+and scenes, or an image into regions, so that each can be searched.</li>
+<li><strong>Compression:</strong> reducing size for storage and
+transfer. <em>Lossy</em> methods, such as JPEG, drop details that people
+hardly notice.</li>
+<li><strong>Synchronization:</strong> keeping sound and picture together
+while playing.</li>
+<li><strong>Quality of service:</strong> delivering data steadily enough
+for smooth playing.</li>
+<li><strong>Applications:</strong> medical images, news archives, video
+on demand, security cameras and online teaching.</li>
+</ul>
+</div>
 </section><section class="topic must" id="deductive-databases" data-sec="deductive-databases"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2079</span></div><h2>Deductive databases</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>You give facts and rules, and it works out answers nobody typed
@@ -546,6 +718,16 @@ in.</p>
 
 <p>Facts <strong>+</strong> rules <strong>+</strong> an inference engine
 → <mark>new facts that were never stored</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>You store "Ram is Shyam's parent" and "Shyam is Hari's parent".
+Nobody stores "Ram is Hari's grandparent", yet you know it, because you
+know the <strong>rule</strong>: a parent's parent is a grandparent. A
+deductive database can do the same. It keeps facts and rules, and works
+out the rest when asked. This saves storing endless derived facts, and
+it handles chains of any length, such as ancestors.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  F["Facts (EDB)"] --&gt; E["Inference engine"]&#10;  R["Rules (IDB)"] --&gt; E&#10;  Q["Query (goal)"] --&gt; E&#10;  E --&gt; A["Derived answers"]</pre></figure>
@@ -628,6 +810,36 @@ ancestor(X, Y) :- parent(X, Z), ancestor(Z, Y).      % recursive rule
 </table></div>
 <p><strong>Uses:</strong> expert systems, bill of materials, access
 control, family trees.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Deductive database, definition:</strong> a database system
+that can derive new facts from stored facts by means of rules. It joins
+logic programming with databases.</li>
+<li><strong>Fact:</strong> a statement that is directly true, like a row
+in a table.</li>
+<li><strong>Rule:</strong> says that something is true if other things
+are true, similar to a view.</li>
+<li><strong>Extensional database (EDB):</strong> the facts really
+stored.</li>
+<li><strong>Intensional database (IDB):</strong> the facts defined by
+rules and derived when needed.</li>
+<li><strong>Inference engine:</strong> the part that applies the rules
+to the facts to find answers.</li>
+<li><strong>Datalog:</strong> a rule language like Prolog, but designed
+for databases. The order of its rules does not matter.</li>
+<li><strong>Recursive rule:</strong> a rule that uses itself, as
+ancestor does. It needs a base rule so that it can stop.</li>
+<li><strong>Forward chaining (bottom-up):</strong> begins with facts and
+keeps applying rules until nothing new appears. It may derive facts
+nobody asked for.</li>
+<li><strong>Backward chaining (top-down):</strong> begins with the
+question and searches only for what can prove it.</li>
+<li><strong>Safe rule:</strong> a rule that gives a finite number of
+results. Each variable in the head must also occur in a normal,
+non-negated part of the body.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="information-retrieval" data-sec="information-retrieval"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2080</span></div><h2>Information retrieval</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Finding the best documents for some search words.</p>
@@ -637,6 +849,18 @@ control, family trees.</p>
 
 <p>IR finds <mark>relevant documents in unstructured text</mark> for a
 keyword query and <strong>ranks</strong> them.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>In a database you ask for the student with roll number 12, and there
+is one exact answer. In a library search you type "climate farming
+Nepal" and expect the <strong>most useful</strong> documents first. No
+document is exactly right or wrong; some are only more relevant.
+Information retrieval deals with this uncertain matching between a short
+query and a lot of free text.</p>
+<p>To be quick, it prepares an <strong>inverted index</strong>
+beforehand: for each word, a list of the documents containing it.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  D["Documents"] --&gt; P["Tokenize, remove stop words, stem"] --&gt; I["Inverted index"]&#10;  Q["Query"] --&gt; M["Match and rank"]&#10;  I --&gt; M --&gt; R["Ranked list"]</pre></figure>
@@ -743,6 +967,39 @@ document and rare overall scores high.</p>
 relevant. P = 60/80 = <strong>0.75</strong>, R = 60/100 =
 <strong>0.60</strong>, F = <strong>0.67</strong>.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Information retrieval, definition:</strong> finding
+documents in a large collection of unstructured text that satisfy a
+user's information need.</li>
+<li><strong>Relevance:</strong> how well a document answers what the
+user really wanted.</li>
+<li><strong>Tokenization:</strong> dividing text into separate
+words.</li>
+<li><strong>Stop-word removal:</strong> dropping very common words such
+as "the" and "is", which say little about the topic.</li>
+<li><strong>Stemming:</strong> reducing words to a common root, so that
+"connected" and "connection" both match "connect".</li>
+<li><strong>Inverted index:</strong> a list from each term to the
+documents that contain it. "Inverted" because it goes from word to
+document, not from document to word.</li>
+<li><strong>Boolean model:</strong> a document either satisfies the
+AND/OR/NOT condition or not. Clear, but it gives no order.</li>
+<li><strong>Vector space model:</strong> documents and query become
+lists of weights, and those with the smallest angle between them are
+most similar.</li>
+<li><strong>Probabilistic model:</strong> orders documents by their
+estimated chance of being relevant.</li>
+<li><strong>TF (term frequency):</strong> how often the word occurs in
+the document. <strong>IDF (inverse document frequency):</strong> higher
+for words found in few documents.</li>
+<li><strong>Precision:</strong> the share of the results that are
+relevant. <strong>Recall:</strong> the share of all relevant documents
+that were found. Raising one often lowers the other.</li>
+</ul>
+</div>
 </section><section class="topic basic" id="web-search" data-sec="web-search"><div class="tags"><span class="pri p1">Basics</span></div><h2>Web search</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Collect web pages, list which words are where, then put the best
@@ -753,6 +1010,16 @@ pages first.</p>
 
 <p>Crawl → index → rank. <mark>Links between pages</mark> are used to
 judge importance.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>A search engine does not search the web when you press Enter; that
+would take days. It has already visited billions of pages and built an
+index, so your query looks only at this index. The harder problem is
+order: a million pages contain your words, so which ten come first? The
+clever idea was to treat a <strong>link as a vote</strong>: a page that
+many important pages link to is probably important.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  W["Web"] --&gt; C["Crawler"] --&gt; I["Indexer"] --&gt; X[("Inverted index")]&#10;  U["Query"] --&gt; P["Query processor"] --&gt; K["Ranking"] --&gt; S["Results page"]&#10;  X --&gt; K</pre></figure>
@@ -804,6 +1071,36 @@ judge importance.</p>
 </table></div>
 <p><strong>Challenges:</strong> scale, spam, freshness, duplicate
 pages.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Web search, definition:</strong> information retrieval
+applied to the web, where pages are linked, numerous and constantly
+changing.</li>
+<li><strong>Crawler (spider):</strong> a program that visits pages,
+saves them and follows their links to find more.</li>
+<li><strong>Indexer:</strong> reads the saved pages and builds the
+inverted index.</li>
+<li><strong>Query processor:</strong> cleans the user's words and finds
+the matching pages in the index.</li>
+<li><strong>Ranking:</strong> puts results in order using page content,
+links and other signals.</li>
+<li><strong>PageRank:</strong> gives each page a score based on the
+number and the importance of pages linking to it.</li>
+<li><strong>HITS:</strong> gives each page two scores. An
+<em>authority</em> has good information; a <em>hub</em> links to many
+good authorities.</li>
+<li><strong>Web content mining:</strong> finds useful information in the
+text and media of pages.</li>
+<li><strong>Web structure mining:</strong> studies the links to find
+important or related pages.</li>
+<li><strong>Web usage mining:</strong> studies what visitors do, by
+means of server logs.</li>
+<li><strong>Difference from ordinary IR:</strong> the web is far larger,
+has links to use, changes all the time, and includes pages that try to
+cheat the ranking (<em>spam</em>).</li>
+</ul>
+</div>
 </section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The pairs in this unit that are easiest to swap by mistake. Cover the

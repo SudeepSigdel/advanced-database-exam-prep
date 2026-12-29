@@ -32,6 +32,18 @@ data and actions, not flat rows.</p>
 (OID)</strong>.</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Think of a car in a design program: it has an engine, the engine has
+cylinders, and each has measurements and operations such as "rotate". In
+a relational database this one car is broken over many tables and
+rebuilt by joins each time. An <strong>object database</strong> stores
+the car as the program sees it: one object with parts and methods.</p>
+<p>The clash between tables and program objects is called
+<strong>impedance mismatch</strong>, and avoiding it is the main reason
+object databases were created.</p>
+</div>
+
 <p><strong>Why:</strong> CAD, GIS and multimedia have complex, nested
 data. Flat tables need many joins, and there is an <strong>impedance
 mismatch</strong> between tables and programming-language objects.</p>
@@ -150,6 +162,36 @@ binding</strong></td>
 <p><strong>"I-E-I-P-P"</strong>: Identity, Encapsulation, Inheritance,
 Polymorphism, Persistence are the five words an examiner looks for.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Object:</strong> a unit with a <em>state</em> (its values)
+and <em>behaviour</em> (the operations it can perform).</li>
+<li><strong>Object identity (OID):</strong> a unique number given by the
+system, which never changes even if all values change. Two objects with
+the same values are still two different objects.</li>
+<li><strong>Encapsulation:</strong> data is hidden inside the object and
+reached only through its operations. The inside can be changed without
+breaking programs that use it.</li>
+<li><strong>Class and instance:</strong> a class is the design; an
+instance is one object made from it.</li>
+<li><strong>Inheritance:</strong> a new class takes over the attributes
+and methods of an existing one, so code is reused.</li>
+<li><strong>Polymorphism:</strong> the same operation name works
+differently for different classes. <em>Example:</em> area() for a circle
+and for a square.</li>
+<li><strong>Late binding:</strong> the system chooses the correct
+version while the program is running, by looking at the object's
+class.</li>
+<li><strong>Complex object:</strong> an object made of other objects,
+sets or lists.</li>
+<li><strong>Persistence:</strong> the object stays stored after the
+program ends.</li>
+<li><strong>Versioning:</strong> several versions of the same object are
+kept, which is useful when designs change.</li>
+</ul>
+</div>
 </section><section class="topic must" id="type-constructors" data-sec="type-constructors"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081</span></div><h2>Type constructors</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Building blocks for making big data shapes out of small values:
@@ -161,6 +203,16 @@ records, sets, lists.</p>
 <p>Type constructors are <mark>operators that build complex types from
 simpler ones</mark>, and they can be <strong>nested</strong> to any
 depth.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Children build any model from a few kinds of block. Type constructors
+are those blocks for data. You start with simple values (atoms) and
+combine them: a <strong>struct</strong> groups different fields, a
+<strong>set</strong> gathers similar items, a <strong>list</strong>
+keeps them in order. Because one may go inside another, a whole employee
+with address, skills and projects can be described as a single type.</p>
 </div>
 
 <div class="tw"><table>
@@ -238,6 +290,30 @@ depth.</p>
 <p><strong>A-S-S-B-L-A</strong>: Atom, Struct, Set, Bag, List,
 Array.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Atom:</strong> one basic value that is not divided, such as
+an integer or a string.</li>
+<li><strong>Struct (tuple):</strong> a fixed group of named fields that
+may have different types. <em>Example:</em> Address(city, street).</li>
+<li><strong>Set:</strong> unordered items with no repetition.
+<em>Use:</em> a person's skills.</li>
+<li><strong>Bag (multiset):</strong> unordered, but repetition is
+allowed. <em>Use:</em> the marks of a class, where two students may
+score the same.</li>
+<li><strong>List:</strong> ordered items, repetition allowed, any
+length. <em>Use:</em> the steps of a recipe.</li>
+<li><strong>Array:</strong> ordered items reached by position number,
+usually with a fixed maximum size. <em>Use:</em> marks in five
+subjects.</li>
+<li><strong>Dictionary:</strong> pairs of key and value, in which each
+key occurs once. <em>Use:</em> city → postal code.</li>
+<li><strong>Nesting:</strong> using one constructor inside another, such
+as a set of structs. This is how complex objects are described.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="persistence-naming-and-reachability" data-sec="persistence-naming-and-reachability"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2082</span></div><h2>Persistence: naming and reachability</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>How an object survives after the program ends: give it a name, or
@@ -249,6 +325,16 @@ link it to something that has one.</p>
 <p>A <strong>transient</strong> object dies with the program; a
 <strong>persistent</strong> one is stored. An object becomes persistent
 <mark>by naming or by reachability</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>An object made in a program normally lives in memory and disappears
+when the program ends. A database must keep some objects, but keeping
+every temporary one would fill it with rubbish. So a rule is needed for
+<strong>which objects to keep</strong>. Naming says: keep those I have
+named. Reachability says: keep everything that a kept object points to.
+Together, a few names are enough to save a whole network of objects.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  N["Named root: Research_Dept"] --&gt; E1["e1: persistent"]&#10;  N --&gt; E2["e2: persistent"]&#10;  E1 --&gt; A["Address: persistent"]&#10;  X["x: nobody refers to it"]:::t&#10;  classDef t stroke-dasharray:5 5</pre></figure>
@@ -288,6 +374,28 @@ d-&gt;has_emps.add(e1);                   // e1 persistent by reachability</code
 <p>Naming = a <strong>nameplate</strong> on the door. Reachability =
 <strong>friends of a member get in</strong>.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Transient object:</strong> exists only while the program
+runs.</li>
+<li><strong>Persistent object:</strong> stored in the database, and
+available to later programs.</li>
+<li><strong>Naming:</strong> giving an object a unique permanent name by
+which any program can find it.</li>
+<li><strong>Entry point (root):</strong> a named object from which a
+program starts to explore the database.</li>
+<li><strong>Reachability:</strong> object B is reachable from A if
+following references from A leads to B. Whatever is reachable from a
+persistent object becomes persistent.</li>
+<li><strong>Why both are needed:</strong> naming thousands of objects is
+not practical, so we name one collection, such as Research_Dept, and its
+members are saved by reachability.</li>
+<li><strong>When it is no longer reachable:</strong> nothing persistent
+points to it, so it can be removed (<em>garbage collection</em>).</li>
+</ul>
+</div>
 </section><section class="topic must" id="object-features-in-sql-object-relational" data-sec="object-features-in-sql-object-relational"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080, 2079</span></div><h2>Object features in SQL (object-relational)</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Keep SQL and tables, and let columns and rows behave a bit like
@@ -298,6 +406,16 @@ objects.</p>
 
 <p>Instead of replacing SQL, <mark>SQL:1999 and later add object
 features to relational tables</mark> → <strong>ORDBMS</strong>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Companies had large relational databases and would not throw them
+away for a new kind of system. The practical answer was to <strong>teach
+SQL some object ideas</strong>. Tables stay, SQL stays, but a column may
+now contain a whole address, an array or an image, and one type can
+inherit from another. The result is the object-relational DBMS, such as
+PostgreSQL or Oracle.</p>
 </div>
 
 <div class="tw"><table>
@@ -366,6 +484,31 @@ CREATE TABLE student OF StudentType UNDER person;
 
 SELECT p.name, p.address.city FROM person p WHERE p.address.city = &#39;Pokhara&#39;;</code></pre>
 <figure class="fig"><pre class="mermaid">classDiagram&#10;  class PersonType {&#10;    name&#10;    address&#10;  }&#10;  class StudentType {&#10;    major&#10;    marks&#10;  }&#10;  PersonType &lt;|-- StudentType : UNDER</pre></figure>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>User-defined type (UDT):</strong> a new type that you
+create, so one column can hold a structured value such as an address. It
+can be reused in many tables.</li>
+<li><strong>Typed table:</strong> a table whose rows are all objects of
+one type.</li>
+<li><strong>Reference type (REF):</strong> a column that points to a row
+in a typed table. You follow it with <code>-&gt;</code> instead of
+writing a join.</li>
+<li><strong>Collections:</strong> ARRAY holds an ordered list and
+MULTISET an unordered one, so many values can be in one column.</li>
+<li><strong>Type inheritance (UNDER):</strong> a subtype gets the
+attributes and methods of its supertype.</li>
+<li><strong>Table inheritance:</strong> a row in the subtable (student)
+also appears when the supertable (person) is queried.</li>
+<li><strong>Methods:</strong> functions attached to a type, which give
+<em>encapsulation</em>. Different types may define the same method
+differently (<em>overloading</em>).</li>
+<li><strong>Large objects:</strong> BLOB for binary data such as images;
+CLOB for long text.</li>
+</ul>
+</div>
 </section><section class="topic must" id="oodb-vs-ordb" data-sec="oodb-vs-ordb"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080</span></div><h2>OODB vs ORDB</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>A new object-only database against an old table database that learned
@@ -377,6 +520,15 @@ object tricks.</p>
 <p><strong>OODB</strong> starts from objects (a new model).
 <strong>ORDB</strong> starts from tables and adds objects (an
 extension).</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Both want to store complex objects, but they start from opposite
+ends. OODB asks: "How can we make a programming language's objects
+permanent?" ORDB asks: "How can we make tables accept objects?" An OODB
+suits design software that moves from object to object. An ORDB suits a
+business that needs SQL and reports, with some complex data.</p>
 </div>
 
 <div class="tw"><table>
@@ -445,6 +597,30 @@ extension).</p>
 <p>OODB = <strong>revolution</strong>. ORDB =
 <strong>evolution</strong>.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>OODB, definition:</strong> a database that directly stores
+and manages objects, closely joined to an object-oriented language.</li>
+<li><strong>ORDB, definition:</strong> a relational database extended
+with object features such as user-defined types, inheritance and
+collections.</li>
+<li><strong>Data access:</strong> an OODB <em>navigates</em> from object
+to object by references, which is very fast; an ORDB mainly uses
+set-based SQL queries.</li>
+<li><strong>Impedance mismatch:</strong> almost none in an OODB. In an
+ORDB some conversion between rows and objects remains.</li>
+<li><strong>Maturity:</strong> ORDBs inherit years of work on
+optimization, security and recovery. OODB products were less
+mature.</li>
+<li><strong>Market:</strong> ORDB became common because old applications
+and SQL skills could still be used; OODB remained in special
+fields.</li>
+<li><strong>When to choose:</strong> OODB for CAD, simulation and
+similar work; ORDB for business systems with some complex data.</li>
+</ul>
+</div>
 </section><section class="topic must" id="odmg-object-model" data-sec="odmg-object-model"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080, 2079</span></div><h2>ODMG object model</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The agreed rulebook for what an object database contains, so products
@@ -455,6 +631,17 @@ behave alike.</p>
 
 <p>ODMG (Object Data Management Group) is the <mark>standard for object
 databases: object model + ODL + OQL + language bindings</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Early object databases were all different, so a program written for
+one did not work with another. Relational systems had SQL as a common
+standard, and object systems needed the same. A group of vendors,
+<strong>ODMG</strong>, therefore agreed on the meaning of "object",
+"class" and "relationship", and on languages to define and query them.
+The object model is the base; ODL, OQL and the bindings all use its
+terms.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  G["ODMG 3.0"] --&gt; OM["Object model"]&#10;  G --&gt; D["ODL: define schema"]&#10;  G --&gt; Q["OQL: query"]&#10;  G --&gt; L["Bindings: C++, Java, Smalltalk"]</pre></figure>
@@ -555,6 +742,36 @@ transactions</td>
 </tbody>
 </table></div>
 <figure class="fig"><pre class="mermaid">flowchart BT&#10;  C["class Employee"] --&gt;|": behaviour only"| I["interface Object"]&#10;  M["class Manager"] --&gt;|"extends: state and behaviour"| C</pre></figure>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Object:</strong> has an identity and a state that can
+change. It is described by its identifier, name, lifetime, structure and
+how it was created.</li>
+<li><strong>Literal:</strong> only a value, with no identity. It never
+changes; you replace it with another value.</li>
+<li><strong>Lifetime:</strong> says whether an object is transient or
+persistent.</li>
+<li><strong>Atomic, structured and collection:</strong> the three kinds
+of literal: a single value, a group of fields, and a group of
+items.</li>
+<li><strong>Attribute and relationship:</strong> an attribute describes
+the object itself; a relationship links it with other objects.</li>
+<li><strong>Inverse:</strong> the other side of a relationship. If an
+employee is added to a department, the system updates both sides.</li>
+<li><strong>Interface:</strong> describes only operations, and no object
+can be made from it directly.</li>
+<li><strong>Class:</strong> describes state and operations, and objects
+can be made from it.</li>
+<li><strong>Extent:</strong> the collection of all present objects of a
+class, like a table's rows. Queries usually start here.</li>
+<li><strong>Key:</strong> one or more properties whose values are unique
+within the extent.</li>
+<li><strong>Factory object:</strong> an object used to create other
+objects.</li>
+</ul>
+</div>
 </section><section class="topic must" id="object-definition-language-odl" data-sec="object-definition-language-odl"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2080</span></div><h2>Object Definition Language (ODL)</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>How you write down the classes: the object version of CREATE
@@ -566,6 +783,16 @@ TABLE.</p>
 <p>ODL is a <mark>language-independent way to define an object
 schema</mark>: classes, attributes, relationships and operations. It is
 the object-world version of SQL's DDL.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Before storing objects you must describe their classes, as you use
+CREATE TABLE before inserting rows. ODL does this. It belongs to no
+single programming language, so one ODL design can be used from C++,
+Java or Smalltalk. ODL only <strong>describes</strong>: it says which
+operations exist, but their code is written in the programming
+language.</p>
 </div>
 
 <pre class="cpp"><code>class Department
@@ -625,6 +852,29 @@ class Manager extends Employee ( extent all_managers )
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>ODL, definition:</strong> the language of the ODMG standard
+for specifying object types, meaning their attributes, relationships and
+operations.</li>
+<li><strong>Class declaration:</strong> gives the class name and its
+properties, like a table definition with behaviour added.</li>
+<li><strong>Extent:</strong> names the set of all objects of the class,
+which queries then use.</li>
+<li><strong>Key:</strong> says which attribute must be unique.</li>
+<li><strong>Attribute:</strong> a stored value. It can be simple, a
+struct, an enum (a fixed list of choices) or a collection.</li>
+<li><strong>Relationship with inverse:</strong> a two-way link declared
+in both classes. Using <code>set&lt;&gt;</code> shows the "many"
+side.</li>
+<li><strong>Operation signature:</strong> the name, parameters, return
+type and possible errors (<code>raises</code>) of a method, without its
+code.</li>
+<li><strong>extends:</strong> makes one class a subclass of another,
+inheriting state and behaviour.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="graphical-notation-for-odl-schemas" data-sec="graphical-notation-for-odl-schemas"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2082</span></div><h2>Graphical notation for ODL schemas</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>How you draw those classes and the links between them.</p>
@@ -635,6 +885,16 @@ class Manager extends Employee ( extent all_managers )
 <p>Draw <strong>classes as boxes</strong>, <strong>relationships as
 lines</strong> with arrowheads for cardinality, and a <strong>different
 arrow for inheritance</strong>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>ODL text is exact but slow to read. A diagram shows at a glance which
+classes exist, how they are linked and which inherits from which. It
+does for object schemas what the ER diagram does for tables. When
+drawing one, do three things in order: draw the <strong>boxes</strong>,
+join them with <strong>relationship lines</strong>, then add the
+<strong>inheritance arrows</strong>.</p>
 </div>
 
 <div class="tw"><table>
@@ -691,6 +951,29 @@ arrow for inheritance</strong>.</p>
 then <mark>add a small legend</mark> saying what each symbol means. The
 legend is what protects your marks.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Class box:</strong> a rectangle with the class name, and if
+wanted its attributes and operations.</li>
+<li><strong>Interface box:</strong> drawn differently or marked
+«interface», because no objects are created from it.</li>
+<li><strong>1:1 relationship:</strong> a single arrowhead at both ends;
+each object is linked to one other.</li>
+<li><strong>1:N relationship:</strong> a single arrowhead at the "one"
+side and a double at the "many" side.</li>
+<li><strong>M:N relationship:</strong> double arrowheads at both
+ends.</li>
+<li><strong>Relationship names:</strong> write both names, such as
+works_for and has_emps, since each is the inverse of the other.</li>
+<li><strong>Inheritance arrow:</strong> goes from the subclass to its
+superclass. Class inheritance (<code>extends</code>) and interface
+inheritance (<code>:</code>) use different arrows.</li>
+<li><strong>Legend:</strong> a small key that explains the symbols, so
+the examiner cannot misread your notation.</li>
+</ul>
+</div>
 </section><section class="topic must" id="object-query-language-oql" data-sec="object-query-language-oql"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2079</span></div><h2>Object Query Language (OQL)</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>How you ask questions: SQL-like, but you follow links with dots
@@ -701,6 +984,15 @@ instead of joining.</p>
 
 <p>OQL is SQL-like <strong>select-from-where</strong> over objects. It
 <mark>follows relationships with dot paths instead of joins</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>In SQL, "employees whose department is Research" needs a join,
+because the tables are linked only by matching numbers. In an object
+database the employee already <strong>holds a link</strong> to the
+department, so you follow it: <code>e.works_for.dname</code>. Read the
+dot as "go to". Apart from this, OQL looks almost the same as SQL.</p>
 </div>
 
 <pre class="sql"><code>-- names of employees in Research (path expression)
@@ -783,6 +1075,33 @@ COUNT(research_staff);</code></pre>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>OQL, definition:</strong> the declarative query language of
+the ODMG standard, similar to SQL but working on objects.</li>
+<li><strong>Entry point:</strong> a named persistent object or an
+extent, where each query must begin.</li>
+<li><strong>Iterator variable:</strong> takes each member of a
+collection in turn, as <code>e</code> does in
+<code>e IN all_employees</code>.</li>
+<li><strong>Path expression:</strong> a chain of names joined by dots
+that moves through relationships. If a step leads to many objects, you
+need another iterator and cannot simply continue with a dot.</li>
+<li><strong>Flexible results:</strong> a query can return a value, an
+object, a collection or a nested structure built with
+<code>struct</code>.</li>
+<li><strong>Named query (DEFINE):</strong> saves a query under a name,
+like a view.</li>
+<li><strong>Method calls:</strong> operations such as
+<code>e.age()</code> can be used in a query.</li>
+<li><strong>Aggregates and quantifiers:</strong> COUNT, AVG and others
+work on collections. FOR ALL is true if every member satisfies the
+condition; EXISTS if at least one does.</li>
+<li><strong>Use inside programs:</strong> OQL can be called from C++,
+Java or Smalltalk, and it returns objects of that language.</li>
+</ul>
+</div>
 </section><section class="topic basic" id="language-binding-in-odmg" data-sec="language-binding-in-odmg"><div class="tags"><span class="pri p1">Basics</span></div><h2>Language binding in ODMG</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The bridge that lets C++, Java or Smalltalk code use the database
@@ -794,6 +1113,15 @@ directly.</p>
 <p>A binding lets a <mark>C++, Java or Smalltalk program use database
 objects directly</mark>, without a mismatch between program types and
 stored types.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>With SQL inside Java you work with two worlds: rows from the database
+and objects in the program, and you copy values between them. A
+<strong>language binding</strong> removes this work. It states how ODL
+classes appear in a certain language, so the programmer creates, changes
+and queries database objects almost like ordinary ones.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  ODL["ODL schema"] --&gt; P["Preprocessor"] --&gt; H["Host-language classes"]&#10;  App["Application (OML)"] --&gt; H&#10;  H --&gt; L["Compile and link with ODBMS library"] --&gt; DB[("Object database")]</pre></figure>
@@ -842,6 +1170,31 @@ stored types.</p>
 <p>Java binding uses ordinary Java classes with persistence by
 reachability, plus <code>Database.open</code>, <code>bind</code>,
 <code>lookup</code>.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Language binding, definition:</strong> the rules that map
+ODMG concepts (objects, relationships, collections, queries) to a
+particular programming language.</li>
+<li><strong>ODL binding:</strong> how the schema is written as classes
+of that language.</li>
+<li><strong>OML (object manipulation language):</strong> how objects are
+created, read, changed and deleted in the program.</li>
+<li><strong>OQL binding:</strong> how queries are sent from the program
+and how results return.</li>
+<li><strong>C++ binding:</strong> adds a class library with the prefix
+<code>d_</code>. <code>d_Ref&lt;T&gt;</code> is a pointer to a
+persistent object.</li>
+<li><strong>Smalltalk binding:</strong> maps to Smalltalk's own classes
+and dynamic style.</li>
+<li><strong>Java binding:</strong> uses normal Java classes, with
+persistence by reachability.</li>
+<li><strong>Benefit:</strong> one type system for program and database,
+so there is no impedance mismatch.</li>
+<li><strong>Limit:</strong> some ODMG ideas do not exist in every
+language, so the bindings are not identical.</li>
+</ul>
+</div>
 </section><section class="topic basic" id="object-database-conceptual-design" data-sec="object-database-conceptual-design"><div class="tags"><span class="pri p1">Basics</span></div><h2>Object database conceptual design</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Planning an object database: decide the classes, their links and what
@@ -853,6 +1206,16 @@ they can do.</p>
 <p>Like EER design, but <strong>operations (behaviour) are part of the
 schema</strong>, and relationships are references with inverses rather
 than foreign keys.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>The first half of the design is the same as before: find the entities
+and draw an EER diagram. The difference appears when you convert it. A
+relational designer thinks "which foreign keys and extra tables?" An
+object designer thinks "which references, which collections and
+<strong>which operations</strong>?" Many extra tables disappear, because
+an object can hold a set of values or references directly.</p>
 </div>
 
 <div class="tw"><table>
@@ -934,6 +1297,35 @@ than foreign keys.</p>
 </tbody>
 </table></div>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  A["1 Identify classes"] --&gt; B["2 Attributes"] --&gt; C["3 Relationships + inverses"] --&gt; D["4 Inheritance"] --&gt; E["5 Operations"] --&gt; F["6 Extents and keys"]</pre></figure>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Relationships by reference:</strong> objects store the OIDs
+of related objects, usually in both directions, where a table stores a
+foreign key.</li>
+<li><strong>Inheritance built in:</strong> EER subclasses become
+subclasses directly, with no special mapping option.</li>
+<li><strong>Operations designed early:</strong> methods are part of the
+class, so behaviour must be considered with the data.</li>
+</ul>
+<p><strong>Steps for mapping EER to ODL:</strong></p>
+<ol type="1">
+<li><strong>Create a class for each entity type,</strong> with an extent
+and key. Multivalued attributes become set, bag or list; composite ones
+become struct.</li>
+<li><strong>Add relationships</strong> as references in both classes,
+declared as inverses. Use a collection on the "many" side.</li>
+<li><strong>Add operations</strong> to each class from the needs of the
+application.</li>
+<li><strong>Declare subclasses</strong> with <code>extends</code>.</li>
+<li><strong>Map weak entities</strong> as ordinary classes, or as a
+collection of structs inside the owner.</li>
+<li><strong>Map union types and n-ary relationships</strong> separately;
+an n-ary relationship becomes a class with a reference to each
+participant.</li>
+</ol>
+</div>
 </section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The pairs in this unit that are easiest to swap by mistake. Cover the

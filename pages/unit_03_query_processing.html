@@ -31,6 +31,16 @@ result</mark>: scan, parse, validate, translate, optimize, generate
 code, execute.</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>You type SQL, but the disk understands only "read block 57".
+Something must translate between them. Think of asking a taxi driver to
+take you to the airport: the driver first understands your words, checks
+that the place exists, thinks of possible routes, chooses the quickest
+and then drives. A DBMS does the same with a query, and <strong>choosing
+the route</strong> is query optimization.</p>
+</div>
+
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  A["SQL query"] --&gt; B["1. Scanner, parser, validator"]&#10;  B --&gt; C["2. Relational algebra: query tree"]&#10;  C --&gt; D["3. Query optimizer"]&#10;  S[("Catalog statistics")] -.-&gt; D&#10;  D --&gt; E["Execution plan"]&#10;  E --&gt; F["4. Code generator"]&#10;  F --&gt; G["5. Runtime database processor"]&#10;  G --&gt; H["Result"]</pre></figure>
 
 <div class="tw"><table>
@@ -102,6 +112,32 @@ code, execute.</p>
 <p><strong>S-P-V-T-O-C-R</strong>: Scan, Parse, Validate, Translate,
 Optimize, Code, Run.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Scanning:</strong> the query text is divided into
+<em>tokens</em>: keywords, names, operators and constants.</li>
+<li><strong>Parsing:</strong> the tokens are checked against SQL
+grammar. Writing <code>SELEC</code> fails here.</li>
+<li><strong>Validation:</strong> the catalog is checked to see that the
+tables and columns exist and types fit. A wrong column name fails
+here.</li>
+<li><strong>Translation:</strong> the correct query is changed into an
+internal form, a <em>query tree</em> of relational algebra.</li>
+<li><strong>Optimization:</strong> different ways of running the tree
+are compared, and a cheap one is chosen.</li>
+<li><strong>Execution plan:</strong> the chosen tree with an exact
+method for each operation, such as "use the index on Dno".</li>
+<li><strong>Code generation:</strong> the plan is changed into code that
+can run, either at once (<em>interpreted</em>) or stored for later
+(<em>compiled</em>).</li>
+<li><strong>Execution:</strong> the runtime processor runs the code and
+returns the rows, or reports an error.</li>
+<li><strong>Catalog:</strong> the DBMS's own tables, which describe all
+tables, columns, indexes and their statistics.</li>
+</ul>
+</div>
 </section><section class="topic must" id="sql-to-relational-algebra" data-sec="sql-to-relational-algebra"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082</span></div><h2>SQL to relational algebra</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Turn the wish (SQL) into a list of steps the computer can rearrange
@@ -112,6 +148,15 @@ and run.</p>
 
 <p>SQL says <strong>what</strong> you want; algebra says <mark>how, step
 by step</mark>, and can be rewritten using equivalence rules.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>"Bring me tea" says what you want, not how to make it. SQL is like
+this. The computer needs steps: boil the water, add the leaves, pour.
+Relational algebra supplies these steps, and because it follows
+mathematical rules, the DBMS can rearrange them safely to reach the same
+result with less work.</p>
 </div>
 
 <div class="tw"><table>
@@ -183,6 +228,28 @@ constant <strong>c</strong></li>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Declarative language:</strong> states the wanted result and
+leaves the method to the system (SQL).</li>
+<li><strong>Procedural expression:</strong> gives operations in an order
+(relational algebra).</li>
+<li><strong>Query block:</strong> the basic unit of translation: one
+SELECT-FROM-WHERE, with GROUP BY and HAVING if present. A nested query
+makes a separate block.</li>
+<li><strong>Uncorrelated nested query:</strong> the inner query does not
+use the outer row, so it is run once and its result is used as a
+constant, as in the example.</li>
+<li><strong>Correlated nested query:</strong> the inner query uses a
+value of the outer row, so in principle it is repeated for each row. The
+optimizer tries to turn it into a join.</li>
+<li><strong>Extended operators:</strong> ordinary algebra has no
+aggregates, so ℱ was added for SUM, COUNT, MAX and grouping.</li>
+<li><strong>Equivalence:</strong> two expressions are equivalent if they
+always give the same result. This is what permits optimization.</li>
+</ul>
+</div>
 </section><section class="topic must" id="why-optimize-a-query" data-sec="why-optimize-a-query"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081, 2080, 2079</span></div><h2>Why optimize a query</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Two routes give the same answer, but one can be a thousand times
@@ -194,6 +261,15 @@ slower.</p>
 <p>Many plans give the <strong>same answer</strong> with <mark>very
 different cost</mark>; the DBMS, not the user, should pick the cheap
 one.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>You can go from Kathmandu to Pokhara directly, or by way of
+Biratnagar. Both arrive, but one wastes a day. A query also has many
+correct routes, and the slow one may take hours where the good one takes
+a second. SQL users only state what they want and should not need to
+know about indexes and disk blocks, so the DBMS must choose.</p>
 </div>
 
 <ul>
@@ -229,6 +305,28 @@ one.</p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Query optimization, definition:</strong> the process of
+choosing the most efficient execution plan among many equivalent ones.
+In practice the aim is a <em>reasonably good</em> plan, since checking
+all of them would take too long.</li>
+<li><strong>Less disk I/O:</strong> reading blocks from disk is the
+slowest part, so reducing it gives the largest gain.</li>
+<li><strong>Smaller intermediate results:</strong> filtering early means
+that later operations handle fewer rows.</li>
+<li><strong>Shorter response time:</strong> the user receives the answer
+sooner.</li>
+<li><strong>Higher throughput:</strong> each query uses fewer resources,
+so the system serves more users.</li>
+<li><strong>Proper use of indexes and join methods:</strong> the
+optimizer knows which exist and when they help.</li>
+<li><strong>Independence for the user:</strong> a query need not be
+written in a clever way, and it can improve by itself when an index is
+added.</li>
+</ul>
+</div>
 </section><section class="topic must" id="query-trees-and-query-graphs" data-sec="query-trees-and-query-graphs"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2081</span></div><h2>Query trees and query graphs</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>A drawing of the steps: tables at the bottom, the answer at the
@@ -240,6 +338,16 @@ top.</p>
 <p>A query tree shows an algebra expression: <mark>leaves are tables,
 inner nodes are operations, the root is the result</mark>. It runs
 <strong>bottom-up</strong>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>To calculate (3 + 4) × 5 you do the addition first. A tree makes this
+order visible: the inner calculation is lower down. A <strong>query
+tree</strong> does the same with tables: raw tables at the bottom,
+operations above, and the answer at the top. A <strong>query
+graph</strong> shows only which tables are connected and by which
+condition, with no order at all, like a map without a route.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart BT&#10;  E[("EMPLOYEE")] --&gt; J["⋈ Dno = Dnumber"]&#10;  D[("DEPARTMENT")] --&gt; S["σ Dname = 'Research'"] --&gt; J&#10;  J --&gt; P["π Name"]</pre></figure>
@@ -294,6 +402,26 @@ inner nodes are operations, the root is the result</mark>. It runs
 </tbody>
 </table></div>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  E(("E")) ---|"E.Dno = D.Dnumber"| D(("D"))&#10;  D ---|"Dname ="| C(("Research"))</pre></figure>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Query tree, definition:</strong> a tree structure that
+represents a relational algebra expression, with relations as leaf nodes
+and operations as internal nodes.</li>
+<li><strong>Execution order:</strong> a node runs once its inputs are
+ready, and is then replaced by its result. This continues up to the
+root.</li>
+<li><strong>Canonical (initial) tree:</strong> the first, unoptimized
+tree made straight from SQL: Cartesian products, then all selections,
+then the projection. It is correct but very slow, and it is where
+optimization starts.</li>
+<li><strong>Query graph, definition:</strong> a graph with relations and
+constants as nodes, and selection and join conditions as edges.</li>
+<li><strong>Why the tree is preferred:</strong> an optimizer must decide
+the order of operations, and a graph cannot show it.</li>
+</ul>
+</div>
 </section><section class="topic must" id="heuristic-optimization" data-sec="heuristic-optimization"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082, 2081, 2080</span></div><h2>Heuristic optimization</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Rules of thumb: throw away unneeded rows and columns first, combine
@@ -304,6 +432,16 @@ tables last.</p>
 
 <p>Transform the query tree with general rules, without computing costs:
 <mark>do SELECT and PROJECT early, JOIN late</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Suppose you must find the phone numbers of the ten students from
+Pokhara in a college of 5,000. You would first pick out those ten and
+then look up their numbers. You would not copy all 5,000 numbers and
+throw most away. That common sense is the main heuristic: <strong>reduce
+first, combine later</strong>. A <em>heuristic</em> is a rule of thumb
+that usually works well, though it is not guaranteed to be the best.</p>
 </div>
 
 <h3 id="the-six-steps-in-order">The six steps, in order</h3>
@@ -381,6 +519,35 @@ tree is cheaper.</p>
 <p>Saying heuristic optimization uses cost estimates. It uses
 <strong>rules only</strong>.</p>
 </div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Heuristic optimization, definition:</strong> improving a
+query tree by applying general rules that usually reduce the size of
+intermediate results.</li>
+<li><strong>Break up selections:</strong> <code>σ a AND b</code> becomes
+two selections, so each can move to the table it concerns.</li>
+<li><strong>Push SELECT down:</strong> filter rows as soon as the table
+is read, so that later joins receive fewer rows.</li>
+<li><strong>Most restrictive first:</strong> begin with the condition
+that leaves the fewest rows. In the example only one project is called
+Aquarius.</li>
+<li><strong>Avoid Cartesian products when reordering:</strong>
+neighbouring tables should have a join condition between them.</li>
+<li><strong>Combine product and selection into a join:</strong> a
+product makes every possible pair, while a join makes only the matching
+ones.</li>
+<li><strong>Push PROJECT down:</strong> drop unneeded columns early, but
+keep those required for later joins and the final result.</li>
+<li><strong>Identify subtrees for one algorithm:</strong> a group of
+operations that can be done in a single pass needs no temporary
+files.</li>
+<li><strong>Advantage:</strong> quick and simple.
+<strong>Disadvantage:</strong> it ignores actual table sizes, so
+sometimes the result is not the best.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="transformation-rules" data-sec="transformation-rules"><div class="tags"><span class="pri p2">Important</span></div><h2>Transformation rules</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The moves you are allowed to make on the tree without changing the
@@ -390,6 +557,15 @@ answer.</p>
 <div class="callout key"><span class="cl">Exam definition</span>
 
 <p>These are the legal rewrites; each keeps the result the same.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>In arithmetic, 2 × (3 + 4) equals 2×3 + 2×4, so you may use whichever
+is easier. Relational algebra has similar rules. They are the
+optimizer's <strong>permission</strong> to change a tree: each
+guarantees that the result stays the same. Heuristics say which change
+is <em>useful</em>; these rules say which is <em>legal</em>.</p>
 </div>
 
 <div class="tw"><table>
@@ -443,6 +619,31 @@ answer.</p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Cascade of selections:</strong> one selection with several
+AND conditions equals several selections in sequence. <em>Use:</em>
+splits a condition so that its parts can be pushed down.</li>
+<li><strong>Commuting selections:</strong> the order of two filters does
+not matter, so the stronger can go first.</li>
+<li><strong>Cascade of projections:</strong> only the last projection
+counts, so earlier unnecessary ones can be dropped.</li>
+<li><strong>Selection with projection:</strong> they may be exchanged if
+the condition uses only the kept columns.</li>
+<li><strong>Selection through join:</strong> if the condition concerns
+one table only, filter it before the join. This is the most useful
+rule.</li>
+<li><strong>Commutative join:</strong> R ⋈ S equals S ⋈ R apart from
+column order, so either may be the outer table.</li>
+<li><strong>Associative join:</strong> three tables can be joined in any
+grouping, so the smallest result can be made first.</li>
+<li><strong>Product to join:</strong> a product followed by a matching
+condition is a join.</li>
+<li><strong>Set difference:</strong> R − S is not the same as S − R, so
+it cannot be exchanged.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="choice-of-query-execution-plans" data-sec="choice-of-query-execution-plans"><div class="tags"><span class="pri p2">Important</span><span class="yr">Asked 2079</span></div><h2>Choice of query execution plans</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Picking the actual method: use an index or not, which join, in what
@@ -453,6 +654,15 @@ order.</p>
 
 <p>An execution plan is the tree <strong>plus</strong> <mark>an
 algorithm and access path for every operation</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>A query tree says "join these two tables", but not
+<strong>how</strong>. There may be four ways to do it and two ways to
+read each table. An execution plan fills in all of these choices. It is
+the difference between "travel to Pokhara" and "take the 7 a.m. bus from
+Kalanki".</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart TD&#10;  P["Plan choices"] --&gt; O["Join order"]&#10;  P --&gt; A["Access path: scan or index"]&#10;  P --&gt; J["Join algorithm"]&#10;  P --&gt; S["Tree shape: left-deep or bushy"]&#10;  P --&gt; E["Materialized or pipelined"]</pre></figure>
@@ -524,6 +734,36 @@ algorithm and access path for every operation</mark>.</p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Execution plan, definition:</strong> a query tree together
+with the access path for each table and the algorithm for each
+operation.</li>
+<li><strong>Access path:</strong> how a table's rows are reached: by
+<em>full scan</em> (read everything) or by an <em>index</em>. An index
+is good for few rows; for most of the table a scan is quicker.</li>
+<li><strong>Nested-loop join:</strong> for each row (or block) of the
+outer table, look through the inner table. Works for any condition, but
+slow for two big tables.</li>
+<li><strong>Index nested-loop join:</strong> the inner table is searched
+by its index and not scanned.</li>
+<li><strong>Sort-merge join:</strong> both tables are sorted on the join
+column and then read together once, like merging two sorted piles.</li>
+<li><strong>Hash join:</strong> both tables are divided by a hash of the
+join column, so only matching parts are compared. Works for equality
+only.</li>
+<li><strong>Materialization:</strong> each intermediate result is
+written to disk before the next step uses it.</li>
+<li><strong>Pipelining:</strong> each row passes to the next operation
+as soon as it is produced, which saves disk writing.</li>
+<li><strong>Left-deep tree:</strong> the right input of each join is
+always a stored table, so its index can be used and results can be
+pipelined.</li>
+<li><strong>Bushy tree:</strong> both inputs may be results of joins.
+There are more possible plans, so it costs more to search them.</li>
+</ul>
+</div>
 </section><section class="topic must" id="cost-based-optimization" data-sec="cost-based-optimization"><div class="tags"><span class="pri p3">Must know</span><span class="yr">Asked 2082</span></div><h2>Cost-based optimization</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Estimate the price of each plan from statistics, then take the
@@ -534,6 +774,19 @@ cheapest.</p>
 
 <p>Estimate the cost of several plans from <mark>catalog
 statistics</mark> and choose the <strong>cheapest</strong>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Heuristics say "filter early" without looking at the data. Cost-based
+optimization <strong>uses numbers</strong>. The DBMS keeps statistics,
+such as "EMPLOYEE has 10,000 rows in 2,000 blocks and 125 different
+departments". From these it estimates how many blocks each plan would
+read, and chooses the lowest. A shopkeeper comparing the total price of
+three suppliers does the same.</p>
+<p>The figures are estimates. If statistics are old, the choice may be
+wrong, which is why databases have commands such as ANALYZE to refresh
+them.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;  Q["Query"] --&gt; G["Generate plans"] --&gt; C["Estimate each cost"] --&gt; M["Pick minimum"]&#10;  S[("Statistics")] -.-&gt; C</pre></figure>
@@ -703,6 +956,37 @@ outer loop.</p>
 <p>Heuristic = "always wash vegetables before cutting". Cost-based =
 "check the traffic numbers before choosing a road". Real DBMSs use
 <strong>both</strong>.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Cost-based optimization, definition:</strong> estimating the
+cost of different execution strategies with cost functions and choosing
+the one with the lowest estimate.</li>
+<li><strong>Disk access cost:</strong> reading and writing blocks. In
+large databases it is the main part.</li>
+<li><strong>Storage cost:</strong> space for temporary files made during
+the query.</li>
+<li><strong>Computation cost:</strong> CPU work in memory. Important for
+small databases that fit in memory.</li>
+<li><strong>Memory cost:</strong> the number of buffers used.</li>
+<li><strong>Communication cost:</strong> sending data between sites.
+Important in distributed databases.</li>
+<li><strong>Catalog statistics:</strong> stored facts about the data,
+such as number of rows, blocks and distinct values.</li>
+<li><strong>Selectivity:</strong> the fraction of rows that satisfy a
+condition, from 0 to 1. <em>Example:</em> for equality on a column with
+d distinct, evenly spread values it is about 1/d.</li>
+<li><strong>Selection cardinality:</strong> the expected number of rows,
+selectivity × r. <em>Example:</em> 10,000 rows and 125 departments give
+about 80 rows per department.</li>
+<li><strong>Histogram:</strong> a table of how values are distributed,
+which improves the estimate when they are uneven.</li>
+<li><strong>Limit the search:</strong> the number of join orders grows
+very quickly with the number of tables, so only some plans are
+examined.</li>
+</ul>
 </div>
 </section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
 
