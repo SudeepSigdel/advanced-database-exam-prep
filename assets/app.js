@@ -71,6 +71,11 @@
   };
   if ($('.seg')) { setMode(load('mode', 'learn')); $$('.seg button').forEach(b => b.onclick = () => setMode(b.dataset.mode)); }
   const om = $('#onlymust'); if (om) om.onchange = () => body.classList.toggle('only-must', om.checked);
+  const rh = $('#rvhide'); if (rh) rh.onchange = () => { body.classList.toggle('rv-hide', rh.checked); $$('.shown').forEach(x => x.classList.remove('shown')); };
+  document.addEventListener('click', e => {
+    if (!body.classList.contains('rv-hide')) return;
+    const t = e.target.closest('.kwt td, .rev .tw td + td, .pc ul, .ml'); if (t) t.classList.toggle('shown');
+  });
   const op = $('#onlypast'); if (op) op.onchange = () => body.classList.toggle('only-past', op.checked);
   document.addEventListener('click', e => {
     if (!body.classList.contains('m-recall')) return;

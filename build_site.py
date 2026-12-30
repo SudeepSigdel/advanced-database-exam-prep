@@ -7,6 +7,7 @@ Markdown conventions
                   that follow; topics become 2.1, 2.2 and their ### headings 2.1.1, 2.1.2)
   questions/*.md  ## Question | marks | 2082:7 2081:4   (or: predicted)
                   Keywords: term; term; term
+  revision/*.md   ## Topic (same title as in the notes); see revision_topic
   anywhere        ==highlight==   > [!KEY] / [!EXAMPLE] / [!EXAM] / [!TRAP] / [!REMEMBER]
   diagrams        ```mermaid   or   ```eer (see eer_svg)
 """
@@ -211,6 +212,9 @@ def sidebar(pre, cur):
     for n, f, t, *_ in UNITS:
         on = cur in (f, "answers_" + f)
         s += f'<a href="{pre}pages/{f}.html" class="{"on" if on else ""}"><i class="dot">{n}</i>{html.escape(t)}</a>'
+    s += "<h4>Quick revision (keywords only)</h4>"
+    for n, f, t, *_ in UNITS:
+        s += f'<a href="{pre}pages/revision_{f}.html" class="{"on" if cur == "revision_" + f else ""}"><i class="dot">{n}</i>{html.escape(t)}</a>'
     s += "<h4>After studying</h4>" + tool("pages/02_cheat_sheet.html", "Revision sheet", "Everything on one page", "02_cheat_sheet")
     s += tool("pages/flashcards.html", "Flashcards", "Remember the terms", "flashcards")
     s += tool("pages/short_questions.html", "Short questions", "One-line answers", "short_questions")
@@ -223,7 +227,7 @@ def sidebar(pre, cur):
 
 def tabs(f, cur):
     return '<nav class="tabs">' + "".join(f'<a href="{h}" class="{"on" if k == cur else ""}">{t}<small>{d}</small></a>' for k, h, t, d in (
-        ("notes", f"{f}.html", "1. Notes", "Understand it"), ("qa", f"answers_{f}.html", "2. Questions and answers", "Practise it"))) + "</nav>"
+        ("notes", f"{f}.html", "1. Notes", "Understand it"), ("qa", f"answers_{f}.html", "2. Questions and answers", "Practise it"), ("rev", f"revision_{f}.html", "3. Quick revision", "Keywords only"))) + "</nav>"
 
 def shell(pre, cur, title, inner, unit=0, scripts="", toc=False):
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -304,6 +308,93 @@ for n, f, short, full, hrs, papers, focus in UNITS:
         shell("../", f, f"Unit {n} {short} · Advanced Database", tabs(f, "notes") + hero + md(intro) + topicmap + "".join(body) + nav, n, MERMAID, True), encoding="utf-8")
     print_parts.append((f"Unit {n}: {short}", hero.split('<div class="modes">')[0] + "</div>" + md(intro) + "".join(body)))
 
+# ---------------- quick revision pages (keywords only) ----------------
+def kws(s):
+    parts = [x.strip() for x in re.findall(r"(?:`[^`]*`|[^;`])+", s)]
+    return " <i>·</i> ".join(f"<span>{inline(x)}</span>" for x in parts if x)
+
+def figure_from(note, needle, where):
+    for m in re.finditer(r"(?ms)^```(?:eer|mermaid)\n.*?^```", note):
+        if needle in m.group(0): return preprocess(m.group(0))
+    raise SystemExit(f"revision: no figure containing {needle!r} in {where}")
+
+def revision_topic(title, src, note):
+    """def :: text | Label :: kw; kw | Label :: (sub-heading) | pros/cons :: kw; kw | fig :: text inside a figure of the notes
+    ex :: example | mem :: LETTERS | phrase or - | word, word | tip :: text | markdown table rows | ``` code"""
+    out, rows, table, pc, lines, i, have = [], [], [], {}, src.strip().splitlines(), 0, set()
+    def flush(keep=""):
+        if rows and keep != "row":
+            out.append('<table class="kwt"><tbody>' + "".join(f"<tr><th>{inline(a)}</th><td>{kws(b)}</td></tr>" for a, b in rows) + "</tbody></table>"); rows.clear()
+        if table and keep != "table":
+            head, *body = table
+            out.append('<div class="tw"><table><thead><tr>' + "".join(f"<th>{inline(c)}</th>" for c in head) + "</tr></thead><tbody>" +
+                       "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in body) + "</tbody></table></div>"); table.clear()
+        if pc and keep != "pc":
+            out.append('<div class="pc">' + "".join(f'<div class="{k}"><b>{t}</b><ul>' + "".join(f"<li>{inline(x)}</li>" for x in pc[k].split(";")) + "</ul></div>"
+                       for k, t in (("pros", "Pros"), ("cons", "Cons")) if k in pc) + "</div>"); pc.clear()
+    while i < len(lines):
+        ln = lines[i]; i += 1
+        if ln.startswith("```"):
+            flush(); code = []
+            while not lines[i].startswith("```"): code.append(lines[i]); i += 1
+            i += 1; out.append("<pre><code>" + html.escape("\n".join(code), quote=False) + "</code></pre>"); continue
+        if ln.startswith("|"):
+            cells = [c.strip() for c in ln.strip().strip("|").split("|")] if not ln.startswith("| |") else [""] + [c.strip() for c in ln[3:].strip().strip("|").split("|")]
+            if table and len(table[0]) != len(cells): flush()
+            flush("table"); table.append(cells); continue
+        m = re.match(r"(.+?) ::\s*(.*)$", ln)
+        if not m:
+            if ln.strip(): raise SystemExit(f"revision: cannot read {ln!r} in {title}")
+            flush(); continue
+        k, v = m.group(1), m.group(2).strip()
+        have.add("mem" if k == "tip" else k)
+        if k in ("pros", "cons"): flush("pc"); pc[k] = v; continue
+        if k not in ("def", "fig", "ex", "mem", "tip") and v: flush("row"); rows.append((k, v)); continue
+        flush()
+        if k == "def": out.append('<p class="rdef">' + re.sub(r"==(.+?)==", r"<mark>\1</mark>", inline(v)) + "</p>")
+        elif k == "fig": out.append(figure_from(note, v, title))
+        elif k == "ex": out.append(f'<div class="rex"><b>Example</b><p>{inline(v)}</p></div>')
+        elif k == "tip": out.append(f'<div class="mem"><b>Remember</b><p>{inline(v)}</p></div>')
+        elif k == "mem":
+            abbr, phrase, words = [x.strip() for x in v.split("|")]
+            words = [w.strip() for w in re.split(r",\s*(?![^(]*\))", words)]
+            ini = lambda ws: "".join(w[0].upper() for w in ws)
+            key = re.sub(r"\W", "", abbr)
+            if ini(words) != key or (phrase != "-" and ini(re.findall(r"[\w']+", phrase)) != key):
+                raise SystemExit(f"revision: mnemonic {abbr} does not match its words in {title}")
+            big = lambda w: f"<b>{html.escape(w[0].upper())}</b>{html.escape(w[1:])}"
+            ph = "" if phrase == "-" else f'<p class="ph">“{" ".join(big(w) for w in phrase.split())}”</p>'
+            out.append(f'<div class="mem"><b>Remember</b><p class="ab">{html.escape(abbr)}</p>{ph}<p class="ml">{" <i>·</i> ".join(big(w) for w in words)}</p></div>')
+        else: out.append(f"<h3>{inline(k)}</h3>")
+    flush()
+    if not {"def", "fig", "ex", "mem"} <= have: raise SystemExit(f"revision: {title} lacks {({'def', 'fig', 'ex', 'mem'} - have)}")
+    return "".join(out)
+
+for n, f, short, full, *_ in UNITS:
+    notes_ = split_parts(split_h2((ROOT / "notes" / f"{f}.md").read_text(encoding="utf-8"))[1])[0]
+    rev = {h.strip(): s for h, s in split_h2((ROOT / "revision" / f"unit_0{n}.md").read_text(encoding="utf-8"))[1]}
+    names = [h.split("|")[0].strip() for h, _ in notes_]
+    if set(names) - {"Which is which"} != set(rev): raise SystemExit(f"revision unit {n}: topics differ: {(set(names) - {'Which is which'}) ^ set(rev)}")
+    body = []
+    for k, (head, note) in enumerate(notes_, 1):
+        title, pri, years = ([b.strip() for b in head.split("|")] + ["", ""])[:3]
+        sid = slugify(title)
+        if title == "Which is which": title, h = "Do not mix up", md(note[note.index("| Don't"):])
+        else: h = revision_topic(title, rev[title], note)
+        tags = f'<span class="pri {PRI[pri][0]}">{PRI[pri][1]}</span>' + (f'<span class="yr">Asked {years}</span>' if years else "")
+        body.append(f'<section class="topic rev {pri}" id="{sid}" data-sec="{sid}"><div class="tags">{tags}<a class="full" href="{f}.html#{sid}">Full notes</a></div>'
+                    f'<h2><span class="no">{n}.{k}</span> {inline(title)}</h2>{h}</section>')
+        index_entry(f"pages/revision_{f}.html#{sid}", f"Unit {n} quick revision", title, h)
+    hero = f"""<div class="hero"><span class="kicker">Unit {n} · quick revision · {len(body)} topics</span><h1>{html.escape(short)}: keywords only</h1>
+<p>Everything to write in the exam, without explanations.</p>
+<div class="modes"><label class="chk"><input type="checkbox" id="rvhide"> Test me: hide the keywords (click to see them)</label>
+<label class="chk"><input type="checkbox" id="onlymust"> Must-know only</label><button class="btn" data-act="print">Print</button></div>
+<div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div></div>"""
+    nav = pager((f"revision_{UNITS[n-2][1]}.html", f"Unit {n-1} quick revision") if n > 1 else None,
+                (f"revision_{UNITS[n][1]}.html", f"Unit {n+1} quick revision") if n < 5 else None)
+    (ROOT / "pages" / f"revision_{f}.html").write_text(
+        shell("../", "revision_" + f, f"Unit {n} quick revision · Advanced Database", tabs(f, "rev") + hero + "".join(body) + nav, n, MERMAID, True), encoding="utf-8")
+
 # ---------------- important-question pages ----------------
 asked = {}
 qa_total = 0
@@ -378,12 +469,12 @@ for n, f, short, full, hrs, papers, focus in UNITS:
     nt = len(split_h2((ROOT / "notes" / f"{f}.md").read_text(encoding="utf-8"))[1])
     ucards += f"""<div class="ucard u{n}" data-unit="{f}" data-total="{nt}"><span class="kicker">Unit {n} · {hrs} h</span><h3>{html.escape(short)}</h3><p>{html.escape(focus)}</p>
 <div class="bar"><i></i></div><small class="pt">0 of {nt} topics done</small>
-<div class="ua"><a class="btn primary" href="pages/{f}.html">Notes</a><a class="btn" href="pages/answers_{f}.html">{nq} questions</a></div></div>"""
+<div class="ua"><a class="btn primary" href="pages/{f}.html">Notes</a><a class="btn" href="pages/answers_{f}.html">{nq} questions</a><a class="btn" href="pages/revision_{f}.html">Quick revision</a></div></div>"""
 home = f"""<div class="hero home"><span class="kicker">CSC475 · 60 theory marks · 3 hours</span><h1>Advanced Database</h1>
 <p>Read each unit once, test yourself with the important questions, then come back only for what you flagged.</p></div>
 <ol class="steps"><li><b>Learn</b><span>Read a unit. Highlight what is new to you. Press “Done” on each topic.</span></li>
 <li><b>Practise</b><span>Answer the unit's questions from memory, then check the keywords.</span></li>
-<li><b>Revise</b><span>Switch a unit to Revise or Recall mode, and clear your review list.</span></li></ol>
+<li><b>Revise</b><span>Open Quick revision: keywords, figures and memory tricks for every topic.</span></li></ol>
 <h2 class="sh">Units <small>suggested order: 3 → 4 → 5 → 1 → 2</small></h2><div class="ugrid">{ucards}</div>
 <h2 class="sh">Your review list</h2><div id="review" class="review"><p class="muted">Nothing yet. Press “Review later” on any topic or question and it appears here.</p></div>
 <h2 class="sh">Paper pattern</h2>

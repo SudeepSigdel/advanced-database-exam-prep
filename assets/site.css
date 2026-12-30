@@ -278,7 +278,7 @@ article h3{color:var(--ink)}
 
 .side a.two{display:block}
 .side a small{display:block;font-size:.72rem;font-weight:400;color:var(--faint)}
-.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line-strong);margin-bottom:18px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line-strong);margin-bottom:18px}
 .tabs a{padding:8px 4px;color:var(--muted);font-weight:700;border-bottom:3px solid transparent;margin-bottom:-1px}
 .tabs a small{display:block;font-weight:400;font-size:.74rem;color:var(--faint)}
 .tabs a.on{color:var(--ink);border-bottom-color:var(--accent)}
@@ -363,3 +363,31 @@ tr.prow td{padding-top:16px;font-weight:700;border-bottom:1px solid var(--line-s
 .only-must .parthead ul{display:none}
 @media(max-width:700px){.intopic ul{columns:1}.parthead{padding:16px}}
 @media print{.where{position:static}.intopic{display:none}.parthead{break-after:avoid}.sub>h3{break-after:avoid}}
+
+/* quick revision: keywords only */
+.full{margin-left:auto;font-size:.78rem}
+.rdef{font-size:1.08rem;margin:.2em 0 1em}
+.kwt{margin:.8em 0;font-size:.96rem}
+.kwt th{width:32%;background:none;border-bottom:1px solid var(--line);font-size:.92rem}
+.kwt td span{white-space:normal}
+.kwt i,.ml i{font-style:normal;color:var(--accent);margin:0 .25em}
+.rev h3{margin:1.4em 0 .3em;font-size:1rem}
+.rev .fig{padding:10px}
+.rev .fig svg{max-height:420px}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin:1.1em 0}
+.pc>div:only-child{grid-column:1/-1}
+.pc b{display:block;padding-bottom:4px;border-bottom:2px solid}
+.pc .pros b{color:var(--ok)}.pc .cons b{color:var(--bad)}
+.pc ul{margin:.4em 0}.pc li{margin:.15em 0}
+.rex,.mem{margin:1.1em 0;padding:12px 16px;border-radius:10px;background:var(--subtle)}
+.rex p,.mem p{margin:.15em 0}
+.rex>b{color:var(--ok);font-size:.85rem}
+.mem{background:var(--accent-bg)}
+.mem>b{color:var(--accent);font-size:.85rem}
+.mem .ab{font:700 1.5rem/1.3 var(--display);letter-spacing:.12em}
+.mem .ph b,.mem .ml b{color:var(--accent);font-weight:800}
+.rv-hide .kwt td:not(.shown),.rv-hide .rev .tw td+td:not(.shown),.rv-hide .pc ul:not(.shown),.rv-hide .ml:not(.shown){cursor:pointer;color:transparent!important;background:var(--line);user-select:none}
+.rv-hide .kwt td:not(.shown) *,.rv-hide .rev .tw td+td:not(.shown) *,.rv-hide .pc ul:not(.shown) *,.rv-hide .ml:not(.shown) *{color:transparent!important;background:none}
+.rv-hide .kwt tr+tr td{border-top:3px solid var(--bg)}
+@media(max-width:600px){.pc{grid-template-columns:1fr}.tabs a{font-size:.85rem}}
+@media print{.full{display:none}.rev{break-inside:auto}.rex,.mem,.pc,.kwt tr{break-inside:avoid}}
