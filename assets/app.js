@@ -83,12 +83,22 @@
   $$('.qa').forEach(s => $('.qh', s).onclick = () => openQ(s, !s.classList.contains('open')));
 
   /* ---------- highlights ---------- */
-  const SKIP = 'figure, .tools, .mynote, .tags, script';
+  const SKIP = 'figure, .tools, .mynote, .tags, .where, .intopic, script';
   function textNodes(s) {
     const w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT, {
       acceptNode: n => n.parentElement.closest(SKIP) || !n.data.trim() ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
     });
     const out = []; let n; while ((n = w.nextNode())) out.push(n); return out;
+  }
+  /* The notes get edited, which moves the text. Find a saved highlight again by its words. */
+  function locate(s, m) {
+    const all = textNodes(s).map(n => n.data).join(''), at = []; let flat = '';
+    for (let i = 0; i < all.length; i++) if (/\S/.test(all[i])) { flat += all[i]; at.push(i); }
+    const want = m.text.replace(/\s+/g, ''); if (!want) return null;
+    let best = -1;
+    for (let i = flat.indexOf(want); i >= 0; i = flat.indexOf(want, i + 1))
+      if (best < 0 || Math.abs(at[i] - m.start) < Math.abs(at[best] - m.start)) best = i;
+    return best < 0 ? null : Object.assign({}, m, { start: at[best], end: at[best + want.length - 1] + 1 });
   }
   function paintMark(s, m) {
     let pos = 0; const todo = [];
@@ -104,7 +114,7 @@
     });
   }
   const sectionOf = node => (node.nodeType === 1 ? node : node.parentElement).closest('[data-sec]');
-  secs.forEach(s => marks.filter(m => m.page === page && m.sec === s.dataset.sec).forEach(m => paintMark(s, m)));
+  secs.forEach(s => marks.filter(m => m.page === page && m.sec === s.dataset.sec).forEach(m => { const p = locate(s, m); if (p) paintMark(s, p); }));
 
   const pop = el('div', 'pop'); pop.hidden = true; body.append(pop);
   const place = rect => {
@@ -169,13 +179,26 @@
     if (hs.length < 3) toc.remove(); else {
       toc.innerHTML = '<b>On this page</b>';
       hs.forEach((h, i) => {
-        const target = h.closest('section.topic') || h; if (!target.id) target.id = 'h' + i;
+        const target = h.closest('section.topic, .parthead') || h; if (!target.id) target.id = 'h' + i;
         const a = el('a', target.classList.contains('must') ? 'must' : '', esc(h.textContent)); a.href = '#' + target.id; toc.append(a);
+        if (target.classList.contains('parthead')) { a.className = 'tpart'; a.textContent = $('.kicker', target).textContent + ': ' + h.textContent; }
+        const subs = $$('.sub', target);
+        if (subs.length) {
+          const box = el('div', 'subs');
+          subs.forEach(x => { const b = el('a', '', esc($('h3', x).textContent)); b.href = '#' + x.id; box.append(b); });
+          toc.append(box);
+        }
       });
-      const links = $$('a', toc);
+      const links = $$(':scope > a', toc), subLinks = $$('.subs a', toc);
+      const subEls = subLinks.map(a => document.getElementById(a.hash.slice(1)));
       addEventListener('scroll', () => {
         let cur = 0; hs.forEach((h, i) => { if (h.getBoundingClientRect().top < 160) cur = i; });
         links.forEach((l, i) => l.classList.toggle('on', i === cur));
+        let sc = -1; subEls.forEach((x, i) => { if (x.offsetParent && x.getBoundingClientRect().top < 160) sc = i; });
+        const live = sc >= 0 && links[cur].nextElementSibling === subLinks[sc].parentNode ? sc : -1;
+        subLinks.forEach((l, i) => l.classList.toggle('on', i === live));
+        const now = live >= 0 ? subLinks[live] : links[cur], r = now.offsetTop - toc.scrollTop;
+        if (r < 30 || r > toc.clientHeight - 60) toc.scrollTop = now.offsetTop - toc.clientHeight / 2;
       }, { passive: true });
     }
   }

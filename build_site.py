@@ -3,6 +3,8 @@
 
 Markdown conventions
   notes/*.md      ## Section title | must|imp|basic | years asked (optional)
+                  # Part A | Title | question it answers   (optional, above a ##: groups the topics
+                  that follow; topics become 2.1, 2.2 and their ### headings 2.1.1, 2.1.2)
   questions/*.md  ## Question | marks | 2082:7 2081:4   (or: predicted)
                   Keywords: term; term; term
   anywhere        ==highlight==   > [!KEY] / [!EXAMPLE] / [!EXAM] / [!TRAP] / [!REMEMBER]
@@ -123,7 +125,7 @@ def eer_svg(src):
     return "".join(out) + "</svg>"
 
 # ---------------- markdown -> html ----------------
-CALL = {"PLAIN": "In plain words", "WHY": "Understand it", "POINTS": "Points to write, explained", "KEY": "Exam definition", "EXAMPLE": "Example", "EXAM": "Exam tip", "TRAP": "Common mistake", "FIX": "Correct this in the handwritten notes", "REMEMBER": "Remember"}
+CALL = {"LINK": "How this links to the chapter", "PLAIN": "In plain words", "WHY": "Understand it", "POINTS": "Points to write, explained", "KEY": "Exam definition", "EXAMPLE": "Example", "EXAM": "Exam tip", "TRAP": "Common mistake", "FIX": "Correct this in the handwritten notes", "REMEMBER": "Remember"}
 
 def preprocess(src):
     lines, out, i, fence = src.splitlines(), [], 0, False
@@ -171,6 +173,28 @@ def slugify(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:60]
 def split_h2(src):
     parts = re.split(r"(?m)^## +", src)
     return parts[0], [(p.split("\n", 1)[0], p.split("\n", 1)[1] if "\n" in p else "") for p in parts[1:]]
+
+def split_parts(secs):
+    """Take the '# Part A | Title | Question' lines out; return (sections, {section index: part})."""
+    out, parts, nxt = [], {}, None
+    for i, (head, src) in enumerate(secs):
+        if nxt: parts[i] = nxt
+        m = re.search(r"(?m)^# (Part \w+) \| (.+?) \| (.+)$", src)
+        nxt = [x.strip() for x in m.groups()] if m else None
+        out.append((head, src[:m.start()] + src[m.end():] if m else src))
+    return out, parts
+
+def number_subs(h, num, sid):
+    """Number the <h3> headings of a topic and wrap each with its content, so the reader sees what belongs to what."""
+    bits = re.split(r"<h3[^>]*>(.*?)</h3>", h, flags=re.S)
+    subs, out = [], ""
+    for k in range(1, len(bits), 2):
+        no, hid = f"{num}.{(k + 1) // 2}", f"{sid}-{(k + 1) // 2}"
+        subs.append((hid, no, bits[k]))
+        out += f'<div class="sub" id="{hid}"><h3><span class="no">{no}</span> {bits[k]}</h3>{bits[k+1]}</div>'
+    if not subs: return h
+    lst = "".join(f'<li><a href="#{a}"><span class="no">{b}</span> {c}</a></li>' for a, b, c in subs)
+    return bits[0] + f'<nav class="intopic"><b>In this topic</b><ul>{lst}</ul></nav>' + out
 
 PRI = {"must": ("p3", "Must know"), "imp": ("p2", "Important"), "basic": ("p1", "Basics")}
 
@@ -233,19 +257,35 @@ print_parts = []
 for n, f, short, full, hrs, papers, focus in UNITS:
     intro, secs = split_h2((ROOT / "notes" / f"{f}.md").read_text(encoding="utf-8"))
     body, rows, counts = [], [], {"must": 0, "imp": 0, "basic": 0}
-    for head, src in secs:
+    pm = re.search(r"(?m)^# (Part \w+) \| (.+?) \| (.+)$", intro)   # the first part sits above the first topic
+    secs, parts = split_parts(secs)
+    if pm: parts[0], intro = [x.strip() for x in pm.groups()], intro[:pm.start()] + intro[pm.end():]
+    part = None
+    for ti, (head, src) in enumerate(secs):
         bits = [b.strip() for b in head.split("|")]
         title, pri, years = bits[0], (bits[1] if len(bits) > 1 else ""), (bits[2] if len(bits) > 2 else "")
         sid, h = slugify(title), md(src)
         plain = re.search(r"> \[!PLAIN\] (.+)", src)
-        if title != "Which is which":
-            rows.append(f'<tr><td><a href="#{sid}">{inline(title)}</a></td><td>{inline(plain.group(1)) if plain else ""}</td><td>{PRI.get(pri, ("", ""))[1]}</td></tr>')
+        num, where = f"{n}.{ti + 1}", ""
+        if ti in parts:
+            part = parts[ti]
+            end = min([j for j in parts if j > ti], default=len(secs))
+            items = "".join(f'<li><a href="#{slugify(t)}"><span class="no">{n}.{j + 1}</span> {inline(t)}</a></li>' for j, t in
+                            ((j, secs[j][0].split("|")[0].strip()) for j in range(ti, end)))
+            body.append(f'<header class="parthead" id="{slugify(part[0])}"><span class="kicker">{part[0]}</span><h2>{inline(part[1])}</h2><p>{inline(part[2])}</p><ul>{items}</ul></header>')
+            rows.append(f'<tr class="prow"><td colspan="3"><a href="#{slugify(part[0])}">{part[0]}: {inline(part[1])}</a></td></tr>')
+        nohtml = f'<span class="no">{num}</span> ' if part else ""
+        if part:
+            h = number_subs(h, num, sid)
+            where = f'<div class="where"><a href="#{slugify(part[0])}">{part[0]}: {inline(part[1])}</a> <i>›</i> <a href="#{sid}">{num} {inline(title)}</a></div>'
+        if title != "Which is which" or part:
+            rows.append(f'<tr><td><a href="#{sid}">{nohtml}{inline(title)}</a></td><td>{inline(plain.group(1)) if plain else ""}</td><td>{PRI.get(pri, ("", ""))[1]}</td></tr>')
         tags = ""
         if pri in PRI:
             counts[pri] += 1
             tags += f'<span class="pri {PRI[pri][0]}">{PRI[pri][1]}</span>'
         if years: tags += f'<span class="yr">Asked {html.escape(years)}</span>'
-        body.append(f'<section class="topic {pri}" id="{sid}" data-sec="{sid}"><div class="tags">{tags}</div><h2>{inline(title)}</h2>{h}</section>')
+        body.append(f'<section class="topic {pri}" id="{sid}" data-sec="{sid}">{where}<div class="tags">{tags}</div><h2>{nohtml}{inline(title)}</h2>{h}</section>')
         index_entry(f"pages/{f}.html#{sid}", f"Unit {n}", title, h)
     hero = f"""<div class="hero"><span class="kicker">Unit {n} · {hrs} hours · asked in {papers} papers</span><h1>{html.escape(full)}</h1>
 <p>Focus on: {html.escape(focus)}.</p>
